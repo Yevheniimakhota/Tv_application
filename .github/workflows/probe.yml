@@ -1,0 +1,14 @@
+# Временная диагностика вёрстки трекеров. Будет удалена.
+name: Диагностика трекеров
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/probe/**"
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/probe/probe.sh
