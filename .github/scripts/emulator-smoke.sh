@@ -47,13 +47,14 @@ else
 fi
 API="http://127.0.0.1:$PORT"
 
-key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 0.7; done; }
+# Эмулятор в CI рисует программно и медленно: между нажатиями — пауза, чтобы каждое успело обработаться
+key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 1.2; done; }
 # Эмулятор стартует в сенсорном режиме, и фокуса на экране нет: первое нажатие только включает его.
 # «Вниз», затем «вверх» до упора — фокус на вкладке «Главная» при любом начальном состоянии.
 wake() { key KEYCODE_DPAD_DOWN KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP; sleep 1; }
 
 log "Главная: ряды популярного"
-sleep 15
+sleep 30
 wake
 shot 02-home
 # С вкладки «вниз» — на первую карточку первого ряда

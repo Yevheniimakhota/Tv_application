@@ -15,11 +15,13 @@ import com.torrkino.tv.graph
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 data class CatalogUiState(
     val loading: Boolean = true,
@@ -57,6 +59,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
 
     private var loadJob: Job? = null
     private var detailsJob: Job? = null
+    private var extraJob: Job? = null
     private var recoJob: Job? = null
 
     init {
@@ -68,12 +71,18 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
                 val known = withContext(Dispatchers.IO) {
                     cached.rows.flatMap { it.items }.mapNotNull { i -> i.detailsUrl?.let { u -> graph.catalog.cachedDetails(u)?.let { u to it } } }
                 }
-                known.forEach { (u, d) -> details[u] = d }
+                details.putAll(known)
                 recompute()
             }
             load(force = false)
         }
-        viewModelScope.launch { graph.history.entries.collect { recompute() } }
+        viewModelScope.launch {
+            graph.history.entries.collect {
+                recompute()
+                // Пока грузятся ряды Главной, дополнительные дойдут в конце сами
+                if (detailsJob?.isActive != true) loadExtraDetails()
+            }
+        }
     }
 
     fun load(force: Boolean) {
@@ -99,25 +108,61 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Описания: сначала первые карточки рядов Главной (их видно сразу), потом остальные. */
+    /**
+     * Описания: сначала первые карточки рядов Главной (их видно сразу), остальные — чуть позже.
+     * Карточки обновляются пачками, а не по одной: на слабом ТВ каждая перерисовка рядов заметна.
+     */
     private fun loadDetails(rows: List<CatalogRow>) {
         detailsJob?.cancel()
+        extraJob?.cancel()
+        extraJob = null
         detailsJob = viewModelScope.launch {
             val home = rows.filter { it.home }
-            val waves = listOf(
-                home.flatMap { it.items.take(7) },
-                home.flatMap { it.items.drop(7) } + rows.filter { !it.home }.flatMap { it.items },
-            )
-            for (wave in waves) {
-                withContext(Dispatchers.Default) {
-                    graph.catalog.loadDetails(wave, parallel = 3) { item, d ->
-                        item.detailsUrl?.let { url ->
-                            viewModelScope.launch { if (details[url] != d) details[url] = d }
-                        }
-                    }
-                }
-                recompute()
+            loadWave(home.flatMap { it.items.take(7) }, parallel = 3)
+            recompute()
+            // Остальное — когда первые минуты навигации позади
+            delay(15_000)
+            loadWave(home.flatMap { it.items.drop(7) }, parallel = 2)
+            recompute()
+            loadExtraDetails()
+        }
+    }
+
+    /** Ряды не для Главной нужны только рекомендациям: грузим их, когда есть история просмотров. */
+    private fun loadExtraDetails() {
+        if (extraJob != null || history.value.isEmpty()) return
+        val items = _state.value.rows.filter { !it.home }.flatMap { it.items }
+        if (items.isEmpty()) return
+        extraJob = viewModelScope.launch {
+            loadWave(items, parallel = 2)
+            recompute()
+        }
+    }
+
+    private suspend fun loadWave(items: List<CatalogItem>, parallel: Int) {
+        val pending = ConcurrentHashMap<String, MovieDetails>()
+        fun flush() {
+            if (pending.isEmpty()) return
+            val batch = HashMap(pending)
+            batch.keys.forEach { pending.remove(it) }
+            val changed = batch.filter { (u, d) -> details[u] != d }
+            if (changed.isNotEmpty()) details.putAll(changed)
+        }
+        val flusher = viewModelScope.launch {
+            while (true) {
+                delay(1500)
+                flush()
             }
+        }
+        try {
+            withContext(Dispatchers.Default) {
+                graph.catalog.loadDetails(items, parallel) { item, d ->
+                    item.detailsUrl?.let { url -> pending[url] = d }
+                }
+            }
+        } finally {
+            flusher.cancel()
+            flush()
         }
     }
 
