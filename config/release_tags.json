@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "qualities": [
+    { "id": "2160p", "label": "4K", "patterns": ["2160p", "\\b4k\\b", "\\buhd\\b", "ultra ?hd"] },
+    { "id": "1080p", "label": "1080p", "patterns": ["1080[pi]", "full ?hd", "\\bfhd\\b"] },
+    { "id": "720p", "label": "720p", "patterns": ["720p"] },
+    { "id": "sd", "label": "SD", "patterns": [
+      "480p", "576p", "\\bsd\\b", "dvdrip", "\\bdvd(5|9)\\b", "hdrip", "dlrip", "webrip", "bdrip", "\\bxvid\\b",
+      "camrip", "telesync", "\\bdvdscr\\b", "satrip", "tvrip", "\\bvhsrip\\b"
+    ] }
+  ],
+  "hdr": ["\\bhdr", "dolby ?vision", "(?-i)\\bDV\\b", "\\bhlg\\b"],
+  "sources": [
+    { "id": "remux", "label": "Remux", "patterns": ["remux"] },
+    { "id": "bluray", "label": "Диск Blu-ray", "patterns": ["blu-?ray dis[ck]", "\\bbdmv\\b", "\\bbd-?(25|50|66|100)\\b"] },
+    { "id": "webdl", "label": "WEB-DL", "patterns": ["web-?dl(?!-?rip)"] },
+    { "id": "webrip", "label": "WEBRip", "patterns": ["web-?dl-?rip", "web-?rip"] },
+    { "id": "bdrip", "label": "BDRip", "patterns": ["bd-?rip", "br-?rip", "blu-?ray"] },
+    { "id": "hdtv", "label": "ТВ-запись", "patterns": ["hdtv", "satrip", "iptv", "tvrip"] },
+    { "id": "dvd", "label": "DVD", "patterns": ["dvd-?rip", "\\bdvd(5|9)\\b", "\\bdvd-?r\\b"] },
+    { "id": "cam", "label": "Экранка", "patterns": ["camrip", "\\bcam\\b", "telesync", "\\btelecine\\b", "\\bdvdscr\\b", "screener", "(?-i)\\bTS\\b"] }
+  ],
+  "voices": [
+    { "id": "dub", "label": "Дубляж", "patterns": ["\\bdub\\b", "дубляж", "дублирован", "(?-i)(?<![\\p{L}])ДБ(?![\\p{L}])"] },
+    { "id": "mvo", "label": "Многоголосый", "patterns": ["\\bmvo\\b", "многоголос", "(?-i)(?<![\\p{L}])ПМ(?![\\p{L}])"] },
+    { "id": "dvo", "label": "Двухголосый", "patterns": ["\\bdvo\\b", "двухголос", "(?-i)(?<![\\p{L}])ПД(?![\\p{L}])"] },
+    { "id": "avo", "label": "Авторский", "patterns": ["\\bavo\\b", "авторск", "(?-i)(?<![\\p{L}])АП(?![\\p{L}])"] },
+    { "id": "vo", "label": "Одноголосый", "patterns": ["(?-i)(?<![\\p{L}])VO(?![\\p{L}])", "одноголос", "(?-i)(?<![\\p{L}])ПО(?![\\p{L}])"] },
+    { "id": "amateur", "label": "Любительский", "patterns": ["любительск", "(?-i)(?<![\\p{L}])(ЛМ|ЛД|ЛО)(?![\\p{L}])"] },
+    { "id": "original", "label": "Оригинал", "patterns": ["\\boriginal\\b", "оригинал"] }
+  ],
+  "voiceFlags": {
+    "D": "dub",
+    "P": "mvo",
+    "P2": "dvo",
+    "P1": "vo",
+    "L": "amateur",
+    "L1": "amateur",
+    "L2": "amateur",
+    "A": "avo",
+    "O": "original"
+  },
+  "studios": [
+    { "name": "LostFilm", "patterns": ["lost ?film"] },
+    { "name": "HDRezka", "patterns": ["hd ?rezka", "rezka ?studio"] },
+    { "name": "NewStudio", "patterns": ["new ?studio"] },
+    { "name": "Кубик в Кубе", "patterns": ["кубик ?в ?кубе", "kubik ?v ?kube"] },
+    { "name": "Jaskier", "patterns": ["jaskier"] },
+    { "name": "AlexFilm", "patterns": ["alex ?film"] },
+    { "name": "TVShows", "patterns": ["tv ?shows"] },
+    { "name": "Amedia", "patterns": ["amedia"] },
+    { "name": "BaibaKo", "patterns": ["baibako"] },
+    { "name": "ColdFilm", "patterns": ["cold ?film"] },
+    { "name": "Red Head Sound", "patterns": ["red ?head ?sound", "(?-i)RHS"] },
+    { "name": "Пифагор", "patterns": ["пифагор", "pythagor"] },
+    { "name": "SDI Media", "patterns": ["sdi ?media"] },
+    { "name": "Невафильм", "patterns": ["невафильм", "nevafilm"] },
+    { "name": "Мосфильм-Мастер", "patterns": ["мосфильм[- ]мастер"] },
+    { "name": "Selena International", "patterns": ["selena international", "селена интернешнл"] },
+    { "name": "Flarrow Films", "patterns": ["flarrow"] },
+    { "name": "IdeaFilm", "patterns": ["idea ?film"] },
+    { "name": "Ultradox", "patterns": ["ultradox"] },
+    { "name": "SoftBox", "patterns": ["softbox"] },
+    { "name": "Movie Dubbing", "patterns": ["movie ?dubbing"] },
+    { "name": "GoLTFilm", "patterns": ["goltfilm"] },
+    { "name": "Videofilm", "patterns": ["videofilm"] },
+    { "name": "LE-Production", "patterns": ["le-?production"] },
+    { "name": "Dream Records", "patterns": ["dream ?records"] },
+    { "name": "Bravo Records", "patterns": ["bravo ?records"] },
+    { "name": "Кириллица", "patterns": ["кириллица"] },
+    { "name": "AniLibria", "patterns": ["anilibria", "анилибрия"] },
+    { "name": "AniDub", "patterns": ["anidub", "анидаб"] },
+    { "name": "iTunes", "patterns": ["itunes"] },
+    { "name": "Netflix", "patterns": ["netflix"] },
+    { "name": "Ozz", "patterns": ["ozz"] },
+    { "name": "Гоблин", "patterns": ["гоблин", "goblin", "пучков"] },
+    { "name": "Сыендук", "patterns": ["сыендук"] },
+    { "name": "Гаврилов", "patterns": ["гаврилов"] },
+    { "name": "Володарский", "patterns": ["володарск"] },
+    { "name": "Михалёв", "patterns": ["михал[её]в"] },
+    { "name": "Живов", "patterns": ["живов"] },
+    { "name": "Яроцкий", "patterns": ["яроцк"] },
+    { "name": "Визгунов", "patterns": ["визгунов"] },
+    { "name": "Дохалов", "patterns": ["дохалов"] },
+    { "name": "Кравец", "patterns": ["кравец"] }
+  ],
+  "videoCategoryKeywords": [
+    "кино", "фильм", "сериал", "мульт", "аниме", "видео", "video", "uhd", "документал", "шоу", "передач", "телевиз"
+  ],
+  "nonVideoCategoryKeywords": [
+    "музык", "аудиокниг", "книг", "игры", "игр для", "программ", "журнал", "lossless", "mp3", "flac",
+    "android", "linux", "windows", "macos", "обои", "саундтрек", "soundtrack"
+  ]
+}

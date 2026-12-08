@@ -1,0 +1,46 @@
+# Проверка парсеров на живых сайтах трекеров.
+# Запускается вручную (вкладка Actions → «Проверка трекеров» → Run workflow),
+# раз в неделю и при изменении config/ или кода поиска.
+# Логины для трекеров (необязательно): секреты репозитория
+#   TRACKER_RUTRACKER_USER / TRACKER_RUTRACKER_PASS, TRACKER_KINOZAL_USER / ... и т. д.
+name: Проверка трекеров
+
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "Поисковый запрос"
+        required: false
+        default: "Дюна"
+  schedule:
+    - cron: "17 5 * * 1"
+  push:
+    paths:
+      - "config/**"
+      - "core/src/main/**"
+      - ".github/workflows/trackers-check.yml"
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CORE_ONLY: "1"
+      LIVE_QUERY: ${{ github.event.inputs.query || 'Дюна' }}
+      TRACKER_RUTRACKER_USER: ${{ secrets.TRACKER_RUTRACKER_USER }}
+      TRACKER_RUTRACKER_PASS: ${{ secrets.TRACKER_RUTRACKER_PASS }}
+      TRACKER_KINOZAL_USER: ${{ secrets.TRACKER_KINOZAL_USER }}
+      TRACKER_KINOZAL_PASS: ${{ secrets.TRACKER_KINOZAL_PASS }}
+      TRACKER_NNMCLUB_USER: ${{ secrets.TRACKER_NNMCLUB_USER }}
+      TRACKER_NNMCLUB_PASS: ${{ secrets.TRACKER_NNMCLUB_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Юнит-тесты
+        run: ./gradlew :core:test
+      - name: Живые трекеры
+        run: ./gradlew :core:liveTest --tests '*LiveTrackersTest*'
