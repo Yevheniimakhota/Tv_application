@@ -48,10 +48,15 @@ fi
 API="http://127.0.0.1:$PORT"
 
 key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 0.7; done; }
+# Эмулятор стартует в сенсорном режиме, и фокуса на экране нет: первое нажатие только включает его.
+# «Вниз», затем «вверх» до упора — фокус на вкладке «Главная» при любом начальном состоянии.
+wake() { key KEYCODE_DPAD_DOWN KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP; sleep 1; }
 
 log "Главная: ряды популярного"
 sleep 15
+wake
 shot 02-home
+# С вкладки «вниз» — на первую карточку первого ряда
 key KEYCODE_DPAD_DOWN
 sleep 1
 shot 03-home-first-card
@@ -160,6 +165,7 @@ sleep 1
 adb shell am start -W -n "$PKG/.ui.MainActivity"
 sleep 12
 shot 30-home-resume-row
+wake
 key KEYCODE_DPAD_DOWN
 sleep 1
 shot 31-resume-focus
@@ -191,6 +197,13 @@ shot 38-settings-bottom
 key KEYCODE_BACK
 sleep 2
 shot 39-back-home
+log "Назад на Главной: из рядов — к вкладкам"
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+sleep 1
+shot 40-home-rows
+key KEYCODE_BACK
+sleep 2
+shot 41-back-to-tabs
 adb shell "run-as $PKG cat files/history.json" > "$OUT/history.json" 2>/dev/null || adb shell "cat /data/data/$PKG/files/history.json" > "$OUT/history.json" 2>/dev/null || true
 
 log "Логи"
@@ -205,4 +218,13 @@ if grep -q "FATAL EXCEPTION" "$OUT/logcat-full.txt"; then
   FAIL=1
 fi
 if adb shell pidof "$PKG" >/dev/null; then log "Процесс приложения жив"; else log "Процесса приложения нет"; fi
+
+log "Назад с вкладок Главной — выход"
+key KEYCODE_BACK
+sleep 2
+if adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | grep -q "$PKG"; then
+  log "Приложение всё ещё на экране"
+else
+  log "Приложение закрылось"
+fi
 exit $FAIL

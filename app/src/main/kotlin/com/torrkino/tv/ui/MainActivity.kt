@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui
 
+import android.app.Activity
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -41,6 +42,7 @@ import com.torrkino.tv.data.WatchEntry
 import com.torrkino.tv.engine.OpenedTorrent
 import com.torrkino.tv.graph
 import com.torrkino.tv.player.PlayerActivity
+import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.TvFocusable
 import com.torrkino.tv.ui.details.DetailsScreen
@@ -102,12 +104,17 @@ private fun AppRoot() {
     // Поиск начат с карточки фильма: «Назад» из поиска вернёт к ней
     var searchOrigin by remember { mutableStateOf<Pair<CatalogItem, Tab>?>(null) }
     val tabFocus = remember { Tab.entries.associateWith { FocusRequester() } }
+    // «Вниз» с вкладок — на первую карточку (или на ту, с которой ушли наверх)
+    val contentEntry = remember { FocusEntry() }
+    var tabsFocused by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val engineWarning by graph.engine.warning.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) { updateVm.checkOnStart() }
 
     fun push(s: Screen) {
         if (s is Screen.Details) catalogVm.lastOpened.remove("details:${s.item.key}")
+        tabsFocused = false
         stack = stack + s
     }
 
@@ -122,12 +129,21 @@ private fun AppRoot() {
     }
 
     BackHandler(enabled = stack.isNotEmpty()) { pop() }
-    // На вкладке, кроме Главной, «Назад» — на Главную; на Главной — выход из приложения
+    // На вкладке, кроме Главной, «Назад» — на Главную
     BackHandler(enabled = stack.isEmpty() && tab != Tab.HOME) {
         tab = Tab.HOME
         restoreFocus = false
         searchOrigin = null
         runCatching { tabFocus.getValue(Tab.HOME).requestFocus() }
+    }
+    // На Главной: из рядов — наверх к вкладкам, с вкладок — выход из приложения
+    BackHandler(enabled = stack.isEmpty() && tab == Tab.HOME) {
+        if (tabsFocused) {
+            (context as? Activity)?.finish()
+        } else {
+            runCatching { tabFocus.getValue(Tab.HOME).requestFocus() }
+            scope.launch { runCatching { catalogVm.homeList.animateScrollToItem(0) } }
+        }
     }
 
     val top = stack.lastOrNull()
@@ -136,6 +152,7 @@ private fun AppRoot() {
             TabBar(
                 selected = tab,
                 focus = tabFocus,
+                onFocus = { tabsFocused = it },
                 onSelect = {
                     if (it != tab) {
                         tab = it
@@ -144,11 +161,12 @@ private fun AppRoot() {
                     }
                 },
             )
-            Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().focusRestorer(contentEntry.fallback)) {
                 when (tab) {
                     Tab.HOME -> HomeScreen(
                         vm = catalogVm,
                         takeFocus = restoreFocus,
+                        entry = contentEntry,
                         onOpen = { push(Screen.Details(it)) },
                         onResume = { push(Screen.Resume(it)) },
                     )
@@ -156,6 +174,7 @@ private fun AppRoot() {
                     Tab.FOR_YOU -> ForYouScreen(
                         vm = catalogVm,
                         takeFocus = restoreFocus,
+                        entry = contentEntry,
                         onOpen = { push(Screen.Details(it)) },
                         onResume = { push(Screen.Resume(it)) },
                     )
@@ -234,7 +253,12 @@ private fun AppRoot() {
 
 /** Верхняя панель: название и вкладки. Вкладка открывается, когда на ней задержался фокус (или по OK). */
 @Composable
-private fun TabBar(selected: Tab, focus: Map<Tab, FocusRequester>, onSelect: (Tab) -> Unit) {
+private fun TabBar(
+    selected: Tab,
+    focus: Map<Tab, FocusRequester>,
+    onFocus: (Boolean) -> Unit,
+    onSelect: (Tab) -> Unit,
+) {
     val scope = rememberCoroutineScope()
     var pending by remember { mutableStateOf<Job?>(null) }
     HRow(
@@ -250,7 +274,12 @@ private fun TabBar(selected: Tab, focus: Map<Tab, FocusRequester>, onSelect: (Ta
             modifier = Modifier.padding(end = 18.dp),
         )
         // Сверху из списка фокус попадает на текущую вкладку, а не на ближайшую
-        HRow(spacing = 10.dp, modifier = Modifier.focusRestorer(focus.getValue(selected))) {
+        HRow(
+            spacing = 10.dp,
+            modifier = Modifier
+                .onFocusChanged { onFocus(it.hasFocus) }
+                .focusRestorer(focus.getValue(selected)),
+        ) {
             Tab.entries.forEach { t ->
                 val isSel = t == selected
                 TvFocusable(

@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,10 +22,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.PosterCard
 import com.torrkino.tv.ui.components.PosterRow
 import com.torrkino.tv.ui.components.TvButton
+import com.torrkino.tv.ui.components.focusEntryModifier
 import com.torrkino.tv.ui.theme.Palette
 import com.torrkino.tv.ui.torrent.formatTime
 import kotlinx.coroutines.delay
@@ -40,6 +42,7 @@ import java.util.Locale
 fun HomeScreen(
     vm: CatalogViewModel,
     takeFocus: Boolean,
+    entry: FocusEntry,
     onOpen: (CatalogItem) -> Unit,
     onResume: (WatchEntry) -> Unit,
 ) {
@@ -63,7 +66,7 @@ fun HomeScreen(
     ) {
         if (resume.isNotEmpty()) {
             item(key = "resume") {
-                ResumeRow(vm, "home", resume, returnFocus, onResume)
+                ResumeRow(vm, "home", resume, returnFocus, entry, onResume)
             }
         }
         val homeRows = state.rows.filter { it.home }
@@ -82,9 +85,11 @@ fun HomeScreen(
                 }
             }
         }
-        items(homeRows, key = { it.id }) { row ->
+        itemsIndexed(homeRows, key = { _, r -> r.id }) { i, row ->
             PosterRow(row.title, vm.rowState(row.id)) {
-                catalogCards(vm, "home", row.id, row.items, returnFocus, onOpen)
+                // Вход сверху — на первую карточку первого ряда
+                val first = if (i == 0 && resume.isEmpty()) entry else null
+                catalogCards(vm, "home", row.id, row.items, returnFocus, first, onOpen)
             }
         }
         if (homeRows.isNotEmpty()) {
@@ -113,9 +118,10 @@ fun LazyListScope.catalogCards(
     rowId: String,
     items: List<CatalogItem>,
     returnFocus: FocusRequester,
+    entry: FocusEntry?,
     onOpen: (CatalogItem) -> Unit,
 ) {
-    items(items, key = { it.key }) { item ->
+    itemsIndexed(items, key = { _, it -> it.key }) { i, item ->
         val d = item.detailsUrl?.let { vm.details[it] }
         val sub = listOfNotNull(
             item.year?.toString(),
@@ -130,7 +136,9 @@ fun LazyListScope.catalogCards(
                 vm.lastOpened[screen] = "$rowId|${item.key}"
                 onOpen(item)
             },
-            modifier = if ("$rowId|${item.key}" == vm.lastOpened[screen]) Modifier.focusRequester(returnFocus) else Modifier,
+            modifier = focusEntryModifier(entry.takeIf { i == 0 }).then(
+                if ("$rowId|${item.key}" == vm.lastOpened[screen]) Modifier.focusRequester(returnFocus) else Modifier,
+            ),
         )
     }
 }
@@ -141,10 +149,11 @@ fun ResumeRow(
     screen: String,
     entries: List<WatchEntry>,
     returnFocus: FocusRequester,
+    entry: FocusEntry?,
     onResume: (WatchEntry) -> Unit,
 ) {
     PosterRow("Продолжить просмотр", vm.rowState("resume")) {
-        items(entries, key = { "r:" + it.key }) { e ->
+        itemsIndexed(entries, key = { _, it -> "r:" + it.key }) { i, e ->
             PosterCard(
                 title = e.title,
                 subtitle = "${formatTime(e.positionMs)}" + if (e.durationMs > 0) " из ${formatTime(e.durationMs)}" else "",
@@ -154,7 +163,9 @@ fun ResumeRow(
                     vm.lastOpened[screen] = "r:" + e.key
                     onResume(e)
                 },
-                modifier = if ("r:" + e.key == vm.lastOpened[screen]) Modifier.focusRequester(returnFocus) else Modifier,
+                modifier = focusEntryModifier(entry.takeIf { i == 0 }).then(
+                    if ("r:" + e.key == vm.lastOpened[screen]) Modifier.focusRequester(returnFocus) else Modifier,
+                ),
             )
         }
     }

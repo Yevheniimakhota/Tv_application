@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,8 +20,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.PosterCard
 import com.torrkino.tv.ui.components.PosterRow
+import com.torrkino.tv.ui.components.focusEntryModifier
 import com.torrkino.tv.ui.theme.Palette
 import kotlinx.coroutines.delay
 
@@ -33,6 +34,7 @@ import kotlinx.coroutines.delay
 fun ForYouScreen(
     vm: CatalogViewModel,
     takeFocus: Boolean,
+    entry: FocusEntry,
     onOpen: (CatalogItem) -> Unit,
     onResume: (WatchEntry) -> Unit,
 ) {
@@ -55,7 +57,7 @@ fun ForYouScreen(
         contentPadding = PaddingValues(start = 28.dp, end = 28.dp, bottom = 40.dp),
     ) {
         if (resume.isNotEmpty()) {
-            item(key = "resume") { ResumeRow(vm, "foryou", resume, returnFocus, onResume) }
+            item(key = "resume") { ResumeRow(vm, "foryou", resume, returnFocus, entry, onResume) }
         }
         if (history.isEmpty()) {
             item(key = "empty") {
@@ -82,13 +84,14 @@ fun ForYouScreen(
         }
         itemsIndexed(recommendations, key = { i, r -> "reco$i:${r.title}" }) { i, row ->
             PosterRow(row.title, vm.rowState("reco$i:${row.title}")) {
-                catalogCards(vm, "foryou", "reco$i", row.items, returnFocus, onOpen)
+                val first = if (i == 0 && resume.isEmpty()) entry else null
+                catalogCards(vm, "foryou", "reco$i", row.items, returnFocus, first, onOpen)
             }
         }
         if (history.isNotEmpty()) {
             item(key = "history") {
                 PosterRow("Вы смотрели", vm.rowState("history")) {
-                    items(history.take(30), key = { "h:" + it.key }) { e ->
+                    itemsIndexed(history.take(30), key = { _, it -> "h:" + it.key }) { i, e ->
                         PosterCard(
                             title = e.title,
                             subtitle = listOfNotNull(e.year?.toString(), e.genres.firstOrNull()).joinToString(" · "),
@@ -97,7 +100,11 @@ fun ForYouScreen(
                                 vm.lastOpened["foryou"] = "h:" + e.key
                                 onOpen(e.toCatalogItem())
                             },
-                            modifier = if ("h:" + e.key == vm.lastOpened["foryou"]) Modifier.focusRequester(returnFocus) else Modifier,
+                            modifier = focusEntryModifier(
+                                entry.takeIf { i == 0 && resume.isEmpty() && recommendations.isEmpty() },
+                            ).then(
+                                if ("h:" + e.key == vm.lastOpened["foryou"]) Modifier.focusRequester(returnFocus) else Modifier,
+                            ),
                         )
                     }
                 }

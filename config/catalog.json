@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "tracker": "rutor",
   "rows": "tr:has(a[href^='magnet:'])",
   "maxItemsPerRow": 20,
@@ -10,10 +10,10 @@
     { "id": "top_series", "title": "Сейчас смотрят: зарубежные сериалы", "path": "/top", "header": "Зарубежные сериалы", "kind": "series" },
     { "id": "top_our_series", "title": "Сейчас смотрят: наши сериалы", "path": "/top", "header": "Наши сериалы", "kind": "series" },
     { "id": "top_cartoons", "title": "Мультфильмы", "path": "/top", "header": "Мультипликация", "kind": "movie" },
-    { "id": "seeded_foreign", "title": "Больше всего раздающих: зарубежные фильмы", "path": "/browse/0/1/0/2", "kind": "movie" },
-    { "id": "seeded_our", "title": "Больше всего раздающих: наши фильмы", "path": "/browse/0/5/0/2", "kind": "movie" },
-    { "id": "seeded_series", "title": "Больше всего раздающих: сериалы", "path": "/browse/0/4/0/2", "kind": "series" },
-    { "id": "seeded_cartoons", "title": "Больше всего раздающих: мультфильмы", "path": "/browse/0/7/0/2", "kind": "movie", "home": false },
+    { "id": "seeded_foreign", "title": "Популярное: зарубежные фильмы", "path": "/browse/0/1/0/2", "kind": "movie", "skipShown": true },
+    { "id": "seeded_our", "title": "Популярное: наши фильмы", "path": "/browse/0/5/0/2", "kind": "movie", "skipShown": true },
+    { "id": "seeded_series", "title": "Популярное: зарубежные сериалы", "path": "/browse/0/4/0/2", "kind": "series", "skipShown": true },
+    { "id": "seeded_cartoons", "title": "Популярное: мультфильмы", "path": "/browse/0/7/0/2", "kind": "movie", "home": false },
     { "id": "top_science", "title": "Научно-популярные", "path": "/top", "header": "Научно-популярные фильмы", "kind": "movie", "home": false },
     { "id": "top_anime", "title": "Аниме", "path": "/top", "header": "Аниме", "kind": "series", "home": false }
   ],

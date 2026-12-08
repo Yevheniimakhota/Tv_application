@@ -2,6 +2,8 @@ package com.torrkino.core
 
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.core.catalog.CatalogParser
+import com.torrkino.core.catalog.CatalogSection
+import com.torrkino.core.catalog.CatalogService
 import com.torrkino.core.catalog.MovieDetails
 import com.torrkino.core.catalog.Recommender
 import com.torrkino.core.catalog.WatchedTitle
@@ -9,6 +11,11 @@ import com.torrkino.core.catalog.parseCatalogConfig
 import com.torrkino.core.net.PersistentCookieJar
 import com.torrkino.core.net.defaultHttpClient
 import com.torrkino.core.search.TrackerClient
+import kotlinx.coroutines.runBlocking
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
 import org.jsoup.Jsoup
 import java.io.File
 import kotlin.test.Test
@@ -124,5 +131,44 @@ class CatalogTest {
 
         // Пустая история — пустые рекомендации
         assertTrue(Recommender().recommend(emptyList(), candidates, details, now).isEmpty())
+    }
+
+    @Test
+    fun skipShownRows() {
+        val html = requireNotNull(javaClass.getResourceAsStream("/samples/rutor_top.html")).readBytes().toString(Charsets.UTF_8)
+        val server = MockWebServer()
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest) =
+                MockResponse().setHeader("Content-Type", "text/html; charset=utf-8").setBody(html)
+        }
+        server.start()
+        try {
+            val foreign = config.sections.first { it.id == "top_foreign" }.header
+            val our = config.sections.first { it.id == "top_our" }.header
+            val cfg = config.copy(
+                sections = listOf(
+                    CatalogSection(id = "a", title = "A", path = "/top", header = foreign),
+                    // Те же фильмы, что в ряду выше: с skipShown ряд пустой и не показывается
+                    CatalogSection(id = "dup", title = "Повтор", path = "/top", header = foreign, skipShown = true),
+                    // Без skipShown повтор остаётся
+                    CatalogSection(id = "same", title = "Тот же", path = "/top", header = foreign),
+                    CatalogSection(id = "b", title = "B", path = "/top", header = our, skipShown = true),
+                ),
+            )
+            val jar = PersistentCookieJar()
+            val client = TrackerClient(
+                TestConfigs.tracker(cfg.tracker).copy(mirrors = listOf(server.url("/").toString())),
+                defaultHttpClient(jar), jar, { TestConfigs.parser }, { null },
+            )
+            val snapshot = runBlocking {
+                CatalogService({ cfg }, { client }, { TestConfigs.parser.qualityOrder }, cacheDir = null).rows(force = true)
+            }
+            assertNull(snapshot.error)
+            assertEquals(listOf("a", "same", "b"), snapshot.rows.map { it.id })
+            assertEquals(snapshot.rows[0].items.map { it.key }, snapshot.rows[1].items.map { it.key })
+            assertTrue(snapshot.rows[2].items.isNotEmpty())
+        } finally {
+            server.shutdown()
+        }
     }
 }

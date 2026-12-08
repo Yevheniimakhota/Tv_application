@@ -96,10 +96,14 @@ class CatalogService(
             async { runCatching { c.fetchDocument(path) } }
         }.mapValues { it.value.await() }
         val firstError = pages.values.firstNotNullOfOrNull { it.exceptionOrNull() }
+        val shown = HashSet<String>()
         val rows = cfg.sections.mapNotNull { s ->
             val doc = pages[s.path]?.getOrNull() ?: return@mapNotNull null
             val root = parser.sectionRoot(doc, s.header) ?: return@mapNotNull null
-            val items = parser.group(c.parseRows(root, cfg.rows), s.kind, qualityOrder()).take(cfg.maxItemsPerRow)
+            val items = parser.group(c.parseRows(root, cfg.rows), s.kind, qualityOrder())
+                .filter { !s.skipShown || it.key !in shown }
+                .take(cfg.maxItemsPerRow)
+            if (s.home) items.forEach { shown += it.key }
             if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, s.home, items)
         }
         if (rows.isEmpty() && firstError != null) throw firstError
