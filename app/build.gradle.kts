@@ -27,6 +27,8 @@ android {
         ndk {
             // Телевизоры и приставки: 64- и 32-битный ARM
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            // Для проверки на эмуляторе (x86_64) в GitHub Actions
+            if (project.hasProperty("emulator")) abiFilters += "x86_64"
         }
     }
 

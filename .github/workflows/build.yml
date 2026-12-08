@@ -12,6 +12,8 @@ on:
     branches: ["**"]
     paths-ignore:
       - "**.md"
+      # Конфиги трекеров телевизор скачивает сам, новая версия приложения для них не нужна
+      - "config/**"
   pull_request:
   workflow_dispatch:
 
@@ -112,7 +114,9 @@ jobs:
             notes=$(git log --no-merges --pretty='• %s' -n 15)
           fi
           [ -n "$notes" ] || notes="• Обновление"
-          gh release create "$tag" "dist/${{ steps.apk.outputs.name }}" \
+          # Постоянное имя файла: ссылка .../releases/latest/download/TorrKino.apk всегда ведёт на свежую версию
+          cp "dist/${{ steps.apk.outputs.name }}" dist/TorrKino.apk
+          gh release create "$tag" dist/TorrKino.apk \
             --title "ТоррКино 1.0.${{ github.run_number }}" \
             --notes "$notes" \
             --target "${{ github.sha }}"
