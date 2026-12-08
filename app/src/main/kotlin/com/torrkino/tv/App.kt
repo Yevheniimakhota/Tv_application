@@ -6,12 +6,21 @@ import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.disk.DiskCache
+import coil3.memory.MemoryCache
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import com.torrkino.core.catalog.CatalogService
+import com.torrkino.core.catalog.Recommender
 import com.torrkino.core.net.PersistentCookieJar
 import com.torrkino.core.net.defaultHttpClient
 import com.torrkino.core.search.SearchService
 import com.torrkino.core.search.TrackerClient
 import com.torrkino.tv.data.AppPrefs
 import com.torrkino.tv.data.ConfigRepository
+import com.torrkino.tv.data.WatchHistory
 import com.torrkino.tv.engine.EngineManager
 import com.torrkino.tv.engine.PlaybackRepository
 import com.torrkino.tv.update.AppUpdater
@@ -21,8 +30,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
+import okio.Path.Companion.toOkioPath
+import java.io.File
+import java.util.concurrent.TimeUnit
 
-class App : Application() {
+class App : Application(), SingletonImageLoader.Factory {
     lateinit var graph: AppGraph
         private set
 
@@ -31,6 +44,19 @@ class App : Application() {
         graph = AppGraph(this)
         graph.onAppStart()
     }
+
+    /** Загрузчик постеров: картинки уменьшаются под размер карточки, хранятся на диске (до 80 МБ). */
+    override fun newImageLoader(context: PlatformContext): ImageLoader =
+        ImageLoader.Builder(context)
+            .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.12).build() }
+            .diskCache {
+                DiskCache.Builder()
+                    .directory(context.cacheDir.resolve("posters").toOkioPath())
+                    .maxSizeBytes(80L * 1024 * 1024)
+                    .build()
+            }
+            .components { add(OkHttpNetworkFetcherFactory(callFactory = { graph.imageHttp })) }
+            .build()
 }
 
 val Context.graph: AppGraph get() = (applicationContext as App).graph
@@ -46,6 +72,31 @@ class AppGraph(val app: Application) {
     val playback = PlaybackRepository(this)
     val updater = AppUpdater(app, http)
     val search = SearchService({ trackerClients() })
+    val history = WatchHistory(app)
+
+    /** Для постеров: отдельный клиент без cookie трекеров. */
+    val imageHttp: OkHttpClient by lazy {
+        defaultHttpClient().newBuilder()
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .build()
+    }
+
+    /** Витрина Главной и описания фильмов (кэш — в папке приложения). */
+    val catalog = CatalogService(
+        config = { configs.configs.value.catalog },
+        client = { catalogClient() },
+        qualityOrder = { configs.configs.value.parser.qualityOrder },
+        cacheDir = File(app.filesDir, "catalog"),
+    )
+
+    /** Клиент трекера, с которого берётся витрина (без учёта того, включён ли он для поиска). */
+    private fun catalogClient(): TrackerClient? {
+        val id = configs.configs.value.catalog.tracker
+        return trackerClients().firstOrNull { it.def.id == id }
+    }
+
+    val recommender = Recommender()
 
     @Volatile
     private var clientsCache: Pair<ConfigRepository.Configs, List<TrackerClient>>? = null

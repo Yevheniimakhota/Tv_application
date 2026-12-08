@@ -157,6 +157,16 @@ class ForeignSearchTest {
     }
 
     @Test
+    fun kinds() {
+        assertEquals("series", com.torrkino.core.util.guessKind("Пингвин / The Penguin [S01] (2024) WEB-DL"))
+        assertEquals("series", com.torrkino.core.util.guessKind("Тяжелый люкс [01x01-04 из 08] (2026) WEBRip"))
+        assertEquals("series", com.torrkino.core.util.guessKind("Пингвин (1 сезон: 1-8 серии из 8) / The Penguin (2024)"))
+        assertEquals("series", com.torrkino.core.util.guessKind("The.Penguin.S01E03.1080p.WEB"))
+        assertEquals("movie", com.torrkino.core.util.guessKind("Дюна / Dune (2021) BDRip 1080p"))
+        assertEquals("movie", com.torrkino.core.util.guessKind("Серебряные коньки (2020) WEB-DL"))
+    }
+
+    @Test
     fun deriveOriginal() {
         val titles = listOf(
             "Дюна / Dune (2021) BDRip",

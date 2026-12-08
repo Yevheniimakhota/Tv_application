@@ -123,6 +123,13 @@ class PlayerActivity : ComponentActivity() {
                 finish()
             }
         }
+        // Позиция сохраняется и во время просмотра: если ТВ выключат из розетки, продолжим почти с того же места
+        lifecycleScope.launch {
+            while (true) {
+                delay(30_000)
+                if (player?.isPlaying == true) savePosition()
+            }
+        }
         prepare()
     }
 
@@ -344,7 +351,9 @@ class PlayerActivity : ComponentActivity() {
         val pos = p.currentPosition
         if (pos > 5_000) {
             resumePosition = pos
-            graph.prefs.savePosition(hash, fileId, pos, p.duration.takeIf { it > 0 } ?: 0)
+            val duration = p.duration.takeIf { it > 0 } ?: 0
+            graph.prefs.savePosition(hash, fileId, pos, duration)
+            graph.history.updateProgress(hash, fileId, pos, duration)
         }
     }
 

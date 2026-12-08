@@ -76,3 +76,8 @@ fun deriveOriginalTitle(query: String, titles: List<String>): String? {
         .minByOrNull { it.key.length }
     return spelling[(broader ?: best).key]
 }
+
+private val seriesMarks = Regex("""\[\s*S\d|\bS\d{1,2}E\d|сезон|сери[ия]|\[\d{1,2}x\d|\b\d{1,2}x\d{2}\b""", RegexOption.IGNORE_CASE)
+
+/** "series" для раздач сериалов (сезоны, серии), иначе "movie". */
+fun guessKind(releaseTitle: String): String = if (seriesMarks.containsMatchIn(releaseTitle)) "series" else "movie"

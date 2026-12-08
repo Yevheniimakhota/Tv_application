@@ -1,6 +1,7 @@
 package com.torrkino.core.catalog
 
 import com.torrkino.core.search.TrackerClient
+import com.torrkino.core.util.guessKind
 import com.torrkino.core.util.normalizeTitle
 import com.torrkino.core.util.splitReleaseTitle
 import kotlinx.coroutines.CancellationException
@@ -190,7 +191,7 @@ class CatalogService(
             val p = splitReleaseTitle(it.title)
             normalizeTitle(p.main) == norm && (parts.year == null || p.year == null || kotlin.math.abs(p.year - parts.year) <= 1)
         }
-        val kind = if (Regex("""\[S\d|сезон|серии|\d+x\d+""", RegexOption.IGNORE_CASE).containsMatchIn(releaseTitle)) "series" else "movie"
+        val kind = guessKind(releaseTitle)
         val item = CatalogParser(config()).group(same, kind, qualityOrder()).firstOrNull() ?: return null
         val d = details(item) ?: return null
         return item to d
