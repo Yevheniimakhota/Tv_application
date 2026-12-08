@@ -2,8 +2,10 @@ package com.torrkino.tv.player
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
@@ -16,7 +18,6 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.lifecycle.lifecycleScope
@@ -88,6 +89,7 @@ class PlayerActivity : ComponentActivity() {
     private lateinit var btnPrimary: Button
     private lateinit var btnSecondary: Button
     private lateinit var badge: TextView
+    private lateinit var info: TextView
 
     private var player: ExoPlayer? = null
     private var prepareJob: Job? = null
@@ -200,7 +202,7 @@ class PlayerActivity : ComponentActivity() {
         p.prepare()
         p.playWhenReady = true
         if (resumePosition > 0 && !playbackStarted) {
-            Toast.makeText(this, "Продолжаем с ${formatTime(resumePosition)}", Toast.LENGTH_LONG).show()
+            showInfo("Продолжаем с ${formatTime(resumePosition)}")
         }
         playbackStarted = true
         playerView.requestFocus()
@@ -285,6 +287,19 @@ class PlayerActivity : ComponentActivity() {
         }
     }
 
+    private var infoJob: Job? = null
+
+    /** Короткое сообщение в левом верхнем углу, само исчезает. */
+    private fun showInfo(text: String) {
+        info.text = text
+        info.visibility = View.VISIBLE
+        infoJob?.cancel()
+        infoJob = lifecycleScope.launch {
+            delay(5_000)
+            info.visibility = View.GONE
+        }
+    }
+
     private fun hideBadge() {
         statsJob?.cancel()
         badge.visibility = View.GONE
@@ -365,7 +380,7 @@ class PlayerActivity : ComponentActivity() {
         super.onStop()
         stopped = true
         savePosition()
-        listOf(prepareJob, preloadJob, statsJob, recoverJob).forEach { it?.cancel() }
+        listOf(prepareJob, preloadJob, statsJob, recoverJob, infoJob).forEach { it?.cancel() }
         player?.release()
         player = null
         playerView.player = null
@@ -453,6 +468,36 @@ class PlayerActivity : ComponentActivity() {
         )
     }
 
+    private fun rounded(color: Int, radiusDp: Int = 12): GradientDrawable = GradientDrawable().apply {
+        setColor(color)
+        cornerRadius = dp(radiusDp).toFloat()
+    }
+
+    /** Кнопка с хорошо заметным фокусом для пульта: в фокусе — белая и чуть крупнее. */
+    private fun tvButton(): Button = Button(this).apply {
+        textSize = 18f
+        isAllCaps = false
+        stateListAnimator = null
+        minHeight = 0
+        minimumHeight = 0
+        setPadding(dp(24), dp(12), dp(24), dp(12))
+        background = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_focused), rounded(Color.WHITE))
+            addState(intArrayOf(android.R.attr.state_pressed), rounded(0xFFDDDDDD.toInt()))
+            addState(intArrayOf(), rounded(0xFF2E3440.toInt()))
+        }
+        setTextColor(
+            ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf(android.R.attr.state_pressed), intArrayOf()),
+                intArrayOf(Color.BLACK, Color.BLACK, Color.WHITE),
+            ),
+        )
+        isFocusable = true
+        setOnFocusChangeListener { v, focused ->
+            v.animate().scaleX(if (focused) 1.08f else 1f).scaleY(if (focused) 1.08f else 1f).setDuration(120).start()
+        }
+    }
+
     private fun dp(v: Int): Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 
     private fun buildViews(): View {
@@ -489,6 +534,19 @@ class PlayerActivity : ComponentActivity() {
                 .apply { setMargins(dp(24), dp(24), dp(24), dp(24)) },
         )
 
+        info = TextView(this).apply {
+            setTextColor(Color.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+            setPadding(dp(16), dp(10), dp(16), dp(10))
+            background = rounded(0xCC000000.toInt(), 10)
+            visibility = View.GONE
+        }
+        root.addView(
+            info,
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.START)
+                .apply { setMargins(dp(24), dp(24), dp(24), dp(24)) },
+        )
+
         overlay = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(32), dp(28), dp(32), dp(28))
@@ -514,8 +572,8 @@ class PlayerActivity : ComponentActivity() {
             orientation = LinearLayout.HORIZONTAL
             setPadding(0, dp(18), 0, 0)
         }
-        btnPrimary = Button(this).apply { textSize = 17f }
-        btnSecondary = Button(this).apply { textSize = 17f }
+        btnPrimary = tvButton()
+        btnSecondary = tvButton()
         buttons.addView(btnPrimary, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(16) })
         buttons.addView(btnSecondary)
         overlay.addView(overlayTitle)

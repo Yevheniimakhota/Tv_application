@@ -54,11 +54,33 @@ shot 02-typed
 adb shell input keyevent KEYCODE_ENTER
 sleep 25
 shot 03-results
-adb shell input keyevent KEYCODE_BACK   # спрятать клавиатуру, если открыта
-sleep 1
 for k in 1 2 3 4; do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.6; done
 sleep 1
 shot 04-results-focus
+log "Назад из списка — к строке поиска"
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+shot 05-back-to-search
+
+log "Поиск свободного фильма и открытие из результатов"
+adb shell input keyevent KEYCODE_MOVE_END
+adb shell input keyevent $(printf 'KEYCODE_DEL %.0s' $(seq 1 20))
+adb shell input text "Big%sBuck%sBunny"
+adb shell input keyevent KEYCODE_ENTER
+sleep 25
+shot 06-bbb-results
+adb shell input keyevent KEYCODE_DPAD_CENTER
+sleep 20
+shot 07-bbb-open-20s
+sleep 40
+shot 08-bbb-open-60s
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+adb shell input keyevent KEYCODE_BACK
+sleep 3
+shot 09-bbb-closed
+adb shell input keyevent KEYCODE_BACK
+sleep 2
 
 if [ -n "$PORT" ]; then
   log "Добавляем Big Buck Bunny"
@@ -85,7 +107,7 @@ for f in d.get('file_stats') or []:
     adb shell "am start -n $PKG/.player.PlayerActivity --es hash $BBB_HASH --ei file_id $FILE_ID --es file_name 'Big Buck Bunny.mp4' --es title 'Big Buck Bunny'"
     for t in 8 25 50 80; do
       sleep $(( t - ${prev:-0} )); prev=$t
-      shot "05-player-${t}s"
+      shot "10-player-${t}s"
       curl -s -m 10 -X POST "$API/torrents" -H 'Content-Type: application/json' \
         -d "{\"action\":\"get\",\"hash\":\"${BBB_HASH}\"}" | python3 -c "
 import json,sys
@@ -96,20 +118,20 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     log "Перемотка вперёд"
     adb shell input keyevent KEYCODE_DPAD_RIGHT
     sleep 2
-    shot 06-seek
+    shot 11-seek
     sleep 15
-    shot 07-after-seek
+    shot 12-after-seek
     log "Выход и продолжение"
     adb shell input keyevent KEYCODE_BACK
     sleep 1
     adb shell input keyevent KEYCODE_BACK
     sleep 4
-    shot 08-after-exit
+    shot 13-after-exit
     adb shell "am start -n $PKG/.player.PlayerActivity --es hash $BBB_HASH --ei file_id $FILE_ID --es file_name 'Big Buck Bunny.mp4' --es title 'Big Buck Bunny'"
     sleep 3
-    shot 09-resume-toast
+    shot 14-resume-info
     sleep 15
-    shot 10-resume-playing
+    shot 15-resume-playing
   fi
 fi
 

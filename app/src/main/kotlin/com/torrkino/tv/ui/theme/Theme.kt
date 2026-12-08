@@ -1,6 +1,8 @@
 package com.torrkino.tv.ui.theme
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -48,5 +50,8 @@ private val typography = Typography(
 
 @Composable
 fun TorrKinoTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = colors, typography = typography, content = content)
+    MaterialTheme(colorScheme = colors, typography = typography) {
+        // Цвет текста по умолчанию — светлый (без этого текст вне Surface получается чёрным)
+        CompositionLocalProvider(LocalContentColor provides Palette.Text, content = content)
+    }
 }

@@ -62,6 +62,10 @@ import com.torrkino.tv.ui.components.TvChip
 import com.torrkino.tv.ui.components.TvFocusable
 import com.torrkino.tv.ui.theme.Palette
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.activity.compose.BackHandler
 
 @Composable
 fun SearchScreen(
@@ -78,6 +82,8 @@ fun SearchScreen(
     val firstResultFocus = remember { FocusRequester() }
     val returnFocus = remember { FocusRequester() }
     var studioDialog by remember { mutableStateOf(false) }
+    var searchFocused by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val tvSupports4k = remember { displaySupports4k(context) }
     val voiceLabelMap = remember(state.outcome) { vm.voiceLabels.toMap() }
 
@@ -98,6 +104,11 @@ fun SearchScreen(
         delay(50)
         val back = vm.lastOpenedKey != null && state.visible.any { it.key == vm.lastOpenedKey }
         runCatching { if (back) returnFocus.requestFocus() else searchFocus.requestFocus() }
+    }
+    // «Назад» в списке раздач — вернуться к строке поиска (второе «Назад» — выход)
+    BackHandler(enabled = state.outcome != null && !searchFocused) {
+        scope.launch { runCatching { vm.listState.scrollToItem(0) } }
+        runCatching { searchFocus.requestFocus() }
     }
     // После нового поиска — фокус на первую раздачу
     LaunchedEffect(state.searchSerial) {
@@ -132,6 +143,7 @@ fun SearchScreen(
                 textStyle = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier
                     .weight(1f)
+                    .onFocusChanged { searchFocused = it.hasFocus }
                     .focusRequester(searchFocus)
                     .onPreviewKeyEvent { e ->
                         if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -157,7 +169,7 @@ fun SearchScreen(
                 append(
                     when {
                         st.needsLogin -> "нужен вход (Настройки)"
-                        st.error != null -> "ошибка"
+                        st.error != null -> shortError(st.error!!)
                         else -> "${st.found}"
                     },
                 )
@@ -363,3 +375,14 @@ private fun displaySupports4k(context: Context): Boolean = runCatching {
     val d = dm.getDisplay(Display.DEFAULT_DISPLAY)
     d.supportedModes.maxOf { maxOf(it.physicalWidth, it.physicalHeight) } >= 3200
 }.getOrDefault(false)
+
+/** Короткая причина ошибки трекера для строки состояния. */
+private fun shortError(message: String): String {
+    val m = message.lowercase()
+    return when {
+        "cloudflare" in m -> "проверка Cloudflare"
+        "недоступ" in m || "timeout" in m || "timed out" in m || "connect" in m -> "сайт недоступен"
+        "логин" in m || "вход" in m || "парол" in m -> "ошибка входа"
+        else -> "ошибка"
+    }
+}
