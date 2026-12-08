@@ -1,0 +1,1114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html prefix="ya: http://webmaster.yandex.ru/vocabularies/"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta name="yandex-verification" content="13f34e1b1ba9373f" />
+<meta http-equiv="Content-Style-Type" content="text/css">
+<meta http-equiv="X-UA-Compatible" content="chrome=1">
+<meta property="ya:interaction" content="XML_FORM" />
+<meta property="ya:interaction:url" content="http://nnm-club.me/forum/yandex.xml" />
+<link rel="yandex-tableau-widget" href="https://nnm-club.me/tableau/tableau.json" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="msapplication-config" content="/manifest/browserconfig.xml?v=OmyB83LpBX">
+<meta name="theme-color" content="#ffffff">
+<meta name="keywords" content="nnm-club,торрент,torrent,noname,файл,фильмы,бесплатно,tracker,аниме,книги,магнет,музыка,сериал,игры,magnet">
+<meta name="robots" content="index,follow">
+<title>Новинки кино :: NNM-Club</title>
+<link rel="canonical" href="https://nnmclub.to/forum/portal.php?c=10">
+<link rel="stylesheet" href="https://nnmstatic.win/forum/templates/smartBlue/20210120.css" type="text/css">
+<link rel="stylesheet" href="https://nnmstatic.win/forum/new_year/style2022.css" type="text/css">
+<link rel="icon" href="https://nnmstatic.win/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="https://nnmstatic.win/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" sizes="180x180" href="https://nnmstatic.win/manifest/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://nnmstatic.win/manifest/favicon-32x24.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://nnmstatic.win/manifest/favicon-16x16.png">
+<link rel="manifest" href="https://nnmstatic.win/manifest/manifest.json">
+<link rel="mask-icon" href="https://nnmstatic.win/manifest/safari-pinned-tab.svg" color="#5bbad5">
+<link rel="alternate" type="application/rss+xml" title="NNM-Club portal" href="rssp.xml">
+<link rel="search" type="application/opensearchdescription+xml" href="opensearch_portal.xml" title="NNM-Club (Portal)">
+<script type="text/javascript">
+window.ASSETS = 'https://nnmstatic.win';
+</script>
+<script type="text/javascript" src="https://nnmstatic.win/forum/misc/js/m.bbcode.js"></script>
+<script type='text/javascript' src='https://nnmstatic.win/forum/misc/js/jquery-3.4.0.min.js'></script>
+<script type='text/javascript' src='https://nnmstatic.win/forum/misc/js/jquery-migrate-3.0.1.min.js'></script>
+<script type='text/javascript' src='https://nnmstatic.win/forum/misc/js/20230923.js' charset='windows-1251'></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7768347321290299" crossorigin="anonymous"></script>
+<link rel="stylesheet" type="text/css" href="https://nnmstatic.win/forum/highslide/highslide.css">
+<!--[if lt IE 7]>
+<link rel="stylesheet" type="text/css" href="https://nnmstatic.win/forum/highslide/highslide-ie6.css">
+<![endif]-->
+</head><body>
+<a name="top"></a>
+<div class="wrap">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" align="center" class="tg"><tr><td>
+	<table width="100%" cellspacing="1" cellpadding="0" border="0" class="header"><tr><td height="75">
+	<!-- Начало -->
+		<table width='100%' border='0' cellspacing='0' cellpadding='0'><tr><td>
+			<a href="/"><img src='https://nnmstatic.win/forum/images/logos/2018zima.png' alt="Классический форум-трекер" title="Классический форум-трекер" border='0'></a>
+<audio id="logomusic" preload="none">
+  <source src="https://nnmstatic.win/forum/mplayer/noname.mp3" type="audio/mpeg">
+	<source src="https://nnmstatic.win/forum/mplayer/noname.ogg" type="audio/ogg">
+	<source src="https://nnmstatic.win/forum/mplayer/noname.wav" type="audio/wav">
+<div class="audioplayer"><object type="application/x-shockwave-flash" data="https://nnmstatic.win/forum/mplayer/zplayer.swf?cache=1&mp3=https://nnmstatic.win/forum/mplayer/karina.mp3&c1=6699CC&vol=100" width="200" height="20"/><param name="movie" value="https://nnmstatic.win/forum/mplayer/zplayer.swf?cache=1&mp3=https://nnmstatic.win/forum/mplayer/karina.mp3&c1=6699CC&vol=100" /><param name="wmode" value="transparent" /></object></div>
+</audio>
+<!--[if (gte IE 9)|!(IE)]>-->
+<div class="audioplayer">
+	<div id="play" class="play" onclick="playAudio()"></div>
+<canvas id="logobar" class="logobar" width="150" height="7">canvas not supported</canvas>
+<div id="pMute" class="unmute" onclick="unmute()"></div><div><noindex><a rel="nofollow" href="viewtopic.php?t=830137" class="lmute" title="скачать"></a></noindex></div>
+</div>
+<!--<![endif]-->
+		</td><td align='center' width='100%'>
+			<!-- ТАБЛИЧКА :) -->
+			<table class="menutable">
+				<tr><td align='center' valign='middle'>
+					<table width="690" border="0"><tr>
+					<td width='115' height='37' align='center'>
+											<a href="/" class="mainmenu">Портал</a>
+															</td>
+					<td width='115' height='37' align='center'><a href="/forum/tracker.php" class="mainmenu">Трекер</a></td>
+					<td width='115' height='37' align='center'>
+					<a href="/forum/search.php" class="mainmenu">Поиск по форуму</a>
+					</td>
+					<td width='115' height='37' align='center'>
+					<a href="watched_topics.php" class="mainmenu">Закладки</a>
+					</td>
+					<td width='115' height='37' align='center'>
+					<a href="rssp.xml" class="mainmenu">RSS</a>
+					</td>
+					<td width='115' height='37' align='center'>
+					<a href="login.php" class="mainmenu">Мой Клуб</a>
+					</td>
+					</tr>
+					<tr>
+					<td width='115' height='37' align='center'>
+					<a href="index.php" class="mainmenu">Форум</a>
+					</td>
+					<td width='115' height='37' align='center'>
+					<a href='/forum/viewtopic.php?t=74841' class="mainmenu">FAQ</a>
+					</td>
+					<td width='115' height='37' align='center'>
+					<a href="viewtopic.php?t=867" class="mainmenu">Правила</a>
+					</td>
+					<td width='115' height='37' align='center'>
+											<a href="profile.php?mode=register" class="mainmenu">Регистрация</a>
+															</td>
+					<td width='115' height='37' align='center'>
+					<a href="privmsg.php?folder=inbox" class="mainmenu">Проверить личные сообщения</a>
+					</td>
+					<td width='115' height='37' align='center'>
+					<a href="login.php?redirect=portal.php?c=10" class="mainmenu">Вход</a>
+					</td>
+					</tr>
+					</table>
+					</td></tr>
+					</table><div class="total-users">Нас вместе:  4 273 401</div>					<!-- ТАБЛИЧКА :) -->
+				</td></tr></table>
+				<!-- Конец -->
+			</td></tr><tr><td class="row2">
+				<table width="100%" cellspacing="0" cellpadding="0" border="0">
+					<tr><td>
+					<!-- NNM-Club.ADs Start -->
+					<center><!-- add -->
+</center>
+					<!-- NNM-Club.ADs End -->
+					</td></tr>
+					<tr><td class="no-adb" id="adss">
+					<!-- NNM-Club.ADs Start -->
+					<center><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3938619537911152"
+     crossorigin="anonymous"></script></center>
+					<!-- NNM-Club.ADs End -->
+					</td></tr>
+					<tr><td>
+					<!-- NNM-Club.ADs Start -->
+					<center></center>
+					<!-- NNM-Club.ADs End -->
+					</td></tr>
+				</table>
+        <table width="100%" cellspacing="0" cellpadding="0" border="0" class="menubot">
+					<tr>
+					<td width="35%" align="center"><ul class="menu" style="display:inline-block; text-align:left; margin:0; padding:0;"><li><a href="/forum/viewtopic.php?t=3842">Правила оформления</a><ul><li><a href="/forum/viewtopic.php?t=68458" title="Категория Видео и Документалистика">Видео</a></li><li><a href="/forum/viewtopic.php?t=66878" title="Правила раздела Музыка">Музыка</a></li><li><a href="/forum/viewtopic.php?t=121110" title="Правила раздела Игры">Игры</a></li><li><a href="/forum/viewtopic.php?t=176300" title="Правила раздела Программы">Программы</a></li></ul></li><li><a href="/forum/viewforum.php?f=1244" title="Форум для обсуждения">Обход блокировок</a><ul><li><a href="/forum/viewtopic.php?t=958349" title="Путеводитель по браузерам">Обход&nbsp;блокировок</a></li><li><a href="/forum/viewtopic.php?t=683354" title="Обход блокировок часть 1 обсуждение">Обход Часть 1</a></li><li><a href="/forum/viewtopic.php?t=716328" title="Обход блокировок часть 2 обсуждение">Обход Часть 2</a></li><li><a href="/forum/viewforum.php?f=3" title="Все новости Клуба">Новости Клуба</a></li></ul></li><li><a href="medal.php" title="Популярные раздачи и рейтинги">Популярное</a></li></ul></td>
+					<td width="28%" align="center" nowrap="nowrap"><form action="/forum/tracker.php" method="post">
+            <input name="f" type="hidden" value="-1"><span class="mainmenu">Поиск :</span>
+						<input name="nm" placeholder="по трекеру" style="width:200px;font-style:normal" type="text">
+						<input type="submit" name="search_submit" value="Искать" class="mbutton"></form></td>
+					<td width="37%" align="center"><ul class="menu" style="width:390px">
+                    <li>
+                    <a href="/forum/viewtopic.php?t=74397">Как искать</a>
+                    </li>
+                    <li>
+                    <a href="/forum/viewtopic.php?t=366">Как скачивать</a>
+                    </li>
+                    <li>
+                    <a href="/forum/viewtopic.php?t=892" title="Создание и публикация торрента">Как раздавать</a>
+                    </li>
+                    <li>
+                    <a href="#" id="ny-garland-toggler" style="display:none" onclick="return toggle_new_year();">Гирлянда</a>
+                    <a href="/forum/viewtopic.php?t=150259" title="Благодарности участников">Спасибо!</a>
+                    </li>
+                    </ul></td>
+          </tr>
+        </table>
+				</td></tr></table>
+	</td></tr><tr><td>
+		<table width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td>
+<br>
+<center>
+<form action="search.php" id="cse-search-box" accept-charset="UTF-8"> 
+  <div>
+      <input type="hidden" name="cx" value="partner-pub-7768347321290299:4038489206" />
+      <input type="hidden" name="cof" value="FORID:10" />
+      <input type="text" name="q" size="40">
+      <input type="submit" class="liteoption" name="sa" value="Искать">
+  </div>
+</form>
+</center>
+
+<table width="100%" cellspacing="0" cellpadding="5" border="0" align="center">
+<tr><td valign="top" width="20%" class="leftnav">
+	<table width="100%" cellpadding="2" cellspacing="1" border="0" class="pline">
+	   <tr><td class="pcatHead"><span class="pgenmed substr"><b>Навигация</b></span></td></tr>
+	   <tr><td class="row1" align="left"><span class="genmed" style="line-height: 150%">
+			&raquo; <a class="genmed" href="index.php" title="Форум">Форум</a><br>
+			&raquo; <a class="genmed" href="/" title="Торрент портал">Торрент портал</a><br>
+			&raquo; <a class="genmed" href="portal.php?s=checked" title="Новые раздачи">Новые раздачи</a><br>
+			&raquo; <a class="genmed" href="portal.php?s=free" title="Свободные раздачи">Свободные раздачи</a><br>
+			&raquo; <a class="genmed" href="portal.php?d=07.12.2026" title="Вчера">Вчера</a><br>
+			&raquo; <a class="genmed" href="#" onClick="glance();return false;">Последние дискуссии</a><br>
+		</span></td>
+	</tr></table><br>
+
+	<table width="100%" cellpadding="2" cellspacing="1" border="0" class="pline">
+	   <tr>
+		<td class="pcatHead"><span class="pgenmed substr"><b>Разделы</b></span></td>
+	   </tr>
+	   <tr>
+		<td class="row1" align="left"><span class="genmed" style="line-height: 150%">
+						&raquo; <a class="genmed" href="portal.php?c=28" title="Футбол. Чемпионат мира 2026">Футбол. Чемпионат мира 2026</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=10" title="Новинки кино">Новинки кино</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=13" title="Наше кино">Наше кино</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=6" title="Зарубежное кино">Зарубежное кино</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=11" title="HD, UHD и 3D Кино">HD, UHD и 3D Кино</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=4" title="Наши сериалы">Наши сериалы</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=3" title="Зарубежные сериалы">Зарубежные сериалы</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=21" title="Театр, МузВидео, Разное">Театр, МузВидео, Разное</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=22" title="Док. TV-бренды">Док. TV-бренды</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=23" title="Док. и телепередачи">Док. и телепередачи</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=24" title="Спорт и активный отдых">Спорт и активный отдых</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=27" title="Юмор и сатира">Юмор и сатира</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=1" title="Аниме и Манга">Аниме и Манга</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=5" title="Книги и медиаматериалы">Книги и медиаматериалы</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=26" title="Аудиокниги">Аудиокниги</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=2" title="Музыка HD">Музыка HD</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=12" title="Музыка">Музыка</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=25" title="Музыка (сборники)">Музыка (сборники)</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=19" title="Программы">Программы</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=9" title="Игры для ПК">Игры для ПК</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=20" title="Игры для консолей">Игры для консолей</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=14" title="Android, Mobile">Android, Mobile</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=7" title="Детям и родителям">Детям и родителям</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=18" title="Все для *NIX систем">Все для *NIX систем</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=15" title="Всё для Apple">Всё для Apple</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=16" title="Мультимедиа, Дизайн, Графика">Мультимедиа, Дизайн, Графика</a><br>
+						&raquo; <a class="genmed" href="portal.php?c=8" title="Разное">Разное</a><br>
+					</span></td>
+	</tr></table><br>
+	<form method="post" action="login.php">
+	  <table width="100%" cellpadding="2" cellspacing="1" border="0" class="pline">
+	   <tr>
+		<td class="pcatHead"><span class="pgenmed substr"><b>Вход</b></span></td>
+	   </tr>
+	   <tr>
+		<td class="row1"><span class="gensmall" style="line-height=150%">
+		<input type="hidden" name="redirect" value="/">
+		Имя:<br><input class="text" type="text" name="username" size="15"><br>
+		Пароль:<br><input class="text" type="password" name="password" size="15"><br>
+		<input class="text" type="checkbox" name="autologin">&nbsp;Запомнить меня<br>
+		<input type="submit" class="mainoption" name="login" value="Вход"><br><br><a href="profile.php?mode=sendpassword">Забыли пароль?</a><br><br>Ещё не зарегистрированы?<br>Можете сделать это <a href="profile.php?mode=register"><strong>бесплатно</strong></a>!<br>&nbsp;</span></td>
+	   </tr>
+	  </table>
+	</form><br>
+
+	  <table width="100%" cellpadding="2" cellspacing="1" border="0" class="pline">
+	   <tr>
+		<td class="row1" align="center"><div id="datepicker"></div></td>
+	   </tr>
+	  </table>
+<br>
+	  <table width="100%" cellpadding="2" cellspacing="1" border="0" class="pline">
+	   <tr>
+      <td colspan="2" class="pcatHead" align="center"><a href="medal.php" class="pgenmed"><b>Популярные раздачи</b></a></td>
+	   </tr>
+	   <tr>
+      <td class="row1" align="center"><span class="gen">&nbsp;1&nbsp;</span></td>
+      <td class="row1" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1901815" class="genmed" title="Сталин (2026) WEBRip [H.264/1080p] (сезон 1, серии 1-6 из 6)">Сталин (2026) WEBRip [H.264/1080p] (сезон 1, серии 1-6 из 6)</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row2" align="center"><span class="gen">&nbsp;2&nbsp;</span></td>
+      <td class="row2" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1902865" class="genmed" title="Человек с мешком / The Man with the Bag (2026) WEB-DL [H.264/720p]">Человек с мешком / The Man with the Bag (2026) WEB-DL [H.264/720p]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row1" align="center"><span class="gen">&nbsp;3&nbsp;</span></td>
+      <td class="row1" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903636" class="genmed" title="Клара и солнце / Klara and the Sun (2026) WEB-DL [H.264/1080p] [MVO]">Клара и солнце / Klara and the Sun (2026) WEB-DL [H.264/1080p] [MVO]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row2" align="center"><span class="gen">&nbsp;4&nbsp;</span></td>
+      <td class="row2" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903009" class="genmed" title="Клэйфейс / Глиноликий / Clayface (2026) WEB-DL [H.264/1080p]">Клэйфейс / Глиноликий / Clayface (2026) WEB-DL [H.264/1080p]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row1" align="center"><span class="gen">&nbsp;5&nbsp;</span></td>
+      <td class="row1" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903149" class="genmed" title="Заводчица / Breeder (2026) WEB-DL [H.264/1080p]">Заводчица / Breeder (2026) WEB-DL [H.264/1080p]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row2" align="center"><span class="gen">&nbsp;6&nbsp;</span></td>
+      <td class="row2" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903165" class="genmed" title="Галеристка / The Gallerist (2026) WEB-DL [H.264/1080p] [MVO]">Галеристка / The Gallerist (2026) WEB-DL [H.264/1080p] [MVO]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row1" align="center"><span class="gen">&nbsp;7&nbsp;</span></td>
+      <td class="row1" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1885394" class="genmed" title="Обсессия / Obsession (2025) BDRip [H.264/1080p]">Обсессия / Obsession (2025) BDRip [H.264/1080p]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row2" align="center"><span class="gen">&nbsp;8&nbsp;</span></td>
+      <td class="row2" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903533" class="genmed" title="Клэйфейс / Глиноликий / Clayface (2026) WEB-DL [H.265/2160p] [4K, HDR10+, DV 8.1, 10-bit]">Клэйфейс / Глиноликий / Clayface (2026) WEB-DL [H.265/2160p] [4K, HDR10+, DV 8.1, 10-bit]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row1" align="center"><span class="gen">&nbsp;9&nbsp;</span></td>
+      <td class="row1" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903057" class="genmed" title="Ventoy 1.1.19 [Multi/Ru]">Ventoy 1.1.19 [Multi/Ru]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row2" align="center"><span class="gen">&nbsp;10&nbsp;</span></td>
+      <td class="row2" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903076" class="genmed" title="Вывоз (2026) WEBRip [H.264/1080p]">Вывоз (2026) WEBRip [H.264/1080p]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row1" align="center"><span class="gen">&nbsp;11&nbsp;</span></td>
+      <td class="row1" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1902677" class="genmed" title="Максим Смирнов | ChatGPT для работы - как экономить часы на рутине каждый день (2026) [PDF]">Максим Смирнов | ChatGPT для работы - как экономить часы на рутине каждый день (2026) [PDF]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row2" align="center"><span class="gen">&nbsp;12&nbsp;</span></td>
+      <td class="row2" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1902864" class="genmed" title="Человек с мешком / The Man with the Bag (2026) WEB-DL [H.264/1080p]">Человек с мешком / The Man with the Bag (2026) WEB-DL [H.264/1080p]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row1" align="center"><span class="gen">&nbsp;13&nbsp;</span></td>
+      <td class="row1" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903260" class="genmed" title="Звёзды (2026.12.05) WEBRip [H.264/1080p]">Звёзды (2026.12.05) WEBRip [H.264/1080p]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row2" align="center"><span class="gen">&nbsp;14&nbsp;</span></td>
+      <td class="row2" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1903565" class="genmed" title="Чужая мама / Other Mommy (2026) WEB-DL [H.264/1080p]">Чужая мама / Other Mommy (2026) WEB-DL [H.264/1080p]</a></span></td>
+	   </tr>
+	   <tr>
+      <td class="row1" align="center"><span class="gen">&nbsp;15&nbsp;</span></td>
+      <td class="row1" align="center" valign="middle"><span class="genmed"><a href="viewtopic.php?t=1902774" class="genmed" title="Grand Theft Auto VI (6) (2026) [Ru/Multi] (1.0.2.1) Repack/Recomp FitGirl">Grand Theft Auto VI (6) (2026) [Ru/Multi] (1.0.2.1) Repack/Recomp FitGirl</a></span></td>
+	   </tr>
+	   <tr>
+      <td colspan="2" align="center" class="row4"><i>текущей недели</i></td>
+	   </tr>
+	  </table>
+	  <br>
+
+	  <table width="100%" cellpadding="2" cellspacing="1" border="0" class="pline">
+	   <tr>
+		<td class="pcatHead" align="center"><span class="pgenmed"><b>Рекомендуем</b></span></td>
+     </tr>
+	   <tr>
+		<td class="row1" align="center">
+    <noindex><a href="https://nnmstatic.win/forum/uTorrent%20221%20Build%2025302.zip" title="Скачать " download><img border="0" alt="Скачать uTorrent" src="https://nnmstatic.win/forum/images/downloadut.webp"></a></noindex><br><br>
+    <noindex><a href="https://searchtor.to" target="_blank" title="Поиск по торрентам"><img border="0" alt="Поиск по торрентам" src="https://nnmstatic.win/forum/images/stor.png"></a></noindex><br><br>
+    <noindex><a rel="nofollow noopener noreferrer" href="/forum/viewtopic.php?t=1329261" target="_blank" title="Telegram"><img border="0" alt="Telegram" src="https://nnmstatic.win/forum/images/tg.gif"></a></noindex><br><br>
+    <noindex><a rel="nofollow noopener noreferrer" href="/forum/viewtopic.php?t=1799676" target="_blank" title="Amnezia"><img border="0" alt="Amnezia" src="https://nnmstatic.win/forum/images/amnezia.jpg"></a></noindex><br><br>
+		</td>
+	   </tr>
+	  </table>
+	  <br>
+	</td><td valign="top" width="80%">
+		<div id="glance_div" style="display:none">
+		<table width="100%" cellpadding="2" cellspacing="1" border="0" class="pline">
+		  <thead><tr>
+			<td colspan="2" class="pcatHead"><span class="pgenmed"><b>Последние дискуссии</b></span></td>
+		  </tr></thead><tbody class="row1" id="glance_body"><tr><td colspan="2"></td></tr></tbody>
+		</table><br></div>
+		<div id="friend_div" style="display:none">
+		<table width="100%" cellpadding="2" cellspacing="1" border="0" class="pline">
+		  <thead><tr>
+			<td colspan="2" class="pcatHead"><span class="pgenmed"><b>Темы, начатые вашими приятелями</b></span></td>
+		  </tr></thead><tbody class="row1" id="friend_body"><tr><td colspan="2"></td></tr></tbody>
+		</table><br></div>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903834" title="Монстр Амазонки / Beware Boiuna (2026) BDRip [H.264/1080p] [MVO]">Монстр Амазонки / Beware Boiuna (2026) BDRip [H.264/1080p] [MVO]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9C%D0%BE%D0%BD%D1%81%D1%82%D1%80+%D0%90%D0%BC%D0%B0%D0%B7%D0%BE%D0%BD%D0%BA%D0%B8+%2F+Beware+Boiuna+%282026%29+BDRip+%5BH.264%2F1080p%5D+%5BMVO%5D+https%3A%2F%2Fnnmclub.to%2Ft1903834+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903834" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903834" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>LORDKILL</b> | 08 Дек 2026 21:38:10</span> | <span class="tit" title="Голосов: 5<br>Ваш рейтинг: -<br>Рейтинг: формируется"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903834" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fs1.hostingkartinok.com%2Fuploads%2Fimages%2F2026%2F11%2F5f57a4a17b7330c745a45112d497ce23.webp"></var></a>Группа врачей отправляется с гуманитарной миссией в амазонские джунгли, но вскоре они обнаруживают разорённую деревню и сталкиваются с Боюной — гигантской чёрной змеёй, которая открывает охоту на группу.<br /><br /><b>Производство</b>: США, Германия / Constantin Film, Jaguar Bite, JB Pictures<br /><b>Жанр</b>: ужасы, боевик, триллер<br /><b>Режиссер</b>: Майк П. Нельсон<br /><b>Актеры</b>: Логан Маршалл-Грин, Джессика Рот, Киана Мадейра, Джексон Бьюз, Уилл Клоуз, Серджо Херрера, Хуан Пабло Шук, Матео Морено, Висенте Пенья, Джейми Ньюболл<br /><b>Перевод</b>: Многоголосый (TVShows)<br /><b>Язык озвучки</b>: Русский<br /><b>Субтитры</b>: Русские (forced), Английские (forced hardsub)<br /><b>Продолжительность</b>: 01:43:32</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903834" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 0</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1442078" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:3624EEF10B12E48AB47333CA774A3A713BC20CB3"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">3.6 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;17</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">42.8&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;24</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">164&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1442078">12</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1442078">3.8</span>
+				<span style="display: none;" id="VC1442078">5</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903784" title="Клэйфейс / Глиноликий / Clayface (2026) WEB-DL [H.264/1080p]">Клэйфейс / Глиноликий / Clayface (2026) WEB-DL [H.264/1080p]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9A%D0%BB%D1%8D%D0%B9%D1%84%D0%B5%D0%B9%D1%81+%2F+%D0%93%D0%BB%D0%B8%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9+%2F+Clayface+%282026%29+WEB-DL+%5BH.264%2F1080p%5D+https%3A%2F%2Fnnmclub.to%2Ft1903784+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903784" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903784" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>Wilmots</b> | 08 Дек 2026 15:27:50</span> | <span class="tit" title="Голосов: 13<br>Ваш рейтинг: -<br>Рейтинг: 4.6"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903784" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1204%2Fdb%2Fe7260d5500f9b3c01adc28b7f0cc69db.webp"></var></a>Молодой актёр Мэтт Хейген подбирается к самой вершине Олимпа: его номинируют на «Оскар». Он летит праздновать это дело в родной Готэм-Сити и в ночном клубе знакомится с интересной брюнеткой. А наутро в его спальне материализуется бойфренд последней, главный готэмский мафиози, и бритвой полосует ему лицо. Карьера Хейгена немедленно заканчивается, пластические операции&nbsp;(<a href="viewtopic.php?t=1903784">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: США, Великобритания / DC Studios, Warner Bros. Studios, Safran Company, The<br /><b>Жанр</b>: ужасы, драма, фантастика<br /><b>Режиссер</b>: Джеймс Уоткинс<br /><b>Актеры</b>: Том Рис Харрис, Наоми Аки, Давид Денсик, Макс Мингелла, Эдди Марсан, Джошуа Джеймс, Жуана Рибейру, Нэнси Кэрролл, Роб Брайдон, Кори Джонсон, Уил Кобан<br /><b>Перевод</b>: Дублированный (Movie Dubbing, WinMedia, HDrezka 18+), Многоголосый (HDrezka 18+)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: русские (forced, 2x full), английские (full, SDH), украинские и др.<br /><b>Продолжительность</b>: 01:48:29</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903784" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 3</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1442038" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:F38B534504EE0C0EAF84A64940C0579A1D3A2240"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">7.83 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;276</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">8.36&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;175</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">220&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1442038">67</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1442038">4.6</span>
+				<span style="display: none;" id="VC1442038">13</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903729" title="Поздняя слава / Late Fame (2025) BDRip [H.264/1080p] [MVO]">Поздняя слава / Late Fame (2025) BDRip [H.264/1080p] [MVO]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9F%D0%BE%D0%B7%D0%B4%D0%BD%D1%8F%D1%8F+%D1%81%D0%BB%D0%B0%D0%B2%D0%B0+%2F+Late+Fame+%282025%29+BDRip+%5BH.264%2F1080p%5D+%5BMVO%5D+https%3A%2F%2Fnnmclub.to%2Ft1903729+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903729" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903729" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/gold.gif" alt="Золотая раздача" title="Золотая раздача" /> <span class="genmed"> <b>FILVOVAN</b> | 08 Дек 2026 09:50:47</span> | <span class="tit" title="Голосов: 5<br>Ваш рейтинг: -<br>Рейтинг: формируется"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903729" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1208%2Fdf%2F097d678fb46f4aafd6eac838f13bf6df.webp"></var></a>В 1979 году Эд Саксбергер, будучи подростком, выпустил сборник стихов, который получил высокие оценки критиков и читателей. Какое-то время он жил в соответствии с богемными идеалами, но поэзия не приносила ему достаточно средств для существования, поэтому следующие 37 лет он проработал на почте. О его литературном прошлом вскоре забыли, и вечера он проводил в компании&nbsp;(<a href="viewtopic.php?t=1903729">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: США, Франция / AmorFortuna, Fresh Fish Films, Killer Films<br /><b>Жанр</b>: драма, комедия<br /><b>Режиссер</b>: Кент Джонс<br /><b>Актеры</b>: Уиллем Дефо, Грета Ли, Эдмунд Донован, Clay Singer, Arthur Langlie, Грэм Кэмпбелл, Лука Падован, Тони Торн, Кларк Джонсон, Дэниэл Орескес<br /><b>Перевод</b>: Многоголосый профессиональный (TVShows, Ушастая озвучка)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: Русские (forced, full), Английские (full, SDH)<br /><b>Продолжительность</b>: 01:36:59</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903729" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 0</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441987" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:2730368279EE8865202B3D8454492E6839232E7E"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">12.3 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;14</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">1.96&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;6</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">3.59&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441987">39</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441987">4.2</span>
+				<span style="display: none;" id="VC1441987">5</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903570" title="Лиса / The Fox (2025) TSRip [H.264] [AD]">Лиса / The Fox (2025) TSRip [H.264] [AD]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9B%D0%B8%D1%81%D0%B0+%2F+The+Fox+%282025%29+TSRip+%5BH.264%5D+%5BAD%5D+https%3A%2F%2Fnnmclub.to%2Ft1903570+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903570" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903570" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>DragonMoneyStudio</b> | 07 Дек 2026 09:38:57</span> | <span class="tit" title="Голосов: 6<br>Ваш рейтинг: -<br>Рейтинг: формируется"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903570" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1207%2Feb%2F54d3443bb1ca91e2666e2a9762411ceb.jpg"></var></a>Приветливый охотник на лис встречает лису-оборотня, которая предлагает ему возможность превратить свою партнершу в идеальную женщину и тем самым взять под контроль мир природы.<br /><br /><b>Производство</b>: Австралия / Causeway Films, Kojo Studios, Orogen Entertainment, Screen Australia, South Australian Film Corporation<br /><b>Жанр</b>: комедия, фэнтези<br /><b>Режиссер</b>: Дарио Руссо<br /><b>Актеры</b>: Оливия Колман, Сэм Нил, Джай Кортни, Дэймон Херриман, Эмили Браунинг, Миранда Отто, Клаудия Думит, Златко Бурич, Питер О’Брайен, Хезер Митчелл<br /><b>Перевод</b>: Дублированный (Dragon Money Studio)<br /><b>Язык озвучки</b>: Русский, украинский<br /><b>Субтитры</b>: Отсутствуют<br /><b>Продолжительность</b>: 01:24:00<br /><b>Реклама</b>: Присутствуют вставки видео рекламы, баннер + баннер на весь кадр.</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903570" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 3</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441859" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:B5EC62EF1D3E9015A1EA61F49DFBB7FD38243B87"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">1.55 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;0</span>
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;43</span>
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441859">44</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441859">4</span>
+				<span style="display: none;" id="VC1441859">6</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903625" title="Человек с мешком / The Man with the Bag (2026) WEBRip [H.264/1080p] [DVO] [AD]">Человек с мешком / The Man with the Bag (2026) WEBRip [H.264/1080p] [DVO] [AD]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%A7%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA+%D1%81+%D0%BC%D0%B5%D1%88%D0%BA%D0%BE%D0%BC+%2F+The+Man+with+the+Bag+%282026%29+WEBRip+%5BH.264%2F1080p%5D+%5BDVO%5D+%5BAD%5D+https%3A%2F%2Fnnmclub.to%2Ft1903625+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903625" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903625" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>viruse</b> | 07 Дек 2026 16:45:54</span> | <span class="tit" title="Голосов: 13<br>Ваш рейтинг: -<br>Рейтинг: 3.4"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903625" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1207%2Fe9%2F0ade659ec4d7a691edad3da129aa39e9.jpg"></var></a>У Санта-Клауса (Арнольд Шварценеггер) украли волшебный мешок с подарками — и чтобы спасти Рождество, он обращается за помощью к бывшему вору Вэнсу (Алан Ричсон), который как раз пытается наладить жизнь и провести праздники с дочерью. Вместе с командой эльфов-неудачников и неожиданными союзниками им предстоит провернуть самое необычное «ограбление» в истории: вернуть&nbsp;(<a href="viewtopic.php?t=1903625">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: США / Amazon MGM Studios, Grey Matter Productions<br /><b>Жанр</b>: фэнтези, боевик, комедия, семейный<br /><b>Режиссер</b>: Адам Шенкман<br /><b>Актеры</b>: Алан Ричсон, Арнольд Шварценеггер, Аквафина, Джейн Краковски, Кен Жонг, Роджер Барт, Мэтти Кардаропл, Кайл Муни, Лайза Коши, Адриан Мартинес и др.<br /><b>Перевод</b>: Профессиональный двухголосый (ViruseProject)<br /><b>Язык озвучки</b>: Русский, английский<br /><b>Субтитры</b>: Русские, английские<br /><b>Продолжительность</b>: 01:53:34<br /><b>Реклама</b>: Присутствуют одна плашка и аудио (белая).</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903625" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 3</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441903" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:9BB176A7EDE209CA3E5DEF535429D9A85B8AEBAE"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">3.79 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;26</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">1.09&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;3</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">1.14&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441903">42</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441903">3.4</span>
+				<span style="display: none;" id="VC1441903">13</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903647" title="Человек с мешком / The Man with the (2026) WEB-DLRip [H.264]">Человек с мешком / The Man with the (2026) WEB-DLRip [H.264]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%A7%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA+%D1%81+%D0%BC%D0%B5%D1%88%D0%BA%D0%BE%D0%BC+%2F+The+Man+with+the+%282026%29+WEB-DLRip+%5BH.264%5D+https%3A%2F%2Fnnmclub.to%2Ft1903647+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903647" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903647" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>Scorpion 1986</b> | 07 Дек 2026 19:09:56</span> | <span class="tit" title="Голосов: 9<br>Ваш рейтинг: -<br>Рейтинг: формируется"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903647" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F07%2Fk1jle74howpsnp0kpvpfbthse.jpg"></var></a>Когда волшебный мешок Санты крадут, он обращается к своему списку непослушных детей и ищет бывшего вора Вэнса, чтобы тот помог ему вернуть мешок.<br /><br /><b>Производство</b>: США / Amazon MGM Studios, Grey Matter Productions<br /><b>Жанр</b>: фэнтези, боевик, комедия, семейный<br /><b>Режиссер</b>: Адам Шенкман<br /><b>Актеры</b>: Алан Ричсон, Арнольд Шварценеггер, Аквафина, Джейн Краковски, Кен Жонг, Роджер Барт, Мэтти Кардаропл, Кайл Муни, Лайза Коши, Адриан Мартинес<br /><b>Перевод</b>: Дублированный (WinMedia), Многоголосый (TVShows)<br /><b>Язык озвучки</b>: Русский<br /><b>Субтитры</b>: русские (forced, full), английские (full, SDH)<br /><b>Продолжительность</b>: 01:53:34</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903647" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 1</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441920" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:0375350E770F39007464285A201C724ED6C75F5E"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">1.8 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;23</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">176&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;1</span>
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441920">46</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441920">3.7</span>
+				<span style="display: none;" id="VC1441920">9</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903655" title="Вывоз (2026) WEBRip [H.264]">Вывоз (2026) WEBRip [H.264]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%92%D1%8B%D0%B2%D0%BE%D0%B7+%282026%29+WEBRip+%5BH.264%5D+https%3A%2F%2Fnnmclub.to%2Ft1903655+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903655" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903655" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>Scorpion 1986</b> | 07 Дек 2026 19:58:00</span> | <span class="tit" title="Голосов: 13<br>Ваш рейтинг: -<br>Рейтинг: 3.3"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903655" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F04%2F6djha3iki2mtafuk8sts93t9q.jpg"></var></a>После перевозки странного груза рация в машине скорой помощи начинает принимать вызовы только от тех людей, кому суждено умереть именно сегодня.<br /><br /><b>Производство</b>: Россия / 94 продакшн<br /><b>Жанр</b>: комедия, драма, фэнтези<br /><b>Режиссер</b>: Виталий Ванин<br /><b>Актеры</b>: Ростислав Бершауэр, Анна Демёшкина, Дмитрий Красильников, Екатерина Пургина, Виталий Ванин, Даниил Колесов, Роман Шпагин, Варвара Шаронина, Агата Садкевич, Николай Синявский<br /><b>Субтитры</b>: русские (AI)<br /><b>Продолжительность</b>: 01:15:25</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903655" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 7</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441926" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:D5BF1F58B4A31EA222FBDDA063A412AC193C2C1F"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">1.08 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;34</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">309&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;3</span>
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441926">57</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441926">3.3</span>
+				<span style="display: none;" id="VC1441926">13</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903660" title="Мой папа — медведь 2 (2026) WEBRip">Мой папа — медведь 2 (2026) WEBRip</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9C%D0%BE%D0%B9+%D0%BF%D0%B0%D0%BF%D0%B0+%E2%80%94+%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C+2+%282026%29+WEBRip+https%3A%2F%2Fnnmclub.to%2Ft1903660+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903660" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903660" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>Scorpion 1986</b> | 07 Дек 2026 20:21:22</span> | <span class="tit" title="Голосов: 9<br>Ваш рейтинг: -<br>Рейтинг: формируется"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903660" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F03%2Frkbq3ejv2tp4yf2gur64sdo5j.jpg"></var></a>Повзрослевшая Маша решает устроить своему папе Мише личную жизнь, из-за чего папа ругается с дочерью, так как та сует нос не в свой вопрос. Маша, обидевшись на папу, сбегает в лес и оказывается там в компании с маленьким медвежонком, родителей-медведей которого похитили браконьеры.<br />
+Начинаются приключения Маши, в ходе которых она понимает, как сложно быть родителем,&nbsp;(<a href="viewtopic.php?t=1903660">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: Россия / Arna Media, Биг Скрин Продакшн, Киноцех<br /><b>Жанр</b>: комедия, семейный<br /><b>Режиссер</b>: Владислав Богуш<br /><b>Актеры</b>: Ева Смирнова, Том, Роман Курцын, Борис Дергачев, Андрей Пынзару, Александр Головин, Софья Зайка, Полина Максимова, Майя Вознесенская<br /><b>Субтитры</b>: отсутствуют<br /><b>Продолжительность</b>: 01:55:41</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903660" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 0</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441931" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:5AB97A23D1AB4D0ECEF76D8A08B903255E64BE39"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">1.46 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;3</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">113&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;0</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">538&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441931">20</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441931">2.3</span>
+				<span style="display: none;" id="VC1441931">9</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903659" title="Мой папа — медведь 2 (2026) WEBRip [H.264]">Мой папа — медведь 2 (2026) WEBRip [H.264]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9C%D0%BE%D0%B9+%D0%BF%D0%B0%D0%BF%D0%B0+%E2%80%94+%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C+2+%282026%29+WEBRip+%5BH.264%5D+https%3A%2F%2Fnnmclub.to%2Ft1903659+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903659" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903659" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>Scorpion 1986</b> | 07 Дек 2026 20:16:01</span> | <span class="tit" title="Голосов: 12<br>Ваш рейтинг: -<br>Рейтинг: 2.7"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903659" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F03%2Frkbq3ejv2tp4yf2gur64sdo5j.jpg"></var></a>Повзрослевшая Маша решает устроить своему папе Мише личную жизнь, из-за чего папа ругается с дочерью, так как та сует нос не в свой вопрос. Маша, обидевшись на папу, сбегает в лес и оказывается там в компании с маленьким медвежонком, родителей-медведей которого похитили браконьеры.<br />
+Начинаются приключения Маши, в ходе которых она понимает, как сложно быть родителем,&nbsp;(<a href="viewtopic.php?t=1903659">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: Россия / Arna Media, Биг Скрин Продакшн, Киноцех<br /><b>Жанр</b>: комедия, семейный<br /><b>Режиссер</b>: Владислав Богуш<br /><b>Актеры</b>: Ева Смирнова, Том, Роман Курцын, Борис Дергачев, Андрей Пынзару, Александр Головин, Софья Зайка, Полина Максимова, Майя Вознесенская<br /><b>Субтитры</b>: отсутствуют<br /><b>Продолжительность</b>: 01:55:41</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903659" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 0</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441930" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:031837224B9B748C09D827FFDFC5A7BDD07750B3"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">1.37 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;4</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">14.4&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;0</span>
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441930">26</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441930">2.7</span>
+				<span style="display: none;" id="VC1441930">12</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903662" title="Живая книга (2026) WEBRip">Живая книга (2026) WEBRip</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%96%D0%B8%D0%B2%D0%B0%D1%8F+%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0+%282026%29+WEBRip+https%3A%2F%2Fnnmclub.to%2Ft1903662+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903662" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903662" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>Scorpion 1986</b> | 07 Дек 2026 20:29:59</span> | <span class="tit" title="Голосов: 18<br>Ваш рейтинг: -<br>Рейтинг: 2.8"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903662" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F05%2Fd4heaciwayg0f4c0wa5p52gkn.jpg"></var></a>После потери отца Рома перестал верить в добро и стал дерзким и непослушным. Вместе с робким младшеклассником Витей они пробираются в дом таинственного старика, где находят волшебные книги с ожившими персонажами. По неосторожности мальчики выпускают на свет злого колдуна. Чтобы спасти друга и вернуть все на свои места, Рома должен сделать невозможное: снова поверить&nbsp;(<a href="viewtopic.php?t=1903662">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: Россия / Кино Плюс, Медиатерра, Papini Production, SoFilm<br /><b>Жанр</b>: фэнтези, приключения, семейный<br /><b>Режиссер</b>: Денис Гуляр<br /><b>Актеры</b>: Сергей Безруков, Константин Хабенский, Илья Соболев, Леонид Якубович, Никита Кологривый, Дмитрий Калихов, Ульяна Квитовская, Александр Самусев, Любава Долински, Валентина Карнаухова<br /><b>Субтитры</b>: отсутствуют<br /><b>Продолжительность</b>: 01:44:09</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903662" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 4</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441933" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:98D6E11DDBC157468999F8F9BCDD8CB66507CB49"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">1.45 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;18</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">5.11&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;2</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">123&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441933">34</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441933">2.8</span>
+				<span style="display: none;" id="VC1441933">18</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903636" title="Клара и солнце / Klara and the Sun (2026) WEB-DL [H.264/1080p] [MVO]">Клара и солнце / Klara and the Sun (2026) WEB-DL [H.264/1080p] [MVO]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9A%D0%BB%D0%B0%D1%80%D0%B0+%D0%B8+%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5+%2F+Klara+and+the+Sun+%282026%29+WEB-DL+%5BH.264%2F1080p%5D+%5BMVO%5D+https%3A%2F%2Fnnmclub.to%2Ft1903636+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903636" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903636" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>Wilmots</b> | 07 Дек 2026 18:18:47</span> | <span class="tit" title="Голосов: 47<br>Ваш рейтинг: -<br>Рейтинг: 4.6"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903636" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F07%2Fuf3d5e650d1365u1bey8bzg6u.jpg"></var></a>Андроид Клара создана для того, чтобы стать настоящим лучшим другом для человека. Она живёт в магазине «Искусственные друзья» и не может дождаться, когда её наконец купят в семью, где она сможет реализовать своё предназначение. Мечта робота сбывается, когда её выбирает юная Джози, для которой Клара должна не просто стать лучшей подругой, но и необходимой опорой после&nbsp;(<a href="viewtopic.php?t=1903636">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: Великобритания, Индия, США / 3000 Pictures, Defender Films, Double Negative Mumbai, Heyday Films, Sony<br /><b>Жанр</b>: фантастика, драма<br /><b>Режиссер</b>: Тайка Вайтити<br /><b>Актеры</b>: Дженна Ортега, Эми Адамс, Миа Тариа, Аран Мерфи, Стив Бушеми, Наташа Лионн, Саймон Бейкер, Мишель Энг, Антония Преббл, Давида Маккензи, Гарри Гринвуд, Лаура Степп<br /><b>Перевод</b>: Многоголосый (Syncmer)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: русские (forced, full), английские (full, SDH) и др.<br /><b>Продолжительность</b>: 01:56:12</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903636" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 16</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441910" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:A6255A36466439EDFFD8A3120A30A02E44E75682"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">8.25 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;795</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">25.9&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;398</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">2.88&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441910">261</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441910">4.6</span>
+				<span style="display: none;" id="VC1441910">47</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903682" title="Клара и солнце / Klara and the Sun (2026) WEB-DL [H.264/720p] [MVO]">Клара и солнце / Klara and the Sun (2026) WEB-DL [H.264/720p] [MVO]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9A%D0%BB%D0%B0%D1%80%D0%B0+%D0%B8+%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5+%2F+Klara+and+the+Sun+%282026%29+WEB-DL+%5BH.264%2F720p%5D+%5BMVO%5D+https%3A%2F%2Fnnmclub.to%2Ft1903682+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903682" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903682" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>il68k</b> | 08 Дек 2026 00:41:50</span> | <span class="tit" title="Голосов: 15<br>Ваш рейтинг: -<br>Рейтинг: 4.5"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903682" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1207%2F94%2F3efe890e0b25b3cd2753352ba3b7a694.jpg"></var></a>Родители Джози покупают для своей единственной дочери искусственную подругу — робота-компаньонку Клару. Клара живёт и познаёт мир вместе с девочкой, но их дружба не может длиться вечно.<br /><br /><b>Производство</b>: Великобритания, Индия, США / Columbia Pictures, 3000 Pictures, Sony<br /><b>Жанр</b>: фантастика, драма<br /><b>Режиссер</b>: Тайка Вайтити<br /><b>Актеры</b>: Дженна Ортега, Эми Адамс, Миа Тария, Аран Мерфи, Стив Бушеми, Наташа Лионн, Саймон Бейкер, Мишель Энг, Антония Преббл, Давида Маккензи<br /><b>Перевод</b>: Многоголосый (Syncmer)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: русские (forced, full), английские (full, SDH)<br /><b>Продолжительность</b>: 01:56:18</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903682" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 1</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441952" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:088D803C73A1111B644FEE6AB065473ADC1FF065"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">3.77 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;42</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">5.15&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;6</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">833&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441952">76</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441952">4.5</span>
+				<span style="display: none;" id="VC1441952">15</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903664" title="Кукла / La poupee / The Doll (2025) BDRip [H.264/720p] [MVO]">Кукла / La poupee / The Doll (2025) BDRip [H.264/720p] [MVO]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9A%D1%83%D0%BA%D0%BB%D0%B0+%2F+La+poupee+%2F+The+Doll+%282025%29+BDRip+%5BH.264%2F720p%5D+%5BMVO%5D+https%3A%2F%2Fnnmclub.to%2Ft1903664+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903664" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903664" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>Scorpion 1986</b> | 07 Дек 2026 20:38:58</span> | <span class="tit" title="Голосов: 16<br>Ваш рейтинг: -<br>Рейтинг: 4.5"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903664" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F07%2Fdunqcqk73gw2h0okai8n2q9x5.jpg"></var></a>Отчаявшись найти любовь, продавец газонов Реми делит свою жизнь с реалистичной куклой по имени Одри. Когда в офисе появляется новая коллега Патрисия, Реми чувствует, что его сердце начинает просыпаться. В это время у него дома таинственным образом оживает Одри.<br /><br /><b>Производство</b>: Франция / 31 Juin Films, Atelier de Production, Borsalino Productions, Canal+ fr<br /><b>Жанр</b>: мелодрама, комедия<br /><b>Режиссер</b>: Софи Больё<br /><b>Актеры</b>: Венсан Макен, Сесиль де Франс, Зои Маршаль, Марианн Басле, Адель Журно, Жильбер Мелки, Людовик Тьевон, Эрик Герен, Виктор Боннель, Сулейман Силла<br /><b>Перевод</b>: Многоголосый (Велес)<br /><b>Язык озвучки</b>: Русский, Французский<br /><b>Субтитры</b>: отсутствуют<br /><b>Продолжительность</b>: 01:19:39</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903664" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 2</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441935" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:817FB9EC6C29E4A426AE56263CCF94DB890F0F21"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">3.39 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;45</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">436&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;5</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">1.14&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441935">86</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441935">4.5</span>
+				<span style="display: none;" id="VC1441935">16</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903651" title="Кукла / La poupee / The Doll (2025) BDRip [H.264/1080p] [MVO]">Кукла / La poupee / The Doll (2025) BDRip [H.264/1080p] [MVO]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9A%D1%83%D0%BA%D0%BB%D0%B0+%2F+La+poupee+%2F+The+Doll+%282025%29+BDRip+%5BH.264%2F1080p%5D+%5BMVO%5D+https%3A%2F%2Fnnmclub.to%2Ft1903651+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903651" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903651" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>Scorpion 1986</b> | 07 Дек 2026 19:33:41</span> | <span class="tit" title="Голосов: 16<br>Ваш рейтинг: -<br>Рейтинг: 4.5"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903651" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F07%2Fdunqcqk73gw2h0okai8n2q9x5.jpg"></var></a>Отчаявшись найти любовь, продавец газонов Реми делит свою жизнь с реалистичной куклой по имени Одри. Когда в офисе появляется новая коллега Патрисия, Реми чувствует, что его сердце начинает просыпаться. В это время у него дома таинственным образом оживает Одри.<br /><br /><b>Производство</b>: Франция / 31 Juin Films, Atelier de Production, Borsalino Productions, Canal+ fr<br /><b>Жанр</b>: мелодрама, комедия<br /><b>Режиссер</b>: Софи Больё<br /><b>Актеры</b>: Венсан Макен, Сесиль де Франс, Зои Маршаль, Марианн Басле, Адель Журно, Жильбер Мелки, Людовик Тьевон, Эрик Герен, Виктор Боннель, Сулейман Силла<br /><b>Перевод</b>: Многоголосый (Велес)<br /><b>Язык озвучки</b>: Русский, Французский<br /><b>Субтитры</b>: отсутствуют<br /><b>Продолжительность</b>: 01:19:39</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903651" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 0</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441923" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:FC833043EF022F583C600A76674F6CF1ABE8CED6"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">9.62 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;57</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">1.11&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;12</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">2.73&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441923">86</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441923">4.5</span>
+				<span style="display: none;" id="VC1441923">16</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1899339" title="Чужая мама / Other Mommy (2026) WEB-DL [H.264/720p]">Чужая мама / Other Mommy (2026) WEB-DL [H.264/720p]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%A7%D1%83%D0%B6%D0%B0%D1%8F+%D0%BC%D0%B0%D0%BC%D0%B0+%2F+Other+Mommy+%282026%29+WEB-DL+%5BH.264%2F720p%5D+https%3A%2F%2Fnnmclub.to%2Ft1899339+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1899339" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1899339" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>il68k</b> | 12 Ноя 2026 10:00:27</span> | <span class="tit" title="Голосов: 34<br>Ваш рейтинг: -<br>Рейтинг: 4.4"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1899339" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1111%2Fd7%2F110d58bb4329f5b199925203131efdd7.jpg"></var></a>8-летняя Бела замечает проблемы в отношениях между её родителями. Ей начинает являться странная сущность, которая на первый взгляд выглядит как мать девочки и пытается добиться любви и доверия. Чужая мама просит Белу впустить себя в её сердце, но с каждым отказом поведение существа становится всё более опасным и зловещим.<br /><br /><b>Производство</b>: США, Ирландия / Atomic Monster, Universal Pictures, Blumhouse Productions<br /><b>Жанр</b>: ужасы, триллер<br /><b>Режиссер</b>: Роб Сэведж<br /><b>Актеры</b>: Арабелла Оливия Кларк, Джессика Честейн, Джей Дюпласс, Карен Аллен, Ариан Моайед, Дичен Лакмэн, Шон Кауфман, Адам Сильвер, Алек Секаряну, Милли Вуд<br /><b>Перевод</b>: Дублированный (Продубляж, HDRezka Studio), Многоголосый (TVShows, HDRezka Studio)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: русские (forced, 2x full), английские (full, SDH)<br /><b>Продолжительность</b>: 01:33:03</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1899339" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 3</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1438661" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:7C222D3585BC27822017AF9A1A3C20283D6056AA"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">4.18 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;13</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">924&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;3</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">1.28&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1438661">138</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1438661">4.4</span>
+				<span style="display: none;" id="VC1438661">34</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1899315" title="Чужая мама / Other Mommy (2026) WEB-DL [H.265/2160p] [4K, HDR10, DV 8.1, 10-bit]">Чужая мама / Other Mommy (2026) WEB-DL [H.265/2160p] [4K, HDR10, DV 8.1, 10-bit]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%A7%D1%83%D0%B6%D0%B0%D1%8F+%D0%BC%D0%B0%D0%BC%D0%B0+%2F+Other+Mommy+%282026%29+WEB-DL+%5BH.265%2F2160p%5D+%5B4K%2C+HDR10%2C+DV+8.1%2C+10-bit%5D+https%3A%2F%2Fnnmclub.to%2Ft1899315+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1899315" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1899315" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>Russian Mafia</b> | 12 Ноя 2026 08:15:31</span> | <span class="tit" title="Голосов: 24<br>Ваш рейтинг: -<br>Рейтинг: 4.1"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1899315" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fs1.hostingkartinok.com%2Fuploads%2Fimages%2F2026%2F11%2F52fc2c4491b97049231972867129d9eb.webp"></var></a>8-летняя Бела замечает проблемы в отношениях между её родителями. Ей начинает являться странная сущность, которая на первый взгляд выглядит как мать девочки и пытается добиться любви и доверия. Чужая мама просит Белу впустить себя в её сердце, но с каждым отказом поведение существа становится всё более опасным и зловещим.<br /><br /><b>Производство</b>: США, Ирландия / Atomic Monster, Blumhouse Productions, Universal Pictures<br /><b>Жанр</b>: ужасы<br /><b>Режиссер</b>: Роб Сэведж<br /><b>Актеры</b>: Арабелла Оливия Кларк, Джессика Честейн, Джей Дюпласс, Дичен Лакмэн, Ариан Моайед, Карен Аллен, Шон Кауфман, Адам Сильвер, Алек Секаряну, Милли Вуд<br /><b>Перевод</b>: Дублированный (Продубляж, HDrezka Studio), Многоголосый (TVShows,HDrezka Studio)<br /><b>Язык озвучки</b>: Русский, Украинский, Английский<br /><b>Субтитры</b>: Русские (2xForced, 2xFull), Украинские (Forced, Full), Английские (Full, SDH)<br /><b>Продолжительность</b>: 01:33:03</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1899315" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 1</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1438647" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:3A9C05B8BE883C90C22CA766B5204B8B48FBEB38"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">17.9 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;35</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">296&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;41</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">8.63&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1438647">130</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1438647">4.1</span>
+				<span style="display: none;" id="VC1438647">24</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1899316" title="Чужая мама / Other Mommy (2026) WEB-DL [H.265/2160p] [4K, SDR, 10-bit]">Чужая мама / Other Mommy (2026) WEB-DL [H.265/2160p] [4K, SDR, 10-bit]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%A7%D1%83%D0%B6%D0%B0%D1%8F+%D0%BC%D0%B0%D0%BC%D0%B0+%2F+Other+Mommy+%282026%29+WEB-DL+%5BH.265%2F2160p%5D+%5B4K%2C+SDR%2C+10-bit%5D+https%3A%2F%2Fnnmclub.to%2Ft1899316+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1899316" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1899316" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>Russian Mafia</b> | 12 Ноя 2026 08:18:26</span> | <span class="tit" title="Голосов: 30<br>Ваш рейтинг: -<br>Рейтинг: 4.1"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1899316" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fs1.hostingkartinok.com%2Fuploads%2Fimages%2F2026%2F11%2F52fc2c4491b97049231972867129d9eb.webp"></var></a>8-летняя Бела замечает проблемы в отношениях между её родителями. Ей начинает являться странная сущность, которая на первый взгляд выглядит как мать девочки и пытается добиться любви и доверия. Чужая мама просит Белу впустить себя в её сердце, но с каждым отказом поведение существа становится всё более опасным и зловещим.<br /><br /><b>Производство</b>: США, Ирландия / Atomic Monster, Blumhouse Productions, Universal Pictures<br /><b>Жанр</b>: ужасы<br /><b>Режиссер</b>: Роб Сэведж<br /><b>Актеры</b>: Арабелла Оливия Кларк, Джессика Честейн, Джей Дюпласс, Дичен Лакмэн, Ариан Моайед, Карен Аллен, Шон Кауфман, Адам Сильвер, Алек Секаряну, Милли Вуд<br /><b>Перевод</b>: Дублированный (Продубляж, HDrezka Studio), Многоголосый (TVShows,HDrezka Studio)<br /><b>Язык озвучки</b>: Русский, Украинский, Английский<br /><b>Субтитры</b>: Русские (2xForced, 2xFull), Украинские (Forced, Full), Английские (Full, SDH)<br /><b>Продолжительность</b>: 01:33:03</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1899316" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 1</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1438648" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:A9B00CED4F7C9BC0CD400BE9E899AB8B46157F8A"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">17.9 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;13</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">5.03&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;12</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">5.91&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1438648">115</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1438648">4.1</span>
+				<span style="display: none;" id="VC1438648">30</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903565" title="Чужая мама / Other Mommy (2026) WEB-DL [H.264/1080p]">Чужая мама / Other Mommy (2026) WEB-DL [H.264/1080p]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%A7%D1%83%D0%B6%D0%B0%D1%8F+%D0%BC%D0%B0%D0%BC%D0%B0+%2F+Other+Mommy+%282026%29+WEB-DL+%5BH.264%2F1080p%5D+https%3A%2F%2Fnnmclub.to%2Ft1903565+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903565" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903565" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>Wilmots</b> | 07 Дек 2026 09:14:02</span> | <span class="tit" title="Голосов: 27<br>Ваш рейтинг: -<br>Рейтинг: 4"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903565" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F07%2Ffw525dfe5qhy81te5r2wd5og8.jpg"></var></a>Семилетняя Бела живёт с обожающим её папой и вечно пропадающей на работе мамой. Родители не подозревают, что девочка дружит с поселившейся в шкафу демонической сущностью, принимающей в том числе облик матери, пока та средь бела дня не заявляется к ним на кухню. Отказываясь верить в реальность произошедшего, мама продолжает жить обычной жизнью, а другая мамочка всё&nbsp;(<a href="viewtopic.php?t=1903565">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: Ирландия, США / Universal Pictures, Atomic Monster<br /><b>Жанр</b>: ужасы<br /><b>Режиссер</b>: Роб Сэведж<br /><b>Актеры</b>: Арабелла Оливия Кларк, Джессика Честейн, Джей Дюпласс, Дичен Лакмэн, Ариан Моайед, Карен Аллен, Шон Кауфман, Адам Сильвер, Алек Секаряну, Милли Вуд<br /><b>Перевод</b>: Дублированный (Продубляж, HDrezka, укр. LeDoyen), Многоголосый (HDrezka, TVShows)<br /><b>Язык озвучки</b>: Русский, Украинский, Английский<br /><b>Субтитры</b>: русские (forced, 2x full), английские (full, SDH), украинские (forced, full) и др.<br /><b>Продолжительность</b>: 01:33:02</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903565" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 2</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441854" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:F2583572FD22FCEA2357D8AD96053A82BC346F04"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">7.76 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;123</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">341&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;43</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">271&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441854">77</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441854">4</span>
+				<span style="display: none;" id="VC1441854">27</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903588" title="Джек и Лу: Гангстерская история любви / Jack and Lou: a Gangster Love Story (2025) WEB-DL [H.264/1080p] [MVO]">Джек и Лу: Гангстерская история любви / Jack and Lou: a Gangster Love Story (2025) WEB-DL [H.264/1080p] [MVO]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%94%D0%B6%D0%B5%D0%BA+%D0%B8+%D0%9B%D1%83%3A+%D0%93%D0%B0%D0%BD%D0%B3%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F+%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F+%D0%BB%D1%8E%D0%B1%D0%B2%D0%B8+%2F+Jack+and+Lou%3A+a+Gangster+Love+Story+%282025%29+WEB-DL+%5BH.264%2F1080p%5D+...+https%3A%2F%2Fnnmclub.to%2Ft1903588+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903588" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903588" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>FILVOVAN</b> | 07 Дек 2026 12:22:09</span> | <span class="tit" title="Голосов: 16<br>Ваш рейтинг: -<br>Рейтинг: 4.4"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903588" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1207%2Ff1%2Fe254f5267785cf5551589c2e9d2c51f1.webp"></var></a>Пожилая Лу Рольф даёт интервью и сталкивается с последствиями своего прошлого — причастностью к бойне в День святого Валентина 1929 года. Молодой боксёр Джек Макгёрн жаждет мести после убийства отчима гангстерами «Чёрной руки» и попадает в чикагский синдикат Аль Капоне. В одном из подпольных баров Капоне Джек знакомится с танцовщицей Лу, мечтающей о славе, и между&nbsp;(<a href="viewtopic.php?t=1903588">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: США / Bantam Bears Productions, University of Southern California (USC)<br /><b>Жанр</b>: драма, криминал<br /><b>Режиссер</b>: Нэнси Бойд, Сабатино Чатти мл., Аслан Далгидж<br /><b>Актеры</b>: Себастиано Пигацци, Натали Шинник, Сэм Абе Джейкобс, Майкл Монастерио, Грег Роман, Линда Хэмилтон, Jillian Rezen, Джо Расселл, Робин Стэнтон, Марина Элай<br /><b>Перевод</b>: Многоголосый любительский (Синема УС)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: Английские (full, SDH)<br /><b>Продолжительность</b>: 01:44:18</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903588" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 2</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441874" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:EE3C5466989962078CA163BCCB6BCE96B775309D"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">5.74 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;28</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">115&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;0</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">1.69&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441874">67</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441874">4.4</span>
+				<span style="display: none;" id="VC1441874">16</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903502" title="Клэйфейс / Clayface (2026) WEB-DL [H.264/720p]">Клэйфейс / Clayface (2026) WEB-DL [H.264/720p]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9A%D0%BB%D1%8D%D0%B9%D1%84%D0%B5%D0%B9%D1%81+%2F+Clayface+%282026%29+WEB-DL+%5BH.264%2F720p%5D+https%3A%2F%2Fnnmclub.to%2Ft1903502+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903502" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903502" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>il68k</b> | 06 Дек 2026 19:23:45</span> | <span class="tit" title="Голосов: 10<br>Ваш рейтинг: -<br>Рейтинг: формируется"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903502" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1205%2F51%2F6348808a79cd6f3a2016b11571673151.jpg"></var></a>После травмы, обезобразившей его лицо, молодой актёр Мэтт Хейген соглашается пройти особое лечение. Однако научный эксперимент не даёт тех результатов, на которые рассчитывал Мэтт, и в результате его тело и кожа становятся гибкими и податливыми, как глина. Потерявший чувство личности и человечности актёр превращается в движимого жаждой мести монстра.<br /><br /><b>Производство</b>: Великобритания, США / Warner Bros. Studios, DC Studios, Domain Entertainment<br /><b>Жанр</b>: фантастика, боевик<br /><b>Режиссер</b>: Джеймс Уоткинс<br /><b>Актеры</b>: Том Рис Харрис, Наоми Тодд, Давид Денсик, Макс Мингелла, Эдди Марсан, Джошуа Джеймс, Нэнси Кэрролл, Роб Брайдон, Уил Кобан, Кори Джонсон<br /><b>Перевод</b>: Дублированный (HDRezka Studio, WinMedia), Многоголосый (HDRezka Studio)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: русские (forced, full), английские (full, SDH)<br /><b>Продолжительность</b>: 01:48:54</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903502" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 0</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441806" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:1513AF8E47E3ACEFC23C4732491A7401033C8848"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">3.35 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;147</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">1.7&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;108</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">572&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441806">68</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441806">4.3</span>
+				<span style="display: none;" id="VC1441806">10</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903533" title="Клэйфейс / Глиноликий / Clayface (2026) WEB-DL [H.265/2160p] [4K, HDR10+, DV 8.1, 10-bit]">Клэйфейс / Глиноликий / Clayface (2026) WEB-DL [H.265/2160p] [4K, HDR10+, DV 8.1, 10-bit]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9A%D0%BB%D1%8D%D0%B9%D1%84%D0%B5%D0%B9%D1%81+%2F+%D0%93%D0%BB%D0%B8%D0%BD%D0%BE%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9+%2F+Clayface+%282026%29+WEB-DL+%5BH.265%2F2160p%5D+%5B4K%2C+HDR10%2B%2C+DV+8.1%2C+10-bit%5D+https%3A%2F%2Fnnmclub.to%2Ft1903533+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903533" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903533" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>FILVOVAN</b> | 07 Дек 2026 01:08:17</span> | <span class="tit" title="Голосов: 21<br>Ваш рейтинг: -<br>Рейтинг: 4.3"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903533" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi129.fastpic.org%2Fbig%2F2026%2F1207%2F4e%2F1acbadd4578543232e55640fae78614e.webp"></var></a>В центре повествования — молодой и перспективный актёр Мэтт Хейген, которого играет Том Рис Харрис. Его жизнь кардинально меняется, когда он становится жертвой нападения гангстера, который обезображивает его лицо. В поисках спасения Мэтт обращается к эксцентричной учёной Кейтлин Бейтс, которую воплощает Наоми Экки. Она предлагает ему экспериментальную операцию, которая&nbsp;(<a href="viewtopic.php?t=1903533">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: Великобритания, США / DC Studios, Warner Bros. Studios, Safran Company, The<br /><b>Жанр</b>: фантастика, боевик<br /><b>Режиссер</b>: Джеймс Уоткинс<br /><b>Актеры</b>: Том Рис Харрис, Наоми Тодд, Давид Денсик, Макс Мингелла, Эдди Марсан, Джошуа Джеймс, Нэнси Кэрролл, Роб Брайдон, Уил Кобан, Кори Джонсон<br /><b>Перевод</b>: Дублированный (WinMedia, HDrezka 18+), Многоголосый (HDrezka 18+, заКАДРЫ)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: Русские (forced, full), Английские (full, SDH)<br /><b>Продолжительность</b>: 01:48:54</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903533" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 0</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441830" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:24B485F8BC6C1EAFCF218AD6B0186C5AD9BD2783"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">19.3 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;156</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">8.21&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;25</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">415&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441830">93</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441830">4.3</span>
+				<span style="display: none;" id="VC1441830">21</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1888078" title="Любовь моя / El ser querido / The Beloved (2026) WEB-DL [H.264/1080p]">Любовь моя / El ser querido / The Beloved (2026) WEB-DL [H.264/1080p]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C+%D0%BC%D0%BE%D1%8F+%2F+El+ser+querido+%2F+The+Beloved+%282026%29+WEB-DL+%5BH.264%2F1080p%5D+https%3A%2F%2Fnnmclub.to%2Ft1888078+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1888078" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1888078" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>FILVOVAN</b> | 28 Авг 2026 09:51:05</span> | <span class="tit" title="Голосов: 35<br>Ваш рейтинг: -<br>Рейтинг: 4.5"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1888078" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fs1.hostingkartinok.com%2Fuploads%2Fimages%2F2026%2F08%2Fe770906ae545b98231cf5a1d04379750.webp"></var></a>Эстебан, успешный режиссёр, работает над новым амбициозным проектом и предлагает главную роль своей дочери Эмилии, с которой не общался 13 лет. Для него это шанс вновь сблизиться с Эмилией и помочь ей с карьерой. Однако старые обиды становятся испытанием для всей команды, когда съёмки перерастают в эмоциональную схватку двух близких и одновременно чужих людей.<br /><br /><b>Производство</b>: Испания, Франция / Caballo Films, Comunidad de Madrid, Le Pacte<br /><b>Жанр</b>: драма<br /><b>Режиссер</b>: Родриго Сорогойен<br /><b>Актеры</b>: Хавьер Бардем, Виктория Луэнго, Мелина Мэтьюз, Марина Фоис, Малена Вилья, Мурад Уани, Пепа Грация, Рауль Прието, Пабло Гомез, Рауль Аревало<br /><b>Перевод</b>: Дублилованный (Велес)<br /><b>Язык озвучки</b>: Русский, Испанский<br /><b>Субтитры</b>: Испанские<br /><b>Продолжительность</b>: 02:15:30</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1888078" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 2</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1430687" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:47867040D5482AB89A98D981253F589A18EE79FF"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">9.42 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;55</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">777&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;2</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">489&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1430687">215</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1430687">4.5</span>
+				<span style="display: none;" id="VC1430687">35</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1885394" title="Обсессия / Obsession (2025) BDRip [H.264/1080p]">Обсессия / Obsession (2025) BDRip [H.264/1080p]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9E%D0%B1%D1%81%D0%B5%D1%81%D1%81%D0%B8%D1%8F+%2F+Obsession+%282025%29+BDRip+%5BH.264%2F1080p%5D+https%3A%2F%2Fnnmclub.to%2Ft1885394+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1885394" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1885394" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/platinum.gif" alt="Платиновая раздача" title="Платиновая раздача" /> <span class="genmed"> <b>Wilmots</b> | 10 Авг 2026 05:27:10</span> | <span class="tit" title="Голосов: 93<br>Ваш рейтинг: -<br>Рейтинг: 4.3"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1885394" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Fi128.fastpic.org%2Fbig%2F2026%2F0809%2F2e%2Fe2d4bdd0dbc722f7453dc423c768dd2e.jpg"></var></a>Беар давно влюблён в красавицу Никки, с которой они дружат ещё со школы. Парень опасается, что безнадёжно застрял во френдзоне, и никак не может решиться на признание. Однажды в магазине эзотерики он находит странную безделушку — волшебную палочку, которая может исполнить одно желание. Беар загадывает, чтобы Никки любила его больше всех на свете, и внезапно девушка&nbsp;(<a href="viewtopic.php?t=1885394">   Читать дальше...   </a>)<br /><br /><b>Производство</b>: США / Blumhouse Productions, Capstone Pictures, Tea Shop Productions<br /><b>Жанр</b>: ужасы<br /><b>Режиссер</b>: Карри Баркер<br /><b>Актеры</b>: Майкл Джонстон, Инди Наварретти, Купер Томлинсон, Меган Лоулесс, Энди Рихтер, Хейли Фицджеральд, Дэрин Тондер, Энтони Павоне, Джастис, Энтони Касабьянка<br /><b>Перевод</b>: Дублированный (Paragraph Media, HDrezka 18+), Многоголосый (HDrezka, HDrezka 18+), Двухголосый (Кубик в Кубе 18+), Авторский (Михаил Яроцкий 18+)<br /><b>Язык озвучки</b>: Русский, Английский<br /><b>Субтитры</b>: русские (forced, 2x full), английские (full, SDH), украинские и др.<br /><b>Продолжительность</b>: 01:48:38</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1885394" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 21</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1428949" rel="nofollow"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdltor.gif" alt="" title="Скачать торрент" width="91" height="25"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:55ABE983700A9ADBCD86310D524D752DDDB504E4"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">14.6 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;295</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">1.54&nbsp;MB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;75</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">8.25&nbsp;MB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1428949">358</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1428949">4.3</span>
+				<span style="display: none;" id="VC1428949">93</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903437" title="Пункт назначения: Мост №13 / Tumbal Proyek / Project Sacrifice (2026) WEB-DL [H.264/1080p]">Пункт назначения: Мост №13 / Tumbal Proyek / Project Sacrifice (2026) WEB-DL [H.264/1080p]</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9F%D1%83%D0%BD%D0%BA%D1%82+%D0%BD%D0%B0%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%3A+%D0%9C%D0%BE%D1%81%D1%82+%E2%84%9613+%2F+Tumbal+Proyek+%2F+Project+Sacrifice+%282026%29+WEB-DL+%5BH.264%2F1080p%5D+https%3A%2F%2Fnnmclub.to%2Ft1903437+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903437" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903437" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <img src="https://nnmstatic.win/forum/images/gold.gif" alt="Золотая раздача" title="Золотая раздача" /> <span class="genmed"> <b>Scorpion 1986</b> | 06 Дек 2026 14:48:32</span> | <span class="tit" title="Голосов: 39<br>Ваш рейтинг: -<br>Рейтинг: 4"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903437" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F06%2Fef9aqklg407hst847pegryhnw.jpg"></var></a>Во время масштабного строительства моста, соединяющего две части страны, один за другим начинают погибать люди. Молодая девушка и ее брат расследуют таинственное исчезновение отца и постепенно понимают: на стройке действует не просто роковая цепочка несчастных случаев. Кто-то — или что-то — требует новых жертв, а смерть уже начала свою игру.<br /><br /><b>Производство</b>: Индонезия / Dee Company<br /><b>Жанр</b>: ужасы<br /><b>Режиссер</b>: ДжероПоинт<br /><b>Актеры</b>: Чаллиста Арум, Киша Альваро, Карина Сувандхи, Эдувард Маналу, Фуад Идрис, Агус Фирмансьях, Ади Судирья, Ренди Хрисна, Раффан Аль Арьян, Цетул Лезерарт<br /><b>Перевод</b>: Дублированный (Paragraph Media)<br /><b>Язык озвучки</b>: Русский<br /><b>Субтитры</b>: русские (forced hardsub, AI)<br /><b>Продолжительность</b>: 01:46:57</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903437" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 11</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441760" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:133678751F57AD4644FF2E7051E89AC4AFAA0A89"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">3.56 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;86</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">490&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;1</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">201&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441760">139</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441760">4</span>
+				<span style="display: none;" id="VC1441760">39</span>			 -->
+      </td>
+		</tr></table><br>
+		<table width="100%" class="pline">
+		  <tr>
+			<td class="pcatHead"><img class="picon" src="https://nnmstatic.win/forum/images/portal/cam.png" title="Новинки кино" alt="Новинки кино"><h2 class="substr"><a class="pgenmed" href="viewtopic.php?t=1903441" title="Пункт назначения: Мост №13 / Tumbal Proyek / Project Sacrifice (2026) WEB-DLRip">Пункт назначения: Мост №13 / Tumbal Proyek / Project Sacrifice (2026) WEB-DLRip</a></h2></td>
+		  </tr>
+		  <tr>
+			<td align="left" height="24"><div class="psoc"><a href="https://twitter.com/share?text=%D0%9F%D1%83%D0%BD%D0%BA%D1%82+%D0%BD%D0%B0%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%3A+%D0%9C%D0%BE%D1%81%D1%82+%E2%84%9613+%2F+Tumbal+Proyek+%2F+Project+Sacrifice+%282026%29+WEB-DLRip+https%3A%2F%2Fnnmclub.to%2Ft1903441+%23nnm" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/ptwit.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903441" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=400,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=550'); return false;"><img src="https://nnmstatic.win/forum/images/pface.gif" alt="twitter" border="0" width="16" height="16"></a>
+			<a href="https://vk.com/share.php?url=https%3A%2F%2Fnnmclub.to%2Fforum%2Fviewtopic.php%3Ft%3D1903441" rel="nofollow" onclick="window.open(this.href, '', 'HEIGHT=196,resizable=yes,scrollbars=yes,toolbar=no,location=no,WIDTH=500'); return false;"><img src="https://nnmstatic.win/forum/images/pvk.gif" alt="twitter" border="0" width="16" height="16"></a></div>
+			&nbsp; <span class="genmed"> <b>Scorpion 1986</b> | 06 Дек 2026 14:58:18</span> | <span class="tit" title="Голосов: 7<br>Ваш рейтинг: -<br>Рейтинг: формируется"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gd.png" alt="Рейтинг"><img src="https://nnmstatic.win/forum/images/star_gw.png" alt="Рейтинг"></span></td>
+		  </tr>
+		  <tr>
+			<td align="left"><span class="portbody"><a href="viewtopic.php?t=1903441" target="_blank"><var class="portalImg" title="https://nnmstatic.win/forum/image.php?link=%2F%2Flostpix.com%2Fimg%2F2026-12%2F06%2Fef9aqklg407hst847pegryhnw.jpg"></var></a>Во время масштабного строительства моста, соединяющего две части страны, один за другим начинают погибать люди. Молодая девушка и ее брат расследуют таинственное исчезновение отца и постепенно понимают: на стройке действует не просто роковая цепочка несчастных случаев. Кто-то — или что-то — требует новых жертв, а смерть уже начала свою игру.<br /><br /><b>Производство</b>: Индонезия / Dee Company<br /><b>Жанр</b>: ужасы<br /><b>Режиссер</b>: ДжероПоинт<br /><b>Актеры</b>: Чаллиста Арум, Киша Альваро, Карина Сувандхи, Эдувард Маналу, Фуад Идрис, Агус Фирмансьях, Ади Судирья, Ренди Хрисна, Раффан Аль Арьян, Цетул Лезерарт<br /><b>Перевод</b>: Дублированный (Paragraph Media)<br /><b>Язык озвучки</b>: Русский<br /><b>Субтитры</b>: русские (forced hardsub), (AI) - отдельно<br /><b>Продолжительность</b>: 01:46:57</span></td>
+		  </tr>
+		  <tr>
+			<td align="left" class="pdl"><a href="viewtopic.php?t=1903441" class="pcomm tit-b bold" style="text-decoration:none" title="Ответов"><img alt="Комментарии" src="https://nnmstatic.win/forum/images/comments.png" class="pims"> 0</a>&nbsp;
+<div style="float:right"><a href="download.php?id=1441764" rel="nofollow"></a>&nbsp;<!--noindex--><a rel="nofollow" href="magnet:?xt=urn:btih:CE43FEA261D82A07F19BDDB90507D4F6D75598FE"><img class="tit-top" src="https://nnmstatic.win/forum/images/pdlmag.gif" title="Примагнититься" alt="Примагнититься" width="91" height="25"></a><!--/noindex--></div>
+			<span class="vbot">|</span>&nbsp;&nbsp;<img class="tit-b pims" src="https://nnmstatic.win/forum/images/psize.png" alt="" title="Размер"> <span class="pcomm bold">1.46 GB</span>&nbsp;
+			<span class="vbot">|</span>&nbsp;<span class="seed tit-b pcomm bold" title="Раздающих">&nbsp;20</span>
+						<span class="vsub">&#8593;</span> <span class="seedmed vsub tit-b" title="Скорость отдачи">50.7&nbsp;KB/s</span>&nbsp;
+						<span class="vbot">|</span> <span class="leech tit-b pcomm bold" title="Качают">&nbsp;2</span>
+						<span class="vsub">&#8595;</span> <span class="leechmed vsub tit-b" title="Скорость скачивания">342&nbsp;KB/s</span>&nbsp;
+									<span class="vbot">|</span>&nbsp; <img class="tit-b pims" title="Поблагодарили" alt="" src="https://nnmstatic.win/forum/images/thanks_on.png"> <span class="pcomm bold" id="VT1441764">54</span> 
+			<!--			&nbsp;
+			 <span style="display: none;" id="VR1441764">4.4</span>
+				<span style="display: none;" id="VC1441764">7</span>			 -->
+      </td>
+		</tr></table><br>
+		<div class="paginport nav">&nbsp; <span>Страницы:&nbsp;&nbsp;<input type="text" size="4" value="1" onKeyPress="var keyCode = event.keyCode ? event.keyCode : event.which ? event.which : event.charCode; if ( keyCode == 13 ) { var page_no = parseInt(this.value, 10); if ( !isNaN(page_no) && page_no <= 262 && page_no > 0) { var start = String((page_no - 1)*25); window.location.href = 'portal.php?c=10&amp;start='+start+''; return false;} else { this.value = 1; return false;} }" /> <b>1</b>, <a href="portal.php?c=10&amp;start=25#pagestart">2</a>, <a href="portal.php?c=10&amp;start=50#pagestart">3</a>&nbsp;...&nbsp;<a href="portal.php?c=10&amp;start=6475#pagestart">260</a>, <a href="portal.php?c=10&amp;start=6500#pagestart">261</a>, <a href="portal.php?c=10&amp;start=6525#pagestart">262</a>&nbsp;&nbsp;<a href="portal.php?c=10&amp;start=25#pagestart">След.</a></span></div>
+</td></tr></table><br>
+</td></tr></table>
+
+
+<script type='text/javascript' data-cfasync='false'>
+(function(){
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.charset = 'utf-8';
+  script.async = 'true';
+  script.src = 'https://nnmstatic.win/forum/ads/eb927f21fc.2407b.js' + '?' + Math.random();
+  document.body.appendChild(script);
+})();
+</script>
+
+<div align="center" class="copyright">
+<table border='0' width='100%'>
+<tr>
+<td align='center' class='copyright'><br><span class="postbody"><a id="panel"></a></span><br>
+<tr>
+<td>
+<!-- NNM-Club.ADs+SAPE Start -->
+<center></center>
+<!-- NNM-Club.ADs+SAPE End -->
+<center></center>
+<!-- NNM-Club.ADs+SAPE End -->
+<tr>
+<td align='center' class='copyright'>
+		<div class="med bold" style="margin-left: auto;  margin-right: auto">
+			<a href="info.php?show=user_agreement" onclick="window.open('info.php?show=user_agreement', '_user_agreement', 'HEIGHT=500,resizable=yes,WIDTH=780'); return false;">Пользовательское соглашение</a>
+			<span class="normal">&nbsp;|&nbsp;</span>
+			<a href="info.php?show=copyright_holders" onclick="window.open('info.php?show=copyright_holders', '_copyright_holders', 'HEIGHT=500,resizable=yes,WIDTH=780'); return false;">Для правообладателей</a>
+			<span class="normal">&nbsp;|&nbsp;</span>
+			<a href="misc/html/advert.html" onclick="return hs.htmlExpand(this, { objectType: 'iframe', width: '1024', headingText: 'Реклама на NNM-Club.me', slideshowGroup: 'advert', wrapperClassName: 'titlebar' } )">Реклама на сайте</a>
+		</div>
+		<br>
+</td></tr>
+<tr><td align='center' class='copyright'>
+</td></tr>
+<tr><td id='livi' align='center' class='copyright'>
+</td></tr>
+
+</table>
+</div>
+</td></tr></table><!--<div class="b-magic-forest"></div>--></div>
+<div id="preload" style="position: absolute; overflow: hidden; top: 0; left: 0; height: 1px; width: 1px;"></div>
+<!--<div id="april" class="highslide-maincontent">
+<img src="https://nnmstatic.win/forum/images/1april.jpg" style="margin:10px" align="left">
+<p>День смеха и юмора отмечается 1 апреля. В этот день принято шутить и разыгрывать друзей, коллег по работе, домашних, словом всех, с кем Вам предстоит увидеться в этот праздник – первое апреля. Первоапрельские розыгрыши, приколы на 1 апреля, первоапрельские шутки должны быть веселыми и безобидными. Приколы на 1 апреля, как правило, удаются в том случае, если человек забыл какой сегодня месяц и день, словом, забыл про 1 апреля – день смеха, шуток, день дурака.</p>
+<p>Желаем Вам много улыбок и хорошего настроения в этот день!<br><span style="font-family:Segoe Print;font-weight:bold">С Уважением, администрация NNM-Club</span> <img src="https://nnmstatic.win/forum/images/smiles/k_smile.gif" alt=":)" border="0"></p>
+</div>-->
+<script type="text/javascript" src="https://nnmstatic.win/forum/docs/requests.js"></script>
+<!-- Yandex.Metrika counter --><script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");ym(222923,"init",{trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/222923" style="position:absolute; left:-9999px;" alt="" /></div></noscript><!-- /Yandex.Metrika counter -->
+<!--[if lte IE 9]><script type='text/javascript' src='https://nnmstatic.win/forum/misc/js/textshadow.min.js'></script>
+<script type='text/javascript' src='https://nnmstatic.win/forum/misc/js/placeholder.js'></script>
+<![endif]-->
+<!--[if (gte IE 9)|!(IE)]>--><script type='text/javascript' src='https://nnmstatic.win/forum/misc/js/logomusic.js'></script><!--<![endif]-->
+<script type='text/javascript' src='https://nnmstatic.win/forum/misc/js/imgbbtest.js?5' charset='windows-1251'></script>
+<script>
+$(function(){var a=$("#optlist option").map(function(){return[[this.value,$(this).text()]]});$("#someinput").keyup(function(){var b=new RegExp($("#someinput").val(),"i"),c=$("#optlist").empty();a.each(function(){b.test(this[1])&&c.append($("<option/>").attr("value",this[0]).text(this[1]))})})});
+</script>
+<script>
+$(function(){var o=$("#post_");o.length&&(o.addClass("scrolled-to-post"),setTimeout(function(){$.scrollTo(o,{duration:0,offset:-3})},300))});
+</script>
+<script type='text/javascript' src='https://www.google-analytics.com/ga.js'></script>
+<script type='text/javascript'>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-1886062-1']);
+  _gaq.push(['_setDomainName', 'nnm-club.me']);
+  _gaq.push(['_setAllowLinker', true]);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+<!--<div style="z-index: 9999; position:fixed;top:-40px;right:-60px;width:300px; height:229px;background:url('images/vetka.gif')"></div>-->
+<!--<img src="http://maxplan.ru:40001/px.jpg" style="display:none;">-->
+<script type='text/javascript'>
+<!--
+jQuery(document).ready(function(){
+initPost();
+window.portalFail = function(img) { if(img.src.indexOf('i.imgur') != -1) img.src = window.ASSETS + '/imgur/' + /([^/.]+)[.]([^/.]+)$/.exec(img.src).slice(1).join('/') }; // onerror=portalFail(this)
+
+$('var.portalImg').each(function(){
+	var v = $(this), src = v.attr('title') + '&portal=1',
+	img = $('<img border="0" width="256" align="left" style="margin-bottom:8px;margin-right:8px;" title="pic" />').attr('src', src);
+	img = fixPostImage(img);
+	v.append(img);
+});
+p_sid='811e8c6f9bcceb777a985b8f02501050';
+p_cookie='phpbb2mysql_4_t';
+$('#datepicker').datepicker({onSelect: function(dateText, inst) {
+	var url = '/';
+	url += url.indexOf('?') < 0 ? '?' : '&';
+	url += 'd='+dateText;
+	window.location.href = url;
+}});
+$('#livi').html('\x3Ca href="https://www.liveinternet.ru/stat/nnm-club.ru/" target=_blank>\x3Cimg src="https://counter.yadro.ru/hit?t52.10;r'+escape(document.referrer)+((typeof(screen)=='undefined')?'':';s'+screen.width+'*'+screen.height+'*'+(screen.colorDepth?screen.colorDepth:screen.pixelDepth))+';u'+escape(document.URL)+';'+Math.random()+'" alt="" title="LiveInternet: показано число просмотров и посетителей за 24 часа" border=0 width=88 height=31>\x3C/a> &nbsp; \x3Ca href="http://nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion" title="NNM-Club в TOR" target="_blank">\x3Cimg src="https://nnmstatic.win/forum/images/onion.gif" width="88" height="31" border="0" alt="NNM-Club в TOR">\x3C/a>');
+});
+//-->
+</script>
+<noindex></noindex>
+</body></html>

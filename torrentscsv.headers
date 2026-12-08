@@ -1,0 +1,10 @@
+HTTP/2 200 
+server: nginx
+date: Tue, 08 Dec 2026 20:31:53 GMT
+content-type: application/json
+content-length: 6210
+vary: Accept-Encoding
+access-control-allow-origin: *
+cache-control: public, max-age=31536000
+etag: 6b91c710-86da-4032-a29c-0dbd2437e462
+

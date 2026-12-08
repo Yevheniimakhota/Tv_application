@@ -1,0 +1,41 @@
+HTTP/2 301 
+date: Tue, 08 Dec 2026 20:31:54 GMT
+content-type: text/html; charset=UTF-8
+location: https://yts.pw/api/v2/list_movies.json?query_term=dune&limit=10
+speculation-rules: "/cdn-cgi/speculation"
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=aYncEuiay5TcAbruUZKcDMqds2R9FLolRPB3sQ0pw5%2FqlzZhQGz9vLeGuBET3lNfkovtUHFbDh%2FnadtLAHMGytIAYexjWbQOAgBZ29sNZulvybpQxK1T6VA%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+expect-ct: max-age=86400, enforce
+referrer-policy: same-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+server: cloudflare
+cf-ray: a66e894b0e45b9a3-BOS
+alt-svc: h3=":443"; ma=86400
+
+HTTP/2 200 
+date: Tue, 08 Dec 2026 20:31:54 GMT
+content-type: application/json; charset=utf-8
+server: cloudflare
+vary: Accept-Encoding
+set-cookie: PHPSESSID=n426jo2a493ifte4pqjuqavhoj; path=/
+expires: Thu, 19 Nov 1981 08:52:00 GMT
+cache-control: no-store, no-cache, must-revalidate
+pragma: no-cache
+x-xss-protection: 1; mode=block
+age: 0
+referrer-policy: same-origin
+strict-transport-security: max-age=63072000; preload
+strict-transport-security: max-age=15638400
+access-control-allow-origin: *
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+cf-cache-status: DYNAMIC
+speculation-rules: "/cdn-cgi/speculation"
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=w5XaiEBHq0TxaOfwWmVmVdrL9kp%2FJo1xNuPdXM%2FF3dBCkNhfaQ6XeBSEiZi5PGIlmXGYaCCCQYatLZhXS20KcFLAohreV822XeTR4tcHe0xq6YALOJuxHg%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+expect-ct: max-age=86400, enforce
+cf-ray: a66e894b9b0026ee-CMH
+alt-svc: h3=":443"; ma=86400
+

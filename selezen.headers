@@ -1,0 +1,19 @@
+HTTP/2 200 
+date: Tue, 08 Dec 2026 20:31:59 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+expires: Thu, 19 Nov 1981 08:52:00 GMT
+cache-control: no-store, no-cache, must-revalidate
+cache-control: no-cache
+pragma: no-cache
+x-robots-tag: noarchive
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+set-cookie: PHPSESSID=m61rj0p8v2r9c2sb731osle9c6; path=/; domain=.selezen.org; HttpOnly
+last-modified: Tue, 03 Nov 2026 23:48:24 GMT
+strict-transport-security: max-age=31536000
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+vary: accept-encoding
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9H88sjeMWaPuiO7c6uqYkyEA4iSrsycgQz5CAfLyt9edirCMtWtp1%2BC2xw97hyj5n91nRUUUWx8OpnbuZ20jDm5T8QNHVeQUZbuq%2BWRj06QIB9Cu6e9g9e%2B5TLUBya9kA7EQ"}]}
+cf-ray: a66e895d4992055a-ATL
+

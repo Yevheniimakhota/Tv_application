@@ -1,0 +1,20 @@
+HTTP/2 200 
+date: Tue, 08 Dec 2026 20:31:56 GMT
+content-type: text/html; charset=UTF-8
+cache-control: private, pre-check=0, post-check=0, max-age=0
+expires: 0
+pragma: no-cache
+server: cloudflare
+set-cookie: toloka_data=a%3A2%3A%7Bs%3A11%3A%22autologinid%22%3Bs%3A0%3A%22%22%3Bs%3A6%3A%22userid%22%3Bi%3A-1%3B%7D; expires=Wed, 08-Dec-2027 20:31:56 GMT; Max-Age=31536000; path=/; secure; httponly
+set-cookie: toloka_sid=b7d12d966f4132e70113d90d2aa6cac8; path=/; secure; httponly
+set-cookie: toloka___lastvisit=1796761916; expires=Fri, 01-Jan-1971 00:00:00 GMT; Max-Age=-1765225916; path=/; secure
+strict-transport-security: max-age=15552000
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=YVpPKlo9Qr3cPiEHd7U6Eety8%2Bfhxuf9bhNDVGv8VrrwVploFnoFesWshGN8NoAJFpyfRR0WnVcv%2F%2BhFK9ibRyGODcnQruPE0oEgfhnuc7xuguQjzoFyZtYb1QM%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a66e89570f748120-BOS
+alt-svc: h3=":443"; ma=86400
+

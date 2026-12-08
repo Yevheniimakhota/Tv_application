@@ -1,0 +1,15 @@
+rutor_top: 200 257920 https://rutor.info/top
+first=/torrent/472 second=/torrent/1113625/serdce-zverja_heart-of-the-beast-2026-web-dl-1080p-ot-eniahd-d-p-produbljazh-winmedia-hdrezka
+rutor_details1: 200 323393 https://rutor.info/torrent/472
+rutor_details2: 200 40350 https://rutor.info/torrent/1113625/serdce-zverja_heart-of-the-beast-2026-web-dl-1080p-ot-eniahd-d-p-produbljazh-winmedia-hdrezka
+rutor_cat_films: 200 257920 https://rutor.info/top/1
+bitru_search2: 403 5754 https://bitru.org/browse.php?s=%D0%94%D1%8E%D0%BD%D0%B0&sort=&tmp=&cat=&subcat=&year=&country=&sound=&soundtrack=&subtitles=#content
+bitru_api: 200 35 https://bitru.org/api.php?act=search&query=%D0%94%D1%8E%D0%BD%D0%B0
+torrentscsv: 200 6210 https://torrents-csv.com/service/search?q=dune&size=20
+yts: 000 0 https://yts.mx/api/v2/list_movies.json?query_term=dune&limit=10
+yts_lt: 200 27719 https://yts.pw/api/v2/list_movies.json?query_term=dune&limit=10
+knaben: 200 31831 https://api.knaben.org/v1
+knaben_ru: 200 64 https://api.knaben.org/v1
+nnm_top: 200 158030 https://nnmclub.to/forum/portal.php?c=10
+toloka: 200 19853 https://toloka.to/tracker.php?nm=%D0%94%D1%8E%D0%BD%D0%B0
+selezen: 200 98527 https://open.selezen.org/index.php?do=search&subaction=search&story=%D0%94%D1%8E%D0%BD%D0%B0
