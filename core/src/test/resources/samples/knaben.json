@@ -1,0 +1,87 @@
+{
+ "hits": [
+  {
+   "bytes": 2968337547,
+   "cachedOrigin": "The Pirate Bay",
+   "category": "Movies / HD",
+   "categoryId": [
+    3001000,
+    3000000
+   ],
+   "date": "2024-04-06T04:39:43+00:00",
+   "details": "https://knaben.xyz/thepiratebay/description.php?id=75005578",
+   "grabs": 38824,
+   "hash": "2770FE270845674966E184BE60ED1BE0FE494F3A",
+   "id": "57e75ba505d2364526a885312fe8c2c556bcf69b",
+   "lastSeen": "2026-12-08T21:17:24+00:00",
+   "link": null,
+   "livePeers": 685,
+   "liveSeeders": 1839,
+   "magnetUrl": "magnet:?xt=urn:btih:2770FE270845674966E184BE60ED1BE0FE494F3A&dn=Dune+Part+Two+(2024)+%5B1080p%5D+%5BWEBRip%5D+88&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fvito-tracker.space%3A6969%2Fannounce&tr=udp%3A%2F%2Fvito-tracker.duckdns.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.theoks.net%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.srv00.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.qu.ax%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.corpscorp.online%3A80%2Fannounce",
+   "peers": 532,
+   "score": null,
+   "seeders": 1746,
+   "title": "Dune Part Two (2024) [1080p] [WEBRip] 88",
+   "tracker": "The Pirate Bay",
+   "trackerId": "thepiratebay",
+   "virusDetection": 0.011152877197149871
+  },
+  {
+   "bytes": 2947989023,
+   "cachedOrigin": "The Pirate Bay (proxy)",
+   "category": "Movies / HD",
+   "categoryId": [
+    3001000,
+    3000000
+   ],
+   "date": "2021-10-17T15:00:53+00:00",
+   "details": "https://knaben.xyz/thepiratebay/description.php?id=53190554",
+   "grabs": 36161,
+   "hash": "ED0DA850C273E3E15A819BDCBBF418BC85107EC8",
+   "id": "9323519fab2f95ae470fed47a320fac7e09aba3a",
+   "lastSeen": "2026-12-08T20:40:52+00:00",
+   "link": null,
+   "livePeers": 816,
+   "liveSeeders": 1625,
+   "magnetUrl": "magnet:?xt=urn:btih:ED0DA850C273E3E15A819BDCBBF418BC85107EC8&dn=Dune+(2021)+%5B1080p%5D+%5BWEBRip%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fvito-tracker.space%3A6969%2Fannounce&tr=udp%3A%2F%2Fvito-tracker.duckdns.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.theoks.net%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.srv00.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.qu.ax%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.corpscorp.online%3A80%2Fannounce",
+   "peers": 677,
+   "score": null,
+   "seeders": 1590,
+   "title": "Dune (2021) [1080p] [WEBRip]",
+   "tracker": "The Pirate Bay",
+   "trackerId": "thepiratebay",
+   "virusDetection": 0.00950640554452932
+  },
+  {
+   "bytes": 3285649981,
+   "cachedOrigin": "1337x",
+   "category": "Movies / HD",
+   "categoryId": [
+    2000000,
+    3001000
+   ],
+   "date": "2024-05-07T00:00:00+00:00",
+   "details": "https://knaben.xyz/thepiratebay/description.php?id=75223873",
+   "grabs": 20552,
+   "hash": "C2F364BA7F59B22A1845B16FD8A1FC1783568F8B",
+   "id": "c995ba508531fb0d06ce1147c61b5884c7c8125c",
+   "lastSeen": "2026-12-08T20:14:06+00:00",
+   "link": "https://example.org/get/abc.torrent",
+   "livePeers": 194,
+   "liveSeeders": 956,
+   "magnetUrl": null,
+   "peers": 211,
+   "score": null,
+   "seeders": 975,
+   "title": "Dune Part Two (2024) [1080p] [BluRay]",
+   "tracker": "The Pirate Bay",
+   "trackerId": "thepiratebay",
+   "virusDetection": 0.008376418715491689
+  }
+ ],
+ "max_score": null,
+ "total": {
+  "relation": "eq",
+  "value": 1245
+ }
+}

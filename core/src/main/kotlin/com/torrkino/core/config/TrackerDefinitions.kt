@@ -39,6 +39,12 @@ data class TrackerDefinition(
     val testQuery: String? = null,
     /** Пояснение для экрана настроек. */
     val note: String? = null,
+    /**
+     * Язык названий раздач: "ru" — русские трекеры; "en" — зарубежные. Зарубежным трекерам
+     * русский запрос не подходит: приложение ищет на них по оригинальному названию фильма
+     * (берёт его из русских результатов, например «Интерстеллар / Interstellar»).
+     */
+    val language: String = "ru",
 )
 
 @Serializable
@@ -72,6 +78,15 @@ data class SearchDefinition(
      * Пример: /search/0/0/100/2/{query}
      */
     val path: String,
+    /** "GET" (по умолчанию) или "POST". */
+    val method: String = "GET",
+    /**
+     * Тело POST-запроса. Подстановка {query}: для JSON экранируется как строка JSON,
+     * для формы — кодируется как параметр.
+     */
+    val body: String? = null,
+    /** Тип тела POST-запроса. */
+    val contentType: String = "application/json",
     /** Как кодировать {query}: "query" — как параметр URL (пробел = +), "path" — как часть пути (пробел = %20). */
     val queryStyle: String = "query",
     /** Кодировка поискового запроса. По умолчанию — кодировка страниц трекера. */

@@ -6,6 +6,7 @@ import com.torrkino.core.net.defaultHttpClient
 import com.torrkino.core.search.Credentials
 import com.torrkino.core.search.LoginResult
 import com.torrkino.core.search.PlaySource
+import com.torrkino.core.search.SearchService
 import com.torrkino.core.search.TrackerClient
 import com.torrkino.core.util.formatSize
 import kotlinx.coroutines.runBlocking
@@ -84,6 +85,23 @@ class LiveTrackersTest {
                     report.appendLine("❌ ${def.name}: ${e.javaClass.simpleName}: ${e.message}")
                 }
             }
+        }
+        // Общий поиск по-русски: зарубежные трекеры должны получить английское название
+        try {
+            val clients = TestConfigs.trackers.trackers.filter { it.enabled && !it.requiresLogin }.map { def ->
+                val jar = PersistentCookieJar()
+                TrackerClient(def, defaultHttpClient(jar), jar, { TestConfigs.parser }, { null })
+            }
+            val out = SearchService({ clients }).search(query, null)
+            report.appendLine()
+            report.appendLine("Общий поиск «$query»: ${out.results.size} раздач, англ. название: ${out.foreignQuery}")
+            out.statuses.forEach { st ->
+                report.appendLine("   ${st.trackerName}: ${st.found} ${st.error ?: ""} ${st.note ?: ""}")
+            }
+            if (out.foreignQuery == null) report.appendLine("⚠️  не нашлось английского названия")
+        } catch (e: Exception) {
+            report.appendLine("❌ общий поиск: ${e.javaClass.simpleName}: ${e.message}")
+            failures++
         }
         println("\n===== Проверка трекеров (запрос «$query») =====\n$report")
         System.getenv("GITHUB_STEP_SUMMARY")?.let { path ->

@@ -1,0 +1,73 @@
+package com.torrkino.core.util
+
+/** Есть ли в строке русские (кириллические) буквы. */
+fun hasCyrillic(s: String): Boolean = s.any { it in 'Ѐ'..'ӿ' }
+
+private val nonWord = Regex("""[^\p{L}\p{Nd}]+""")
+
+/** Для сравнения названий: нижний регистр, ё → е, только буквы и цифры через один пробел. */
+fun normalizeTitle(s: String): String =
+    s.lowercase().replace('ё', 'е').replace(nonWord, " ").trim()
+
+/** Название раздачи, разобранное на части: «Русское / Original (2014) ...». */
+data class TitleParts(
+    /** Название до « / » (или всё название, если косой черты нет). */
+    val main: String,
+    /** Название латиницей после « / », если есть. */
+    val original: String?,
+    val year: Int?,
+)
+
+private val yearBracket = Regex("""[(\[]\s*((?:19|20)\d{2})(?!\d)""")
+private val bracketed = Regex("""\([^)]*\)|\[[^\]]*]""")
+private val cutAt = Regex("""\s(?:\||[A-Z]{2,}[-\s]?(?:Rip|DL|HD)\b)""")
+
+/**
+ * Разбор названий в стиле русских трекеров:
+ *  - «Интерстеллар / Interstellar (2014) BDRip 1080p»;
+ *  - «Интерстеллар / Interstellar (Кристофер Нолан / Christopher Nolan) [2014, США, ...]»;
+ *  - «Пингвин / The Penguin [S01] (2024) WEB-DL 1080p | LostFilm»;
+ *  - «Мастер и Маргарита (2024) WEB-DL».
+ */
+fun splitReleaseTitle(title: String): TitleParts {
+    val t = title.replace(' ', ' ').trim()
+    val ym = yearBracket.find(t)
+    val year = ym?.groupValues?.get(1)?.toIntOrNull()
+    var name = if (ym != null) t.substring(0, ym.range.first) else t
+    if (ym == null) cutAt.find(name)?.let { name = name.substring(0, it.range.first) }
+    name = name.replace(bracketed, " ").replace(Regex("""\s+"""), " ").trim().trimEnd('/', ' ', '-', ',')
+    val parts = name.split(" / ").map { it.trim() }.filter { it.isNotEmpty() }
+    if (parts.isEmpty()) return TitleParts(t, null, year)
+    val main = parts.first()
+    val original = parts.drop(1).lastOrNull { !hasCyrillic(it) && it.any { c -> c in 'A'..'Z' || c in 'a'..'z' } }
+    return TitleParts(main, original, year)
+}
+
+/**
+ * Оригинальное название фильма по русскому запросу — из найденных раздач с названиями
+ * вида «Русское / Original». Берётся название, которое чаще всего стоит рядом с запросом.
+ */
+fun deriveOriginalTitle(query: String, titles: List<String>): String? {
+    val q = normalizeTitle(query.replace(Regex("""(?<!\d)(19|20)\d{2}(?!\d)"""), " "))
+    if (q.isEmpty()) return null
+    val score = HashMap<String, Int>()
+    val spelling = HashMap<String, String>()
+    for (title in titles) {
+        val p = splitReleaseTitle(title)
+        val orig = p.original ?: continue
+        val main = normalizeTitle(p.main)
+        val w = when {
+            main == q -> 4
+            main.startsWith(q) -> 2
+            main.contains(q) -> 1
+            else -> 0
+        }
+        if (w == 0) continue
+        val key = normalizeTitle(orig)
+        if (key.isEmpty()) continue
+        score[key] = (score[key] ?: 0) + w
+        spelling.putIfAbsent(key, orig)
+    }
+    val best = score.maxByOrNull { it.value }?.key ?: return null
+    return spelling[best]
+}

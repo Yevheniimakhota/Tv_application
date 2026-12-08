@@ -32,12 +32,16 @@ data class TrackerSearchStatus(
     /** null — всё хорошо; иначе — понятное пользователю описание проблемы. */
     val error: String?,
     val needsLogin: Boolean = false,
+    /** Пояснение, почему трекер не искал (не ошибка). */
+    val note: String? = null,
 )
 
 data class SearchOutcome(
     val query: String,
     val results: List<TorrentResult>,
     val statuses: List<TrackerSearchStatus>,
+    /** По какому названию искали на зарубежных трекерах (если оно отличается от запроса). */
+    val foreignQuery: String? = null,
 )
 
 /** Логин и пароль для трекера. */

@@ -87,4 +87,41 @@ class SourcesParsingTest {
         assertEquals(2, c.leechers)
         assertEquals(setOf("dub", "mvo", "amateur"), c.info.voiceIds)
     }
+
+    @Test
+    fun knaben() {
+        val res = client("knaben").parseJsonResults(sample("knaben.json"))
+        assertEquals(3, res.size)
+        val a = res[0]
+        assertEquals("Dune Part Two (2024) [1080p] [WEBRip] 88", a.title)
+        assertEquals("Knaben: The Pirate Bay", a.trackerName)
+        assertEquals("2770fe270845674966e184be60ed1be0fe494f3a", a.infoHash)
+        assertEquals(1746, a.seeders)
+        assertEquals(532, a.leechers)
+        assertEquals(2968337547L, a.sizeBytes)
+        assertEquals("2024-04-06", a.date)
+        assertEquals(true, a.info.isVideo)
+        assertEquals(setOf("original"), a.info.voiceIds)
+        // «(proxy)» в названии источника не показываем
+        assertEquals("Knaben: The Pirate Bay", res[1].trackerName)
+        // без magnet — ссылка на .torrent
+        val c = res[2]
+        assertEquals("Knaben: 1337x", c.trackerName)
+        assertEquals(null, c.magnet)
+        assertEquals("https://example.org/get/abc.torrent", c.torrentUrl)
+    }
+
+    @Test
+    fun torrentsCsv() {
+        val res = client("torrentscsv").parseJsonResults(sample("torrentscsv.json"))
+        assertEquals(2, res.size)
+        val a = res[0]
+        assertEquals("Dune Part Two (2024) [1080p] [WEBRip] 88", a.title)
+        assertEquals("2770fe270845674966e184be60ed1be0fe494f3a", a.infoHash)
+        assertEquals(1506, a.seeders)
+        assertEquals(429, a.leechers)
+        assertEquals(2968337547L, a.sizeBytes)
+        assertEquals("Torrents-CSV", a.trackerName)
+        assertEquals("Dune (2021) [1080p] [WEBRip]", res[1].title)
+    }
 }

@@ -19,6 +19,8 @@ import kotlinx.serialization.json.contentOrNull
 import okhttp3.FormBody
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.jsoup.Jsoup
@@ -101,6 +103,8 @@ class TrackerClient(
         return if (def.search.queryStyle == "path") enc.replace("+", "%20") else enc
     }
 
+    private fun jsonEscape(v: String): String = JsonPrimitive(v).toString().removeSurrounding("\"")
+
     private fun absolute(base: String, path: String): String =
         if (path.startsWith("http://") || path.startsWith("https://")) path else base + (if (path.startsWith("/")) path else "/$path")
 
@@ -123,8 +127,17 @@ class TrackerClient(
 
     /** null — трекер просит войти. */
     private suspend fun searchOnce(query: String): List<TorrentResult>? {
+        val sd = def.search
         val page = fetchWithMirrors { base ->
-            Request.Builder().url(absolute(base, def.search.path.replace("{query}", encodeQuery(query)))).get().build()
+            val b = Request.Builder().url(absolute(base, sd.path.replace("{query}", encodeQuery(query))))
+            if (sd.method.equals("POST", ignoreCase = true)) {
+                val json = sd.contentType.contains("json", ignoreCase = true)
+                val q = if (json) jsonEscape(query) else URLEncoder.encode(query, queryCharset.name())
+                b.post((sd.body ?: "").replace("{query}", q).toRequestBody(sd.contentType.toMediaTypeOrNull()))
+            } else {
+                b.get()
+            }
+            b.build()
         }
         if (isJson) {
             if (page.code !in 200..299) throw UserFacingException("${def.name}: сайт ответил ошибкой ${page.code}")
@@ -170,6 +183,9 @@ class TrackerClient(
         val category = get(f.category)
         val source = get(f.source)?.substringBefore(',')?.trim()?.takeIf { it.isNotEmpty() }
         val extra = get(f.extra)
+        var info = parser().parse(if (extra != null) "$title $extra" else title, category)
+        // Зарубежные трекеры: если озвучка не указана, это оригинальная дорожка
+        if (def.language != "ru" && info.voiceIds.isEmpty()) info = info.copy(voiceIds = setOf("original"))
         val r = TorrentResult(
             trackerId = def.id,
             trackerName = if (source != null) "${def.name}: $source" else def.name,
@@ -182,7 +198,7 @@ class TrackerClient(
             leechers = parseIntLoose(get(f.leechers)),
             date = get(f.date),
             category = category,
-            info = parser().parse(if (extra != null) "$title $extra" else title, category),
+            info = info,
         )
         // Строка-заглушка некоторых API («ничего не найдено» с нулевым хешем)
         if (r.infoHash?.all { it == '0' } == true) return null

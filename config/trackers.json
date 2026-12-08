@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "trackers": [
     {
       "id": "jacred",
@@ -60,11 +60,7 @@
       "encoding": "windows-1251",
       "login": {
         "path": "/forum/login.php",
-        "fields": {
-          "login_username": "{username}",
-          "login_password": "{password}",
-          "login": "вход"
-        },
+        "fields": { "login_username": "{username}", "login_password": "{password}", "login": "вход" },
         "successCookie": "bb_session",
         "errorSelector": "h4.warnColor1, .warnColor1",
         "captchaSelector": "input[name^='cap_code'], img[src*='captcha']"
@@ -99,11 +95,7 @@
       "encoding": "windows-1251",
       "login": {
         "path": "/takelogin.php",
-        "fields": {
-          "username": "{username}",
-          "password": "{password}",
-          "returnto": ""
-        },
+        "fields": { "username": "{username}", "password": "{password}", "returnto": "" },
         "successCookie": "uid",
         "errorSelector": "div.red, .bx1 .red"
       },
@@ -167,10 +159,7 @@
           "category": { "selector": "td:nth-child(2) a" }
         }
       },
-      "resolve": {
-        "magnetSelector": "a[href^='magnet:']",
-        "allowTorrentDownload": true
-      }
+      "resolve": { "magnetSelector": "a[href^='magnet:']", "allowTorrentDownload": true }
     },
     {
       "id": "megapeer",
@@ -197,8 +186,9 @@
     {
       "id": "tpb",
       "name": "The Pirate Bay",
-      "note": "Зарубежный: много сидов, но обычно только оригинальная дорожка. Искать по-английски",
-      "enabled": false,
+      "note": "Зарубежный: много сидов, обычно оригинальная дорожка. Ищет по английскому названию сам",
+      "language": "en",
+      "enabled": true,
       "requiresLogin": false,
       "mirrors": ["https://apibay.org"],
       "encoding": "UTF-8",
@@ -211,11 +201,70 @@
         "fields": {
           "title": { "selector": "name" },
           "details": { "selector": "id", "format": "https://thepiratebay.org/description.php?id={value}" },
-          "magnet": { "selector": "info_hash", "format": "magnet:?xt=urn:btih:{value}&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" },
+          "magnet": {
+            "selector": "info_hash",
+            "format": "magnet:?xt=urn:btih:{value}&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce"
+          },
           "size": { "selector": "size" },
           "seeders": { "selector": "seeders" },
-          "leechers": { "selector": "leechers" },
-          "extra": { "selector": "id", "format": "Original" }
+          "leechers": { "selector": "leechers" }
+        }
+      }
+    },
+    {
+      "id": "knaben",
+      "name": "Knaben",
+      "note": "Зарубежный сборник (The Pirate Bay, 1337x и др.): оригинальная дорожка. Ищет по английскому названию сам",
+      "language": "en",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://api.knaben.org"],
+      "encoding": "UTF-8",
+      "testQuery": "Dune",
+      "search": {
+        "type": "json",
+        "method": "POST",
+        "path": "/v1",
+        "contentType": "application/json",
+        "body": "{\"search_type\":\"100%\",\"search_field\":\"title\",\"query\":\"{query}\",\"order_by\":\"seeders\",\"order_direction\":\"desc\",\"categories\":[3000000,2000000],\"from\":0,\"size\":100,\"hide_unsafe\":true,\"hide_xxx\":true}",
+        "rows": "hits",
+        "fields": {
+          "title": { "selector": "title" },
+          "details": { "selector": "details" },
+          "magnet": { "selector": "magnetUrl" },
+          "torrentUrl": { "selector": "link" },
+          "size": { "selector": "bytes" },
+          "seeders": { "selector": "seeders" },
+          "leechers": { "selector": "peers" },
+          "date": { "selector": "date", "regex": "^(\\d{4}-\\d{2}-\\d{2})" },
+          "category": { "selector": "category" },
+          "source": { "selector": "cachedOrigin", "regex": "^(.*?)(?:\\s*\\(proxy\\))?$" }
+        }
+      }
+    },
+    {
+      "id": "torrentscsv",
+      "name": "Torrents-CSV",
+      "note": "Зарубежная открытая база раздач: оригинальная дорожка. Ищет по английскому названию сам",
+      "language": "en",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://torrents-csv.com"],
+      "encoding": "UTF-8",
+      "testQuery": "Dune",
+      "search": {
+        "type": "json",
+        "path": "/service/search?q={query}&size=100",
+        "rows": "torrents",
+        "fields": {
+          "title": { "selector": "name" },
+          "magnet": {
+            "selector": "infohash",
+            "format": "magnet:?xt=urn:btih:{value}&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce"
+          },
+          "size": { "selector": "size_bytes" },
+          "seeders": { "selector": "seeders" },
+          "leechers": { "selector": "leechers" }
         }
       }
     }

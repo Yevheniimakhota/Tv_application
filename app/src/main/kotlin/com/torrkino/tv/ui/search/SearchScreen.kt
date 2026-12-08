@@ -182,10 +182,12 @@ fun SearchScreen(
                     when {
                         st.needsLogin -> "нужен вход (Настройки)"
                         st.error != null -> shortError(st.error!!)
+                        st.note != null -> st.note!!
                         else -> "${st.found}"
                     },
                 )
             }
+            state.outcome?.foreignQuery?.let { append("   •   зарубежные — по «").append(it).append("»") }
         }
         if (statusLine.isNotEmpty() || engineWarning != null) {
             Text(
@@ -193,7 +195,7 @@ fun SearchScreen(
                 style = MaterialTheme.typography.labelMedium,
                 color = Palette.TextDim,
                 modifier = Modifier.padding(top = 8.dp),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

@@ -1,0 +1,27 @@
+{
+ "torrents": [
+  {
+   "infohash": "2770fe270845674966e184be60ed1be0fe494f3a",
+   "name": "Dune Part Two (2024) [1080p] [WEBRip] 88",
+   "size_bytes": 2968337547,
+   "created_unix": 1712378383,
+   "seeders": 1506,
+   "leechers": 429,
+   "completed": 23298,
+   "scraped_date": 1795961123,
+   "id": 1046
+  },
+  {
+   "infohash": "ed0da850c273e3e15a819bdcbbf418bc85107ec8",
+   "name": "Dune (2021) [1080p] [WEBRip] ",
+   "size_bytes": 2947989023,
+   "created_unix": 1634482853,
+   "seeders": 1253,
+   "leechers": 407,
+   "completed": 20812,
+   "scraped_date": 1795955121,
+   "id": 1119
+  }
+ ],
+ "next": 18456
+}
