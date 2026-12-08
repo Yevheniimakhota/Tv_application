@@ -135,6 +135,33 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
   fi
 fi
 
+log "Навигация пультом и настройки"
+adb shell am force-stop "$PKG"
+sleep 1
+adb shell am start -W -n "$PKG/.ui.MainActivity"
+sleep 6
+adb shell input keyevent KEYCODE_BACK   # спрятать экранную клавиатуру
+sleep 1
+adb shell input keyevent KEYCODE_DPAD_RIGHT
+sleep 1
+shot 16-focus-find-button
+adb shell input keyevent KEYCODE_DPAD_RIGHT
+sleep 0.5
+adb shell input keyevent KEYCODE_DPAD_RIGHT
+sleep 1
+adb shell input keyevent KEYCODE_DPAD_CENTER
+sleep 3
+shot 17-settings
+for k in $(seq 1 6); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
+sleep 1
+shot 18-settings-down
+for k in $(seq 1 10); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
+sleep 1
+shot 19-settings-bottom
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+shot 20-back-from-settings
+
 log "Логи"
 adb logcat -d > "$OUT/logcat-full.txt"
 grep -E "AndroidRuntime|FATAL|TorrKino|torrkino|ExoPlayer|MediaCodec.*error|Engine" "$OUT/logcat-full.txt" | tail -n 400 > "$OUT/logcat-app.txt" || true

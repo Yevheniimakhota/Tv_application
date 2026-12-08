@@ -41,6 +41,8 @@ class PlaybackRepository(private val graph: AppGraph) {
 
         progress("Добавление в движок…")
         val added = add(ts, source, result.title)
+        // Закрыть ранее открытые раздачи: освобождает память и соединения (важно для ТВ с 1–1,5 ГБ)
+        runCatching { ts.list().filter { it.hash != added.hash }.forEach { ts.remove(it.hash) } }
         val status = waitForInfo(ts, added.hash, progress)
 
         val videos = status.files.filter { isVideoFile(it.path) }.sortedWith { a, b -> NaturalOrder.compare(a.path, b.path) }

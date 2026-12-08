@@ -70,6 +70,10 @@ jobs:
           if [ -n "${KEYSTORE_BASE64}" ]; then
             echo "${KEYSTORE_BASE64}" | base64 -d > app/release.jks
             echo "Подпись: ключ из секретов"
+          elif [ "${GITHUB_REF}" = "refs/heads/main" ]; then
+            # Релиз без постоянного ключа сломал бы обновления на телевизоре — не публикуем
+            echo "::error::Добавьте секрет KEYSTORE_BASE64 (Settings → Secrets and variables → Actions), затем перезапустите сборку"
+            exit 1
           else
             echo "::warning::Секрет KEYSTORE_BASE64 не задан — APK подписан временным ключом, обновления поверх не встанут"
           fi

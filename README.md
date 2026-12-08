@@ -175,6 +175,7 @@ https://github.com/Yevheniimakhota/Tv_application/releases/latest/download/TorrK
    - Secret: содержимое файла ключа в base64 (выдаётся отдельно, в репозиторий не кладётся).
 
    Все версии приложения должны быть подписаны **одним и тем же ключом**, иначе Android не даст обновить приложение поверх старого. Сохраните файл ключа в надёжном месте.
+   Без этого секрета сборка в `main` намеренно останавливается с ошибкой и релиз не публикуется.
 
 ---
 
@@ -184,6 +185,7 @@ https://github.com/Yevheniimakhota/Tv_application/releases/latest/download/TorrK
 - `app/` — приложение (Kotlin, Jetpack Compose, Media3 ExoPlayer).
 - `.github/workflows/build.yml` — сборка APK: скачивает TorrServer, собирает, подписывает, публикует релиз (из `main`).
 - `.github/workflows/trackers-check.yml` — проверка трекеров на живых сайтах.
+- `.github/workflows/emulator-check.yml` — проверка на эмуляторе Android 14: запуск, движок, поиск, воспроизведение свободного мультфильма Big Buck Bunny, продолжение просмотра. Скриншоты — в артефакте запуска.
 
 Версия встроенного TorrServer задаётся в `build.yml` (`TORRSERVER_VERSION`).
 

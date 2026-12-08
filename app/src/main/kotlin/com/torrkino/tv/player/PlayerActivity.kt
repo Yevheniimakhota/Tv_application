@@ -571,7 +571,12 @@ class PlayerActivity : ComponentActivity() {
         val buttons = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(0, dp(18), 0, 0)
+            // Кнопка в фокусе увеличивается — не обрезать её края
+            clipChildren = false
+            clipToPadding = false
         }
+        overlay.clipChildren = false
+        overlay.clipToPadding = false
         btnPrimary = tvButton()
         btnSecondary = tvButton()
         buttons.addView(btnPrimary, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(16) })

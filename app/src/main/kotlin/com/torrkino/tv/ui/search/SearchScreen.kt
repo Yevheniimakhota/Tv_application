@@ -62,6 +62,8 @@ import com.torrkino.tv.ui.components.TvChip
 import com.torrkino.tv.ui.components.TvFocusable
 import com.torrkino.tv.ui.theme.Palette
 import kotlinx.coroutines.delay
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import kotlinx.coroutines.launch
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.runtime.rememberCoroutineScope
@@ -83,6 +85,11 @@ fun SearchScreen(
     val returnFocus = remember { FocusRequester() }
     var studioDialog by remember { mutableStateOf(false) }
     var searchFocused by remember { mutableStateOf(false) }
+    // Значение поля с позицией курсора: нужно, чтобы «вправо» в конце текста переходило к кнопкам
+    var field by remember { mutableStateOf(TextFieldValue(state.query, TextRange(state.query.length))) }
+    LaunchedEffect(state.query) {
+        if (state.query != field.text) field = TextFieldValue(state.query, TextRange(state.query.length))
+    }
     val scope = rememberCoroutineScope()
     val tvSupports4k = remember { displaySupports4k(context) }
     val voiceLabelMap = remember(state.outcome) { vm.voiceLabels.toMap() }
@@ -124,8 +131,11 @@ fun SearchScreen(
         HRow(spacing = 14.dp, modifier = Modifier.fillMaxWidth()) {
             Text("ТоррКино", style = MaterialTheme.typography.headlineMedium, color = Palette.Accent)
             OutlinedTextField(
-                value = state.query,
-                onValueChange = vm::setQuery,
+                value = field,
+                onValueChange = {
+                    field = it
+                    vm.setQuery(it.text)
+                },
                 singleLine = true,
                 placeholder = { Text("Название фильма или сериала") },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -150,6 +160,8 @@ fun SearchScreen(
                         when (e.key) {
                             Key.DirectionDown -> focusManager.moveFocus(FocusDirection.Down)
                             Key.DirectionUp -> focusManager.moveFocus(FocusDirection.Up)
+                            Key.DirectionRight ->
+                                if (field.selection.end >= field.text.length) focusManager.moveFocus(FocusDirection.Right) else false
                             else -> false
                         }
                     },

@@ -1,6 +1,6 @@
 # Проверка приложения на эмуляторе Android 14 (запуск, движок, поиск, воспроизведение).
 # Запуск: Actions → «Проверка на эмуляторе» → Run workflow.
-# Скриншоты — в артефакте запуска и в ветке ci/emulator-screens.
+# Скриншоты и логи — в артефакте запуска (emulator-screens).
 name: Проверка на эмуляторе
 
 on:
@@ -71,7 +71,7 @@ jobs:
           path: screens/
 
       - name: Скриншоты в ветку ci/emulator-screens
-        if: always()
+        if: always() && startsWith(github.ref, 'refs/heads/claude/')
         run: |
           set -e
           [ -d screens ] || exit 0
