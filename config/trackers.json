@@ -1,6 +1,33 @@
 {
-  "version": 1,
+  "version": 2,
   "trackers": [
+    {
+      "id": "jacred",
+      "name": "Jacred",
+      "note": "Сборник раздач RuTracker, Kinozal, NNM-Club, Rutor, Megapeer, Bitru и других — без входа",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://jac.red"],
+      "encoding": "UTF-8",
+      "search": {
+        "type": "json",
+        "path": "/api/v2.0/indexers/all/results?apikey=&Query={query}",
+        "queryStyle": "query",
+        "rows": "Results",
+        "fields": {
+          "title": { "selector": "Title" },
+          "details": { "selector": "Details" },
+          "magnet": { "selector": "MagnetUri" },
+          "size": { "selector": "Size" },
+          "seeders": { "selector": "Seeders" },
+          "leechers": { "selector": "Peers" },
+          "date": { "selector": "PublishDate", "regex": "^(\\d{4}-\\d{2}-\\d{2})" },
+          "category": { "selector": "info.types" },
+          "source": { "selector": "Tracker" },
+          "extra": { "selector": "info.voices" }
+        }
+      }
+    },
     {
       "id": "rutor",
       "name": "Rutor",
@@ -143,6 +170,53 @@
       "resolve": {
         "magnetSelector": "a[href^='magnet:']",
         "allowTorrentDownload": true
+      }
+    },
+    {
+      "id": "megapeer",
+      "name": "MegaPeer",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://megapeer.vip"],
+      "encoding": "windows-1251",
+      "search": {
+        "path": "/browse.php?search={query}",
+        "queryStyle": "query",
+        "rows": "div#index tr.table_fon",
+        "fields": {
+          "title": { "selector": "a.url" },
+          "details": { "selector": "a.url", "attr": "href" },
+          "torrentUrl": { "selector": "a[href^='/download/']", "attr": "href" },
+          "size": { "selector": "td:nth-last-child(2)" },
+          "seeders": { "selector": "font[color='#008000']" },
+          "leechers": { "selector": "font[color='#8b0000']" },
+          "date": { "selector": "td:first-child" }
+        }
+      }
+    },
+    {
+      "id": "tpb",
+      "name": "The Pirate Bay",
+      "note": "Зарубежный: много сидов, но обычно только оригинальная дорожка. Искать по-английски",
+      "enabled": false,
+      "requiresLogin": false,
+      "mirrors": ["https://apibay.org"],
+      "encoding": "UTF-8",
+      "testQuery": "Dune",
+      "search": {
+        "type": "json",
+        "path": "/q.php?q={query}&cat=200",
+        "queryStyle": "query",
+        "rows": "",
+        "fields": {
+          "title": { "selector": "name" },
+          "details": { "selector": "id", "format": "https://thepiratebay.org/description.php?id={value}" },
+          "magnet": { "selector": "info_hash", "format": "magnet:?xt=urn:btih:{value}&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" },
+          "size": { "selector": "size" },
+          "seeders": { "selector": "seeders" },
+          "leechers": { "selector": "leechers" },
+          "extra": { "selector": "id", "format": "Original" }
+        }
       }
     }
   ]

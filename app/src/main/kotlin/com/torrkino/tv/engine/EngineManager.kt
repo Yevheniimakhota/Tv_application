@@ -206,7 +206,8 @@ class EngineManager(
             useDisk = usb != null,
             diskPath = (usb?.dir ?: File(context.cacheDir, "torrkino-cache")).absolutePath,
             disconnectTimeoutSec = 30,
-            connectionsLimit = if (lowRam) 25 else 40,
+            // Больше одновременных подключений — больше шансов найти быстрых раздающих
+            connectionsLimit = if (lowRam) 30 else 55,
         )
     }
 

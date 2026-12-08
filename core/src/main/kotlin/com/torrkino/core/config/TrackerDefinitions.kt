@@ -35,6 +35,10 @@ data class TrackerDefinition(
     val search: SearchDefinition,
     /** Как получить торрент для воспроизведения, если в строке результата нет magnet-ссылки. */
     val resolve: ResolveDefinition? = null,
+    /** Запрос для автоматической проверки в GitHub Actions (например, английский для зарубежных трекеров). */
+    val testQuery: String? = null,
+    /** Пояснение для экрана настроек. */
+    val note: String? = null,
 )
 
 @Serializable
@@ -59,6 +63,11 @@ data class LoginDefinition(
 @Serializable
 data class SearchDefinition(
     /**
+     * Формат ответа: "html" — страница сайта (поля — CSS-селекторы),
+     * "json" — ответ API (поля — пути к значениям через точку, например "info.sizeName").
+     */
+    val type: String = "html",
+    /**
      * Путь поиска. Подстановки: {query} — поисковая фраза (кодируется в кодировке трекера).
      * Пример: /search/0/0/100/2/{query}
      */
@@ -67,8 +76,8 @@ data class SearchDefinition(
     val queryStyle: String = "query",
     /** Кодировка поискового запроса. По умолчанию — кодировка страниц трекера. */
     val queryEncoding: String? = null,
-    /** CSS-селектор строк с результатами. */
-    val rows: String,
+    /** Строки с результатами: CSS-селектор (html) или путь к массиву (json, пусто — весь ответ). */
+    val rows: String = "",
     val fields: ResultFields,
     /** Если на странице результатов найден этот селектор — значит, сессия истекла и нужно войти заново. */
     val loginRequiredSelector: String? = null,
@@ -90,11 +99,16 @@ data class ResultFields(
     val date: FieldRule? = null,
     /** Раздел трекера (например «Зарубежное кино (HD)»). Помогает отсеять не-видео. */
     val category: FieldRule? = null,
+    /** Для сборников: с какого трекера раздача (показывается рядом с названием сборника). */
+    val source: FieldRule? = null,
+    /** Дополнительный текст для распознавания озвучки и качества (не показывается). */
+    val extra: FieldRule? = null,
 )
 
 /**
  * Правило извлечения значения из строки результата.
  *  - selector: CSS-селектор внутри строки (пусто — сама строка);
+ *    для json-источников — путь к значению через точку ("Title", "info.voices"); массив склеивается через запятую;
  *  - attr: имя атрибута (пусто — текст элемента). "abs:href" даёт абсолютную ссылку;
  *  - regex: регулярное выражение; берётся первая группа (или всё совпадение);
  *  - format: шаблон результата, {value} заменяется на найденное значение,

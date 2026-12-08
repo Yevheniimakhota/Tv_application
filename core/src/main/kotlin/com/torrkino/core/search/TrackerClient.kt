@@ -9,6 +9,13 @@ import com.torrkino.core.util.parseIntLoose
 import com.torrkino.core.util.parseSize
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import okhttp3.FormBody
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -112,10 +119,16 @@ class TrackerClient(
         return searchOnce(query) ?: throw LoginRequiredException(def.name)
     }
 
+    private val isJson: Boolean = def.search.type.equals("json", ignoreCase = true)
+
     /** null — трекер просит войти. */
     private suspend fun searchOnce(query: String): List<TorrentResult>? {
         val page = fetchWithMirrors { base ->
             Request.Builder().url(absolute(base, def.search.path.replace("{query}", encodeQuery(query)))).get().build()
+        }
+        if (isJson) {
+            if (page.code !in 200..299) throw UserFacingException("${def.name}: сайт ответил ошибкой ${page.code}")
+            return parseJsonResults(String(page.bytes, charset))
         }
         val doc = parseHtml(page)
         if (looksLikeLoginPage(doc, page)) return null
@@ -131,38 +144,65 @@ class TrackerClient(
 
     /** Разбор страницы результатов. Открыт для тестов на сохранённых страницах. */
     fun parseResults(doc: Document): List<TorrentResult> {
-        val f = def.search.fields
-        val p = parser()
+        val base = doc.location().toHttpUrlOrNull()
         return doc.select(def.search.rows).mapNotNull { row ->
-            val title = extract(row, f.title)?.replace(Regex("\\s+"), " ") ?: return@mapNotNull null
-            val category = extract(row, f.category)
-            TorrentResult(
-                trackerId = def.id,
-                trackerName = def.name,
-                title = title,
-                detailsUrl = extractUrl(row, f.details),
-                magnet = extract(row, f.magnet)?.takeIf { it.startsWith("magnet:", ignoreCase = true) },
-                torrentUrl = extractUrl(row, f.torrentUrl),
-                sizeBytes = parseSize(extract(row, f.size)),
-                seeders = parseIntLoose(extract(row, f.seeders)),
-                leechers = parseIntLoose(extract(row, f.leechers)),
-                date = extract(row, f.date),
-                category = category,
-                info = p.parse(title, category),
-            )
+            buildResult(base) { rule -> rule?.let { applyRule(rawFromHtml(row, it), it) } }
         }
     }
 
-    private fun extract(row: Element, rule: FieldRule?): String? {
-        if (rule == null) return null
+    /** Разбор ответа API (search.type = "json"). Открыт для тестов. */
+    fun parseJsonResults(text: String): List<TorrentResult> {
+        val root = try {
+            Json.parseToJsonElement(text)
+        } catch (e: Exception) {
+            throw UserFacingException("${def.name}: сайт вернул неожиданный ответ", e)
+        }
+        val rows = jsonAt(root, def.search.rows) as? JsonArray ?: return emptyList()
+        val base = "$activeMirror/".toHttpUrlOrNull()
+        return rows.mapNotNull { row ->
+            buildResult(base) { rule -> rule?.let { applyRule(jsonText(jsonAt(row, it.selector)), it) } }
+        }
+    }
+
+    private fun buildResult(base: HttpUrl?, get: (FieldRule?) -> String?): TorrentResult? {
+        val f = def.search.fields
+        val title = get(f.title)?.replace(Regex("\\s+"), " ") ?: return null
+        val category = get(f.category)
+        val source = get(f.source)?.substringBefore(',')?.trim()?.takeIf { it.isNotEmpty() }
+        val extra = get(f.extra)
+        val r = TorrentResult(
+            trackerId = def.id,
+            trackerName = if (source != null) "${def.name}: $source" else def.name,
+            title = title,
+            detailsUrl = toUrl(base, get(f.details)),
+            magnet = get(f.magnet)?.takeIf { it.startsWith("magnet:", ignoreCase = true) },
+            torrentUrl = toUrl(base, get(f.torrentUrl)),
+            sizeBytes = parseSize(get(f.size)),
+            seeders = parseIntLoose(get(f.seeders)),
+            leechers = parseIntLoose(get(f.leechers)),
+            date = get(f.date),
+            category = category,
+            info = parser().parse(if (extra != null) "$title $extra" else title, category),
+        )
+        // Строка-заглушка некоторых API («ничего не найдено» с нулевым хешем)
+        if (r.infoHash?.all { it == '0' } == true) return null
+        return r
+    }
+
+    private fun rawFromHtml(row: Element, rule: FieldRule): String? {
         val el = if (rule.selector.isNullOrBlank()) row else row.selectFirst(rule.selector) ?: return null
-        var v = when (val a = rule.attr) {
+        return when (val a = rule.attr) {
             null, "", "text" -> el.text()
             "ownText" -> el.ownText()
             "html" -> el.html()
             else -> el.attr(a)
         }
-        v = v.replace(' ', ' ').trim()
+    }
+
+    /** Общая обработка значения: regex и format из правила. */
+    private fun applyRule(raw: String?, rule: FieldRule): String? {
+        var v = raw?.replace(' ', ' ')?.trim() ?: return null
+        if (v.isEmpty()) return null
         if (!rule.regex.isNullOrBlank()) {
             val m = Regex(rule.regex, RegexOption.IGNORE_CASE).find(v) ?: return null
             v = m.groupValues.getOrNull(1)?.takeIf { it.isNotEmpty() } ?: m.value
@@ -171,11 +211,32 @@ class TrackerClient(
         return v.trim().ifEmpty { null }
     }
 
-    private fun extractUrl(row: Element, rule: FieldRule?): String? {
-        val v = extract(row, rule) ?: return null
+    private fun toUrl(base: HttpUrl?, v: String?): String? {
+        if (v == null) return null
         if (v.startsWith("magnet:", ignoreCase = true)) return v
-        val base = row.ownerDocument()?.location()?.toHttpUrlOrNull() ?: "$activeMirror/".toHttpUrlOrNull()
-        return base?.resolve(v)?.toString() ?: v
+        val b = base ?: "$activeMirror/".toHttpUrlOrNull()
+        return b?.resolve(v)?.toString() ?: v
+    }
+
+    /** Значение по пути "a.b.0.c"; пустой путь — сам элемент. */
+    private fun jsonAt(el: JsonElement?, path: String?): JsonElement? {
+        var cur = el ?: return null
+        if (path.isNullOrBlank()) return cur
+        for (part in path.split('.')) {
+            cur = when (cur) {
+                is JsonObject -> cur[part] ?: return null
+                is JsonArray -> part.toIntOrNull()?.let { cur.getOrNull(it) } ?: return null
+                else -> return null
+            }
+        }
+        return cur
+    }
+
+    private fun jsonText(el: JsonElement?): String? = when (el) {
+        null, JsonNull -> null
+        is JsonPrimitive -> el.contentOrNull
+        is JsonArray -> el.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }.joinToString(", ").ifEmpty { null }
+        is JsonObject -> el.toString()
     }
 
     // ---------------------------------------------------------------- вход

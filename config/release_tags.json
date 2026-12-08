@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualities": [
     { "id": "2160p", "label": "4K", "patterns": ["2160p", "\\b4k\\b", "\\buhd\\b", "ultra ?hd"] },
     { "id": "1080p", "label": "1080p", "patterns": ["1080[pi]", "full ?hd", "\\bfhd\\b"] },
@@ -85,7 +85,8 @@
     { "name": "Кравец", "patterns": ["кравец"] }
   ],
   "videoCategoryKeywords": [
-    "кино", "фильм", "сериал", "мульт", "аниме", "видео", "video", "uhd", "документал", "шоу", "передач", "телевиз"
+    "кино", "фильм", "сериал", "мульт", "аниме", "видео", "video", "uhd", "документал", "шоу", "передач", "телевиз",
+    "movie", "serial", "multfilm", "multserial", "anime", "documovie", "docuserial", "tvshow"
   ],
   "nonVideoCategoryKeywords": [
     "музык", "аудиокниг", "книг", "игры", "игр для", "программ", "журнал", "lossless", "mp3", "flac",

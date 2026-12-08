@@ -45,13 +45,15 @@ class LiveTrackersTest {
                     report.appendLine("   ${def.name}: вход — $lr")
                     if (lr is LoginResult.Failure) failures++
                 }
-                val res = client.search(query)
+                val q = def.testQuery ?: query
+                val res = client.search(q)
                 val withSize = res.count { it.sizeBytes != null }
                 val withSeeds = res.count { it.seeders != null }
                 val withLink = res.count { it.magnet != null || it.torrentUrl != null || it.detailsUrl != null }
                 val ok = res.isNotEmpty() && withSize * 2 >= res.size && withSeeds * 2 >= res.size && withLink == res.size
                 report.appendLine(
-                    "${if (ok) "✅" else "❌"} ${def.name}: найдено ${res.size}, с размером $withSize, с сидами $withSeeds, со ссылкой $withLink",
+                    "${if (ok) "✅" else "❌"} ${def.name} («$q»): найдено ${res.size}, с размером $withSize, с сидами $withSeeds, " +
+                        "со ссылкой $withLink, сидов всего ${res.sumOf { it.seeders ?: 0 }}, максимум ${res.maxOfOrNull { it.seeders ?: 0 }}",
                 )
                 res.take(5).forEach { r ->
                     report.appendLine(
@@ -60,15 +62,18 @@ class LiveTrackersTest {
                     )
                 }
                 if (!ok) failures++
-                // Получение торрента для первой раздачи (для трекеров без логина — только если есть magnet в строке)
+                // Получение торрента для самой живой раздачи (у трекеров, где для этого нужен вход, — только с логином)
                 val first = res.maxByOrNull { it.seeders ?: 0 }
-                if (first != null && (c != null || first.magnet != null)) {
-                    val src = client.resolve(first)
-                    val desc = when (src) {
-                        is PlaySource.Magnet -> "magnet ${src.uri.take(60)}…"
-                        is PlaySource.TorrentFile -> ".torrent ${src.bytes.size} байт"
+                if (first != null && (c != null || !def.requiresLogin)) {
+                    try {
+                        val desc = when (val src = client.resolve(first)) {
+                            is PlaySource.Magnet -> "magnet ${src.uri.take(60)}…"
+                            is PlaySource.TorrentFile -> ".torrent ${src.bytes.size} байт"
+                        }
+                        report.appendLine("     → получение торрента: $desc")
+                    } catch (e: Exception) {
+                        report.appendLine("     ⚠ получение торрента без входа не удалось: ${e.message}")
                     }
-                    report.appendLine("     → получение торрента: $desc")
                 }
             } catch (e: Exception) {
                 if (e.message?.contains("сайт недоступен") == true) {

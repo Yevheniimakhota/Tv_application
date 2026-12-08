@@ -156,13 +156,15 @@ fun SettingsScreen(updateVm: UpdateViewModel) {
                     }
                     Text(
                         when {
-                            def.login == null -> "вход не нужен"
+                            def.login == null -> def.note ?: "вход не нужен"
                             loggedIn -> "вход выполнен"
                             creds != null -> "логин сохранён, вход при поиске"
                             def.requiresLogin -> "нужен вход для поиска"
                             else -> "вход не обязателен; если раздача не открывается — войдите"
                         },
                         color = if (loggedIn || def.login == null) Palette.Good else Palette.TextDim,
+                        maxLines = 2,
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
