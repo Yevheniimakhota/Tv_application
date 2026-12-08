@@ -65,6 +65,8 @@ data class SearchDefinition(
     val path: String,
     /** Как кодировать {query}: "query" — как параметр URL (пробел = +), "path" — как часть пути (пробел = %20). */
     val queryStyle: String = "query",
+    /** Кодировка поискового запроса. По умолчанию — кодировка страниц трекера. */
+    val queryEncoding: String? = null,
     /** CSS-селектор строк с результатами. */
     val rows: String,
     val fields: ResultFields,

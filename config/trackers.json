@@ -128,6 +128,7 @@
       "search": {
         "path": "/forum/tracker.php?nm={query}",
         "queryStyle": "query",
+        "queryEncoding": "UTF-8",
         "rows": "table.forumline.tablesorter tr.prow1, table.forumline.tablesorter tr.prow2",
         "fields": {
           "title": { "selector": "a.topictitle" },

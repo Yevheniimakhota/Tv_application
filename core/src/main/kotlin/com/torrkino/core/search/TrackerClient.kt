@@ -62,6 +62,10 @@ class TrackerClient(
         for (base in mirrorsInOrder()) {
             try {
                 val page = fetch(build(base))
+                if (isCloudflareChallenge(page)) {
+                    lastError = IOException("сайт включил проверку браузера Cloudflare, попробуйте позже")
+                    continue
+                }
                 if (page.code >= 500 || page.code == 403 && page.bytes.size < 512) {
                     lastError = IOException("HTTP ${page.code}")
                     continue
@@ -77,8 +81,16 @@ class TrackerClient(
 
     private fun parseHtml(page: Page): Document = Jsoup.parse(page.bytes.inputStream(), charset.name(), page.finalUrl)
 
+    /** Страница проверки браузера Cloudflare вместо сайта. */
+    private fun isCloudflareChallenge(page: Page): Boolean =
+        (page.code == 403 || page.code == 503) &&
+            String(page.bytes, Charsets.UTF_8).let { it.contains("Just a moment") || it.contains("cf-chl") || it.contains("challenge-platform") }
+
+    private val queryCharset: Charset =
+        def.search.queryEncoding?.let { runCatching { Charset.forName(it) }.getOrNull() } ?: charset
+
     private fun encodeQuery(query: String): String {
-        val enc = URLEncoder.encode(query, charset.name())
+        val enc = URLEncoder.encode(query, queryCharset.name())
         return if (def.search.queryStyle == "path") enc.replace("+", "%20") else enc
     }
 
