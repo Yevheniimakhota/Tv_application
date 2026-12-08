@@ -160,7 +160,7 @@ fun DetailsScreen(
         if (similar.isNotEmpty()) {
             item(key = "similar") {
                 PosterRow("Похожие", vm.rowState("similar:${item.key}"), Modifier.fillMaxWidth().padding(top = 18.dp)) {
-                    catalogCards(vm, "details:${item.key}", "similar", similar, similarFocus, onOpen)
+                    catalogCards(vm, "details:${item.key}", "similar", similar, similarFocus, entry = null, onOpen = onOpen)
                 }
             }
         }
