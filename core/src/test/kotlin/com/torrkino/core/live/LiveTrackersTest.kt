@@ -71,8 +71,13 @@ class LiveTrackersTest {
                     report.appendLine("     → получение торрента: $desc")
                 }
             } catch (e: Exception) {
-                failures++
-                report.appendLine("❌ ${def.name}: ${e.javaClass.simpleName}: ${e.message}")
+                if (e.message?.contains("сайт недоступен") == true) {
+                    // С серверов GitHub часть трекеров закрыта (Cloudflare, блокировки) — это не ошибка парсера
+                    report.appendLine("⚠️  ${def.name}: недоступен с этого сервера — ${e.message}")
+                } else {
+                    failures++
+                    report.appendLine("❌ ${def.name}: ${e.javaClass.simpleName}: ${e.message}")
+                }
             }
         }
         println("\n===== Проверка трекеров (запрос «$query») =====\n$report")
