@@ -1,0 +1,128 @@
+package com.torrkino.core
+
+import com.torrkino.core.catalog.CatalogItem
+import com.torrkino.core.catalog.CatalogParser
+import com.torrkino.core.catalog.MovieDetails
+import com.torrkino.core.catalog.Recommender
+import com.torrkino.core.catalog.WatchedTitle
+import com.torrkino.core.catalog.parseCatalogConfig
+import com.torrkino.core.net.PersistentCookieJar
+import com.torrkino.core.net.defaultHttpClient
+import com.torrkino.core.search.TrackerClient
+import org.jsoup.Jsoup
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** Витрина «Главной» по сохранённым страницам Rutor и рекомендации. */
+class CatalogTest {
+    private val config = parseCatalogConfig(
+        File(System.getProperty("torrkino.configDir") ?: "../config", "catalog.json").readText(),
+    )
+    private val parser = CatalogParser(config)
+    private val rutor = run {
+        val jar = PersistentCookieJar()
+        TrackerClient(TestConfigs.tracker(config.tracker), defaultHttpClient(jar), jar, { TestConfigs.parser }, { null })
+    }
+
+    private fun doc(name: String, url: String) =
+        Jsoup.parse(requireNotNull(javaClass.getResourceAsStream("/samples/$name")), "UTF-8", url)
+
+    @Test
+    fun topSections() {
+        val page = doc("rutor_top.html", "https://rutor.info/top")
+        val section = config.sections.first { it.id == "top_foreign" }
+        val root = assertNotNull(parser.sectionRoot(page, section.header))
+        val rows = rutor.parseRows(root, config.rows)
+        assertEquals(15, rows.size)
+        val items = parser.group(rows, section.kind, TestConfigs.parser.qualityOrder)
+        // 15 раздач — 11 разных фильмов (у некоторых по две раздачи: 1080p и 2160p)
+        assertEquals(11, items.size)
+        val first = items[0]
+        assertEquals("Человек с мешком", first.title)
+        assertEquals("The Man with the Bag", first.originalTitle)
+        assertEquals(2026, first.year)
+        assertEquals(2, first.releases)
+        assertEquals("2160p", first.bestQuality)
+        assertTrue(first.detailsUrl!!.startsWith("https://rutor.info/torrent/"))
+        assertEquals("movie:человек с мешком:2026", first.key)
+        assertTrue(items.all { it.seeders > 0 })
+
+        val series = config.sections.first { it.id == "top_our_series" }
+        val sItems = parser.group(
+            rutor.parseRows(parser.sectionRoot(page, series.header)!!, config.rows),
+            series.kind, TestConfigs.parser.qualityOrder,
+        )
+        assertEquals("Сталин", sItems[0].title)
+        assertEquals(2, sItems[0].releases)
+        assertTrue(sItems.none { it.title.contains("[") })
+
+        // Каждый ряд Главной со страницы /top находится
+        config.sections.filter { it.path == "/top" }.forEach { s ->
+            val r = parser.sectionRoot(page, s.header)
+            assertNotNull(r, "нет раздела «${s.header}»")
+            assertTrue(rutor.parseRows(r, config.rows).isNotEmpty(), "пустой раздел «${s.header}»")
+        }
+        // Раздела нет на странице — null, а не чужая таблица
+        assertNull(parser.sectionRoot(page, "Такого раздела нет"))
+    }
+
+    @Test
+    fun details() {
+        val d = parser.parseDetails(doc("rutor_details.html", "https://rutor.info/torrent/1113625"), now = 1)
+        assertEquals("https://lostpix.com/img/2026-11/08/vszf0k8wjwqefrqc0c8jce5c8.jpg", d.posterUrl)
+        assertEquals(listOf("приключения", "триллер", "драма"), d.genres)
+        assertTrue(d.description!!.startsWith("Спецназовец в отставке Джеймс Белмонт"))
+        assertTrue(d.description!!.endsWith("добраться до цивилизации."))
+        assertEquals(6.8, d.rating)
+        assertEquals(10, d.votes)
+        assertEquals("tt7526136", d.imdbId)
+        assertEquals("7077372", d.kinopoiskId)
+        val facts = d.facts.associate { it.label to it.value }
+        assertEquals("США, Новая Зеландия, Канада", facts["Страна"])
+        assertEquals("Дэвид Эйр / David Ayer", facts["Режиссёр"])
+        assertEquals("01:41:22", facts["Продолжительность"])
+        assertTrue(facts["В ролях"]!!.startsWith("Брэд Питт"))
+    }
+
+    private fun item(title: String, seeds: Int, kind: String = "movie") =
+        CatalogItem(key = "$kind:${title.lowercase()}:2026", title = title, kind = kind, seeders = seeds, detailsUrl = title)
+
+    @Test
+    fun recommendations() {
+        val genres = mapOf(
+            "Боевик 1" to listOf("боевик", "триллер"),
+            "Боевик 2" to listOf("боевик", "триллер", "криминал"),
+            "Боевик 3" to listOf("боевик", "фантастика"),
+            "Комедия" to listOf("комедия", "мелодрама"),
+            "Мультик" to listOf("мультфильм", "комедия", "семейный"),
+            "Ужасы" to listOf("ужасы"),
+            "Без описания" to emptyList(),
+            "Уже видел" to listOf("боевик", "триллер"),
+            "Боевик 4" to listOf("триллер", "боевик", "драма"),
+        )
+        val candidates = genres.keys.mapIndexed { i, t -> item(t, 100 + i * 10) }
+        val details = { c: CatalogItem -> MovieDetails(genres = genres[c.title].orEmpty()) }
+        val now = 100L * 86_400_000
+        val history = listOf(
+            WatchedTitle("movie:уже видел:2026", "Уже видел", "movie", listOf("боевик", "триллер"), now - 86_400_000),
+            WatchedTitle("movie:старое:2020", "Старое", "movie", listOf("комедия"), now - 200L * 86_400_000),
+        )
+        val rows = Recommender().recommend(history, candidates, details, now)
+        val main = rows.first { it.title == "Рекомендуем вам" }.items.map { it.title }
+        // Просмотренное не предлагаем, боевики — выше комедий (комедия смотрелась давно)
+        assertTrue("Уже видел" !in main)
+        assertEquals(listOf("Боевик 1", "Боевик 2", "Боевик 4"), main.take(3).sorted())
+        assertTrue(main.indexOf("Боевик 3") < main.indexOf("Комедия"))
+        assertTrue("Без описания" !in main)
+        val because = rows.first { it.title == "Потому что вы смотрели «Уже видел»" }.items.map { it.title }
+        assertEquals(setOf("Боевик 1", "Боевик 2", "Боевик 4"), because.toSet())
+        assertTrue("Боевик 3" !in because) // общий только один жанр из двух
+
+        // Пустая история — пустые рекомендации
+        assertTrue(Recommender().recommend(emptyList(), candidates, details, now).isEmpty())
+    }
+}

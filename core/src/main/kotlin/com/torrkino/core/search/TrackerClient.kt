@@ -156,11 +156,26 @@ class TrackerClient(
     }
 
     /** Разбор страницы результатов. Открыт для тестов на сохранённых страницах. */
-    fun parseResults(doc: Document): List<TorrentResult> {
-        val base = doc.location().toHttpUrlOrNull()
-        return doc.select(def.search.rows).mapNotNull { row ->
+    fun parseResults(doc: Document): List<TorrentResult> = parseRows(doc, def.search.rows)
+
+    /**
+     * Строки раздач внутри любого элемента страницы (например, одной таблицы на странице «Топ»)
+     * по правилам полей этого трекера.
+     */
+    fun parseRows(root: Element, rowsSelector: String): List<TorrentResult> {
+        val base = (root.ownerDocument()?.location() ?: root.baseUri()).toHttpUrlOrNull()
+        return root.select(rowsSelector).mapNotNull { row ->
             buildResult(base) { rule -> rule?.let { applyRule(rawFromHtml(row, it), it) } }
         }
+    }
+
+    /** Открыть страницу сайта (путь от корня или полный адрес) с перебором зеркал. */
+    suspend fun fetchDocument(pathOrUrl: String): Document {
+        val page = fetchWithMirrors { base ->
+            Request.Builder().url(if (pathOrUrl.startsWith("http")) pathOrUrl else absolute(base, pathOrUrl)).get().build()
+        }
+        if (page.code !in 200..299) throw UserFacingException("${def.name}: сайт ответил ошибкой ${page.code}")
+        return parseHtml(page)
     }
 
     /** Разбор ответа API (search.type = "json"). Открыт для тестов. */

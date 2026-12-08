@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "tracker": "rutor",
+  "rows": "tr:has(a[href^='magnet:'])",
+  "maxItemsPerRow": 20,
+  "excludeWords": ["трейлер", "trailer", "саундтрек", "soundtrack", "OST", "сборник", "коллекция", "collection", "антология", "дилогия", "трилогия", "квадрология", "пенталогия", "гексалогия"],
+  "sections": [
+    { "id": "top_foreign", "title": "Сейчас смотрят: зарубежные фильмы", "path": "/top", "header": "Зарубежные фильмы", "kind": "movie" },
+    { "id": "top_our", "title": "Сейчас смотрят: наши фильмы", "path": "/top", "header": "Наши фильмы", "kind": "movie" },
+    { "id": "top_series", "title": "Сейчас смотрят: зарубежные сериалы", "path": "/top", "header": "Зарубежные сериалы", "kind": "series" },
+    { "id": "top_our_series", "title": "Сейчас смотрят: наши сериалы", "path": "/top", "header": "Наши сериалы", "kind": "series" },
+    { "id": "top_cartoons", "title": "Мультфильмы", "path": "/top", "header": "Мультипликация", "kind": "movie" },
+    { "id": "seeded_foreign", "title": "Больше всего раздающих: зарубежные фильмы", "path": "/browse/0/1/0/2", "kind": "movie" },
+    { "id": "seeded_our", "title": "Больше всего раздающих: наши фильмы", "path": "/browse/0/5/0/2", "kind": "movie" },
+    { "id": "seeded_series", "title": "Больше всего раздающих: сериалы", "path": "/browse/0/4/0/2", "kind": "series" },
+    { "id": "seeded_cartoons", "title": "Больше всего раздающих: мультфильмы", "path": "/browse/0/7/0/2", "kind": "movie", "home": false },
+    { "id": "top_science", "title": "Научно-популярные", "path": "/top", "header": "Научно-популярные фильмы", "kind": "movie", "home": false },
+    { "id": "top_anime", "title": "Аниме", "path": "/top", "header": "Аниме", "kind": "series", "home": false }
+  ],
+  "details": {
+    "container": "#details tr:first-child > td:nth-child(2)",
+    "poster": "img",
+    "genres": "a[href^='/tag/']",
+    "description": "(?:Описание|О фильме|Сюжет)\\s*:\\s*([^\\n]{20,})",
+    "rating": "#details td.header:containsOwn(Оценка) + td",
+    "ratingRegex": "^([\\d.]+) из 10 \\((\\d+)",
+    "imdb": "a[href*='imdb.com/title/']",
+    "kinopoisk": "a[href*='kinopoisk.ru/film/']",
+    "facts": [
+      { "label": "Страна", "regex": "Страна[^:\\n]{0,12}:\\s*([^\\n]+)" },
+      { "label": "Режиссёр", "regex": "Режисс[её]р[^:\\n]{0,6}:\\s*([^\\n]+)" },
+      { "label": "В ролях", "regex": "В ролях\\s*:\\s*([^\\n]+)" },
+      { "label": "Продолжительность", "regex": "Продолжительность\\s*:\\s*([^\\n]+)" }
+    ]
+  }
+}

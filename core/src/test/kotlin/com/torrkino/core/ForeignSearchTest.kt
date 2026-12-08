@@ -169,5 +169,11 @@ class ForeignSearchTest {
         assertEquals("Dune", deriveOriginalTitle("дюна 2021", titles))
         assertEquals("Dune: Part Two", deriveOriginalTitle("Дюна: часть вторая", titles))
         assertNull(deriveOriginalTitle("Терминатор", titles))
+        // Чаще встречается «Dune: Part One», но «Dune» шире и найдёт обе части
+        val many = listOf(
+            "Дюна / Dune: Part One (2021) BDRip", "Дюна / Dune: Part One (2021) WEB-DL",
+            "Дюна / Dune: Part One (2021) 2160p", "Дюна / Dune (1984) BDRip",
+        )
+        assertEquals("Dune", deriveOriginalTitle("Дюна", many))
     }
 }

@@ -68,6 +68,11 @@ fun deriveOriginalTitle(query: String, titles: List<String>): String? {
         score[key] = (score[key] ?: 0) + w
         spelling.putIfAbsent(key, orig)
     }
-    val best = score.maxByOrNull { it.value }?.key ?: return null
-    return spelling[best]
+    val best = score.maxByOrNull { it.value } ?: return null
+    // Более короткое название, с которого начинается лучшее («Dune» для «Dune: Part One»),
+    // найдёт на зарубежных трекерах и его, и остальные части — берём его, если оно встречалось заметно часто.
+    val broader = score.entries
+        .filter { it.key != best.key && (best.key.startsWith(it.key + " ")) && it.value * 4 >= best.value }
+        .minByOrNull { it.key.length }
+    return spelling[(broader ?: best).key]
 }
