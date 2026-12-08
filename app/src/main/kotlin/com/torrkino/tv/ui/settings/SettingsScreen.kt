@@ -160,7 +160,7 @@ fun SettingsScreen(updateVm: UpdateViewModel) {
                             loggedIn -> "вход выполнен"
                             creds != null -> "логин сохранён, вход при поиске"
                             def.requiresLogin -> "нужен вход для поиска"
-                            else -> "поиск без входа; для просмотра нужен вход"
+                            else -> "вход не обязателен; если раздача не открывается — войдите"
                         },
                         color = if (loggedIn || def.login == null) Palette.Good else Palette.TextDim,
                     )
