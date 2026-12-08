@@ -1,0 +1,161 @@
+package com.torrkino.tv.ui.home
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.torrkino.core.catalog.CatalogItem
+import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.ui.components.HRow
+import com.torrkino.tv.ui.components.PosterCard
+import com.torrkino.tv.ui.components.PosterRow
+import com.torrkino.tv.ui.components.TvButton
+import com.torrkino.tv.ui.theme.Palette
+import com.torrkino.tv.ui.torrent.formatTime
+import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * Главная: «Продолжить просмотр» и ряды популярного (что сейчас качают на трекере).
+ */
+@Composable
+fun HomeScreen(
+    vm: CatalogViewModel,
+    takeFocus: Boolean,
+    onOpen: (CatalogItem) -> Unit,
+    onResume: (WatchEntry) -> Unit,
+) {
+    val state by vm.state.collectAsStateWithLifecycle()
+    val history by vm.history.collectAsStateWithLifecycle()
+    val resume = remember(history) { history.filter { it.canResume }.take(15) }
+    val returnFocus = remember { FocusRequester() }
+
+    // Вернулись с карточки фильма — фокус на ту же карточку
+    LaunchedEffect(Unit) {
+        if (takeFocus && vm.lastOpened["home"] != null) {
+            delay(80)
+            runCatching { returnFocus.requestFocus() }
+        }
+    }
+
+    LazyColumn(
+        state = vm.homeList,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 28.dp, end = 28.dp, bottom = 40.dp),
+    ) {
+        if (resume.isNotEmpty()) {
+            item(key = "resume") {
+                ResumeRow(vm, "home", resume, returnFocus, onResume)
+            }
+        }
+        val homeRows = state.rows.filter { it.home }
+        if (homeRows.isEmpty()) {
+            item(key = "status") {
+                when {
+                    state.loading -> HRow(modifier = Modifier.padding(top = 40.dp, start = 8.dp)) {
+                        CircularProgressIndicator(color = Palette.Accent)
+                        Text("Загружаем популярное…", style = MaterialTheme.typography.titleMedium)
+                    }
+                    else -> Column(Modifier.padding(top = 30.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("Не удалось загрузить популярное", style = MaterialTheme.typography.titleMedium)
+                        state.error?.let { Text(it, color = Palette.TextDim) }
+                        HRow { TvButton("Повторить", onClick = { vm.load(force = true) }, primary = true) }
+                    }
+                }
+            }
+        }
+        items(homeRows, key = { it.id }) { row ->
+            PosterRow(row.title, vm.rowState(row.id)) {
+                catalogCards(vm, "home", row.id, row.items, returnFocus, onOpen)
+            }
+        }
+        if (homeRows.isNotEmpty()) {
+            item(key = "footer") {
+                HRow(spacing = 16.dp, modifier = Modifier.padding(top = 20.dp, start = 8.dp)) {
+                    val time = remember(state.fetchedAt) {
+                        SimpleDateFormat("d MMM, HH:mm", Locale("ru")).format(Date(state.fetchedAt))
+                    }
+                    Text(
+                        if (state.loading) "Обновляем списки…" else "Списки популярного с Rutor, обновлены $time" +
+                            (state.error?.let { " (не удалось обновить: $it)" } ?: ""),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Palette.TextDim,
+                    )
+                    TvButton("Обновить", onClick = { vm.load(force = true) })
+                }
+            }
+        }
+    }
+}
+
+/** Карточки фильмов витрины в ряду. */
+fun LazyListScope.catalogCards(
+    vm: CatalogViewModel,
+    screen: String,
+    rowId: String,
+    items: List<CatalogItem>,
+    returnFocus: FocusRequester,
+    onOpen: (CatalogItem) -> Unit,
+) {
+    items(items, key = { it.key }) { item ->
+        val d = item.detailsUrl?.let { vm.details[it] }
+        val sub = listOfNotNull(
+            item.year?.toString(),
+            d?.genres?.firstOrNull(),
+            item.bestQuality?.let { if (it == "2160p") "4K" else it },
+        ).joinToString(" · ")
+        PosterCard(
+            title = item.title,
+            subtitle = sub,
+            posterUrl = d?.posterUrl,
+            onClick = {
+                vm.lastOpened[screen] = "$rowId|${item.key}"
+                onOpen(item)
+            },
+            modifier = if ("$rowId|${item.key}" == vm.lastOpened[screen]) Modifier.focusRequester(returnFocus) else Modifier,
+        )
+    }
+}
+
+@Composable
+fun ResumeRow(
+    vm: CatalogViewModel,
+    screen: String,
+    entries: List<WatchEntry>,
+    returnFocus: FocusRequester,
+    onResume: (WatchEntry) -> Unit,
+) {
+    PosterRow("Продолжить просмотр", vm.rowState("resume")) {
+        items(entries, key = { "r:" + it.key }) { e ->
+            PosterCard(
+                title = e.title,
+                subtitle = "${formatTime(e.positionMs)}" + if (e.durationMs > 0) " из ${formatTime(e.durationMs)}" else "",
+                posterUrl = e.posterUrl,
+                progress = e.progress,
+                onClick = {
+                    vm.lastOpened[screen] = "r:" + e.key
+                    onResume(e)
+                },
+                modifier = if ("r:" + e.key == vm.lastOpened[screen]) Modifier.focusRequester(returnFocus) else Modifier,
+            )
+        }
+    }
+}

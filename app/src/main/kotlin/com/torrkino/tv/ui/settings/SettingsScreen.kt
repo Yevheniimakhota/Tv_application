@@ -52,7 +52,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-fun SettingsScreen(updateVm: UpdateViewModel) {
+fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
     val context = LocalContext.current
     val graph = context.graph
     val prefs = graph.prefs
@@ -67,6 +67,7 @@ fun SettingsScreen(updateVm: UpdateViewModel) {
     val firstFocus = remember { FocusRequester() }
 
     LaunchedEffect(Unit) {
+        if (!takeFocus) return@LaunchedEffect
         delay(50)
         runCatching { firstFocus.requestFocus() }
     }
@@ -85,9 +86,8 @@ fun SettingsScreen(updateVm: UpdateViewModel) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
         contentPadding = PaddingValues(6.dp),
     ) {
-        item {
-            Text("Настройки", style = MaterialTheme.typography.headlineMedium, color = Palette.Accent)
-            message?.let { Text(it, color = Palette.Warn, modifier = Modifier.padding(top = 6.dp)) }
+        message?.let { m ->
+            item { Text(m, color = Palette.Warn) }
         }
 
         // ---------------- кеш
@@ -170,6 +170,25 @@ fun SettingsScreen(updateVm: UpdateViewModel) {
             }
         }
 
+        // ---------------- история
+        item {
+            val history by graph.history.entries.collectAsStateWithLifecycle()
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionTitle("История просмотров")
+                Text(
+                    "По истории работают «Продолжить просмотр» и рекомендации во вкладке «Для вас». " +
+                        "Хранится только на этом телевизоре. Сейчас в истории: ${history.size}.",
+                    color = Palette.TextDim,
+                )
+                HRow {
+                    TvButton("Очистить историю", enabled = history.isNotEmpty(), onClick = {
+                        graph.history.clear()
+                        message = "История просмотров очищена"
+                    })
+                }
+            }
+        }
+
         // ---------------- обновления
         item {
             Column {
@@ -192,7 +211,8 @@ fun SettingsScreen(updateVm: UpdateViewModel) {
                     color = if (engineState is EngineState.Failed) Palette.Bad else Palette.Text,
                 )
                 Text(
-                    "Правила трекеров: версия ${configs.trackers.version}, словари раздач: версия ${configs.tags.version}",
+                    "Правила трекеров: версия ${configs.trackers.version}, словари раздач: версия ${configs.tags.version}, " +
+                        "витрина: версия ${configs.catalog.version}",
                     color = Palette.TextDim,
                 )
                 HRow {

@@ -73,8 +73,11 @@ import androidx.activity.compose.BackHandler
 fun SearchScreen(
     vm: SearchViewModel,
     engineWarning: String?,
+    /** Экран показан после возврата с раздачи — вернуть фокус на неё. */
+    takeFocus: Boolean,
     onOpen: (TorrentResult) -> Unit,
-    onSettings: () -> Unit,
+    /** «Назад» из результатов: вернуться на карточку фильма, с которой начат поиск. */
+    onBack: (() -> Unit)? = null,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -106,30 +109,33 @@ fun SearchScreen(
     }
     val voiceAvailable = remember { voiceIntent.resolveActivity(context.packageManager) != null }
 
-    // Первый показ: фокус в строку поиска (или обратно на открытую раздачу)
+    // Вернулись с раздачи — фокус обратно на неё
     LaunchedEffect(Unit) {
+        if (!takeFocus) return@LaunchedEffect
         delay(50)
         val back = vm.lastOpenedKey != null && state.visible.any { it.key == vm.lastOpenedKey }
         runCatching { if (back) returnFocus.requestFocus() else searchFocus.requestFocus() }
     }
-    // «Назад» в списке раздач — вернуться к строке поиска (второе «Назад» — выход)
+    // «Назад» в списке раздач — вернуться к строке поиска (второе «Назад» — на Главную)
     BackHandler(enabled = state.outcome != null && !searchFocused) {
         scope.launch { runCatching { vm.listState.scrollToItem(0) } }
         runCatching { searchFocus.requestFocus() }
     }
-    // После нового поиска — фокус на первую раздачу
+    // Поиск начат с карточки фильма — «Назад» возвращает к ней
+    BackHandler(enabled = onBack != null) { onBack?.invoke() }
+    // После нового поиска — фокус на первую раздачу (один раз на каждый поиск)
     LaunchedEffect(state.searchSerial) {
-        if (state.searchSerial > 0 && state.visible.isNotEmpty()) {
+        if (state.searchSerial > vm.focusedSerial && state.visible.isNotEmpty()) {
+            vm.focusedSerial = state.searchSerial
             keyboard?.hide()
             delay(150)
             runCatching { firstResultFocus.requestFocus() }
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 36.dp, vertical = 20.dp)) {
+    Column(Modifier.fillMaxSize().padding(start = 36.dp, end = 36.dp, top = 8.dp, bottom = 12.dp)) {
         // ---------- верхняя панель
         HRow(spacing = 14.dp, modifier = Modifier.fillMaxWidth()) {
-            Text("ТоррКино", style = MaterialTheme.typography.headlineMedium, color = Palette.Accent)
             OutlinedTextField(
                 value = field,
                 onValueChange = {
@@ -170,7 +176,6 @@ fun SearchScreen(
             if (voiceAvailable) {
                 TvButton("🎤 Голосом", onClick = { runCatching { voiceLauncher.launch(voiceIntent) } })
             }
-            TvButton("⚙ Настройки", onClick = onSettings)
         }
 
         // ---------- состояние трекеров
@@ -278,6 +283,18 @@ fun SearchScreen(
 private fun Filters(vm: SearchViewModel, state: SearchUiState, onStudio: () -> Unit) {
     val f = state.filter
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        state.card?.let { c ->
+            FilterRow("Фильм") {
+                item {
+                    TvChip(
+                        "Только «${c.title}»" + (if (c.kind != "series" && c.year != null) ", ${c.year}" else "") +
+                            "   (нажмите — показать все раздачи)",
+                        selected = true,
+                        onClick = { vm.clearCard() },
+                    )
+                }
+            }
+        }
         FilterRow("Качество") {
             item { TvChip("Любое", selected = f.qualityIds.isEmpty(), onClick = { vm.toggleQuality(null) }) }
             items(vm.qualityLabels) { (id, label) ->

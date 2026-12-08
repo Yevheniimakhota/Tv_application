@@ -17,6 +17,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import com.torrkino.core.util.normalizeTitle
+import com.torrkino.tv.data.CardInfo
+import kotlin.math.abs
 
 data class SearchUiState(
     val query: String = "",
@@ -28,6 +33,8 @@ data class SearchUiState(
     val error: String? = null,
     /** Счётчик выполненных поисков — чтобы перевести фокус на результаты после нового поиска. */
     val searchSerial: Int = 0,
+    /** Поиск начат с карточки фильма: показываем только его раздачи (название и год ±1). */
+    val card: CardInfo? = null,
 )
 
 class SearchViewModel(app: Application) : AndroidViewModel(app) {
@@ -52,6 +59,9 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
     /** Ключ раздачи, которую открыли последней, — чтобы вернуть на неё фокус. */
     var lastOpenedKey: String? = null
 
+    /** Номер поиска, после которого фокус уже переведён на результаты. */
+    var focusedSerial: Int = 0
+
     private var job: Job? = null
 
     val qualityLabels: List<Pair<String, String>>
@@ -62,8 +72,27 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setQuery(q: String) = _state.update { it.copy(query = q) }
 
+    /** Поиск, набранный вручную: фильтр по карточке фильма снимается. */
     fun search(text: String? = null) {
         if (text != null) setQuery(text)
+        _state.update { it.copy(card = null) }
+        runSearch(null)
+    }
+
+    /** Поиск раздач фильма с карточки: по названию, на зарубежных трекерах — по оригинальному. */
+    fun searchFor(card: CardInfo) {
+        setQuery(card.title)
+        _state.update { it.copy(card = card) }
+        runSearch(card.originalTitle)
+    }
+
+    /** Показать все найденные раздачи, а не только выбранного фильма. */
+    fun clearCard() {
+        _state.update { it.copy(card = null) }
+        recompute()
+    }
+
+    private fun runSearch(altQuery: String?) {
         val q = _state.value.query.trim()
         if (q.isEmpty()) return
         prefs.lastQuery = q
@@ -71,7 +100,8 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(loading = true, error = null) }
         job = viewModelScope.launch {
             try {
-                val out = graph.search.search(q, graph.enabledTrackerIds())
+                // Разбор страниц трекеров — не в главном потоке, чтобы интерфейс не подтормаживал
+                val out = withContext(Dispatchers.Default) { graph.search.search(q, graph.enabledTrackerIds(), altQuery) }
                 val err = if (out.results.isEmpty()) {
                     val problems = out.statuses.mapNotNull { it.error }
                     if (problems.isEmpty()) "Ничего не найдено по запросу «$q»" else problems.joinToString("\n")
@@ -122,10 +152,22 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun recompute() {
         val s = _state.value
-        val results = s.outcome?.results ?: return
+        val all = s.outcome?.results ?: return
+        val results = s.card?.let { c -> all.filter { matchesCard(it, c) } } ?: all
         val order = graph.configs.configs.value.parser.qualityOrder
         _state.update {
             it.copy(visible = applyFilter(results, it.filter, order), studios = studiosIn(results))
         }
+    }
+
+    /** Раздача относится к фильму с карточки: в названии есть его название, год совпадает (±1). */
+    private fun matchesCard(r: TorrentResult, c: CardInfo): Boolean {
+        val t = normalizeTitle(r.title)
+        val names = listOfNotNull(c.title, c.originalTitle).map(::normalizeTitle).filter { it.isNotEmpty() }
+        if (names.isNotEmpty() && names.none { t.contains(it) }) return false
+        if (c.kind == "series") return true
+        val y = c.year ?: return true
+        val ry = r.info.year ?: return true
+        return abs(ry - y) <= 1
     }
 }

@@ -1,0 +1,107 @@
+package com.torrkino.tv.ui.home
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.torrkino.core.catalog.CatalogItem
+import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.ui.components.PosterCard
+import com.torrkino.tv.ui.components.PosterRow
+import com.torrkino.tv.ui.theme.Palette
+import kotlinx.coroutines.delay
+
+/**
+ * «Для вас»: продолжить просмотр, рекомендации по жанрам просмотренного, история.
+ */
+@Composable
+fun ForYouScreen(
+    vm: CatalogViewModel,
+    takeFocus: Boolean,
+    onOpen: (CatalogItem) -> Unit,
+    onResume: (WatchEntry) -> Unit,
+) {
+    val history by vm.history.collectAsStateWithLifecycle()
+    val recommendations by vm.recommendations.collectAsStateWithLifecycle()
+    val state by vm.state.collectAsStateWithLifecycle()
+    val resume = remember(history) { history.filter { it.canResume }.take(15) }
+    val returnFocus = remember { FocusRequester() }
+
+    LaunchedEffect(Unit) {
+        if (takeFocus && vm.lastOpened["foryou"] != null) {
+            delay(80)
+            runCatching { returnFocus.requestFocus() }
+        }
+    }
+
+    LazyColumn(
+        state = vm.forYouList,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 28.dp, end = 28.dp, bottom = 40.dp),
+    ) {
+        if (resume.isNotEmpty()) {
+            item(key = "resume") { ResumeRow(vm, "foryou", resume, returnFocus, onResume) }
+        }
+        if (history.isEmpty()) {
+            item(key = "empty") {
+                Column(Modifier.padding(top = 30.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Здесь появятся рекомендации", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "Посмотрите что-нибудь — с Главной или через Поиск. ТоррКино запомнит жанры " +
+                            "и подберёт похожие фильмы из того, что сейчас популярно.",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Palette.TextDim,
+                    )
+                }
+            }
+        } else if (recommendations.isEmpty()) {
+            item(key = "wait") {
+                Text(
+                    if (state.loading) "Подбираем рекомендации…"
+                    else "Пока не из чего выбрать: жанры просмотренного ещё не известны или популярное не загрузилось.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Palette.TextDim,
+                    modifier = Modifier.padding(top = 24.dp, start = 8.dp),
+                )
+            }
+        }
+        itemsIndexed(recommendations, key = { i, r -> "reco$i:${r.title}" }) { i, row ->
+            PosterRow(row.title, vm.rowState("reco$i:${row.title}")) {
+                catalogCards(vm, "foryou", "reco$i", row.items, returnFocus, onOpen)
+            }
+        }
+        if (history.isNotEmpty()) {
+            item(key = "history") {
+                PosterRow("Вы смотрели", vm.rowState("history")) {
+                    items(history.take(30), key = { "h:" + it.key }) { e ->
+                        PosterCard(
+                            title = e.title,
+                            subtitle = listOfNotNull(e.year?.toString(), e.genres.firstOrNull()).joinToString(" · "),
+                            posterUrl = e.posterUrl,
+                            onClick = {
+                                vm.lastOpened["foryou"] = "h:" + e.key
+                                onOpen(e.toCatalogItem())
+                            },
+                            modifier = if ("h:" + e.key == vm.lastOpened["foryou"]) Modifier.focusRequester(returnFocus) else Modifier,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

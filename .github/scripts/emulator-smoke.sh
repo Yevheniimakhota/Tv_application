@@ -47,40 +47,59 @@ else
 fi
 API="http://127.0.0.1:$PORT"
 
-log "Поиск"
-adb shell input text "Interstellar"
-sleep 1
-shot 02-typed
-adb shell input keyevent KEYCODE_ENTER
-sleep 25
-shot 03-results
-for k in 1 2 3 4; do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.6; done
-sleep 1
-shot 04-results-focus
-log "Назад из списка — к строке поиска"
-adb shell input keyevent KEYCODE_BACK
-sleep 2
-shot 05-back-to-search
+key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 0.7; done; }
 
-log "Поиск свободного фильма и открытие из результатов"
-adb shell input keyevent KEYCODE_MOVE_END
-adb shell input keyevent $(printf 'KEYCODE_DEL %.0s' $(seq 1 20))
-adb shell input text "Big%sBuck%sBunny"
-adb shell input keyevent KEYCODE_ENTER
-sleep 25
-shot 06-bbb-results
-adb shell input keyevent KEYCODE_DPAD_CENTER
-sleep 20
-shot 07-bbb-open-20s
-sleep 40
-shot 08-bbb-open-60s
-adb shell input keyevent KEYCODE_BACK
+log "Главная: ряды популярного"
+sleep 15
+shot 02-home
+key KEYCODE_DPAD_DOWN
 sleep 1
-adb shell input keyevent KEYCODE_BACK
-sleep 3
-shot 09-bbb-closed
-adb shell input keyevent KEYCODE_BACK
+shot 03-home-first-card
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_DOWN
 sleep 2
+shot 04-home-second-row
+key KEYCODE_DPAD_UP
+log "Карточка фильма"
+key KEYCODE_DPAD_CENTER
+sleep 8
+shot 05-details
+log "Выбрать раздачу: поиск по фильму"
+key KEYCODE_DPAD_CENTER
+sleep 35
+shot 06-card-search
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+sleep 1
+shot 07-card-search-focus
+log "Назад — к карточке, ещё назад — на Главную"
+key KEYCODE_BACK
+sleep 3
+shot 08-back-to-details
+key KEYCODE_BACK
+sleep 3
+shot 09-back-to-home
+
+log "Вкладки: Для вас, Поиск"
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT
+sleep 2
+shot 10-foryou-empty
+key KEYCODE_DPAD_RIGHT
+sleep 2
+key KEYCODE_DPAD_DOWN
+sleep 1
+log "Поиск свободного фильма и открытие из результатов"
+adb shell input text "Big%sBuck%sBunny"
+key KEYCODE_ENTER
+sleep 30
+shot 11-bbb-results
+key KEYCODE_DPAD_CENTER
+sleep 20
+shot 12-bbb-open-20s
+sleep 40
+shot 13-bbb-open-60s
+key KEYCODE_BACK KEYCODE_BACK
+sleep 3
+shot 14-bbb-closed
 
 if [ -n "$PORT" ]; then
   log "Добавляем Big Buck Bunny"
@@ -107,7 +126,7 @@ for f in d.get('file_stats') or []:
     adb shell "am start -n $PKG/.player.PlayerActivity --es hash $BBB_HASH --ei file_id $FILE_ID --es file_name 'Big Buck Bunny.mp4' --es title 'Big Buck Bunny'"
     for t in 8 25 50 80; do
       sleep $(( t - ${prev:-0} )); prev=$t
-      shot "10-player-${t}s"
+      shot "20-player-${t}s"
       curl -s -m 10 -X POST "$API/torrents" -H 'Content-Type: application/json' \
         -d "{\"action\":\"get\",\"hash\":\"${BBB_HASH}\"}" | python3 -c "
 import json,sys
@@ -118,49 +137,61 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     log "Перемотка вперёд"
     adb shell input keyevent KEYCODE_DPAD_RIGHT
     sleep 2
-    shot 11-seek
+    shot 21-seek
     sleep 15
-    shot 12-after-seek
+    shot 22-after-seek
     log "Выход и продолжение"
     adb shell input keyevent KEYCODE_BACK
     sleep 1
     adb shell input keyevent KEYCODE_BACK
     sleep 4
-    shot 13-after-exit
+    shot 23-after-exit
     adb shell "am start -n $PKG/.player.PlayerActivity --es hash $BBB_HASH --ei file_id $FILE_ID --es file_name 'Big Buck Bunny.mp4' --es title 'Big Buck Bunny'"
     sleep 3
-    shot 14-resume-info
+    shot 24-resume-info
     sleep 15
-    shot 15-resume-playing
+    shot 25-resume-playing
   fi
 fi
 
-log "Навигация пультом и настройки"
+log "Продолжить просмотр с Главной"
 adb shell am force-stop "$PKG"
 sleep 1
 adb shell am start -W -n "$PKG/.ui.MainActivity"
-sleep 6
-adb shell input keyevent KEYCODE_BACK   # спрятать экранную клавиатуру
+sleep 12
+shot 30-home-resume-row
+key KEYCODE_DPAD_DOWN
 sleep 1
-adb shell input keyevent KEYCODE_DPAD_RIGHT
-sleep 1
-shot 16-focus-find-button
-adb shell input keyevent KEYCODE_DPAD_RIGHT
-sleep 0.5
-adb shell input keyevent KEYCODE_DPAD_RIGHT
-sleep 1
-adb shell input keyevent KEYCODE_DPAD_CENTER
+shot 31-resume-focus
+key KEYCODE_DPAD_CENTER
+sleep 25
+shot 32-resumed-player
+key KEYCODE_BACK KEYCODE_BACK
 sleep 3
-shot 17-settings
-for k in $(seq 1 6); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
+shot 33-after-resume
+
+log "Для вас и настройки"
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT
+sleep 8
+shot 34-foryou
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
 sleep 1
-shot 18-settings-down
-for k in $(seq 1 10); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
-sleep 1
-shot 19-settings-bottom
-adb shell input keyevent KEYCODE_BACK
+shot 35-foryou-down
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 2
-shot 20-back-from-settings
+shot 36-settings
+for k in $(seq 1 8); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
+sleep 1
+shot 37-settings-down
+for k in $(seq 1 12); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
+sleep 1
+shot 38-settings-bottom
+key KEYCODE_BACK
+sleep 2
+shot 39-back-home
+adb shell "run-as $PKG cat files/history.json" > "$OUT/history.json" 2>/dev/null || adb shell "cat /data/data/$PKG/files/history.json" > "$OUT/history.json" 2>/dev/null || true
 
 log "Логи"
 adb logcat -d > "$OUT/logcat-full.txt"

@@ -6,20 +6,48 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.torrkino.core.catalog.CatalogItem
+import com.torrkino.core.search.PlaySource
 import com.torrkino.core.search.TorrentResult
+import com.torrkino.core.torrserver.TorrentFile
+import com.torrkino.tv.AppGraph
+import com.torrkino.tv.data.CardInfo
+import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.engine.OpenedTorrent
 import com.torrkino.tv.graph
 import com.torrkino.tv.player.PlayerActivity
+import com.torrkino.tv.ui.components.HRow
+import com.torrkino.tv.ui.components.TvFocusable
+import com.torrkino.tv.ui.details.DetailsScreen
+import com.torrkino.tv.ui.home.CatalogViewModel
+import com.torrkino.tv.ui.home.ForYouScreen
+import com.torrkino.tv.ui.home.HomeScreen
+import com.torrkino.tv.ui.home.toCardInfo
 import com.torrkino.tv.ui.search.SearchScreen
 import com.torrkino.tv.ui.search.SearchViewModel
 import com.torrkino.tv.ui.settings.SettingsScreen
@@ -28,11 +56,23 @@ import com.torrkino.tv.ui.settings.UpdateViewModel
 import com.torrkino.tv.ui.theme.Palette
 import com.torrkino.tv.ui.theme.TorrKinoTheme
 import com.torrkino.tv.ui.torrent.TorrentScreen
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
+private enum class Tab(val title: String) {
+    HOME("Главная"),
+    FOR_YOU("Для вас"),
+    SEARCH("Поиск"),
+    SETTINGS("Настройки"),
+}
+
+/** Экраны поверх вкладок. «Назад» закрывает верхний. */
 private sealed interface Screen {
-    data object Search : Screen
-    data class Torrent(val result: TorrentResult) : Screen
-    data object Settings : Screen
+    data class Details(val item: CatalogItem) : Screen
+    data class Torrent(val result: TorrentResult, val card: CardInfo?) : Screen
+    data class Resume(val entry: WatchEntry) : Screen
 }
 
 class MainActivity : ComponentActivity() {
@@ -53,34 +93,213 @@ private fun AppRoot() {
     val context = LocalContext.current
     val graph = context.graph
     val searchVm: SearchViewModel = viewModel()
+    val catalogVm: CatalogViewModel = viewModel()
     val updateVm: UpdateViewModel = viewModel()
-    var stack by remember { mutableStateOf(listOf<Screen>(Screen.Search)) }
+    var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+    var stack by remember { mutableStateOf(listOf<Screen>()) }
+    // true — вкладка показана после «Назад» с верхнего экрана: вернуть фокус на открытый элемент
+    var restoreFocus by remember { mutableStateOf(false) }
+    // Поиск начат с карточки фильма: «Назад» из поиска вернёт к ней
+    var searchOrigin by remember { mutableStateOf<Pair<CatalogItem, Tab>?>(null) }
+    val tabFocus = remember { Tab.entries.associateWith { FocusRequester() } }
     val engineWarning by graph.engine.warning.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) { updateVm.checkOnStart() }
 
-    BackHandler(enabled = stack.size > 1) { stack = stack.dropLast(1) }
+    fun push(s: Screen) {
+        if (s is Screen.Details) catalogVm.lastOpened.remove("details:${s.item.key}")
+        stack = stack + s
+    }
 
-    when (val screen = stack.last()) {
-        Screen.Search -> SearchScreen(
-            vm = searchVm,
-            engineWarning = engineWarning,
-            onOpen = { stack = stack + Screen.Torrent(it) },
-            onSettings = { stack = stack + Screen.Settings },
-        )
+    fun pop() {
+        stack = stack.dropLast(1)
+        restoreFocus = true
+    }
 
-        is Screen.Torrent -> TorrentScreen(
-            result = screen.result,
-            onPlay = { opened, file, replace ->
-                context.startActivity(PlayerActivity.intent(context, opened.hash, file.id, file.fileName, opened.title))
-                // Один файл в раздаче — после плеера вернёмся сразу к поиску
-                if (replace) stack = stack.dropLast(1)
-            },
-            onBack = { stack = stack.dropLast(1) },
-        )
+    fun play(opened: OpenedTorrent, file: TorrentFile, trackerName: String?, card: CardInfo?) {
+        recordPlay(graph, opened, file, trackerName, card)
+        context.startActivity(PlayerActivity.intent(context, opened.hash, file.id, file.fileName, opened.title))
+    }
 
-        Screen.Settings -> SettingsScreen(updateVm)
+    BackHandler(enabled = stack.isNotEmpty()) { pop() }
+    // На вкладке, кроме Главной, «Назад» — на Главную; на Главной — выход из приложения
+    BackHandler(enabled = stack.isEmpty() && tab != Tab.HOME) {
+        tab = Tab.HOME
+        restoreFocus = false
+        searchOrigin = null
+        runCatching { tabFocus.getValue(Tab.HOME).requestFocus() }
+    }
+
+    val top = stack.lastOrNull()
+    if (top == null) {
+        Column(Modifier.fillMaxSize()) {
+            TabBar(
+                selected = tab,
+                focus = tabFocus,
+                onSelect = {
+                    if (it != tab) {
+                        tab = it
+                        restoreFocus = false
+                        searchOrigin = null
+                    }
+                },
+            )
+            Box(Modifier.fillMaxSize()) {
+                when (tab) {
+                    Tab.HOME -> HomeScreen(
+                        vm = catalogVm,
+                        takeFocus = restoreFocus,
+                        onOpen = { push(Screen.Details(it)) },
+                        onResume = { push(Screen.Resume(it)) },
+                    )
+
+                    Tab.FOR_YOU -> ForYouScreen(
+                        vm = catalogVm,
+                        takeFocus = restoreFocus,
+                        onOpen = { push(Screen.Details(it)) },
+                        onResume = { push(Screen.Resume(it)) },
+                    )
+
+                    Tab.SEARCH -> SearchScreen(
+                        vm = searchVm,
+                        engineWarning = engineWarning,
+                        takeFocus = restoreFocus,
+                        onOpen = { push(Screen.Torrent(it, searchVm.state.value.card)) },
+                        onBack = searchOrigin?.let { (item, from) ->
+                            {
+                                searchOrigin = null
+                                tab = from
+                                stack = listOf(Screen.Details(item))
+                            }
+                        },
+                    )
+
+                    Tab.SETTINGS -> SettingsScreen(updateVm, takeFocus = restoreFocus)
+                }
+            }
+        }
+        // Запуск и переходы по вкладкам: фокус на выбранной вкладке
+        LaunchedEffect(Unit) {
+            if (!restoreFocus) {
+                delay(80)
+                runCatching { tabFocus.getValue(tab).requestFocus() }
+            }
+        }
+    } else {
+        when (top) {
+            is Screen.Details -> DetailsScreen(
+                item = top.item,
+                vm = catalogVm,
+                onChooseRelease = { item ->
+                    searchOrigin = item to tab
+                    stack = emptyList()
+                    restoreFocus = false
+                    tab = Tab.SEARCH
+                    searchVm.searchFor(catalogVm.cardInfo(item))
+                },
+                onResume = { push(Screen.Resume(it)) },
+                onOpen = { push(Screen.Details(it)) },
+            )
+
+            is Screen.Torrent -> TorrentScreen(
+                result = top.result,
+                onPlay = { opened, file, replace ->
+                    play(opened, file, top.result.trackerName, top.card)
+                    // Один файл в раздаче — после плеера вернёмся сразу к списку
+                    if (replace) pop()
+                },
+                onBack = { pop() },
+            )
+
+            is Screen.Resume -> {
+                val e = top.entry
+                TorrentScreen(
+                    title = e.title,
+                    subtitle = "Продолжение просмотра • ${e.releaseTitle}",
+                    openKey = e.hash,
+                    open = { progress -> graph.playback.reopen(e, progress) },
+                    preferFileId = e.fileId,
+                    onPlay = { opened, file, replace ->
+                        play(opened, file, e.trackerName, e.toCardInfo())
+                        if (replace) pop()
+                    },
+                    onBack = { pop() },
+                )
+            }
+        }
     }
 
     UpdatePromptDialog(updateVm)
+}
+
+/** Верхняя панель: название и вкладки. Вкладка открывается, когда на ней задержался фокус (или по OK). */
+@Composable
+private fun TabBar(selected: Tab, focus: Map<Tab, FocusRequester>, onSelect: (Tab) -> Unit) {
+    val scope = rememberCoroutineScope()
+    var pending by remember { mutableStateOf<Job?>(null) }
+    HRow(
+        spacing = 10.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 36.dp, end = 36.dp, top = 14.dp, bottom = 6.dp),
+    ) {
+        Text(
+            "ТоррКино",
+            style = MaterialTheme.typography.headlineSmall,
+            color = Palette.Accent,
+            modifier = Modifier.padding(end = 18.dp),
+        )
+        // Сверху из списка фокус попадает на текущую вкладку, а не на ближайшую
+        HRow(spacing = 10.dp, modifier = Modifier.focusRestorer(focus.getValue(selected))) {
+            Tab.entries.forEach { t ->
+                val isSel = t == selected
+                TvFocusable(
+                    onClick = {
+                        pending?.cancel()
+                        onSelect(t)
+                    },
+                    shape = RoundedCornerShape(50),
+                    color = if (isSel) Palette.ChipSelected else Color.Transparent,
+                    focusedColor = if (isSel) Palette.Accent else Palette.SurfaceFocused,
+                    modifier = Modifier
+                        .focusRequester(focus.getValue(t))
+                        .onFocusChanged { st ->
+                            pending?.cancel()
+                            if (st.isFocused && t != selected) {
+                                pending = scope.launch {
+                                    delay(350)
+                                    onSelect(t)
+                                }
+                            }
+                        },
+                ) {
+                    Text(t.title, style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+    }
+}
+
+/** Запомнить просмотр в истории; жанры и постер для фильмов из поиска находятся в фоне. */
+private fun recordPlay(graph: AppGraph, opened: OpenedTorrent, file: TorrentFile, trackerName: String?, card: CardInfo?) {
+    val src = opened.source
+    val torrentPath = (src as? PlaySource.TorrentFile)?.let { graph.history.storeTorrent(opened.hash, it.bytes) }
+    val magnet = (src as? PlaySource.Magnet)?.uri
+    val entry = graph.history.recordPlay(
+        releaseTitle = opened.title,
+        trackerName = trackerName,
+        hash = opened.hash,
+        fileId = file.id,
+        fileName = file.fileName,
+        magnet = magnet,
+        torrentFile = torrentPath,
+        card = card,
+    )
+    if (entry.genres.isEmpty() || entry.posterUrl == null) {
+        graph.scope.launch(Dispatchers.Default) {
+            runCatching { graph.catalog.detailsForTitle(opened.title) }.getOrNull()?.let { (_, d) ->
+                graph.history.enrich(entry.key, d.genres, d.posterUrl)
+            }
+        }
+    }
 }

@@ -54,19 +54,44 @@ fun TorrentScreen(
     onPlay: (opened: OpenedTorrent, file: TorrentFile, replaceScreen: Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val graph = context.graph
+    val graph = LocalContext.current.graph
+    TorrentScreen(
+        title = result.title,
+        subtitle = "${result.trackerName} • ${formatSize(result.sizeBytes)} • сидов: ${result.seeders ?: "?"}",
+        openKey = result.key,
+        open = { progress -> graph.playback.open(result, progress) },
+        preferFileId = null,
+        onPlay = onPlay,
+        onBack = onBack,
+    )
+}
+
+/**
+ * Общий экран открытия: [open] добавляет раздачу в движок. Если есть [preferFileId]
+ * (продолжение просмотра) и такой файл в раздаче есть — сразу запускается он.
+ */
+@Composable
+fun TorrentScreen(
+    title: String,
+    subtitle: String,
+    openKey: Any,
+    open: suspend (progress: (String) -> Unit) -> OpenedTorrent,
+    preferFileId: Int?,
+    onPlay: (opened: OpenedTorrent, file: TorrentFile, replaceScreen: Boolean) -> Unit,
+    onBack: () -> Unit,
+) {
     var ui by remember { mutableStateOf<TorrentUi>(TorrentUi.Loading("Подготовка…")) }
     var attempt by remember { mutableStateOf(0) }
 
-    LaunchedEffect(result.key, attempt) {
+    LaunchedEffect(openKey, attempt) {
         ui = TorrentUi.Loading("Подготовка…")
         try {
-            val opened = graph.playback.open(result) { msg -> ui = TorrentUi.Loading(msg) }
-            if (opened.videoFiles.size == 1) {
-                onPlay(opened, opened.videoFiles.first(), true)
-            } else {
-                ui = TorrentUi.Files(opened)
+            val opened = open { msg -> ui = TorrentUi.Loading(msg) }
+            val preferred = preferFileId?.let { id -> opened.videoFiles.firstOrNull { it.id == id } }
+            when {
+                preferred != null -> onPlay(opened, preferred, true)
+                opened.videoFiles.size == 1 -> onPlay(opened, opened.videoFiles.first(), true)
+                else -> ui = TorrentUi.Files(opened)
             }
         } catch (e: CancellationException) {
             throw e
@@ -79,13 +104,13 @@ fun TorrentScreen(
 
     Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 24.dp)) {
         Text(
-            result.title,
+            title,
             style = MaterialTheme.typography.titleLarge,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            "${result.trackerName} • ${formatSize(result.sizeBytes)} • сидов: ${result.seeders ?: "?"}",
+            subtitle,
             style = MaterialTheme.typography.bodyMedium,
             color = Palette.TextDim,
             modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),

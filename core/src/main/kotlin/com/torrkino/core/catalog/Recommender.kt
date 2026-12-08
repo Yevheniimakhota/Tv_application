@@ -98,4 +98,28 @@ class Recommender(
         }
         return rows
     }
+
+    /** Похожие на фильм с жанрами [genres]: больше общих жанров — выше, при равенстве — популярнее. */
+    fun similar(
+        key: String,
+        title: String,
+        genres: List<String>,
+        candidates: List<CatalogItem>,
+        details: (CatalogItem) -> MovieDetails?,
+        exclude: Set<String> = emptySet(),
+    ): List<CatalogItem> {
+        if (genres.isEmpty()) return emptyList()
+        val need = minOf(2, genres.size)
+        val name = normalizeTitle(title)
+        return candidates.distinctBy { it.key }
+            .filter { it.key != key && it.key !in exclude && normalizeTitle(it.title) != name }
+            .mapNotNull { c ->
+                val g = details(c)?.genres.orEmpty()
+                val overlap = g.count { it in genres }
+                if (overlap >= need) Triple(c, overlap, c.seeders) else null
+            }
+            .sortedWith(compareByDescending<Triple<CatalogItem, Int, Int>> { it.second }.thenByDescending { it.third })
+            .map { it.first }
+            .take(maxItems)
+    }
 }
