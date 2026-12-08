@@ -1,0 +1,19 @@
+name: Временная проверка источников
+on:
+  push:
+    branches: ["claude/probe-sources"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/probe/probe.sh
+      - name: Результаты в ветку ci/probe
+        run: |
+          cp -r out /tmp/out && cd /tmp/out
+          git init -q && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b ci/probe && git add -A && git commit -q -m probe
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci/probe
