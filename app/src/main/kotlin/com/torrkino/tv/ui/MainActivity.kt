@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,14 +20,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
@@ -265,6 +268,8 @@ private fun AppRoot() {
 }
 
 /** Верхняя панель: название и вкладки. Вкладка открывается, когда на ней задержался фокус (или по OK). */
+@OptIn(ExperimentalComposeUiApi::class)
+@Suppress("DEPRECATION") // focusProperties.enter: направление перехода нужно, чтобы не трогать прямой requestFocus
 @Composable
 private fun TabBar(
     selected: Tab,
@@ -286,16 +291,18 @@ private fun TabBar(
             color = Palette.Accent,
             modifier = Modifier.padding(end = 18.dp),
         )
-        // Сверху из списка фокус попадает на текущую вкладку, а не на ближайшую
+        // Сверху из списка фокус попадает на текущую вкладку, а не на ближайшую к карточке.
+        // Только при переходе стрелками: прямой requestFocus (например, «Назад» → «Главная») не перенаправляется.
         HRow(
             spacing = 10.dp,
             modifier = Modifier
                 .onFocusChanged { onFocus(it.hasFocus) }
-                .focusRestorer(focus.getValue(selected)),
+                .focusProperties {
+                    enter = { dir -> if (dir == FocusDirection.Enter) FocusRequester.Default else focus.getValue(selected) }
+                }
+                .focusGroup(),
         ) {
-            // key(t): focusRestorer узнаёт вкладку по позиции в композиции; без ключа все вкладки
-            // в цикле для него одинаковы, и сверху фокус попадал на «Главную», а не на текущую.
-            Tab.entries.forEach { t -> key(t) {
+            Tab.entries.forEach { t ->
                 val isSel = t == selected
                 TvFocusable(
                     onClick = {
@@ -320,7 +327,7 @@ private fun TabBar(
                 ) {
                     Text(t.title, style = MaterialTheme.typography.titleMedium)
                 }
-            } }
+            }
         }
     }
 }
