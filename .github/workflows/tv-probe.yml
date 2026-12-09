@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p results && python3 probe/probe3.py results/probe3.json
+      - run: mkdir -p results && python3 probe/probe4.py results/probe4.json
       - name: Сохранить результат
         run: |
           git config user.name "github-actions"
