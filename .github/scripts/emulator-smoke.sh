@@ -1,0 +1,257 @@
+#!/usr/bin/env bash
+# Проверка приложения на эмуляторе: запуск, движок, поиск, воспроизведение свободного фильма
+# Big Buck Bunny (CC BY 3.0, Blender Foundation), продолжение просмотра.
+# Скриншоты и логи складываются в папку screens/.
+set -uo pipefail
+
+APK=app/build/outputs/apk/debug/app-debug.apk
+PKG=com.torrkino.tv
+OUT=screens
+mkdir -p "$OUT"
+FAIL=0
+BBB_HASH=dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c
+BBB_MAGNET="magnet:?xt=urn:btih:${BBB_HASH}&dn=Big+Buck+Bunny&tr=udp%3A%2F%2Fexplodie.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969&tr=wss%3A%2F%2Ftracker.webtorrent.dev&ws=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2F"
+
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "screenshot $1"; }
+log() { echo "=== $*" | tee -a "$OUT/steps.txt"; }
+
+adb root >/dev/null 2>&1 || true
+adb wait-for-device
+adb shell settings put system screen_off_timeout 1800000
+adb shell svc power stayon true
+# Окна «Приложение не отвечает» от системных служб перехватывают нажатия пульта — не показывать их.
+# Падение нашего приложения всё равно видно в журнале (FATAL EXCEPTION).
+adb shell settings put global hide_error_dialogs 1
+# Дать системе закончить фоновую работу после загрузки
+sleep 45
+
+log "Установка"
+adb install -r "$APK" || { echo "install failed"; exit 1; }
+
+log "Запуск"
+adb logcat -c
+adb shell am start -W -n "$PKG/.ui.MainActivity"
+sleep 12
+shot 01-start
+
+log "Движок"
+PORT=""
+for i in $(seq 1 40); do
+  for p in $(seq 18090 18099); do
+    adb forward tcp:$p tcp:$p >/dev/null 2>&1
+    if v=$(curl -s -m 2 "http://127.0.0.1:$p/echo") && [ -n "$v" ]; then PORT=$p; break 2; fi
+    adb forward --remove tcp:$p >/dev/null 2>&1
+  done
+  sleep 2
+done
+if [ -z "$PORT" ]; then
+  log "ОШИБКА: движок не отвечает"
+  FAIL=1
+else
+  log "Движок на порту $PORT, версия $v"
+fi
+API="http://127.0.0.1:$PORT"
+
+# Эмулятор в CI рисует программно и медленно: между нажатиями — пауза, чтобы каждое успело обработаться
+key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 1.2; done; }
+# Эмулятор стартует в сенсорном режиме, и фокуса на экране нет: первое нажатие только включает его.
+# «Вниз», затем «вверх» до упора — фокус на вкладке «Главная» при любом начальном состоянии.
+wake() { key KEYCODE_DPAD_DOWN KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP; sleep 1; }
+
+log "Главная: ряды популярного"
+sleep 30
+wake
+shot 02-home
+# С вкладки «вниз» — на первую карточку первого ряда
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 03-home-first-card
+key KEYCODE_DPAD_RIGHT
+sleep 2
+shot 03a-right
+key KEYCODE_DPAD_RIGHT
+sleep 2
+shot 03b-right
+key KEYCODE_DPAD_DOWN
+sleep 2
+shot 04-home-second-row
+key KEYCODE_DPAD_UP
+log "Карточка фильма"
+key KEYCODE_DPAD_CENTER
+sleep 8
+shot 05-details
+log "Выбрать раздачу: поиск по фильму"
+key KEYCODE_DPAD_CENTER
+sleep 35
+shot 06-card-search
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+sleep 1
+shot 07-card-search-focus
+log "Назад — к карточке, ещё назад — на Главную"
+key KEYCODE_BACK
+sleep 3
+shot 08-back-to-details
+key KEYCODE_BACK
+sleep 3
+shot 09-back-to-home
+
+log "Вкладки: Для вас, Поиск"
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT
+sleep 2
+shot 10-foryou-empty
+key KEYCODE_DPAD_RIGHT
+sleep 2
+key KEYCODE_DPAD_DOWN
+sleep 1
+log "Поиск свободного фильма и открытие из результатов"
+# В поле остался запрос из карточки фильма — стереть
+adb shell input keyevent KEYCODE_MOVE_END
+adb shell input keyevent $(for i in $(seq 1 40); do printf 'KEYCODE_DEL '; done)
+sleep 2
+adb shell input text "Big%sBuck%sBunny"
+key KEYCODE_ENTER
+sleep 30
+shot 11-bbb-results
+key KEYCODE_DPAD_CENTER
+sleep 20
+shot 12-bbb-open-20s
+sleep 40
+shot 13-bbb-open-60s
+# Досмотреть дольше минуты: тогда фильм попадёт в «Продолжить просмотр»
+sleep 60
+shot 13b-bbb-open-120s
+key KEYCODE_BACK KEYCODE_BACK
+sleep 3
+shot 14-bbb-closed
+
+if [ -n "$PORT" ]; then
+  log "Добавляем Big Buck Bunny"
+  curl -s -m 30 -X POST "$API/torrents" -H 'Content-Type: application/json' \
+    -d "{\"action\":\"add\",\"link\":\"${BBB_MAGNET}\",\"title\":\"Big Buck Bunny\",\"save_to_db\":false}" > /dev/null
+  FILE_ID=""
+  for i in $(seq 1 60); do
+    curl -s -m 10 -X POST "$API/torrents" -H 'Content-Type: application/json' \
+      -d "{\"action\":\"get\",\"hash\":\"${BBB_HASH}\"}" > "$OUT/bbb.json"
+    FILE_ID=$(python3 -c "
+import json,sys
+d=json.load(open('$OUT/bbb.json'))
+for f in d.get('file_stats') or []:
+    if f['path'].endswith('.mp4'): print(f['id']); break
+" 2>/dev/null)
+    [ -n "$FILE_ID" ] && break
+    sleep 3
+  done
+  if [ -z "$FILE_ID" ]; then
+    log "ОШИБКА: не получили список файлов Big Buck Bunny"
+    FAIL=1
+  else
+    log "Файл mp4: id=$FILE_ID"
+    adb shell "am start -n $PKG/.player.PlayerActivity --es hash $BBB_HASH --ei file_id $FILE_ID --es file_name 'Big Buck Bunny.mp4' --es title 'Big Buck Bunny'"
+    for t in 8 25 50 80; do
+      sleep $(( t - ${prev:-0} )); prev=$t
+      shot "20-player-${t}s"
+      curl -s -m 10 -X POST "$API/torrents" -H 'Content-Type: application/json' \
+        -d "{\"action\":\"get\",\"hash\":\"${BBB_HASH}\"}" | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('stat_string'), (d.get('download_speed') or 0)/1024, d.get('active_peers'), d.get('total_peers'), d.get('preloaded_bytes'), d.get('preload_size'), d.get('loaded_size')))
+" | tee -a "$OUT/steps.txt"
+    done
+    log "Перемотка вперёд"
+    adb shell input keyevent KEYCODE_DPAD_RIGHT
+    sleep 2
+    shot 21-seek
+    sleep 15
+    shot 22-after-seek
+    log "Выход и продолжение"
+    adb shell input keyevent KEYCODE_BACK
+    sleep 1
+    adb shell input keyevent KEYCODE_BACK
+    sleep 4
+    shot 23-after-exit
+    adb shell "am start -n $PKG/.player.PlayerActivity --es hash $BBB_HASH --ei file_id $FILE_ID --es file_name 'Big Buck Bunny.mp4' --es title 'Big Buck Bunny'"
+    sleep 3
+    shot 24-resume-info
+    sleep 15
+    shot 25-resume-playing
+  fi
+fi
+
+log "Продолжить просмотр с Главной"
+adb shell am force-stop "$PKG"
+sleep 1
+adb shell am start -W -n "$PKG/.ui.MainActivity"
+sleep 12
+shot 30-home-resume-row
+wake
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 31-resume-focus
+key KEYCODE_DPAD_CENTER
+sleep 25
+shot 32-resumed-player
+key KEYCODE_BACK KEYCODE_BACK
+sleep 3
+shot 33-after-resume
+
+log "Для вас и настройки"
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT
+sleep 8
+shot 34-foryou
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+sleep 1
+shot 35-foryou-down
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+# Сверху из списка фокус должен вернуться на текущую вкладку «Для вас», а не на «Главную»
+last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+if [ "$last_tab" != "Для вас" ]; then
+  log "ОШИБКА: вверх со вкладки «Для вас» — фокус на «$last_tab»"
+  FAIL=1
+fi
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 2
+shot 36-settings
+for k in $(seq 1 8); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
+sleep 1
+shot 37-settings-down
+for k in $(seq 1 12); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
+sleep 1
+shot 38-settings-bottom
+key KEYCODE_BACK
+sleep 2
+shot 39-back-home
+log "Назад на Главной: из рядов — к вкладкам"
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+sleep 1
+shot 40-home-rows
+key KEYCODE_BACK
+sleep 2
+shot 41-back-to-tabs
+adb shell "run-as $PKG cat files/history.json" > "$OUT/history.json" 2>/dev/null || adb shell "cat /data/data/$PKG/files/history.json" > "$OUT/history.json" 2>/dev/null || true
+
+log "Логи"
+adb logcat -d > "$OUT/logcat-full.txt"
+grep -E "AndroidRuntime|FATAL|TorrKino|torrkino|ExoPlayer|MediaCodec.*error|Engine" "$OUT/logcat-full.txt" | tail -n 400 > "$OUT/logcat-app.txt" || true
+grep -E "TorrKinoKey|TorrKinoFocus" "$OUT/logcat-full.txt" > "$OUT/focus.txt" || true
+for f in $(adb shell "find /data/data/$PKG -name '*.log'" 2>/dev/null | tr -d '\r'); do
+  adb shell "tail -c 20000 $f" > "$OUT/$(basename "$f")" 2>/dev/null || true
+done
+# Падения только нашего приложения (системные приложения эмулятора иногда падают сами)
+if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-full.txt" | grep -q "Process: $PKG"; then
+  log "ОШИБКА: приложение упало"
+  grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-full.txt" | grep -A 29 "Process: $PKG" | head -n 80
+  FAIL=1
+fi
+if adb shell pidof "$PKG" >/dev/null; then log "Процесс приложения жив"; else log "Процесса приложения нет"; fi
+
+log "Назад с вкладок Главной — выход"
+key KEYCODE_BACK
+sleep 2
+if adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | grep -q "$PKG"; then
+  log "Приложение всё ещё на экране"
+else
+  log "Приложение закрылось"
+fi
+exit $FAIL

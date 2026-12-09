@@ -1,0 +1,272 @@
+{
+  "version": 3,
+  "trackers": [
+    {
+      "id": "jacred",
+      "name": "Jacred",
+      "note": "Сборник раздач RuTracker, Kinozal, NNM-Club, Rutor, Megapeer, Bitru и других — без входа",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://jac.red"],
+      "encoding": "UTF-8",
+      "search": {
+        "type": "json",
+        "path": "/api/v2.0/indexers/all/results?apikey=&Query={query}",
+        "queryStyle": "query",
+        "rows": "Results",
+        "fields": {
+          "title": { "selector": "Title" },
+          "details": { "selector": "Details" },
+          "magnet": { "selector": "MagnetUri" },
+          "size": { "selector": "Size" },
+          "seeders": { "selector": "Seeders" },
+          "leechers": { "selector": "Peers" },
+          "date": { "selector": "PublishDate", "regex": "^(\\d{4}-\\d{2}-\\d{2})" },
+          "category": { "selector": "info.types" },
+          "source": { "selector": "Tracker" },
+          "extra": { "selector": "info.voices" }
+        }
+      }
+    },
+    {
+      "id": "rutor",
+      "name": "Rutor",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://rutor.info", "https://rutor.is", "http://rutor.info"],
+      "encoding": "UTF-8",
+      "search": {
+        "path": "/search/0/0/100/2/{query}",
+        "queryStyle": "path",
+        "rows": "div#index tr:has(a[href^='magnet:'])",
+        "fields": {
+          "title": { "selector": "a[href^='/torrent/']" },
+          "details": { "selector": "a[href^='/torrent/']", "attr": "href" },
+          "magnet": { "selector": "a[href^='magnet:']", "attr": "href" },
+          "torrentUrl": { "selector": "a.downgif", "attr": "href" },
+          "size": { "selector": "td:nth-last-child(2)" },
+          "seeders": { "selector": "span.green" },
+          "leechers": { "selector": "span.red" },
+          "date": { "selector": "td:first-child" }
+        }
+      }
+    },
+    {
+      "id": "rutracker",
+      "name": "Rutracker",
+      "enabled": true,
+      "requiresLogin": true,
+      "mirrors": ["https://rutracker.org", "https://rutracker.net"],
+      "encoding": "windows-1251",
+      "login": {
+        "path": "/forum/login.php",
+        "fields": { "login_username": "{username}", "login_password": "{password}", "login": "вход" },
+        "successCookie": "bb_session",
+        "errorSelector": "h4.warnColor1, .warnColor1",
+        "captchaSelector": "input[name^='cap_code'], img[src*='captcha']"
+      },
+      "search": {
+        "path": "/forum/tracker.php?nm={query}&o=10&s=2",
+        "queryStyle": "query",
+        "rows": "table#tor-tbl tr.hl-tr",
+        "loginRequiredSelector": "input[name='login_username']",
+        "fields": {
+          "title": { "selector": "a.tLink" },
+          "details": { "selector": "a.tLink", "attr": "href" },
+          "torrentUrl": { "selector": "a.tr-dl", "attr": "href" },
+          "size": { "selector": "td.tor-size", "attr": "data-ts_text" },
+          "seeders": { "selector": "b.seedmed" },
+          "leechers": { "selector": "td.leechmed" },
+          "category": { "selector": "td.f-name-col a, a.gen.f" }
+        }
+      },
+      "resolve": {
+        "magnetSelector": "a.magnet-link, a[href^='magnet:']",
+        "allowTorrentDownload": true,
+        "preferTorrentFile": true
+      }
+    },
+    {
+      "id": "kinozal",
+      "name": "Kinozal",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://kinozal.tv", "https://kinozal.me", "https://kinozal.guru"],
+      "encoding": "windows-1251",
+      "login": {
+        "path": "/takelogin.php",
+        "fields": { "username": "{username}", "password": "{password}", "returnto": "" },
+        "successCookie": "uid",
+        "errorSelector": "div.red, .bx1 .red"
+      },
+      "search": {
+        "path": "/browse.php?s={query}&g=0&c=0&v=0&d=0&w=0&t=1&f=0",
+        "queryStyle": "query",
+        "rows": "table.t_peer tr.bg",
+        "fields": {
+          "title": { "selector": "td.nam a" },
+          "details": { "selector": "td.nam a", "attr": "href" },
+          "torrentUrl": {
+            "selector": "td.nam a",
+            "attr": "href",
+            "regex": "id=(\\d+)",
+            "format": "https://dl.kinozal.tv/download.php?id={value}"
+          },
+          "size": { "selector": "td:nth-child(4)" },
+          "seeders": { "selector": "td.sl_s" },
+          "leechers": { "selector": "td.sl_p" },
+          "date": { "selector": "td:nth-child(7)" }
+        }
+      },
+      "resolve": {
+        "pageUrl": "/get_srv_details.php?id={id}&action=2",
+        "idRegex": "id=(\\d+)",
+        "hashRegex": "Инфо хеш:\\s*([A-Fa-f0-9]{40})",
+        "allowTorrentDownload": true
+      }
+    },
+    {
+      "id": "nnmclub",
+      "name": "NNM-Club",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://nnmclub.to", "https://nnm-club.me"],
+      "encoding": "windows-1251",
+      "login": {
+        "path": "/forum/login.php",
+        "fields": {
+          "username": "{username}",
+          "password": "{password}",
+          "autologin": "on",
+          "redirect": "index.php",
+          "login": "Вход"
+        },
+        "successSelector": "a[href*='mode=logout'], a[href*='logout=true']",
+        "errorSelector": "span.gen, td.row1 span.gen"
+      },
+      "search": {
+        "path": "/forum/tracker.php?nm={query}",
+        "queryStyle": "query",
+        "queryEncoding": "UTF-8",
+        "rows": "table.forumline.tablesorter tr.prow1, table.forumline.tablesorter tr.prow2",
+        "fields": {
+          "title": { "selector": "a.topictitle" },
+          "details": { "selector": "a.topictitle", "attr": "href" },
+          "torrentUrl": { "selector": "a[href^='download.php?id=']", "attr": "href" },
+          "size": { "selector": "td:nth-child(6) u" },
+          "seeders": { "selector": "td.seedmed" },
+          "leechers": { "selector": "td.leechmed" },
+          "category": { "selector": "td:nth-child(2) a" }
+        }
+      },
+      "resolve": { "magnetSelector": "a[href^='magnet:']", "allowTorrentDownload": true }
+    },
+    {
+      "id": "megapeer",
+      "name": "MegaPeer",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://megapeer.vip"],
+      "encoding": "windows-1251",
+      "search": {
+        "path": "/browse.php?search={query}",
+        "queryStyle": "query",
+        "rows": "div#index tr.table_fon",
+        "fields": {
+          "title": { "selector": "a.url" },
+          "details": { "selector": "a.url", "attr": "href" },
+          "torrentUrl": { "selector": "a[href^='/download/']", "attr": "href" },
+          "size": { "selector": "td:nth-last-child(2)" },
+          "seeders": { "selector": "font[color='#008000']" },
+          "leechers": { "selector": "font[color='#8b0000']" },
+          "date": { "selector": "td:first-child" }
+        }
+      }
+    },
+    {
+      "id": "tpb",
+      "name": "The Pirate Bay",
+      "note": "Зарубежный: много сидов, обычно оригинальная дорожка. Ищет по английскому названию сам",
+      "language": "en",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://apibay.org"],
+      "encoding": "UTF-8",
+      "testQuery": "Dune",
+      "search": {
+        "type": "json",
+        "path": "/q.php?q={query}&cat=200",
+        "queryStyle": "query",
+        "rows": "",
+        "fields": {
+          "title": { "selector": "name" },
+          "details": { "selector": "id", "format": "https://thepiratebay.org/description.php?id={value}" },
+          "magnet": {
+            "selector": "info_hash",
+            "format": "magnet:?xt=urn:btih:{value}&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce"
+          },
+          "size": { "selector": "size" },
+          "seeders": { "selector": "seeders" },
+          "leechers": { "selector": "leechers" }
+        }
+      }
+    },
+    {
+      "id": "knaben",
+      "name": "Knaben",
+      "note": "Зарубежный сборник (The Pirate Bay, 1337x и др.): оригинальная дорожка. Ищет по английскому названию сам",
+      "language": "en",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://api.knaben.org"],
+      "encoding": "UTF-8",
+      "testQuery": "Dune",
+      "search": {
+        "type": "json",
+        "method": "POST",
+        "path": "/v1",
+        "contentType": "application/json",
+        "body": "{\"search_type\":\"100%\",\"search_field\":\"title\",\"query\":\"{query}\",\"order_by\":\"seeders\",\"order_direction\":\"desc\",\"categories\":[3000000,2000000],\"from\":0,\"size\":100,\"hide_unsafe\":true,\"hide_xxx\":true}",
+        "rows": "hits",
+        "fields": {
+          "title": { "selector": "title" },
+          "details": { "selector": "details" },
+          "magnet": { "selector": "magnetUrl" },
+          "torrentUrl": { "selector": "link" },
+          "size": { "selector": "bytes" },
+          "seeders": { "selector": "seeders" },
+          "leechers": { "selector": "peers" },
+          "date": { "selector": "date", "regex": "^(\\d{4}-\\d{2}-\\d{2})" },
+          "category": { "selector": "category" },
+          "source": { "selector": "cachedOrigin", "regex": "^(.*?)(?:\\s*\\(proxy\\))?$" }
+        }
+      }
+    },
+    {
+      "id": "torrentscsv",
+      "name": "Torrents-CSV",
+      "note": "Зарубежная открытая база раздач: оригинальная дорожка. Ищет по английскому названию сам",
+      "language": "en",
+      "enabled": true,
+      "requiresLogin": false,
+      "mirrors": ["https://torrents-csv.com"],
+      "encoding": "UTF-8",
+      "testQuery": "Dune",
+      "search": {
+        "type": "json",
+        "path": "/service/search?q={query}&size=100",
+        "rows": "torrents",
+        "fields": {
+          "title": { "selector": "name" },
+          "magnet": {
+            "selector": "infohash",
+            "format": "magnet:?xt=urn:btih:{value}&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce"
+          },
+          "size": { "selector": "size_bytes" },
+          "seeders": { "selector": "seeders" },
+          "leechers": { "selector": "leechers" }
+        }
+      }
+    }
+  ]
+}
