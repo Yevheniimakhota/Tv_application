@@ -236,15 +236,8 @@ sleep 3
 shot 35d-tv-back
 last_card=$(adb logcat -d -s TorrKinoFocus:D | grep " card " | tail -n 1 | sed 's/.* card //' | tr -d '\r')
 log "Фокус после выхода из канала: $last_card"
-log "ТВ: встроенный плеер YouTube на конкретных видео (эфир Факти ICTV и Big Buck Bunny от Blender)"
-for v in v_hgVy3tUZM aqz-KE-bpKQ; do
-  adb shell "am start -n $PKG/.player.LivePlayerActivity --es channel ictv_fakty --es debug_youtube_video $v"
-  sleep 25
-  shot "35d-yt-$v"
-  adb logcat -d -s TorrKinoLive:I | tail -n 4 | tee -a "$OUT/steps.txt"
-  key KEYCODE_BACK
-  sleep 3
-done
+# Встроенный YouTube с серверов GitHub не проверить: YouTube просит «подтвердить, что вы не робот»
+# (ошибка 150 даже у свободного Big Buck Bunny). Дома, с обычного интернета, такого нет.
 log "ТВ: TV Puls (прямой поток HLS)"
 # Ряд «Польша»: TVP1, TVP2, Republika, TVP Info, TV Puls
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT

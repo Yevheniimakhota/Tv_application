@@ -426,8 +426,8 @@ class LivePlayerActivity : ComponentActivity() {
             when (code) {
                 // Видео не найдено: канал сейчас не ведёт трансляцию
                 100 -> youtubeFailed(stream, "Канал сейчас не ведёт трансляцию на YouTube", allowApp = false)
-                // Встраивание запрещено владельцем или плеер не принял страницу
-                101, 150, 152, 153 -> youtubeFailed(stream, "Владелец канала не разрешил показ во встроенном плеере", allowApp = true)
+                // Встраивание запрещено владельцем, или YouTube не принял встроенный плеер
+                101, 150, 152, 153 -> youtubeFailed(stream, "YouTube не разрешил показ этого эфира во встроенном плеере", allowApp = true)
                 -1 -> youtubeFailed(stream, "Нет связи с YouTube", allowApp = false)
                 else -> youtubeFailed(stream, "Плеер YouTube сообщил об ошибке $code", allowApp = true)
             }
