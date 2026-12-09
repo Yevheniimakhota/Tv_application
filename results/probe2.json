@@ -1,0 +1,2440 @@
+{
+ "tvp": {
+  "scripts": [
+   "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js",
+   "//smartapp-tvplayer3-prod.tvp.pl/releases/tvplayer3/default/loader.js",
+   "//s.tvp.pl/files/portale-v4/tvp-pl/portal/tvp.pl/runtime.js?v=1796809823",
+   "//s.tvp.pl/files/portale-v4/tvp-pl/portal/tvp.pl/commons.js?v=1796809823",
+   "//s.tvp.pl/files/portale-v4/tvp-pl/portal/tvp.pl/app.js?v=1796809823",
+   "//s.tvp.pl/files/portale-v4/tvp-pl/portal/tvp.pl/galleries.js?v=1796809823",
+   "//tvpgapl.hit.gemius.pl/pp_gemius.js",
+   "//tvpgapl.hit.gemius.pl/gemius.js",
+   "https://fundingchoicesmessages.google.com/i/pub-3844631381653775?ers=1"
+  ],
+  "apis": [
+   "/api/platform/block",
+   "/api/platform/block/list",
+   "/api/platform/liveblog/relation",
+   "/api/platform/liveblog/relation/post",
+   "/api/platform/liveblog/relation/posts",
+   "/api/platform/partial/see-more/section",
+   "/api/platform/partial/see-more/sections",
+   "api/belsat/block/mini-player",
+   "api/platform/search"
+  ],
+  "calls": {
+   "https://stream.tvp.pl/api/tvp-stream/stream/data?station_code=T1D": {
+    "status": 200,
+    "body": "{\"error\":null,\"data\":{\"type\":\"TOKENIZER\",\"title\":\"TVP1\",\"subtitle\":\"\",\"image\":{\"type\":\"IMAGE\",\"title\":\"Za\\u015blepka pod Chromecast\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s5.tvp.pl\\/images2\\/e\\/a\\/3\\/uid_ea3fb061f985cf7b56e873ac8e3fdbf51656509706740_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":960,\"height\":540,\"description\":null},\"station_code\":\"T1D\",\"record_id\":null,\"stream_url\":\"https:\\/\\/api.tvp.pl\\/tokenizer\\/token\\/51689486?live=true&time_shift=true\",\"license_servers\":null,\"vast_url\":\"https:\\/\\/pubads.g.doubleclick.net\\/gampad\\/live\\/ads?iu=\\/119362745\\/wideo\\/WIDEO_TVP_APP_TVP_GO&tfcd=0&npa=0&sz=400x300|640x480|1920x1080&gdfp_req=1&unviewed_position_start=1&output=vast&env=vp&impl=s&correlator=&ad_rule=1&plcmt=1&vpmute=0&vpa=auto&description_url=[placeholder]&vid_d=-1&cust_params=adrn%3D-1%26is_live%3D1%26vortal_id%3D1902%26website_id%3D0%26video_id%3D51689486%26level%3D0%253Ainne%253B1%253Akanaly-wirtualne-serwera-emisyjnego%253B2%253Acatchup-20%26chn%3D1\",\"violence_check\":false,\"sex_check\":false,\"profanity_check\":false,\"drugs_check\":false,\"plrating\":null,\"next\":null,\"previous\":null}}"
+   },
+   "https://stream.tvp.pl/api/tvp-stream/stream/data?stationCode=T1D": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":404,\"message\":null},\"data\":null}"
+   },
+   "https://stream.tvp.pl/api/tvp-stream/stream/data?station_id=5d1dccc1fa06f9682b0f9922": {
+    "status": 404,
+    "body": "{\"error\":{\"code\":404,\"message\":null},\"data\":null}"
+   },
+   "https://stream.tvp.pl/api/tvp-stream/program-tv/index?station_code=T1D": {
+    "status": 200,
+    "body": "{\"error\":null,\"data\":[{\"id\":\"6b04d462d03410653223caca\",\"record_id\":\"POZ-176779264H\",\"type\":\"OCCURRENCE\",\"title\":\"\\u015awi\\u0119ta o smaku mi\\u0142o\\u015bci\",\"subtitle\":\"\",\"date_start\":1796771400000,\"date_end\":1796776500000,\"duration\":79,\"station_code\":\"T1D\",\"description\":\"Molly Gallant z Los Angeles to kobieta sukcesu, jest dyrektork\\u0105 do spraw marketingu. Szuka sporej got\\u00f3wki na rozkr\\u0119cenie nowego biznesu. Zamierza sprzeda\\u0107 star\\u0105 nieruchomo\\u015b\\u0107 w urokliwym Peppermint Hollow, kt\\u00f3r\\u0105 odziedziczy\\u0142a po matce.\",\"description_long\":\"Molly Gallant z Los Angeles to kobieta sukcesu, spe\\u0142nia si\\u0119 zawodowo, jest dyrektork\\u0105 do spraw marketingu. Teraz potrzebuje sporej got\\u00f3wki na rozkr\\u0119cenie nowego biznesu. Postanawia wi\\u0119c sprzeda\\u0107 star\\u0105 nieruchomo\\u015b\\u0107 w urokliwym Peppermint Hollow, kt\\u00f3r\\u0105 odziedziczy\\u0142a po \\u015bmierci matki. Zamiast planowanego, \\u015bwi\\u0105tecznego wypadu na Hawaje, tu\\u017c przed Bo\\u017cym Narodzeniem rusza do ma\\u0142ego miasteczka, by osobi\\u015bcie dopilnowa\\u0107 wszelkich formalno\\u015bci zwi\\u0105zanych ze sprzeda\\u017c\\u0105. Szybka transakcja ma by\\u0107 dokonana bez wiedzy najemc\\u00f3w, kt\\u00f3rymi s\\u0105: najlepsza przyjaci\\u00f3\\u0142ka matki, jej syn Noah i jego siostrzenica Gracie. Molly zastanawia si\\u0119, jak wybrn\\u0105\\u0107 z tej trudnej sytuacji i w miar\\u0119 bezbole\\u015bnie eksmitowa\\u0107 lokator\\u00f3w, kt\\u00f3rzy w dodatku s\\u0105 w powa\\u017cnych tarapatach finansowych. Z powodu z\\u0142ej pogody musi jednak sp\\u0119dzi\\u0107 z nimi jaki\\u015b czas. Czy znajdzie si\\u0119 dobry spos\\u00f3b, by z\\u0142agodzi\\u0107 narastaj\\u0105ce napi\\u0119cie?\",\"program\":{\"id\":\"65750db5d03410bbe847cdfa\",\"type\":\"PROGRAM\",\"title\":\"\\u015awi\\u0119ta o smaku mi\\u0142o\\u015bci\",\"year\":2021,\"lang\":\"polski\",\"cms_id\":74907791,\"image\":null,\"program_type\":{\"id\":\"5d31cc537bed4343901e529c\",\"type\":\"PROGRAM_TYPE\",\"title\":\"film obyczajowy\"},\"cycle\":null,\"rating\":4,\"description\":\"Molly Gallant z Los Angeles to kobieta sukcesu, jest dyrektork\\u0105 do spraw marketingu. Szuka sporej got\\u00f3wki na rozkr\\u0119cenie nowego biznesu. Zamierza sprzeda\\u0107 star\\u0105 nieruchomo\\u015b\\u0107 w urokliwym Peppermint Hollow, kt\\u00f3r\\u0105 odziedziczy\\u0142a po matce.\",\"description_long\":\"Molly Gallant z Los Angeles to kobieta sukcesu, spe\\u0142nia si\\u0119 zawodowo, jest dyrektork\\u0105 do spraw marketingu. Teraz potrzebuje sporej got\\u00f3wki na rozkr\\"
+   },
+   "https://stream.tvp.pl/api/tvp-stream/program-tv/index?station_code=T1D&date=2026-12-09": {
+    "status": 200,
+    "body": "{\"error\":null,\"data\":[{\"id\":\"6b04d462d03410653223caca\",\"record_id\":\"POZ-176779264H\",\"type\":\"OCCURRENCE\",\"title\":\"\\u015awi\\u0119ta o smaku mi\\u0142o\\u015bci\",\"subtitle\":\"\",\"date_start\":1796771400000,\"date_end\":1796776500000,\"duration\":79,\"station_code\":\"T1D\",\"description\":\"Molly Gallant z Los Angeles to kobieta sukcesu, jest dyrektork\\u0105 do spraw marketingu. Szuka sporej got\\u00f3wki na rozkr\\u0119cenie nowego biznesu. Zamierza sprzeda\\u0107 star\\u0105 nieruchomo\\u015b\\u0107 w urokliwym Peppermint Hollow, kt\\u00f3r\\u0105 odziedziczy\\u0142a po matce.\",\"description_long\":\"Molly Gallant z Los Angeles to kobieta sukcesu, spe\\u0142nia si\\u0119 zawodowo, jest dyrektork\\u0105 do spraw marketingu. Teraz potrzebuje sporej got\\u00f3wki na rozkr\\u0119cenie nowego biznesu. Postanawia wi\\u0119c sprzeda\\u0107 star\\u0105 nieruchomo\\u015b\\u0107 w urokliwym Peppermint Hollow, kt\\u00f3r\\u0105 odziedziczy\\u0142a po \\u015bmierci matki. Zamiast planowanego, \\u015bwi\\u0105tecznego wypadu na Hawaje, tu\\u017c przed Bo\\u017cym Narodzeniem rusza do ma\\u0142ego miasteczka, by osobi\\u015bcie dopilnowa\\u0107 wszelkich formalno\\u015bci zwi\\u0105zanych ze sprzeda\\u017c\\u0105. Szybka transakcja ma by\\u0107 dokonana bez wiedzy najemc\\u00f3w, kt\\u00f3rymi s\\u0105: najlepsza przyjaci\\u00f3\\u0142ka matki, jej syn Noah i jego siostrzenica Gracie. Molly zastanawia si\\u0119, jak wybrn\\u0105\\u0107 z tej trudnej sytuacji i w miar\\u0119 bezbole\\u015bnie eksmitowa\\u0107 lokator\\u00f3w, kt\\u00f3rzy w dodatku s\\u0105 w powa\\u017cnych tarapatach finansowych. Z powodu z\\u0142ej pogody musi jednak sp\\u0119dzi\\u0107 z nimi jaki\\u015b czas. Czy znajdzie si\\u0119 dobry spos\\u00f3b, by z\\u0142agodzi\\u0107 narastaj\\u0105ce napi\\u0119cie?\",\"program\":{\"id\":\"65750db5d03410bbe847cdfa\",\"type\":\"PROGRAM\",\"title\":\"\\u015awi\\u0119ta o smaku mi\\u0142o\\u015bci\",\"year\":2021,\"lang\":\"polski\",\"cms_id\":74907791,\"image\":null,\"program_type\":{\"id\":\"5d31cc537bed4343901e529c\",\"type\":\"PROGRAM_TYPE\",\"title\":\"film obyczajowy\"},\"cycle\":null,\"rating\":4,\"description\":\"Molly Gallant z Los Angeles to kobieta sukcesu, jest dyrektork\\u0105 do spraw marketingu. Szuka sporej got\\u00f3wki na rozkr\\u0119cenie nowego biznesu. Zamierza sprzeda\\u0107 star\\u0105 nieruchomo\\u015b\\u0107 w urokliwym Peppermint Hollow, kt\\u00f3r\\u0105 odziedziczy\\u0142a po matce.\",\"description_long\":\"Molly Gallant z Los Angeles to kobieta sukcesu, spe\\u0142nia si\\u0119 zawodowo, jest dyrektork\\u0105 do spraw marketingu. Teraz potrzebuje sporej got\\u00f3wki na rozkr\\"
+   },
+   "https://vod.tvp.pl/api/products/399699/videos/playlist?platform=BROWSER&videoType=LIVE": {
+    "status": 200,
+    "body": "{\"sources\":{\"HLS\":[{\"src\":\"https://rr-merk3.cdn.tvp.pl/token/video/live/51696820/20261209/77264436/I5BYrkseSc1Slq4IQTF3wwKgSK4uMkfJ_r-kaP6FyH3cBm7NEMITVeXV70flZjSY-c50S5FUV1Qfhg8apOH_TP1sYuoBzlxtc10mEF3DnMcEdDQBo5L4CYFv20ScUQ1hjmeBX2DBAxa4v4M9uxXbPKAE8UZq0PyIjs5ju7OhPf0/master.m3u8\"}],\"DASH\":[{\"src\":\"https://rr-merk3.cdn.tvp.pl/token/video/live/51696820/20261209/77264436/I5BYrkseSc1Slq4IQTF3wwKgSK4uMkfJ_r-kaP6FyH3cBm7NEMITVeXV70flZjSY-c50S5FUV1Qfhg8apOH_TP1sYuoBzlxtc10mEF3DnMcEdDQBo5L4CYFv20ScUQ1hjmeBX2DBAxa4v4M9uxXbPKAE8UZq0PyIjs5ju7OhPf0/master.mpd\"}]},\"externalVideo\":{\"externalUid\":\"51696820\"}}"
+   },
+   "https://vod.tvp.pl/api/products/399699/videos/playlist?platform=SMART_TV&videoType=LIVE": {
+    "status": 200,
+    "body": "{\"sources\":{\"HLS\":[{\"src\":\"https://rr-merk3.cdn.tvp.pl/token/video/live/51696820/20261209/77264436/HTn9dNoqc0zQJchl0648iqopwg2uj9v1Iq0q23Ipl1Zem6s0xXj-7ipfZSzqckGjB9T7wn5D2zs37EQxyl9qrcLS2-Nmx0F3V3oe0qqbfgbgvXsIMuAjFp2WsD3aHMB2WTnoAdhtTKW3RZd5Y0v1rqc03duB40nwMdiyB4vogm4/master.m3u8\"}],\"DASH\":[{\"src\":\"https://rr-merk3.cdn.tvp.pl/token/video/live/51696820/20261209/77264436/HTn9dNoqc0zQJchl0648iqopwg2uj9v1Iq0q23Ipl1Zem6s0xXj-7ipfZSzqckGjB9T7wn5D2zs37EQxyl9qrcLS2-Nmx0F3V3oe0qqbfgbgvXsIMuAjFp2WsD3aHMB2WTnoAdhtTKW3RZd5Y0v1rqc03duB40nwMdiyB4vogm4/master.mpd\"}]},\"externalVideo\":{\"externalUid\":\"51696820\"}}"
+   },
+   "https://vod.tvp.pl/api/products/lives/399699?lang=pl&platform=BROWSER": {
+    "status": 200,
+    "body": "{\"type_\":\"LIVE\",\"id\":399699,\"externalUid\":\"51696820\",\"title\":\"TVP INFO\",\"lead\":\"\",\"active\":true,\"type\":\"LIVE\",\"uhd\":false,\"since\":\"2023-04-26T14:58:17+02:00\",\"images\":{\"16x9\":[{\"url\":\"//s.tvp.pl/images/images/2/1/a/uid_21a7bcdcc30c449f898220839177c884_width_315_play_0_pos_0_gs_0_height_177.png\",\"source\":\"https://s.tvp.pl/images/images/2/1/a/uid_21a7bcdcc30c449f898220839177c884_width_1920_play_0_pos_0_gs_0_height_1080.png?objectId=82582838&filename=21a7bcdcc30c449f898220839177c884.png&width=1920&height=1080\",\"templateUrl\":\"//s.tvp.pl/images/images/2/1/a/uid_21a7bcdcc30c449f898220839177c884_width_{width:315}_play_0_pos_0_gs_0_height_{height:177}.png\"}]},\"mainCategory\":{\"id\":1,\"name\":\"Telewizja na żywo\",\"seoNameSingular\":\"Telewizja na żywo\",\"slug\":\"live\",\"type\":\"LIVE\"},\"genres\":[],\"platforms\":[{\"name\":\"SMART_TV\"},{\"name\":\"ANDROID_TV\"},{\"name\":\"APPLE_TV\"},{\"name\":\"ANDROID\"},{\"name\":\"BROWSER\"},{\"name\":\"IOS\"}],\"displaySchedules\":[{\"since\":\"2023-04-26T15:31:58+02:00\",\"type\":\"NORMAL\"}],\"webUrl\":\"https://vod.tvp.pl/live,1/tvp-info,399699\",\"chromecastAvailable\":true,\"titleImages\":{},\"showPlayerRecommendations\":true,\"artworks\":{\"16x9\":[{\"url\":\"//s.tvp.pl/images/images/a/8/e/uid_a8e2c3e89fe641779ba8cf2cb5baa0fb_width_1920_play_0_pos_0_gs_0_height_1080.png\",\"source\":\"https://s.tvp.pl/images/images/a/8/e/uid_a8e2c3e89fe641779ba8cf2cb5baa0fb_width_1920_play_0_pos_0_gs_0_height_1080.png?objectId=82582839&filename=a8e2c3e89fe641779ba8cf2cb5baa0fb.png&width=1920&height=1080\",\"templateUrl\":\"//s.tvp.pl/images/images/a/8/e/uid_a8e2c3e89fe641779ba8cf2cb5baa0fb_width_{width:1920}_play_0_pos_0_gs_0_height_{height:1080}.png\"}]},\"payable\":false,\"paymentSchedules\":[],\"dynamicDictionaries\":[],\"displayAdvertisement\":{\"advertOrigin\":{\"adServer\":\"AD_MANAGER\",\"origin\":\"MAIN_CATEGORY\",\"originName\":\"live\",\"originId\":1},\"adServerUrl\":\"https://securepubads.g.doubleclick.net/tag/js/gpt.js\",\"slotIdCurtain\":\"div-gpt-ad-1757508429658-0\",\"slotIdCurtainMobile\":\"div-gpt-ad-1767868844427-0\",\"slotCurtain\":\"/119362745/DISPLAY/DISPLAY_TVP_VOD_LIVE/DISPLAY_TVP_VOD_LIVE_kurtyna\",\"slotCurtainMobile\":\"/119362745/DISPLAY/DISPLAY_TVP_VOD_LIVE/DISPLAY_TVP_VOD_LIVE_belka_gora\",\"forced\":false,\"fallback\":{\"curtainImageUrl\":\"https://s.tvp.pl/repository/images/1/5/0/1501b3fe10d24dccb18a57b5bf7c89ac.jpg\",\"curtainMobileImageUrl\":\"https://s.tvp.pl/repository/images/1/5/0/1501b3fe10d24dccb18a57b5bf7c89ac.jpg\",\"timeout\":3000}},\"rank\":0,\"coverAsSlides\":false,\"logoImages\":{\"1x1\":[{\"url\":\"//s.tvp.pl/images/images/b/7/1/ui"
+   }
+  },
+  "lives": [
+   [
+    399699,
+    "TVP INFO",
+    "51696820"
+   ],
+   [
+    399697,
+    "TVP 1",
+    "51689486"
+   ],
+   [
+    399698,
+    "TVP 2",
+    "51696811"
+   ],
+   [
+    2504621,
+    "TVP NA DOBRE I NA ZŁE",
+    null
+   ],
+   [
+    2543014,
+    "TVP BARWY SZCZĘŚCIA",
+    "069501181"
+   ],
+   [
+    2543049,
+    "TVP KLAN",
+    "70707771"
+   ],
+   [
+    2543050,
+    "TVP KRYMINAŁY",
+    "70892600"
+   ],
+   [
+    2724087,
+    "TVP MIŁOŚĆ",
+    "91410855"
+   ],
+   [
+    2999109,
+    "TVP MUZYKA I KONCERTY",
+    "92251082"
+   ],
+   [
+    1998766,
+    "TVP WIESZ WYGRYWASZ",
+    "70892595"
+   ],
+   [
+    399700,
+    "TVP KULTURA",
+    "51696822"
+   ],
+   [
+    399701,
+    "TVP KOBIETA",
+    "53795158"
+   ],
+   [
+    3606260,
+    "TVP SPORT",
+    null
+   ],
+   [
+    399703,
+    "TVP HISTORIA",
+    "51696819"
+   ],
+   [
+    399704,
+    "TVP ABC",
+    "51696812"
+   ],
+   [
+    399721,
+    "TVP DOKUMENT",
+    "53795159"
+   ],
+   [
+    399722,
+    "TVP NAUKA",
+    "71345993"
+   ],
+   [
+    399723,
+    "TVP POLONIA",
+    "51696824"
+   ],
+   [
+    399724,
+    "TVP ROZRYWKA",
+    "51696825"
+   ],
+   [
+    399725,
+    "TVP HISTORIA 2",
+    "57181934"
+   ],
+   [
+    399726,
+    "ALFA TVP",
+    "65184034"
+   ],
+   [
+    399727,
+    "TVP ABC 2",
+    "57181933"
+   ],
+   [
+    999687,
+    "TVP WILNO",
+    "74979895"
+   ],
+   [
+    399728,
+    "TVP KULTURA 2",
+    "56275381"
+   ],
+   [
+    399729,
+    "BELSAT",
+    "64914904"
+   ],
+   [
+    399731,
+    "TVP WORLD",
+    "57181932"
+   ],
+   [
+    399732,
+    "TVP 3 BIAŁYSTOK",
+    "76672983"
+   ],
+   [
+    399740,
+    "TVP 3 BYDGOSZCZ",
+    "71345962"
+   ],
+   [
+    399741,
+    "TVP 3 GDAŃSK",
+    "71345915"
+   ],
+   [
+    399742,
+    "TVP 3 GORZÓW WLKP.",
+    "71345976"
+   ],
+   [
+    399743,
+    "TVP 3 KATOWICE",
+    "71345996"
+   ],
+   [
+    399745,
+    "TVP 3 KIELCE",
+    "71345997"
+   ],
+   [
+    399746,
+    "TVP 3 KRAKÓW",
+    "71346000"
+   ],
+   [
+    399748,
+    "TVP 3 LUBLIN",
+    "76672996"
+   ],
+   [
+    399747,
+    "TVP 3 ŁÓDŹ",
+    "71345979"
+   ],
+   [
+    399749,
+    "TVP 3 OLSZTYN",
+    "71346007"
+   ],
+   [
+    399750,
+    "TVP 3 OPOLE",
+    "71346013"
+   ],
+   [
+    399751,
+    "TVP 3 POZNAŃ",
+    "71346014"
+   ],
+   [
+    399752,
+    "TVP 3 RZESZÓW",
+    "71346017"
+   ],
+   [
+    399753,
+    "TVP 3 SZCZECIN",
+    "71345990"
+   ],
+   [
+    399754,
+    "TVP 3 WARSZAWA",
+    "71345991"
+   ],
+   [
+    399755,
+    "TVP 3 WROCŁAW",
+    "71346019"
+   ],
+   [
+    957438,
+    "TVP SERIALE",
+    "72827372"
+   ],
+   [
+    957439,
+    "TVP HD",
+    "72827367"
+   ],
+   [
+    1065594,
+    "TVP Parlament- Sejm",
+    "75458913"
+   ],
+   [
+    1065595,
+    "TVP Parlament- Senat",
+    "75458927"
+   ]
+  ],
+  "stations": [
+   [
+    "5d1dccc1fa06f9682b0f9922",
+    "TVP1",
+    "T1D"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9923",
+    "TVP2",
+    "T2D"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9924",
+    "TVP Info",
+    "INF"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9936",
+    "TVP Kultura",
+    "T5D"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9938",
+    "TVP Historia",
+    "TKH"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9939",
+    "TVP ABC",
+    "ABC"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f993a",
+    "TVP Sport",
+    "KSP"
+   ],
+   [
+    "61f2552dac8460678216e2a3",
+    "TVP World",
+    "PIE"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f993d",
+    "TV Bielsat",
+    "TVBI"
+   ],
+   [
+    "5d9ddd0cb9eef66fbb10fe6e",
+    "TVP Wilno",
+    "WILNO"
+   ],
+   [
+    "6040bf7b69359a199aa6fb38",
+    "TVP Kobieta",
+    "KBT"
+   ],
+   [
+    "5fb3cdf8683e7e5a7f307257",
+    "TVP Dokument",
+    "DOK"
+   ],
+   [
+    "632c3ddc45f77c91710cc0ae",
+    "TVP NAUKA",
+    "NK"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9937",
+    "TVP Polonia",
+    "T4D"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9935",
+    "TVP Rozrywka",
+    "TRO"
+   ],
+   [
+    "60476bb069359a199a319de9",
+    "Historia2",
+    "H2"
+   ],
+   [
+    "63a07c12535d53f3967f9083",
+    "ALFA TVP",
+    "ALFA"
+   ],
+   [
+    "5fdb237f69359a199a4376c6",
+    "ABC 2",
+    "DMPR"
+   ],
+   [
+    "6023b5b969359a199a4e25cc",
+    "Kultura2",
+    "KUL2"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9926",
+    "TVP3 Białystok",
+    "XCC"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9927",
+    "TVP3 Bydgoszcz",
+    "XBB"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9928",
+    "TVP3 Gdańsk",
+    "XGG"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9929",
+    "TVP3 Gorzów Wlkp.",
+    "XFF"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f992a",
+    "TVP3 Katowice",
+    "XTT"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f992b",
+    "TVP3 Kielce",
+    "XEE"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f992c",
+    "TVP3 Kraków",
+    "XKK"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f992d",
+    "TVP3 Łódź",
+    "XDD"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f992e",
+    "TVP3 Lublin",
+    "XLL"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f992f",
+    "TVP3 Olsztyn",
+    "XHH"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9930",
+    "TVP3 Opole",
+    "XJJ"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9931",
+    "TVP3 Poznań",
+    "XPP"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9932",
+    "TVP3 Rzeszów",
+    "XRR"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9933",
+    "TVP3 Szczecin",
+    "XSS"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9925",
+    "TVP3 Warszawa",
+    "XAA"
+   ],
+   [
+    "5d1dccc1fa06f9682b0f9934",
+    "TVP3 Wrocław",
+    "XWW"
+   ],
+   [
+    "65b2297ad0341016516babb3",
+    "TVP PARLAMENT SEJM",
+    "PARSEJM"
+   ],
+   [
+    "65b229c4d034101650755933",
+    "TVP PARLAMENT SENAT",
+    "PARSENAT"
+   ]
+  ]
+ },
+ "youtube_search": {
+  "ua:1+1 Марафон": {
+   "status": 200,
+   "results": [
+    {
+     "video": "lnrp2S2L6qk",
+     "title": "Телеканал 1+1 онлайн. Спільний телемарафон #UAразом",
+     "owner": "Телеканал 1+1",
+     "channel": "UCVEaAWKfv7fE1c-ZuBs7TKQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "Ow_xucz46SI",
+     "title": "🟠 НОВИНИ ЗАРАЗ  | ICTV онлайн | Телемарафон Єдині новини: онлайн",
+     "owner": "Телеканал ICTV",
+     "channel": "UCa85JIfBxZgcrsd8Ar7Z9nw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "qaVNzhAm-h4",
+     "title": "ЦЕ СТАЛОСЯ ЗАРАЗ! Головні НОВИНИ України 🛑  Телемарафон Єдині новини / Факти ICTV онлайн",
+     "owner": "Факти ICTV. Новини",
+     "channel": "UCTxeKa5VF0qsNsUdQRq7wpw",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "WY8sDvZdWEA",
+     "title": "ТСН онлайн | Телемарафон \\",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "t9Ilev-uk4w",
+     "title": "Прямой эфир телеканала Настоящее Время",
+     "owner": "Настоящее Время",
+     "channel": "UCBG57608Hukev3d0d-gvLhQ",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Суспільне": {
+   "status": 200,
+   "results": [
+    {
+     "video": "EHiuKvFUr2w",
+     "title": "Останні новини | Карта бойових дій | Новини України та світу",
+     "owner": "Суспільне Новини",
+     "channel": "UCPY6gj8G7dqwPxg9KwHrj5Q",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "_1RM28GoU3E",
+     "title": "Радио Свобода. Слушать онлайн 📢",
+     "owner": "Радио Свобода Live",
+     "channel": "UCvJZyAfWreTF1eFGA3qpdLQ",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "lnrp2S2L6qk",
+     "title": "Телеканал 1+1 онлайн. Спільний телемарафон #UAразом",
+     "owner": "Телеканал 1+1",
+     "channel": "UCVEaAWKfv7fE1c-ZuBs7TKQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "Mv6PEi0hRmg",
+     "title": "🔴 МИ – УКРАЇНА ОНЛАЙН. Телемарафон \\",
+     "owner": "Ми - Україна",
+     "channel": "UCEduOt4TK8TtOaznB45TrhA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "WY8sDvZdWEA",
+     "title": "ТСН онлайн | Телемарафон \\",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Рада": {
+   "status": 200,
+   "results": [
+    {
+     "video": "ApdD9Z5m2g0",
+     "title": "🔴 РАДА | Пряма трансляція | Головні Новини України | Телемарафон #UAразом",
+     "owner": "Телеканал Рада",
+     "channel": "UC5V8mErVFOpcQXEb3y9IMZw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "66kQQ8AUtHM",
+     "title": "НАЖИВО. Пленарне засідання Верховної Ради України 9.12.2026",
+     "owner": "Телеканал Рада",
+     "channel": "UC5V8mErVFOpcQXEb3y9IMZw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "_1RM28GoU3E",
+     "title": "Радио Свобода. Слушать онлайн 📢",
+     "owner": "Радио Свобода Live",
+     "channel": "UCvJZyAfWreTF1eFGA3qpdLQ",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "lnrp2S2L6qk",
+     "title": "Телеканал 1+1 онлайн. Спільний телемарафон #UAразом",
+     "owner": "Телеканал 1+1",
+     "channel": "UCVEaAWKfv7fE1c-ZuBs7TKQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "rzbfi098o5Q",
+     "title": "🛑  Главные НОВОСТИ на русском | ФРИДОМ | FREEДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "Телеканал ICTV",
+     "channel": "UCa85JIfBxZgcrsd8Ar7Z9nw",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:5 канал": {
+   "status": 200,
+   "results": [
+    {
+     "video": "S2ETBJ_eJOg",
+     "title": "5 канал онлайн | Новини прямий ефір | 5 канал 24/7",
+     "owner": "5 канал",
+     "channel": "UCkyrSWEcjZKpIwMxiPfOcgg",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "mWkb-BLcGAY",
+     "title": "🔴24 Канал онлайн / Новини онлайн / Новини України і світу / Прямий ефір 24 Каналу",
+     "owner": "24 Канал онлайн",
+     "channel": "UCja992VI_u2e52c9FHQXw5A",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "t9Ilev-uk4w",
+     "title": "Прямой эфир телеканала Настоящее Время",
+     "owner": "Настоящее Время",
+     "channel": "UCBG57608Hukev3d0d-gvLhQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "lnrp2S2L6qk",
+     "title": "Телеканал 1+1 онлайн. Спільний телемарафон #UAразом",
+     "owner": "Телеканал 1+1",
+     "channel": "UCVEaAWKfv7fE1c-ZuBs7TKQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "3B58QG1wbVE",
+     "title": "Яка незвичайна страва змусить експертів аплодувати стоячи — КУЛІНАРНЕ ШОУ МАСТЕРШЕФ",
+     "owner": "МастерШеф",
+     "channel": "UCoEu9JVknZbOvFArzf3qd1w",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Прямий": {
+   "status": 200,
+   "results": [
+    {
+     "video": "-9FO57Sk_oY",
+     "title": "🔴 Цього не покажуть по ТБ! Головні новини - ТЕЛЕКАНАЛ ПРЯМИЙ",
+     "owner": "Телеканал Прямий",
+     "channel": "UCH9H_b9oJtSHBovh94yB5HA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "S2ETBJ_eJOg",
+     "title": "5 канал онлайн | Новини прямий ефір | 5 канал 24/7",
+     "owner": "5 канал",
+     "channel": "UCkyrSWEcjZKpIwMxiPfOcgg",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "N30l8Oq5OtM",
+     "title": "Твоя тиша з Богом. Пряма трансляція Ісусової молитви",
+     "owner": "ЖИВЕ ТЕЛЕБАЧЕННЯ",
+     "channel": "UCsr-R-8PMxZv9Ckbgmyb3Bw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "mWkb-BLcGAY",
+     "title": "🔴24 Канал онлайн / Новини онлайн / Новини України і світу / Прямий ефір 24 Каналу",
+     "owner": "24 Канал онлайн",
+     "channel": "UCja992VI_u2e52c9FHQXw5A",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "a05CyRPTb9w",
+     "title": "Радіо Марія слухати зараз",
+     "owner": "Радіо Марія Україна",
+     "channel": "UCGemLdkVvCg8fmGKrjkmlaw",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "WY8sDvZdWEA",
+     "title": "ТСН онлайн | Телемарафон \\",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Еспресо": {
+   "status": 200,
+   "results": [
+    {
+     "video": "ScdUZNkwcYc",
+     "title": "🔴ВАЖЛИВІ НОВИНИ | Прямий ефір Еспресо | НОВИНИ України онлайн | Еспресо онлайн",
+     "owner": "Espreso.TV",
+     "channel": "UCMEiyV8N2J93GdPNltPYM6w",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "bikMA1IYU3g",
+     "title": "Пояснення Святого Письма наживо | о. Віталій Храбатин, о. Євген Станішевський, о. Юрій Щур",
+     "owner": "ЖИВЕ ТЕЛЕБАЧЕННЯ",
+     "channel": "UCsr-R-8PMxZv9Ckbgmyb3Bw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "vpSMFQyQKj0",
+     "title": "🔴НАЖИВО: НОВИНИ УКРАЇНИ ТА СВІТУ | Головні події прямо зараз на Апостроф TV",
+     "owner": "Апостроф TV",
+     "channel": "UC0lnIB2qcArjFJPtq79WGZA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "uhlwfmLF_Zg",
+     "title": "Онлайн трансляція Богослужінь Храм Різдва Пресвятої Богородиці УГКЦ. Камера 1",
+     "owner": "Храм Різдва Пресвятої Богородиці УГКЦ",
+     "channel": "UCTX87hZF-0D4nTQXa6F9edw",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "pZUPP8zzX1U",
+     "title": "Трансляція з Храму Успення Пресвятої Богородиці (УГКЦ, Тернопіль)",
+     "owner": "Згромадження редемптористів",
+     "channel": "UC880GOUxXWExwNIiIei_b6w",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "ua:24 Канал": {
+   "status": 200,
+   "results": [
+    {
+     "video": "mWkb-BLcGAY",
+     "title": "🔴24 Канал онлайн / Новини онлайн / Новини України і світу / Прямий ефір 24 Каналу",
+     "owner": "24 Канал онлайн",
+     "channel": "UCja992VI_u2e52c9FHQXw5A",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "S2ETBJ_eJOg",
+     "title": "5 канал онлайн | Новини прямий ефір | 5 канал 24/7",
+     "owner": "5 канал",
+     "channel": "UCkyrSWEcjZKpIwMxiPfOcgg",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "t9Ilev-uk4w",
+     "title": "Прямой эфир телеканала Настоящее Время",
+     "owner": "Настоящее Время",
+     "channel": "UCBG57608Hukev3d0d-gvLhQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "_1RM28GoU3E",
+     "title": "Радио Свобода. Слушать онлайн 📢",
+     "owner": "Радио Свобода Live",
+     "channel": "UCvJZyAfWreTF1eFGA3qpdLQ",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "lnrp2S2L6qk",
+     "title": "Телеканал 1+1 онлайн. Спільний телемарафон #UAразом",
+     "owner": "Телеканал 1+1",
+     "channel": "UCVEaAWKfv7fE1c-ZuBs7TKQ",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Новини.LIVE": {
+   "status": 200,
+   "results": [
+    {
+     "video": "n6IyJ5RNt9I",
+     "title": "Live🔴 | ATN News Live Stream | এটিএন নিউজ লাইভ | ATN News Live | Live News Update | Live S",
+     "owner": "ATN News",
+     "channel": "UC9Rgo0CrNyd7OWliLekqqGA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "t9Ilev-uk4w",
+     "title": "Прямой эфир телеканала Настоящее Время",
+     "owner": "Настоящее Время",
+     "channel": "UCBG57608Hukev3d0d-gvLhQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "cKcPzUlBzvw",
+     "title": "LIVE: Breaking News and Top Stories on CBS News 24/7",
+     "owner": "CBS News",
+     "channel": "UC8p1vwvWtl6T73JiExfWs1g",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "-9FO57Sk_oY",
+     "title": "🔴 Цього не покажуть по ТБ! Головні новини - ТЕЛЕКАНАЛ ПРЯМИЙ",
+     "owner": "Телеканал Прямий",
+     "channel": "UCH9H_b9oJtSHBovh94yB5HA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "WY8sDvZdWEA",
+     "title": "ТСН онлайн | Телемарафон \\",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Київ": {
+   "status": 200,
+   "results": [
+    {
+     "video": "mWkb-BLcGAY",
+     "title": "🔴24 Канал онлайн / Новини онлайн / Новини України і світу / Прямий ефір 24 Каналу",
+     "owner": "24 Канал онлайн",
+     "channel": "UCja992VI_u2e52c9FHQXw5A",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "lnrp2S2L6qk",
+     "title": "Телеканал 1+1 онлайн. Спільний телемарафон #UAразом",
+     "owner": "Телеканал 1+1",
+     "channel": "UCVEaAWKfv7fE1c-ZuBs7TKQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "-9FO57Sk_oY",
+     "title": "🔴 Цього не покажуть по ТБ! Головні новини - ТЕЛЕКАНАЛ ПРЯМИЙ",
+     "owner": "Телеканал Прямий",
+     "channel": "UCH9H_b9oJtSHBovh94yB5HA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "e2gC37ILQmk",
+     "title": "Ukraine live cam from Kyiv, Odessa, Kharkiv, Kramatorsk, Sloviansk, Donetsk, Dnipro...",
+     "owner": "TVL Trzcianka",
+     "channel": "UCzpQxPIFPy4PgpULtRsE-nA",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "vpSMFQyQKj0",
+     "title": "🔴НАЖИВО: НОВИНИ УКРАЇНИ ТА СВІТУ | Головні події прямо зараз на Апостроф TV",
+     "owner": "Апостроф TV",
+     "channel": "UC0lnIB2qcArjFJPtq79WGZA",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:FREEДОМ": {
+   "status": 200,
+   "results": [
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "_1RM28GoU3E",
+     "title": "Радио Свобода. Слушать онлайн 📢",
+     "owner": "Радио Свобода Live",
+     "channel": "UCvJZyAfWreTF1eFGA3qpdLQ",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "O0zGN7A7dMw",
+     "title": "Главные НОВОСТИ на русском. Канал FREEДОМ – прямой эфир",
+     "owner": "FREEДOM",
+     "channel": "UCt3igz3aIXfS108KV_jZsMA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "zJUdf5y-BH0",
+     "title": "FREEДOM. LIVE – Прямой эфир. Новости Украины и мира",
+     "owner": "FREEДOM. LIVE",
+     "channel": "UCOqFkpNwNLPGOb8EC-mwZYg",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "t9Ilev-uk4w",
+     "title": "Прямой эфир телеканала Настоящее Время",
+     "owner": "Настоящее Время",
+     "channel": "UCBG57608Hukev3d0d-gvLhQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "4FsquXAn7QA",
+     "title": "🔴 FREEДОМ — ГЛАВНЫЕ НОВОСТИ УКРАИНЫ И МИРА | Прямой эфир 24/7",
+     "owner": "Факти ICTV",
+     "channel": "UCG26bSkEjJc7SqGsxoHNnbA",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Дім": {
+   "status": 200,
+   "results": [
+    {
+     "video": "mKCieTImjvU",
+     "title": "🔥 Затишний камін 4K (НАЖИВО 24/7). Камін зі звуками потріскування вогню. Різдвяний камін 2",
+     "owner": "FOBOS PLANET",
+     "channel": "UCaJs3QtwUWJ2u_sdQVBs4XA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "gwsLaUcjA4U",
+     "title": "🔴 24/7 Live | Спокійна атмосфера в карпатській хаті 🔥 Тріск каміну та українські етно-інст",
+     "owner": "Bandura Beats",
+     "channel": "UCcqm0ARnx9jJik8sxUIbKTg",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "ArONmuHwwrU",
+     "title": "Таємні розваги чоловіків доведуть дружин до сліз просто у студії — ДЕТЕКТОР БРЕХНІ",
+     "owner": "Детектор брехні",
+     "channel": "UC5hx8amxHfCSFNIez0_Hrgw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "vHOv3sJWkUs",
+     "title": "🔥 КАМІН 4K (НАЖИВО 24/7). Вогняний фон із потріскуванням дров. Затишний камін",
+     "owner": "FOBOS PLANET",
+     "channel": "UCaJs3QtwUWJ2u_sdQVBs4XA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "5vdaOe2XhMQ",
+     "title": "🔴 24/7 Cozy Park Ambience🌿Birds, Water \\u0026 Sunshine for Stress Relief",
+     "owner": "Warm Traces",
+     "channel": "UCxoCXYEHfCK1yFLM5F3pwEQ",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "BKvOyKn6a7A",
+     "title": "🎸 Просто увімкни і слухай душою | Сивий Кобзар — Авторський український шансон 2026 🔴 LIVE",
+     "owner": "Сивий Кобзар",
+     "channel": "UCzJRUTym5kHLw6uRxNRgQZw",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "ua:Апостроф TV": {
+   "status": 200,
+   "results": [
+    {
+     "video": "vpSMFQyQKj0",
+     "title": "🔴НАЖИВО: НОВИНИ УКРАЇНИ ТА СВІТУ | Головні події прямо зараз на Апостроф TV",
+     "owner": "Апостроф TV",
+     "channel": "UC0lnIB2qcArjFJPtq79WGZA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "O6iysiwvs-w",
+     "title": "🔴НАЖИВО! Пленарне засідання Верховної ради України. 9 грудня 2026",
+     "owner": "Апостроф TV",
+     "channel": "UC0lnIB2qcArjFJPtq79WGZA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "aslWqY9uozw",
+     "title": "❗️ВАКС розглядає зміну запобіжного заходу ексміністру Галущенку🔴НАЖИВО з суду",
+     "owner": "Апостроф TV",
+     "channel": "UC0lnIB2qcArjFJPtq79WGZA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "ScdUZNkwcYc",
+     "title": "🔴ВАЖЛИВІ НОВИНИ | Прямий ефір Еспресо | НОВИНИ України онлайн | Еспресо онлайн",
+     "owner": "Espreso.TV",
+     "channel": "UCMEiyV8N2J93GdPNltPYM6w",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "N15ScQOj8bo",
+     "title": "Українські Хіти 2026🔥Лише Українською | Музика в Машину, Душевні Пісні, Шансон LIVE",
+     "owner": "DJ Hity UA",
+     "channel": "UCm8hmO9ann8NJjZ4c3ojsBQ",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "XpJ9-NtDa_c",
+     "title": "Что произойдет, когда прошлое внезапно вернется спустя годы — ЛУЧШИЕ МЕЛОДРАМЫ О ЛЮБВИ",
+     "owner": "КиноТоп",
+     "channel": "UCP_GNNXWM4Jk3wI5OeuvZpA",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "ua:I-UA.tv": {
+   "status": 200,
+   "results": [
+    {
+     "video": "jATXrGYFANI",
+     "title": "Погода На Завтра! Прогноз Погоди В Україні !",
+     "owner": "Погода Україна",
+     "channel": "UC7fDh0BQPVQ1zfQAs_JVZeQ",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "VbTYnJshTas",
+     "title": "Rock 2000s ⚡ [ LIVE ] Best of 2000's Rock Hits | Top 2000s Rock Songs | 2000s Rock Playlis",
+     "owner": "Rock FM",
+     "channel": "UCx3H_0xNy6vB_RUtG-_7Hhw",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "VO89wx3qql4",
+     "title": "🔴 МАСОВА ЗЛИВ ПО СІЛЬСЬКОМУ СЕЛУ! ⛈️ Rain Walking НАЖИВО",
+     "owner": "Just Rain Walks",
+     "channel": "UCg9XET0NXZiNF30rrPAGUTg",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "IkmLXvBfVv0",
+     "title": "Deep House Radio • 24/7 Live Radio | Relaxing, Chill Deep House, Summer Mix 2025, Gym, Wor",
+     "owner": "The Good Life Radio x Sensual Musique",
+     "channel": "UChs0pSaEoNLV4mevBFGaoKA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "O5Tvk47uonQ",
+     "title": "Звуки сильного дощу рекомендовані для тих, хто хоче добре виспатися - найкращий білий шум",
+     "owner": "Healing Compass",
+     "channel": "UCKuyFPX-fCHYMAfTDO3AmLg",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "AdwYgGTwR1k",
+     "title": "🔴 ПРОЙДІТЬ ЗІ МНОЮ ЦІЄЮ ТРОПІЧНОЮ ЗЛИВОЮ! 🌧️ Сильний дощ НАЖИВО",
+     "owner": "Just Rain Walks",
+     "channel": "UCg9XET0NXZiNF30rrPAGUTg",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "ua:ATR": {
+   "status": 200,
+   "results": [
+    {
+     "video": "1_Ih0JYmkjI",
+     "title": "CNBC TV18 24x7 LIVE: Stock Market LIVE | Share Markets Updates | Nifty \\u0026 Sensex | Bus",
+     "owner": "CNBC-TV18",
+     "channel": "UCmRbHAgG2k2vDUvb3xsEunQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "1aTNmGzwHe8",
+     "title": "🧠 OPUS WATCH · CRIPTO AO VIVO 24/7 · IA opera 26 moedas · DINHEIRO REAL · hoje sem fechame",
+     "owner": "APACHE BITCOIN ",
+     "channel": "UCBMg7CLKPy6UQIo6TeSuv1Q",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "ua:Армія TV": {
+   "status": 200,
+   "results": [
+    {
+     "video": "agPLshZthfI",
+     "title": "ПСАЛМИ для молитви та роздумів",
+     "owner": "ЖИВЕ ТЕЛЕБАЧЕННЯ",
+     "channel": "UCsr-R-8PMxZv9Ckbgmyb3Bw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "1zpCNefHbC0",
+     "title": "СЕРИАЛ СОЛДАТЫ. ⚡ВСЕ СЕЗОНЫ ПОДРЯД⚡🔴 LIVE (АКТИВНЫЙ ЧАТ)",
+     "owner": "Дембельский альбом",
+     "channel": "UChbmOgxUOdT-TttaPw8-DgA",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "bikMA1IYU3g",
+     "title": "Пояснення Святого Письма наживо | о. Віталій Храбатин, о. Євген Станішевський, о. Юрій Щур",
+     "owner": "ЖИВЕ ТЕЛЕБАЧЕННЯ",
+     "channel": "UCsr-R-8PMxZv9Ckbgmyb3Bw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "EQtUDkd5eGI",
+     "title": "БЕЗПЕРЕРВНА МОЛИТВА НА ВЕРВИЦІ: від 24 лютого 2024 року і до дня перемоги України #угкц #м",
+     "owner": "ЖИВЕ ТЕЛЕБАЧЕННЯ",
+     "channel": "UCsr-R-8PMxZv9Ckbgmyb3Bw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "9DWaKhB9eGM",
+     "title": "Найкращі приколи Ліга Сміху 😄 Осінь 2026 🍂  Гумор, меми і випуски шоу 24/7",
+     "owner": "Ліга Сміху",
+     "channel": "UC2iLEQOjbk4CJszj34NtqHg",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "myMQ3Ige1v8",
+     "title": "🎶Найкращі християнські пісні для молитви і спокою | Christian Gospel Playlist",
+     "owner": "ЖИВЕ ТЕЛЕБАЧЕННЯ",
+     "channel": "UCsr-R-8PMxZv9Ckbgmyb3Bw",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Обозреватель TV": {
+   "status": 200,
+   "results": []
+  },
+  "ua:ICTV": {
+   "status": 200,
+   "results": [
+    {
+     "video": "SnQi_vQ2A10",
+     "title": "🔴 НОВИНИ УКРАЇНИ СЬОГОДНІ 24/7 — прямий ефір Факти ICTV | Телемарафон",
+     "owner": "Факти ICTV",
+     "channel": "UCG26bSkEjJc7SqGsxoHNnbA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "qaVNzhAm-h4",
+     "title": "ЦЕ СТАЛОСЯ ЗАРАЗ! Головні НОВИНИ України 🛑  Телемарафон Єдині новини / Факти ICTV онлайн",
+     "owner": "Факти ICTV. Новини",
+     "channel": "UCTxeKa5VF0qsNsUdQRq7wpw",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "Ow_xucz46SI",
+     "title": "🟠 НОВИНИ ЗАРАЗ  | ICTV онлайн | Телемарафон Єдині новини: онлайн",
+     "owner": "Телеканал ICTV",
+     "channel": "UCa85JIfBxZgcrsd8Ar7Z9nw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "y8LBZ5FYQRw",
+     "title": "Розбився військовий літак Росії, екіпаж шукають 🛑 Єдині новини за 09.12.2026 | 1750-й ДЕНЬ",
+     "owner": "Факти ICTV. Новини",
+     "channel": "UCTxeKa5VF0qsNsUdQRq7wpw",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "ksKV8OItrWI",
+     "title": "🔥 У краснодарському краї палає нафтопереробний завод 🔴 Новини ФАКТИ ОНЛАЙН 09.12.2026",
+     "owner": "Факти ICTV",
+     "channel": "UCG26bSkEjJc7SqGsxoHNnbA",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Інтер": {
+   "status": 200,
+   "results": [
+    {
+     "video": "09PXKLh05Tk",
+     "title": "🔴 ПОДРОБИЦІ онлайн | ЄДИНІ НОВИНИ онлайн | Інтер онлайн | Новини України",
+     "owner": "Подробиці",
+     "channel": "UC9SqppNMkijU0fCJRDDg9YA",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "otWNOKqw4JE",
+     "title": "НАЖИВО НОВИНИ 9 грудня - СЕРЕДА | Новини України",
+     "owner": "Подробиці",
+     "channel": "UC9SqppNMkijU0fCJRDDg9YA",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "qaVNzhAm-h4",
+     "title": "ЦЕ СТАЛОСЯ ЗАРАЗ! Головні НОВИНИ України 🛑  Телемарафон Єдині новини / Факти ICTV онлайн",
+     "owner": "Факти ICTV. Новини",
+     "channel": "UCTxeKa5VF0qsNsUdQRq7wpw",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "Ow_xucz46SI",
+     "title": "🟠 НОВИНИ ЗАРАЗ  | ICTV онлайн | Телемарафон Єдині новини: онлайн",
+     "owner": "Телеканал ICTV",
+     "channel": "UCa85JIfBxZgcrsd8Ar7Z9nw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "z68Kx0qRCiY",
+     "title": "ТСН у телемарафоні! Новини України в прямому ефірі!",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "zJUdf5y-BH0",
+     "title": "FREEДOM. LIVE – Прямой эфир. Новости Украины и мира",
+     "owner": "FREEДOM. LIVE",
+     "channel": "UCOqFkpNwNLPGOb8EC-mwZYg",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "ua:Ми Україна": {
+   "status": 200,
+   "results": [
+    {
+     "video": "Mv6PEi0hRmg",
+     "title": "🔴 МИ – УКРАЇНА ОНЛАЙН. Телемарафон \\",
+     "owner": "Ми - Україна",
+     "channel": "UCEduOt4TK8TtOaznB45TrhA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "lnrp2S2L6qk",
+     "title": "Телеканал 1+1 онлайн. Спільний телемарафон #UAразом",
+     "owner": "Телеканал 1+1",
+     "channel": "UCVEaAWKfv7fE1c-ZuBs7TKQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "zJUdf5y-BH0",
+     "title": "FREEДOM. LIVE – Прямой эфир. Новости Украины и мира",
+     "owner": "FREEДOM. LIVE",
+     "channel": "UCOqFkpNwNLPGOb8EC-mwZYg",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "mWkb-BLcGAY",
+     "title": "🔴24 Канал онлайн / Новини онлайн / Новини України і світу / Прямий ефір 24 Каналу",
+     "owner": "24 Канал онлайн",
+     "channel": "UCja992VI_u2e52c9FHQXw5A",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "2D0PyPWo8vc",
+     "title": "FREEДОМ | ФРИДОМ | Телеканал ФРІДОМ онлайн",
+     "owner": "ТСН",
+     "channel": "UCXoJ8kY9zpLBEz-8saaT3ew",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "qaVNzhAm-h4",
+     "title": "ЦЕ СТАЛОСЯ ЗАРАЗ! Головні НОВИНИ України 🛑  Телемарафон Єдині новини / Факти ICTV онлайн",
+     "owner": "Факти ICTV. Новини",
+     "channel": "UCTxeKa5VF0qsNsUdQRq7wpw",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "ua:Kyiv24": {
+   "status": 200,
+   "results": [
+    {
+     "video": "3yHCz6EMkrQ",
+     "title": "🔴1750 ДЕНЬ ВЕЛИКОЇ ВІйНИ - 09.12.2026 - прямий ефір КИЇВ24",
+     "owner": "КИЇВ24 live",
+     "channel": "UCT8m5Ltxs5tkhRzvHeAPrtA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "mWkb-BLcGAY",
+     "title": "🔴24 Канал онлайн / Новини онлайн / Новини України і світу / Прямий ефір 24 Каналу",
+     "owner": "24 Канал онлайн",
+     "channel": "UCja992VI_u2e52c9FHQXw5A",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "ArONmuHwwrU",
+     "title": "Таємні розваги чоловіків доведуть дружин до сліз просто у студії — ДЕТЕКТОР БРЕХНІ",
+     "owner": "Детектор брехні",
+     "channel": "UC5hx8amxHfCSFNIez0_Hrgw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "-9FO57Sk_oY",
+     "title": "🔴 Цього не покажуть по ТБ! Головні новини - ТЕЛЕКАНАЛ ПРЯМИЙ",
+     "owner": "Телеканал Прямий",
+     "channel": "UCH9H_b9oJtSHBovh94yB5HA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "ScdUZNkwcYc",
+     "title": "🔴ВАЖЛИВІ НОВИНИ | Прямий ефір Еспресо | НОВИНИ України онлайн | Еспресо онлайн",
+     "owner": "Espreso.TV",
+     "channel": "UCMEiyV8N2J93GdPNltPYM6w",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "jW-Ujf-vwIk",
+     "title": "Карта тривог Київ 🔴 Дрони й шахеди над Києвом наживо 24/7 · Де ракета зараз? · 9 грудня",
+     "owner": "Київ у безпеці · дрони над Києвом",
+     "channel": "UC8trPz5sZ9LiAA9_RRtpuPg",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "pl:Republika": {
+   "status": 200,
+   "results": [
+    {
+     "video": "dzntyCTgJMQ",
+     "title": "RELACJA NA ŻYWO - OGLĄDAJ Telewizja Republika",
+     "owner": "Telewizja Republika",
+     "channel": "UCc282c_TN8xIba_Z6GaDnQw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "gGx8duUytTE",
+     "title": "Telewizja wPolsce24 - NA ŻYWO 🔴 wPolsce24.tv",
+     "owner": "wPolsce24",
+     "channel": "UCPiu4CZlknkTworskK79CPg",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "3jKb-uThfrg",
+     "title": "TVP INFO | OGLĄDAJ NA ŻYWO",
+     "owner": "TVP Info",
+     "channel": "UCzQZbOb86WvhOPoR7jgAfsA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "vcQ05GitXUM",
+     "title": "Oglądaj na żywo | Drugi kanał Telewizja Republika Plus 🔴",
+     "owner": "Telewizja Republika Plus",
+     "channel": "UCZGrD2wCJ7mxgZ2ps2RNKoQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "fG7PjdiKaBY",
+     "title": "Euronews Polska na żywo",
+     "owner": "euronews po polsku",
+     "channel": "UCloNSDiaYqjab3tHoG0HQDA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "IDHWKg2JG2k",
+     "title": "🔴 Alternatywy 4 – STREAM 24/7 | Kultowy serial Barei na żywo",
+     "owner": "KINEMATOGRAFIA POLSKA",
+     "channel": "UCWKddo-xrFkUXHAd-xm9Qow",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "pl:wPolsce24": {
+   "status": 200,
+   "results": [
+    {
+     "video": "gGx8duUytTE",
+     "title": "Telewizja wPolsce24 - NA ŻYWO 🔴 wPolsce24.tv",
+     "owner": "wPolsce24",
+     "channel": "UCPiu4CZlknkTworskK79CPg",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "dzntyCTgJMQ",
+     "title": "RELACJA NA ŻYWO - OGLĄDAJ Telewizja Republika",
+     "owner": "Telewizja Republika",
+     "channel": "UCc282c_TN8xIba_Z6GaDnQw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "3jKb-uThfrg",
+     "title": "TVP INFO | OGLĄDAJ NA ŻYWO",
+     "owner": "TVP Info",
+     "channel": "UCzQZbOb86WvhOPoR7jgAfsA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "XR8aeoW4UjA",
+     "title": "🔴 POLSKA NA ŻYWO 24/7 | Trzy stacje, trzy perspektywy, jeden ekran",
+     "owner": "HALO! TU POLSKA!",
+     "channel": "UClvyBsZXR-j6toI_mgqKtdQ",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "vcQ05GitXUM",
+     "title": "Oglądaj na żywo | Drugi kanał Telewizja Republika Plus 🔴",
+     "owner": "Telewizja Republika Plus",
+     "channel": "UCZGrD2wCJ7mxgZ2ps2RNKoQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "7J_y1ibhjXQ",
+     "title": "🔴 Polskie Radio Online 24/7 NA ŻYWO — polska muzyka non stop, wiadomości i pogoda | PolNex",
+     "owner": "PolNexus Radio",
+     "channel": "UCs0xreybuSn8-GhBIUsr-LQ",
+     "verified": true,
+     "live": true
+    }
+   ]
+  },
+  "pl:Polsat News": {
+   "status": 200,
+   "results": []
+  },
+  "pl:TVN24": {
+   "status": 200,
+   "results": [
+    {
+     "video": "3jKb-uThfrg",
+     "title": "TVP INFO | OGLĄDAJ NA ŻYWO",
+     "owner": "TVP Info",
+     "channel": "UCzQZbOb86WvhOPoR7jgAfsA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "0dL2w6ybTuU",
+     "title": "🔴 BIZNES24 - telewizja na żywo",
+     "owner": "Telewizja BIZNES24",
+     "channel": "UCdiAORc5zDcFqhojS9LNT0w",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "vcQ05GitXUM",
+     "title": "Oglądaj na żywo | Drugi kanał Telewizja Republika Plus 🔴",
+     "owner": "Telewizja Republika Plus",
+     "channel": "UCZGrD2wCJ7mxgZ2ps2RNKoQ",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "dzntyCTgJMQ",
+     "title": "RELACJA NA ŻYWO - OGLĄDAJ Telewizja Republika",
+     "owner": "Telewizja Republika",
+     "channel": "UCc282c_TN8xIba_Z6GaDnQw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "Bvf5IDm_v-o",
+     "title": "Parafia Świętej Rodziny w Ostrowie Wielkopolskim, ul. Grabowska 212",
+     "owner": "Święta Rodzina w Ostrowie Wlkp.",
+     "channel": "UCOlzWGRF1mQRZJhEb6npkAw",
+     "verified": false,
+     "live": true
+    }
+   ]
+  },
+  "pl:TVP Info": {
+   "status": 200,
+   "results": []
+  },
+  "pl:Polsat": {
+   "status": 200,
+   "results": [
+    {
+     "video": "3jKb-uThfrg",
+     "title": "TVP INFO | OGLĄDAJ NA ŻYWO",
+     "owner": "TVP Info",
+     "channel": "UCzQZbOb86WvhOPoR7jgAfsA",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "gGx8duUytTE",
+     "title": "Telewizja wPolsce24 - NA ŻYWO 🔴 wPolsce24.tv",
+     "owner": "wPolsce24",
+     "channel": "UCPiu4CZlknkTworskK79CPg",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "0dL2w6ybTuU",
+     "title": "🔴 BIZNES24 - telewizja na żywo",
+     "owner": "Telewizja BIZNES24",
+     "channel": "UCdiAORc5zDcFqhojS9LNT0w",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "dzntyCTgJMQ",
+     "title": "RELACJA NA ŻYWO - OGLĄDAJ Telewizja Republika",
+     "owner": "Telewizja Republika",
+     "channel": "UCc282c_TN8xIba_Z6GaDnQw",
+     "verified": true,
+     "live": true
+    },
+    {
+     "video": "QO5Sjq0YDHc",
+     "title": "🔴 NA ŻYWO: Polskie filmy ZA DARMO",
+     "owner": "TYLKO POLSKIE FILMY",
+     "channel": "UCuxCHNKRTk5joU7BoQiwxjw",
+     "verified": false,
+     "live": true
+    },
+    {
+     "video": "jMRlCH3B6mY",
+     "title": "KALI LIVE RADIO (24/7)",
+     "owner": "Kali",
+     "channel": "UCmALSQ2ovO3iZuNQZUiRrOA",
+     "verified": true,
+     "live": true
+    }
+   ]
+  }
+ },
+ "youtube_handles": {
+  "@SuspilneNews": {
+   "status": 200,
+   "channel": "UCPY6gj8G7dqwPxg9KwHrj5Q",
+   "title": "Суспільне Новини"
+  },
+  "@kanalDIM": {
+   "status": 200,
+   "channel": "UC1RFIiqw8xaYyVXq3zc6hPw",
+   "title": "Телеканал ДІМ"
+  },
+  "@ApostropheTV": {
+   "status": 200,
+   "channel": "UCLhnvyxyYV8fuMHJJbHaKPw",
+   "title": "Апостроф TV"
+  },
+  "@novynylive": {
+   "status": 200,
+   "channel": "UC_q55Ow2RZ_vd0Q_Fa0ky3Q",
+   "title": "Новини.LIVE"
+  },
+  "@TelewizjawPolsce24": {
+   "status": 200,
+   "channel": "UCPiu4CZlknkTworskK79CPg",
+   "title": "wPolsce24"
+  },
+  "@polsatnewsplofc": {
+   "status": 200,
+   "channel": "UCkNOjcTcgLaNL0-XNoe4gtw",
+   "title": "polsatnews.pl"
+  },
+  "@FREEDOM_TV": {
+   "status": 200,
+   "channel": "UCt3igz3aIXfS108KV_jZsMA",
+   "title": "FREEДOM"
+  },
+  "@Telewizja_Republika": {
+   "status": 200,
+   "channel": "UCc282c_TN8xIba_Z6GaDnQw",
+   "title": "Telewizja Republika"
+  },
+  "@espresotv": {
+   "status": 200,
+   "channel": "UC1Qu3TQrVS6rG6_lUntH_gQ",
+   "title": "Espreso.TV"
+  },
+  "@5kanal": {
+   "status": 404,
+   "channel": "",
+   "title": ""
+  },
+  "@24kanal": {
+   "status": 200,
+   "channel": "UCiYYyagsmRThOQVmKAXrQ2w",
+   "title": "Pa uL"
+  },
+  "@radatvchannel": {
+   "status": 200,
+   "channel": "UC5V8mErVFOpcQXEb3y9IMZw",
+   "title": "Телеканал Рада"
+  },
+  "@tsnua": {
+   "status": 404,
+   "channel": "",
+   "title": ""
+  },
+  "@kyivtv": {
+   "status": 200,
+   "channel": "UCkz3LRuBnIyeoi4yPfpIYnA",
+   "title": "АСБ Kyivtv"
+  }
+ },
+ "youtube_embed": {
+  "UC0lnIB2qcArjFJPtq79WGZA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153334
+  },
+  "UC1Qu3TQrVS6rG6_lUntH_gQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 152968
+  },
+  "UC1RFIiqw8xaYyVXq3zc6hPw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154175
+  },
+  "UC2iLEQOjbk4CJszj34NtqHg": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 162554
+  },
+  "UC5V8mErVFOpcQXEb3y9IMZw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153281
+  },
+  "UC5hx8amxHfCSFNIez0_Hrgw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163449
+  },
+  "UC7fDh0BQPVQ1zfQAs_JVZeQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163367
+  },
+  "UC880GOUxXWExwNIiIei_b6w": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153160
+  },
+  "UC8p1vwvWtl6T73JiExfWs1g": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163313
+  },
+  "UC8trPz5sZ9LiAA9_RRtpuPg": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 162826
+  },
+  "UC9Rgo0CrNyd7OWliLekqqGA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163456
+  },
+  "UC9SqppNMkijU0fCJRDDg9YA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154967
+  },
+  "UCBG57608Hukev3d0d-gvLhQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153236
+  },
+  "UCBMg7CLKPy6UQIo6TeSuv1Q": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154648
+  },
+  "UCEduOt4TK8TtOaznB45TrhA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163027
+  },
+  "UCG26bSkEjJc7SqGsxoHNnbA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153728
+  },
+  "UCGemLdkVvCg8fmGKrjkmlaw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163472
+  },
+  "UCH9H_b9oJtSHBovh94yB5HA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153722
+  },
+  "UCKuyFPX-fCHYMAfTDO3AmLg": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153687
+  },
+  "UCLhnvyxyYV8fuMHJJbHaKPw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153532
+  },
+  "UCMEiyV8N2J93GdPNltPYM6w": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153932
+  },
+  "UCOlzWGRF1mQRZJhEb6npkAw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 161885
+  },
+  "UCOqFkpNwNLPGOb8EC-mwZYg": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153395
+  },
+  "UCPY6gj8G7dqwPxg9KwHrj5Q": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 165875
+  },
+  "UCP_GNNXWM4Jk3wI5OeuvZpA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163013
+  },
+  "UCPiu4CZlknkTworskK79CPg": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154009
+  },
+  "UCT8m5Ltxs5tkhRzvHeAPrtA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 162247
+  },
+  "UCTX87hZF-0D4nTQXa6F9edw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153045
+  },
+  "UCTxeKa5VF0qsNsUdQRq7wpw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153174
+  },
+  "UCVEaAWKfv7fE1c-ZuBs7TKQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 162672
+  },
+  "UCWKddo-xrFkUXHAd-xm9Qow": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153092
+  },
+  "UCXoJ8kY9zpLBEz-8saaT3ew": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153278
+  },
+  "UCZGrD2wCJ7mxgZ2ps2RNKoQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 164270
+  },
+  "UC_q55Ow2RZ_vd0Q_Fa0ky3Q": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154565
+  },
+  "UCa85JIfBxZgcrsd8Ar7Z9nw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 155236
+  },
+  "UCaJs3QtwUWJ2u_sdQVBs4XA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153963
+  },
+  "UCc282c_TN8xIba_Z6GaDnQw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163143
+  },
+  "UCcqm0ARnx9jJik8sxUIbKTg": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153562
+  },
+  "UCdiAORc5zDcFqhojS9LNT0w": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 162720
+  },
+  "UCg9XET0NXZiNF30rrPAGUTg": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153610
+  },
+  "UChbmOgxUOdT-TttaPw8-DgA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163728
+  },
+  "UChs0pSaEoNLV4mevBFGaoKA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153201
+  },
+  "UCiYYyagsmRThOQVmKAXrQ2w": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153339
+  },
+  "UCja992VI_u2e52c9FHQXw5A": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163442
+  },
+  "UCkNOjcTcgLaNL0-XNoe4gtw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153513
+  },
+  "UCkyrSWEcjZKpIwMxiPfOcgg": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154078
+  },
+  "UCkz3LRuBnIyeoi4yPfpIYnA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153213
+  },
+  "UCloNSDiaYqjab3tHoG0HQDA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 162868
+  },
+  "UClvyBsZXR-j6toI_mgqKtdQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154560
+  },
+  "UCm8hmO9ann8NJjZ4c3ojsBQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163604
+  },
+  "UCmALSQ2ovO3iZuNQZUiRrOA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163098
+  },
+  "UCmRbHAgG2k2vDUvb3xsEunQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 152968
+  },
+  "UCoEu9JVknZbOvFArzf3qd1w": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163319
+  },
+  "UCs0xreybuSn8-GhBIUsr-LQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154093
+  },
+  "UCsr-R-8PMxZv9Ckbgmyb3Bw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153623
+  },
+  "UCt3igz3aIXfS108KV_jZsMA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 154117
+  },
+  "UCuxCHNKRTk5joU7BoQiwxjw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163423
+  },
+  "UCvJZyAfWreTF1eFGA3qpdLQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163126
+  },
+  "UCx3H_0xNy6vB_RUtG-_7Hhw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153753
+  },
+  "UCxoCXYEHfCK1yFLM5F3pwEQ": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163372
+  },
+  "UCzJRUTym5kHLw6uRxNRgQZw": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163181
+  },
+  "UCzQZbOb86WvhOPoR7jgAfsA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 153389
+  },
+  "UCzpQxPIFPy4PgpULtRsE-nA": {
+   "status": 200,
+   "video": "",
+   "playability": "",
+   "reason": "",
+   "oembed": 0,
+   "len": 163349
+  }
+ },
+ "polsatnews": {
+  "links": [],
+  "pages": {}
+ },
+ "epg_ids": {
+  "PL1": [
+   "TVP.1.pl",
+   "Polsat.Music.pl",
+   "TVP.3.Łódź.pl",
+   "TVP.3.Warszawa.pl",
+   "TVP.Kultura.pl",
+   "TVN24.BiS.HD.pl",
+   "Polsat.News.2.pl",
+   "TVP.3.Katowice.pl",
+   "TVP.1.HD.pl",
+   "PULS.2.HD.pl",
+   "Polsat.Boxing.Night.pl",
+   "Polsat.Sport.Premium.5.pl",
+   "TVP.Polonia.HD.pl",
+   "Polsat.Viasat.Nature.HD.pl",
+   "Polsat.Sport.Fight.pl",
+   "TVP.Wilno.HD.pl",
+   "TVP.3.Szczecin.pl",
+   "TVP.Kobieta.HD.pl",
+   "TVN.Turbo.pl",
+   "Polsat.Sport.Premium.6.pl",
+   "Polsat.Doku.pl",
+   "TVP.3.Gdańsk.pl",
+   "TVP.Sport.HD.pl",
+   "TV.Puls.HD.pl",
+   "TVN.HD.pl",
+   "Polsat.Rodzina.pl",
+   "TVP.3.Poznań.pl",
+   "PULS.2.pl",
+   "TVP.3.pl",
+   "wPolsce.pl.HD.pl",
+   "Polsat.Sport.Premium.2.pl",
+   "TVP.World.pl",
+   "TVP.3.Rzeszów.pl",
+   "Polsat.Comedy.Central.Extra.pl",
+   "Polsat.Doku.HD.pl",
+   "TVN.24.HD.pl",
+   "TVP.Nauka.pl",
+   "Polsat.Café.pl",
+   "Polsat.Sport.Premium.1.pl",
+   "Polsat.Rodzina.HD.pl",
+   "TV.Republika.pl",
+   "Polsat.Viasat.History.HD.pl",
+   "TVP.Kobieta.pl",
+   "TVP.Dokument.pl",
+   "TVP.ABC.pl",
+   "Polsat.Games.pl",
+   "TVN.Style.HD.pl",
+   "Polsat.Sport.Premium.4.pl",
+   "TVN.24.pl",
+   "TVP.Polonia.pl",
+   "TV.Puls.pl",
+   "TVP.3.Gorzów.Wielkopolski.pl",
+   "TVP.Seriale.pl",
+   "TVN.pl",
+   "wPolsce.pl.pl",
+   "Polsat.News.2.HD.pl",
+   "Polsat.Sport.Extra.pl",
+   "Polsat.Sport.HD.pl",
+   "TVP.Rozrywka.pl",
+   "TVP.3.Bydgoszcz.pl",
+   "CI.Polsat.pl",
+   "TVP.3.Olsztyn.pl",
+   "TVP.Kultura.HD.pl",
+   "TV.Trwam.pl",
+   "Super.Polsat.HD.pl",
+   "TVP.2.HD.pl",
+   "TVP.3.Kraków.pl",
+   "TVP.Info.HD.pl",
+   "Polsat.Boxing.Night.HD.pl",
+   "Freedom.pl",
+   "Polsat.Sport.Extra.HD.pl",
+   "TVP.3.Lublin.pl",
+   "TV.Republika.HD.pl",
+   "Polsat.2.pl",
+   "TVP.2.pl",
+   "iTVN.pl",
+   "TVP.World.HD.pl",
+   "Polsat.Café.HD.pl",
+   "TVP.Nauka.HD.pl",
+   "Polsat.1.pl",
+   "Polsat.JimJam.pl",
+   "Super.Polsat.pl",
+   "Polsat.Play.HD.pl",
+   "iTVN.Extra.International.pl",
+   "Polsat.News.HD.pl",
+   "Polsat.Sport.News.HD.pl",
+   "Polsat.Viasat.Explore.HD.pl",
+   "Polsat.Seriale.HD.pl",
+   "Polsat.Sport.pl",
+   "CI.Polsat.HD.pl",
+   "TVN.Fabuła.pl",
+   "Polsat.Film.HD.pl",
+   "TVP.3.Opole.pl",
+   "TVP.3.Kielce.pl",
+   "Polsat.Sport.Premium.3.pl",
+   "TVP.Dokument.HD.pl",
+   "Polsat.Games.HD.pl",
+   "TVN.Style.pl",
+   "Polsat.Seriale.pl",
+   "Polsat.Film.pl",
+   "TVN.Fabuła.HD.pl",
+   "TVN.7.pl",
+   "Polsat.News.pl",
+   "TVP.Kultura.2.pl",
+   "Polsat.Play.pl",
+   "TVP.3.Białystok.pl",
+   "TVN24.BiS.pl",
+   "Polsat.pl",
+   "TVN.7.HD.pl",
+   "Polsat.Music.HD.pl",
+   "Polsat.Sport.Fight.HD.pl",
+   "TVP.4K.pl",
+   "TVP.Sport.pl",
+   "TVP.HD.pl",
+   "TVP.3.Wrocław.pl",
+   "TVP.Info.pl",
+   "Alfa.TVP.pl",
+   "TVP.Wilno.pl",
+   "Polsat.HD.pl",
+   "Polsat.Comedy.Central.Extra.HD.pl",
+   "Polsat.2.HD.pl",
+   "TVN.Turbo.HD.pl",
+   "TVP.Historia.pl"
+  ],
+  "UA1": [
+   "Пятница.International.[RU].ua",
+   "Домашний.International.[RU].ua",
+   "Fashion.(International).[UA-RU].ua",
+   "TVP.World.[EU].ua",
+   "1+1.Марафон.HD.[UA-UA].ua",
+   "Карусель.International.[RU].ua",
+   "Dynamo.Kyiv.TV.[UA-RU].ua",
+   "TVP.Kultura.[EU].ua",
+   "Al.Jazeera.International.[EU].ua",
+   "TVP.Polonia.[EU].ua",
+   "1+1.International.[UA-RU].ua",
+   "ICTV2.[UA-UA].ua",
+   "Пятый.канал.International.[RU].ua",
+   "TVP.Info.[EU].ua",
+   "1+1.Марафон.[UA-UA].ua",
+   "ATR.[UA-RU].ua",
+   "OBOZREVATEL.HD.[UA-UA].ua",
+   "ICTV.[UA-UA].ua",
+   "REN.TV.International.[RU].ua",
+   "1+1.Україна.[UA-UA].ua",
+   "Dynamo.Kyiv.TV.[UA-UA].ua",
+   "Q.Sport.International.[CIS].ua",
+   "СТС.International.[RU].ua",
+   "ТНТ-International.(СНГ).[RU].ua",
+   "1+1.Україна.[UA-RU].ua",
+   "СТС.International.(-7).[RU].ua",
+   "1+1.International.[UA-UA].ua",
+   "ATR.HD.[UA-UA].ua",
+   "Перец.International.[RU].ua",
+   "Шансон.ТВ.International.[RU].ua",
+   "ТНТ4.International..[EU].ua",
+   "ТНТ-International.(Беларусь).[EU].ua",
+   "ATR.[UA-UA].ua",
+   "ICTV2.[UA-RU].ua",
+   "OBOZREVATEL.[UA-UA].ua",
+   "ТНТ-International.(Европа).[RU].ua"
+  ]
+ },
+ "puls2": {
+  "name": "Puls 2",
+  "url": "https://edge01.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8",
+  "status": 200,
+  "final": "https://edge01.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8",
+  "ms": 1290,
+  "type": "application/vnd.apple.mpegurl",
+  "kind": "hls",
+  "variants": [
+   "1280x720",
+   "1280x720",
+   "1920x1080",
+   "1920x1080",
+   "?"
+  ],
+  "drm": false,
+  "variant_status": 200,
+  "segment_status": 400,
+  "segment_bytes": 0,
+  "segment_ms": 682
+ }
+}
