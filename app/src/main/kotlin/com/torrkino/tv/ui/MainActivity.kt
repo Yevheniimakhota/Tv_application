@@ -57,6 +57,7 @@ import com.torrkino.tv.ui.details.DetailsScreen
 import com.torrkino.tv.ui.home.CatalogViewModel
 import com.torrkino.tv.ui.home.ForYouScreen
 import com.torrkino.tv.ui.home.HomeScreen
+import com.torrkino.tv.ui.home.NewScreen
 import com.torrkino.tv.ui.home.toCardInfo
 import com.torrkino.tv.ui.search.SearchScreen
 import com.torrkino.tv.ui.search.SearchViewModel
@@ -75,6 +76,7 @@ import kotlinx.coroutines.launch
 
 private enum class Tab(val title: String) {
     HOME("Главная"),
+    NEW("Новые фильмы"),
     FOR_YOU("Для вас"),
     TV("ТВ"),
     SEARCH("Поиск"),
@@ -190,6 +192,13 @@ private fun AppRoot() {
                         entry = contentEntry,
                         onOpen = { push(Screen.Details(it)) },
                         onResume = { push(Screen.Resume(it)) },
+                    )
+
+                    Tab.NEW -> NewScreen(
+                        vm = catalogVm,
+                        takeFocus = restoreFocus,
+                        entry = contentEntry,
+                        onOpen = { push(Screen.Details(it)) },
                     )
 
                     Tab.FOR_YOU -> ForYouScreen(

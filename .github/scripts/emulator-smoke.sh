@@ -95,8 +95,24 @@ key KEYCODE_BACK
 sleep 3
 shot 09-back-to-home
 
-log "Вкладки: Для вас, ТВ, Поиск"
+log "Вкладки: Новые фильмы, Для вас, ТВ, Поиск"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT
+# Постеры новинок грузятся при открытии вкладки
+sleep 15
+shot 09a-new-films
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 09b-new-films-focus
+key KEYCODE_DPAD_DOWN
+sleep 2
+shot 09c-new-films-row2
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+if [ "$last_tab" != "Новые фильмы" ]; then
+  log "ОШИБКА: вверх со вкладки «Новые фильмы» — фокус на «$last_tab»"
+  FAIL=1
+fi
 key KEYCODE_DPAD_RIGHT
 sleep 2
 shot 10-foryou-empty
@@ -212,7 +228,7 @@ shot 33-after-resume
 
 log "Для вас и настройки"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
-key KEYCODE_DPAD_RIGHT
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 8
 shot 34-foryou
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
