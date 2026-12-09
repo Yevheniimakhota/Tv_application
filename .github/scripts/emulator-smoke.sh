@@ -109,6 +109,21 @@ log "Поиск свободного фильма и открытие из ре�
 adb shell input keyevent KEYCODE_MOVE_END
 adb shell input keyevent $(for i in $(seq 1 40); do printf 'KEYCODE_DEL '; done)
 sleep 2
+log "Поиск: подсказки названий и кнопка «Очистить»"
+# Латиницей: adb не набирает кириллицу. Wikidata подскажет «Во все тяжкие (2008) · сериал»
+adb shell input text "Breaking%sBa"
+sleep 8
+shot 10a-suggest
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 10b-suggest-focus
+# Обратно в строку и вправо до упора — на «Очистить»
+key KEYCODE_DPAD_UP KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 1
+shot 10c-clear-focus
+key KEYCODE_DPAD_CENTER
+sleep 2
+shot 10d-cleared
 adb shell input text "Big%sBuck%sBunny"
 key KEYCODE_ENTER
 sleep 30
@@ -322,4 +337,24 @@ if adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedA
 else
   log "Приложение закрылось"
 fi
+
+log "Rutracker: вход через встроенный браузер"
+# С серверов GitHub Cloudflare, скорее всего, попросит «Я не робот» — здесь проверяем сам браузер:
+# страница открывается, указатель двигается с пульта, приложение не падает.
+adb logcat -c || true
+adb shell am start -W -n "$PKG/.web.BrowserActivity" --es tracker rutracker
+sleep 20
+shot 50-browser
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT
+sleep 15
+shot 51-browser-cursor
+adb logcat -d > "$OUT/logcat-browser.txt" || true
+grep -E "TorrKinoWeb|chromium|cr_" "$OUT/logcat-browser.txt" | tail -n 40 > "$OUT/browser.txt" || true
+if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | grep -q "Process: $PKG"; then
+  log "ОШИБКА: встроенный браузер упал"
+  grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | head -n 60
+  FAIL=1
+fi
+key KEYCODE_BACK
+sleep 2
 exit $FAIL

@@ -104,6 +104,11 @@ class AppPrefs(context: Context) {
 
     // ----- служебное
 
+    /** User-Agent встроенного браузера: с ним сайт принимает cookie проверки Cloudflare. */
+    var browserUserAgent: String?
+        get() = p.getString("browser_ua", null)
+        set(v) = p.edit().putString("browser_ua", v).apply()
+
     var lastConfigCheck: Long
         get() = p.getLong("last_config_check", 0)
         set(v) = p.edit().putLong("last_config_check", v).apply()
