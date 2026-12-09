@@ -2,7 +2,7 @@
 import gzip, json, re, sys, time, urllib.request, urllib.error, urllib.parse, concurrent.futures as cf
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-OUT = sys.argv[1]
+OUT = sys.argv[1] if len(sys.argv) > 1 else ""
 
 def get(url, limit=3_000_000, headers=None, data=None):
     h = {"User-Agent": UA, "Accept": "*/*", "Accept-Language": "pl,uk;q=0.9,en;q=0.8"}
@@ -194,19 +194,19 @@ def epg_probe(name, url):
             "sample": [c for c in chans if re.search(r"tvp|polsat|tvn|puls|republika|trwam|polsce|1\+1|1plus1|ictv|стб|stb|інтер|inter|суспіл|suspil|rada|рада|espreso|еспресо|прям|pryam|5 канал|channel ?5|24 канал|24kanal|novyny|новини|freedom|марафон|marafon", c[0] + " " + c[1], re.I)][:120],
             "head": body[:300] if not chans else ""}
 
-with cf.ThreadPoolExecutor(12) as ex:
-    pages = list(ex.map(lambda a: page_probe(*a), [(n, u) for n, us in PAGES.items() for u in us]))
-    streams = list(ex.map(lambda a: stream_probe(*a), STREAMS.items()))
-    epg = list(ex.map(lambda a: epg_probe(*a), EPG.items()))
-# Потоки, найденные на официальных страницах
-found = {}
-for p in pages:
-    for s in p["streams"] + p.get("script_streams", []) + [x for f in p["iframes"] for x in f["streams"]]:
-        found.setdefault(s, p["name"])
-with cf.ThreadPoolExecutor(12) as ex:
-    found_res = list(ex.map(lambda a: stream_probe(a[1] + " (со страницы)", a[0], {"Referer": "https://" + urllib.parse.urlparse(a[0]).netloc + "/"}), list(found.items())[:60]))
-tvp = tvp_probe()
-ip = get("https://ipinfo.io/json")
-json.dump({"runner": text(ip["body"])[:400], "pages": pages, "streams": streams, "found": found_res, "tvp": tvp, "epg": epg},
-          open(OUT, "w"), ensure_ascii=False, indent=1)
-print("done")
+if __name__ == "__main__":
+    with cf.ThreadPoolExecutor(12) as ex:
+        pages = list(ex.map(lambda a: page_probe(*a), [(n, u) for n, us in PAGES.items() for u in us]))
+        streams = list(ex.map(lambda a: stream_probe(*a), STREAMS.items()))
+        epg = list(ex.map(lambda a: epg_probe(*a), EPG.items()))
+    found = {}
+    for p in pages:
+        for s in p["streams"] + p.get("script_streams", []) + [x for f in p["iframes"] for x in f["streams"]]:
+            found.setdefault(s, p["name"])
+    with cf.ThreadPoolExecutor(12) as ex:
+        found_res = list(ex.map(lambda a: stream_probe(a[1] + " (со страницы)", a[0], {"Referer": "https://" + urllib.parse.urlparse(a[0]).netloc + "/"}), list(found.items())[:60]))
+    tvp = tvp_probe()
+    ip = get("https://ipinfo.io/json")
+    json.dump({"runner": text(ip["body"])[:400], "pages": pages, "streams": streams, "found": found_res, "tvp": tvp, "epg": epg},
+              open(OUT, "w"), ensure_ascii=False, indent=1)
+    print("done")
