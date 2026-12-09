@@ -22,6 +22,10 @@ data class CatalogItem(
     val detailsUrl: String? = null,
     /** Лучшее качество среди раздач (1080p, 2160p...). */
     val bestQuality: String? = null,
+    /** Когда появилась самая свежая раздача — как написано на трекере («09 Дек 26»). */
+    val addedAt: String? = null,
+    /** Все раздачи — экранки (CAM, TS): смотреть можно, но качество плохое. */
+    val camOnly: Boolean = false,
 )
 
 /** Ряд витрины. */
@@ -32,6 +36,8 @@ data class CatalogRow(
     val kind: String,
     val home: Boolean,
     val items: List<CatalogItem>,
+    /** Вкладка: null — Главная (или только рекомендации), "new" — «Новые фильмы». */
+    val tab: String? = null,
 )
 
 @Serializable

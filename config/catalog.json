@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "tracker": "rutor",
   "rows": "tr:has(a[href^='magnet:'])",
   "maxItemsPerRow": 20,
@@ -15,7 +15,10 @@
     { "id": "seeded_series", "title": "Популярное: зарубежные сериалы", "path": "/browse/0/4/0/2", "kind": "series", "skipShown": true },
     { "id": "seeded_cartoons", "title": "Популярное: мультфильмы", "path": "/browse/0/7/0/2", "kind": "movie", "home": false },
     { "id": "top_science", "title": "Научно-популярные", "path": "/top", "header": "Научно-популярные фильмы", "kind": "movie", "home": false },
-    { "id": "top_anime", "title": "Аниме", "path": "/top", "header": "Аниме", "kind": "series", "home": false }
+    { "id": "top_anime", "title": "Аниме", "path": "/top", "header": "Аниме", "kind": "series", "home": false },
+    { "id": "new_foreign", "title": "Новые зарубежные фильмы", "path": "/browse/0/1/0/0", "morePaths": ["/browse/1/1/0/0"], "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "maxItems": 40 },
+    { "id": "new_our", "title": "Новые наши фильмы", "path": "/browse/0/5/0/0", "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "maxItems": 30 },
+    { "id": "new_cartoons", "title": "Новые мультфильмы", "path": "/browse/0/7/0/0", "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "skipSeries": true, "maxItems": 30 }
   ],
   "details": {
     "container": "#details tr:first-child > td:nth-child(2)",

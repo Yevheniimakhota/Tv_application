@@ -95,12 +95,28 @@ key KEYCODE_BACK
 sleep 3
 shot 09-back-to-home
 
-log "Вкладки: Для вас, Поиск"
+log "Вкладки: Новые фильмы, Для вас, ТВ, Поиск"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT
+# Постеры новинок грузятся при открытии вкладки
+sleep 15
+shot 09a-new-films
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 09b-new-films-focus
+key KEYCODE_DPAD_DOWN
+sleep 2
+shot 09c-new-films-row2
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+if [ "$last_tab" != "Новые фильмы" ]; then
+  log "ОШИБКА: вверх со вкладки «Новые фильмы» — фокус на «$last_tab»"
+  FAIL=1
+fi
 key KEYCODE_DPAD_RIGHT
 sleep 2
 shot 10-foryou-empty
-key KEYCODE_DPAD_RIGHT
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 2
 key KEYCODE_DPAD_DOWN
 sleep 1
@@ -109,6 +125,21 @@ log "Поиск свободного фильма и открытие из ре�
 adb shell input keyevent KEYCODE_MOVE_END
 adb shell input keyevent $(for i in $(seq 1 40); do printf 'KEYCODE_DEL '; done)
 sleep 2
+log "Поиск: подсказки названий и кнопка «Очистить»"
+# Латиницей: adb не набирает кириллицу. Wikidata подскажет «Во все тяжкие (2008) · сериал»
+adb shell input text "Breaking%sBa"
+sleep 8
+shot 10a-suggest
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 10b-suggest-focus
+# Обратно в строку и вправо до упора — на «Очистить»
+key KEYCODE_DPAD_UP KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 1
+shot 10c-clear-focus
+key KEYCODE_DPAD_CENTER
+sleep 2
+shot 10d-cleared
 adb shell input text "Big%sBuck%sBunny"
 key KEYCODE_ENTER
 sleep 30
@@ -197,7 +228,7 @@ shot 33-after-resume
 
 log "Для вас и настройки"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
-key KEYCODE_DPAD_RIGHT
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 8
 shot 34-foryou
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
@@ -210,6 +241,74 @@ if [ "$last_tab" != "Для вас" ]; then
   log "ОШИБКА: вверх со вкладки «Для вас» — фокус на «$last_tab»"
   FAIL=1
 fi
+
+log "ТВ: список каналов"
+key KEYCODE_DPAD_RIGHT
+sleep 8
+shot 35a-tv
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 35b-tv-first-card
+# Ждём, пока плеер канала сообщит, что эфир пошёл (или покажет ошибку)
+live_wait() {
+  for i in $(seq 1 "$2"); do
+    if adb logcat -d -s TorrKinoLive:I | grep -q "playing $1"; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+log "ТВ: украинский канал (официальный эфир YouTube)"
+key KEYCODE_DPAD_CENTER
+sleep 25
+shot 35c-tv-youtube
+adb logcat -d -s TorrKinoLive:I | tail -n 8 | tee -a "$OUT/steps.txt"
+key KEYCODE_BACK
+sleep 3
+shot 35d-tv-back
+last_card=$(adb logcat -d -s TorrKinoFocus:D | grep " card " | tail -n 1 | sed 's/.* card //' | tr -d '\r')
+log "Фокус после выхода из канала: $last_card"
+# Встроенный YouTube с серверов GitHub не проверить: YouTube просит «подтвердить, что вы не робот»
+# (ошибка 150 даже у свободного Big Buck Bunny). Дома, с обычного интернета, такого нет.
+log "ТВ: TV Puls (прямой поток HLS)"
+# Ряд «Польша»: TVP1, TVP2, Republika, TVP Info, TV Puls
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 1
+shot 35e-tv-puls-card
+key KEYCODE_DPAD_CENTER
+if live_wait tv_puls 40; then log "TV Puls играет"; else log "ОШИБКА: TV Puls не запустился"; FAIL=1; fi
+sleep 5
+shot 35f-tv-puls-playing
+key KEYCODE_DPAD_CENTER
+sleep 1
+shot 35g-tv-puls-info
+key KEYCODE_BACK
+sleep 3
+log "ТВ: TVP Info (эфир TVP, доступен и вне Польши)"
+key KEYCODE_DPAD_LEFT
+sleep 1
+key KEYCODE_DPAD_CENTER
+if live_wait tvp_info 40; then log "TVP Info играет"; else log "ОШИБКА: TVP Info не запустился"; FAIL=1; fi
+sleep 5
+shot 35h-tvp-info
+key KEYCODE_BACK
+sleep 3
+log "ТВ: TVP1 (из США недоступен — проверяем сообщение)"
+key KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT
+sleep 1
+key KEYCODE_DPAD_CENTER
+sleep 12
+shot 35i-tvp1-geo
+adb logcat -d -s TorrKinoLive:I | tail -n 6 | tee -a "$OUT/steps.txt"
+key KEYCODE_BACK
+sleep 3
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+if [ "$last_tab" != "ТВ" ]; then
+  log "ОШИБКА: вверх со вкладки «ТВ» — фокус на «$last_tab»"
+  FAIL=1
+fi
+adb logcat -d -s TorrKinoLive:I > "$OUT/live.txt" || true
+
 key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 2
 shot 36-settings
@@ -254,4 +353,24 @@ if adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedA
 else
   log "Приложение закрылось"
 fi
+
+log "Rutracker: вход через встроенный браузер"
+# С серверов GitHub Cloudflare, скорее всего, попросит «Я не робот» — здесь проверяем сам браузер:
+# страница открывается, указатель двигается с пульта, приложение не падает.
+adb logcat -c || true
+adb shell am start -W -n "$PKG/.web.BrowserActivity" --es tracker rutracker
+sleep 20
+shot 50-browser
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT
+sleep 15
+shot 51-browser-cursor
+adb logcat -d > "$OUT/logcat-browser.txt" || true
+grep -E "TorrKinoWeb|chromium|cr_" "$OUT/logcat-browser.txt" | tail -n 40 > "$OUT/browser.txt" || true
+if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | grep -q "Process: $PKG"; then
+  log "ОШИБКА: встроенный браузер упал"
+  grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | head -n 60
+  FAIL=1
+fi
+key KEYCODE_BACK
+sleep 2
 exit $FAIL

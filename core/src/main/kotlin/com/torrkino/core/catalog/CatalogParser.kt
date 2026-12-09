@@ -40,6 +40,8 @@ class CatalogParser(private val config: CatalogConfig) {
             var releases: Int = 0,
             var best: TorrentResult? = null,
             var quality: String? = null,
+            var added: String? = null,
+            var camOnly: Boolean = true,
         )
         val map = LinkedHashMap<String, Acc>()
         for (r in results) {
@@ -53,6 +55,9 @@ class CatalogParser(private val config: CatalogConfig) {
             if (acc.original == null) acc.original = parts.original
             acc.seeders += r.seeders ?: 0
             acc.releases++
+            // Списки новинок идут от свежих к старым: дата первой встреченной раздачи — самая свежая
+            if (acc.added == null) acc.added = r.date
+            if (r.info.sourceId != "cam") acc.camOnly = false
             if (r.detailsUrl != null && (acc.best == null || (r.seeders ?: 0) > (acc.best?.seeders ?: 0))) acc.best = r
             val q = r.info.qualityId
             if (q != null && (acc.quality == null || (qualityOrder[q] ?: 99) < (qualityOrder[acc.quality] ?: 99))) acc.quality = q
@@ -68,6 +73,8 @@ class CatalogParser(private val config: CatalogConfig) {
                 releases = it.releases,
                 detailsUrl = it.best?.detailsUrl,
                 bestQuality = it.quality,
+                addedAt = it.added,
+                camOnly = it.camOnly,
             )
         }
     }

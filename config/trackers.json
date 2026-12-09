@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "trackers": [
     {
       "id": "jacred",
@@ -7,7 +7,12 @@
       "note": "Сборник раздач RuTracker, Kinozal, NNM-Club, Rutor, Megapeer, Bitru и других — без входа",
       "enabled": true,
       "requiresLogin": false,
-      "mirrors": ["https://jac.red"],
+      "mirrors": [
+        "https://jacred.su",
+        "https://jr.maxvol.pro",
+        "https://jac-red.ru",
+        "https://jac.red"
+      ],
       "encoding": "UTF-8",
       "search": {
         "type": "json",

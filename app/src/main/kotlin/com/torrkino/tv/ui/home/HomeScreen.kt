@@ -21,6 +21,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.catalog.CatalogItem
+import com.torrkino.core.util.addedLabel
 import com.torrkino.tv.data.WatchEntry
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
@@ -120,13 +121,16 @@ fun LazyListScope.catalogCards(
     returnFocus: FocusRequester,
     entry: FocusEntry?,
     onOpen: (CatalogItem) -> Unit,
+    /** «Новые фильмы»: вместо года — когда раздача появилась («сегодня», «вчера», «6 дек»). */
+    showAdded: Boolean = false,
 ) {
     itemsIndexed(items, key = { _, it -> it.key }) { i, item ->
         val d = item.detailsUrl?.let { vm.details[it] }
         val sub = listOfNotNull(
-            item.year?.toString(),
+            if (showAdded) addedLabel(item.addedAt) ?: item.year?.toString() else item.year?.toString(),
             d?.genres?.firstOrNull(),
             item.bestQuality?.let { if (it == "2160p") "4K" else it },
+            if (item.camOnly) "экранка" else null,
         ).joinToString(" · ")
         PosterCard(
             title = item.title,

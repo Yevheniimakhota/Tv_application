@@ -80,6 +80,7 @@ fun SearchScreen(
     onBack: (() -> Unit)? = null,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val suggestions by vm.suggestions.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -140,7 +141,7 @@ fun SearchScreen(
                 value = field,
                 onValueChange = {
                     field = it
-                    vm.setQuery(it.text)
+                    vm.onType(it.text)
                 },
                 singleLine = true,
                 placeholder = { Text("Название фильма или сериала") },
@@ -175,6 +176,39 @@ fun SearchScreen(
             TvButton("Найти", onClick = { keyboard?.hide(); vm.search() }, primary = true)
             if (voiceAvailable) {
                 TvButton("🎤 Голосом", onClick = { runCatching { voiceLauncher.launch(voiceIntent) } })
+            }
+            // Последней — чтобы «вправо, ОК» из строки по-прежнему запускало поиск, а не стирало текст
+            if (state.query.isNotEmpty() || state.outcome != null || state.error != null) {
+                TvButton("✕ Очистить", onClick = {
+                    vm.clear()
+                    field = TextFieldValue("")
+                    scope.launch {
+                        runCatching { vm.listState.scrollToItem(0) }
+                        delay(50)
+                        runCatching { searchFocus.requestFocus() }
+                    }
+                })
+            }
+        }
+
+        // ---------- подсказки названий
+        if (suggestions.isNotEmpty() && !state.loading) {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+            ) {
+                item {
+                    Text("Может быть:", style = MaterialTheme.typography.labelLarge, color = Palette.TextDim)
+                }
+                items(suggestions) { s ->
+                    TvChip(s.label, selected = false, onClick = {
+                        keyboard?.hide()
+                        field = TextFieldValue(s.title, TextRange(s.title.length))
+                        vm.search(s.title)
+                    })
+                }
             }
         }
 
@@ -411,7 +445,8 @@ private fun displaySupports4k(context: Context): Boolean = runCatching {
 private fun shortError(message: String): String {
     val m = message.lowercase()
     return when {
-        "cloudflare" in m -> "проверка Cloudflare"
+        "через браузер" in m -> "нужен вход через браузер (Настройки)"
+        "cloudflare" in m || "проверку браузера" in m -> "проверка Cloudflare"
         "недоступ" in m || "timeout" in m || "timed out" in m || "connect" in m -> "сайт недоступен"
         "логин" in m || "вход" in m || "парол" in m -> "ошибка входа"
         else -> "ошибка"

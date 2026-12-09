@@ -19,6 +19,7 @@ import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.util.Calendar
 import java.util.concurrent.ConcurrentHashMap
 
 private val CacheJson = Json {
@@ -33,6 +34,8 @@ data class CatalogSnapshot(
     val fetchedAt: Long,
     /** Не удалось обновить — показан сохранённый вариант. */
     val error: String? = null,
+    /** Версия catalog.json, по которой собраны ряды: правила поменялись — списки собираются заново. */
+    val configVersion: Int = 0,
 )
 
 /**
@@ -73,7 +76,11 @@ class CatalogService(
     /** Витрина: из кэша, если он свежий, иначе с сайта. */
     suspend fun rows(force: Boolean = false): CatalogSnapshot = rowsMutex.withLock {
         val cached = withContext(Dispatchers.IO) { cached() }
-        if (!force && cached != null && now() - cached.fetchedAt < listTtlMs && cached.rows.isNotEmpty()) return cached
+        if (!force && cached != null && cached.rows.isNotEmpty() && now() - cached.fetchedAt < listTtlMs &&
+            cached.configVersion == config().version
+        ) {
+            return cached
+        }
         try {
             val fresh = fetchRows()
             if (fresh.rows.isEmpty()) error("на странице не нашлось списков")
@@ -92,22 +99,31 @@ class CatalogService(
         val cfg = config()
         val c = client() ?: error("трекер ${cfg.tracker} не найден в trackers.json")
         val parser = CatalogParser(cfg)
-        val pages = cfg.sections.map { it.path }.distinct().associateWith { path ->
-            async { runCatching { c.fetchDocument(path) } }
+        // Не больше 4 страниц сайта одновременно — чтобы трекер не счёл это нагрузкой
+        val gate = Semaphore(4)
+        val pages = cfg.sections.flatMap { listOf(it.path) + it.morePaths }.distinct().associateWith { path ->
+            async { gate.withPermit { runCatching { c.fetchDocument(path) } } }
         }.mapValues { it.value.await() }
         val firstError = pages.values.firstNotNullOfOrNull { it.exceptionOrNull() }
+        val thisYear = Calendar.getInstance().apply { timeInMillis = now() }.get(Calendar.YEAR)
         val shown = HashSet<String>()
         val rows = cfg.sections.mapNotNull { s ->
-            val doc = pages[s.path]?.getOrNull() ?: return@mapNotNull null
-            val root = parser.sectionRoot(doc, s.header) ?: return@mapNotNull null
-            val items = parser.group(c.parseRows(root, cfg.rows), s.kind, qualityOrder())
+            val results = (listOf(s.path) + s.morePaths).flatMap { path ->
+                val doc = pages[path]?.getOrNull() ?: return@flatMap emptyList()
+                val root = parser.sectionRoot(doc, s.header) ?: return@flatMap emptyList()
+                c.parseRows(root, cfg.rows)
+            }.filter { !s.skipSeries || guessKind(it.title) != "series" }
+            if (results.isEmpty()) return@mapNotNull null
+            val items = parser.group(results, s.kind, qualityOrder())
                 .filter { !s.skipShown || it.key !in shown }
-                .take(cfg.maxItemsPerRow)
-            if (s.home) items.forEach { shown += it.key }
-            if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, s.home, items)
+                .filter { s.recentYears == null || (it.year != null && it.year >= thisYear - s.recentYears) }
+                .take(s.maxItems ?: cfg.maxItemsPerRow)
+            val home = s.home && s.tab == null
+            if (home) items.forEach { shown += it.key }
+            if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, home, items, s.tab)
         }
         if (rows.isEmpty() && firstError != null) throw firstError
-        CatalogSnapshot(rows, now())
+        CatalogSnapshot(rows, now(), configVersion = cfg.version)
     }
 
     // ------------------------------------------------------------------ описания

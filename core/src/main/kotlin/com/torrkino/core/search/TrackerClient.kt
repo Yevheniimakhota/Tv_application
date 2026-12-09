@@ -2,6 +2,7 @@ package com.torrkino.core.search
 
 import com.torrkino.core.config.FieldRule
 import com.torrkino.core.config.TrackerDefinition
+import com.torrkino.core.net.ChallengeSolver
 import com.torrkino.core.net.PersistentCookieJar
 import com.torrkino.core.net.await
 import com.torrkino.core.release.ReleaseParser
@@ -39,6 +40,8 @@ class TrackerClient(
     private val cookieJar: PersistentCookieJar,
     private val parser: () -> ReleaseParser,
     private val credentials: () -> Credentials?,
+    /** Встроенный браузер для проверки Cloudflare. null — проверку пройти нечем. */
+    private val solver: ChallengeSolver? = null,
 ) {
     private val charset: Charset = runCatching { Charset.forName(def.encoding) }.getOrDefault(Charsets.UTF_8)
 
@@ -65,18 +68,24 @@ class TrackerClient(
         }
     }
 
-    /** Запрос с перебором зеркал. pathOrUrl — путь от корня сайта или полный адрес. */
+    /**
+     * Запрос с перебором зеркал. Зеркало пропускается, если не отвечает, перегружено (429, 5xx)
+     * или показывает проверку браузера. Если проверку показали все — её проходит встроенный браузер.
+     */
     private suspend fun fetchWithMirrors(build: (base: String) -> Request): Page {
         var lastError: Exception? = null
+        var challenged: Pair<String, Request>? = null
         for (base in mirrorsInOrder()) {
             try {
-                val page = fetch(build(base))
+                val request = build(base)
+                val page = fetch(request)
                 if (isCloudflareChallenge(page)) {
-                    lastError = IOException("сайт включил проверку браузера Cloudflare, попробуйте позже")
+                    if (challenged == null) challenged = base to request
+                    lastError = IOException("проверка браузера Cloudflare")
                     continue
                 }
-                if (page.code >= 500 || page.code == 403 && page.bytes.size < 512) {
-                    lastError = IOException("HTTP ${page.code}")
+                if (page.code >= 500 || page.code == 429 || page.code == 403 && page.bytes.size < 512) {
+                    lastError = IOException(if (page.code == 429) "сайт перегружен, HTTP 429" else "HTTP ${page.code}")
                     continue
                 }
                 activeMirror = base
@@ -85,7 +94,31 @@ class TrackerClient(
                 lastError = e
             }
         }
+        challenged?.let { (base, request) ->
+            val page = passChallenge(request) ?: throw CloudflareChallengeException(def.name, def.login != null)
+            activeMirror = base
+            return page
+        }
         throw UserFacingException("${def.name}: сайт недоступен (${lastError?.message ?: "нет ответа"})", lastError)
+    }
+
+    /**
+     * Проверка браузера: GET-страницу отдаёт сам браузер; для POST (вход) браузер открывает тот же адрес,
+     * получает cookie проверки, и запрос повторяется уже без браузера.
+     */
+    private suspend fun passChallenge(request: Request): Page? {
+        val s = solver ?: return null
+        val url = request.url.toString()
+        val browserPage = s.solve(url) ?: return null
+        if (request.method == "GET" && !isJson) {
+            return Page(url, browserPage.url, 200, browserPage.html.toByteArray(charset), "text/html")
+        }
+        val again = try {
+            fetch(request)
+        } catch (e: IOException) {
+            return null
+        }
+        return again.takeUnless { isCloudflareChallenge(it) }
     }
 
     private fun parseHtml(page: Page): Document = Jsoup.parse(page.bytes.inputStream(), charset.name(), page.finalUrl)
@@ -94,6 +127,8 @@ class TrackerClient(
     private fun isCloudflareChallenge(page: Page): Boolean =
         (page.code == 403 || page.code == 503) &&
             String(page.bytes, Charsets.UTF_8).let { it.contains("Just a moment") || it.contains("cf-chl") || it.contains("challenge-platform") }
+
+    private val isJson: Boolean = def.search.type.equals("json", ignoreCase = true)
 
     private val queryCharset: Charset =
         def.search.queryEncoding?.let { runCatching { Charset.forName(it) }.getOrNull() } ?: charset
@@ -122,8 +157,6 @@ class TrackerClient(
         }
         return searchOnce(query) ?: throw LoginRequiredException(def.name)
     }
-
-    private val isJson: Boolean = def.search.type.equals("json", ignoreCase = true)
 
     /** null — трекер просит войти. */
     private suspend fun searchOnce(query: String): List<TorrentResult>? {
@@ -293,6 +326,8 @@ class TrackerClient(
                     .header("Referer", absolute(base, ld.path))
                     .build()
             }
+        } catch (e: CloudflareChallengeException) {
+            return LoginResult.Failure("сайт просит пройти проверку браузера — войдите через встроенный браузер", needsBrowser = true)
         } catch (e: UserFacingException) {
             return LoginResult.Failure(e.message ?: "сайт недоступен")
         }

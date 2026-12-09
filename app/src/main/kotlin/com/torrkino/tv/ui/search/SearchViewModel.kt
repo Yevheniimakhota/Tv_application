@@ -21,6 +21,10 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import com.torrkino.core.util.normalizeTitle
 import com.torrkino.tv.data.CardInfo
+import com.torrkino.core.suggest.TitleSuggestion
+import com.torrkino.core.suggest.localSuggestions
+import com.torrkino.core.suggest.mergeSuggestions
+import kotlinx.coroutines.delay
 import kotlin.math.abs
 
 data class SearchUiState(
@@ -63,6 +67,16 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
     var focusedSerial: Int = 0
 
     private var job: Job? = null
+    private var suggestJob: Job? = null
+
+    /** Подсказки названий под строкой поиска, пока человек набирает текст. */
+    private val _suggestions = MutableStateFlow<List<TitleSuggestion>>(emptyList())
+    val suggestions: StateFlow<List<TitleSuggestion>> = _suggestions
+
+    /** Ответы Wikidata на недавние запросы — чтобы при стирании букв не спрашивать снова. */
+    private val onlineCache = object : LinkedHashMap<String, List<TitleSuggestion>>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<TitleSuggestion>>?) = size > 40
+    }
 
     val qualityLabels: List<Pair<String, String>>
         get() = graph.configs.configs.value.tags.qualities.map { it.id to it.label }
@@ -71,6 +85,55 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
         get() = graph.configs.configs.value.tags.voices.map { it.id to it.label }
 
     fun setQuery(q: String) = _state.update { it.copy(query = q) }
+
+    /** Текст набирают вручную: обновить подсказки (с паузой, чтобы не спрашивать на каждую букву). */
+    fun onType(q: String) {
+        if (q == _state.value.query) return
+        setQuery(q)
+        suggestJob?.cancel()
+        val text = q.trim()
+        if (text.length < 2) {
+            _suggestions.value = emptyList()
+            return
+        }
+        suggestJob = viewModelScope.launch {
+            delay(350)
+            val local = withContext(Dispatchers.Default) { localSuggestions(text, knownTitles()) }
+            _suggestions.value = local
+            val key = text.lowercase()
+            val online = onlineCache[key] ?: graph.suggester.online(text).also { if (it.isNotEmpty()) onlineCache[key] = it }
+            _suggestions.value = mergeSuggestions(local, online, limit = 10)
+        }
+    }
+
+    /** Названия, которые приложение уже знает: витрина Главной и история просмотров. */
+    private fun knownTitles(): List<TitleSuggestion> {
+        val out = ArrayList<TitleSuggestion>()
+        fun add(title: String?, year: Int?, kind: String) {
+            if (!title.isNullOrBlank()) out += TitleSuggestion(title, year, if (kind == "series") "сериал" else null)
+        }
+        graph.history.entries.value.forEach { add(it.title, it.year, it.kind); add(it.originalTitle, it.year, it.kind) }
+        graph.catalog.cached()?.rows?.forEach { row ->
+            row.items.forEach { add(it.title, it.year, it.kind); add(it.originalTitle, it.year, it.kind) }
+        }
+        return out
+    }
+
+    private fun hideSuggestions() {
+        suggestJob?.cancel()
+        _suggestions.value = emptyList()
+    }
+
+    /** Кнопка «Очистить»: пустая строка, без результатов и фильтра по фильму. */
+    fun clear() {
+        job?.cancel()
+        hideSuggestions()
+        prefs.lastQuery = ""
+        lastOpenedKey = null
+        _state.update {
+            it.copy(query = "", loading = false, outcome = null, error = null, visible = emptyList(), studios = emptyList(), card = null)
+        }
+    }
 
     /** Поиск, набранный вручную: фильтр по карточке фильма снимается. */
     fun search(text: String? = null) {
@@ -93,6 +156,7 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun runSearch(altQuery: String?) {
+        hideSuggestions()
         val q = _state.value.query.trim()
         if (q.isEmpty()) return
         prefs.lastQuery = q

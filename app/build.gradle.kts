@@ -115,6 +115,9 @@ dependencies {
     val media3 = "1.8.0"
     implementation("androidx.media3:media3-exoplayer:$media3")
     implementation("androidx.media3:media3-ui:$media3")
+    // Телеканалы: потоки HLS и DASH
+    implementation("androidx.media3:media3-exoplayer-hls:$media3")
+    implementation("androidx.media3:media3-exoplayer-dash:$media3")
     // Программное декодирование звука (DTS, TrueHD и др.), если ТВ не умеет сам
     implementation("org.jellyfin.media3:media3-ffmpeg-decoder:1.8.0+1")
 }

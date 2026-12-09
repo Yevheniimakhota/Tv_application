@@ -48,6 +48,7 @@ import com.torrkino.tv.data.CardInfo
 import com.torrkino.tv.data.WatchEntry
 import com.torrkino.tv.engine.OpenedTorrent
 import com.torrkino.tv.graph
+import com.torrkino.tv.player.LivePlayerActivity
 import com.torrkino.tv.player.PlayerActivity
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
@@ -56,6 +57,7 @@ import com.torrkino.tv.ui.details.DetailsScreen
 import com.torrkino.tv.ui.home.CatalogViewModel
 import com.torrkino.tv.ui.home.ForYouScreen
 import com.torrkino.tv.ui.home.HomeScreen
+import com.torrkino.tv.ui.home.NewScreen
 import com.torrkino.tv.ui.home.toCardInfo
 import com.torrkino.tv.ui.search.SearchScreen
 import com.torrkino.tv.ui.search.SearchViewModel
@@ -65,6 +67,8 @@ import com.torrkino.tv.ui.settings.UpdateViewModel
 import com.torrkino.tv.ui.theme.Palette
 import com.torrkino.tv.ui.theme.TorrKinoTheme
 import com.torrkino.tv.ui.torrent.TorrentScreen
+import com.torrkino.tv.ui.tv.TvScreen
+import com.torrkino.tv.ui.tv.TvViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -72,7 +76,9 @@ import kotlinx.coroutines.launch
 
 private enum class Tab(val title: String) {
     HOME("Главная"),
+    NEW("Новые фильмы"),
     FOR_YOU("Для вас"),
+    TV("ТВ"),
     SEARCH("Поиск"),
     SETTINGS("Настройки"),
 }
@@ -113,6 +119,7 @@ private fun AppRoot() {
     val searchVm: SearchViewModel = viewModel()
     val catalogVm: CatalogViewModel = viewModel()
     val updateVm: UpdateViewModel = viewModel()
+    val tvVm: TvViewModel = viewModel()
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var stack by remember { mutableStateOf(listOf<Screen>()) }
     // true — вкладка показана после «Назад» с верхнего экрана: вернуть фокус на открытый элемент
@@ -187,12 +194,25 @@ private fun AppRoot() {
                         onResume = { push(Screen.Resume(it)) },
                     )
 
+                    Tab.NEW -> NewScreen(
+                        vm = catalogVm,
+                        takeFocus = restoreFocus,
+                        entry = contentEntry,
+                        onOpen = { push(Screen.Details(it)) },
+                    )
+
                     Tab.FOR_YOU -> ForYouScreen(
                         vm = catalogVm,
                         takeFocus = restoreFocus,
                         entry = contentEntry,
                         onOpen = { push(Screen.Details(it)) },
                         onResume = { push(Screen.Resume(it)) },
+                    )
+
+                    Tab.TV -> TvScreen(
+                        vm = tvVm,
+                        entry = contentEntry,
+                        onOpen = { context.startActivity(LivePlayerActivity.intent(context, it.id)) },
                     )
 
                     Tab.SEARCH -> SearchScreen(

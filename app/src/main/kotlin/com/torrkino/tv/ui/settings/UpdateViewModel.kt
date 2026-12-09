@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.torrkino.core.update.AppUpdate
+import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.graph
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -39,6 +40,10 @@ class UpdateViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Тихая проверка при запуске (не чаще раза в 12 часов). */
     fun checkOnStart() {
+        // Отладочная сборка подписана другим ключом: релиз поверх неё не установится,
+        // а окно с предложением перехватывало бы нажатия при проверке на эмуляторе.
+        // Проверить вручную можно в Настройках.
+        if (BuildConfig.DEBUG) return
         val now = System.currentTimeMillis()
         if (now - graph.prefs.lastUpdateCheck < 12 * 3600_000L) return
         job = viewModelScope.launch {

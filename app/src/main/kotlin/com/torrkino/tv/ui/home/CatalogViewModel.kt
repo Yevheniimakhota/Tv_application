@@ -51,6 +51,17 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     /** Позиции прокрутки сохраняются, пока открыты другие экраны. */
     val homeList = LazyListState()
     val forYouList = LazyListState()
+    val newList = LazyListState()
+
+    /** «Новые фильмы»: скрывать фильмы, у которых есть только экранки. */
+    private val _hideCam = MutableStateFlow(graph.prefs.hideCamNew)
+    val hideCam: StateFlow<Boolean> = _hideCam
+
+    fun toggleHideCam() {
+        val v = !_hideCam.value
+        graph.prefs.hideCamNew = v
+        _hideCam.value = v
+    }
     private val rowStates = HashMap<String, LazyListState>()
     fun rowState(id: String): LazyListState = rowStates.getOrPut(id) { LazyListState() }
 
@@ -61,6 +72,10 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     private var detailsJob: Job? = null
     private var extraJob: Job? = null
     private var recoJob: Job? = null
+    private var tabJob: Job? = null
+
+    /** Открытая вкладка со своими рядами ("new") — её описания грузятся в первую очередь. */
+    private var activeTab: String? = null
 
     init {
         viewModelScope.launch {
@@ -100,6 +115,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
                     )
                 }
                 loadDetails(_state.value.rows)
+                activeTab?.let { loadTabDetails(it) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -128,10 +144,39 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * Открыли вкладку со своими рядами («Новые фильмы»): списки старше часа обновляются,
+     * постеры видимых карточек грузятся сразу.
+     */
+    fun openTab(tab: String) {
+        activeTab = tab
+        val s = _state.value
+        if (!s.loading && s.fetchedAt > 0 && System.currentTimeMillis() - s.fetchedAt > TAB_REFRESH_MS) {
+            load(force = true)
+        } else {
+            loadTabDetails(tab)
+        }
+    }
+
+    fun closeTab(tab: String) {
+        if (activeTab == tab) activeTab = null
+    }
+
+    private fun loadTabDetails(tab: String) {
+        tabJob?.cancel()
+        val rows = _state.value.rows.filter { it.tab == tab }
+        if (rows.isEmpty()) return
+        tabJob = viewModelScope.launch {
+            loadWave(rows.flatMap { it.items.take(8) }, parallel = 3)
+            delay(5_000)
+            loadWave(rows.flatMap { it.items.drop(8) }, parallel = 2)
+        }
+    }
+
     /** Ряды не для Главной нужны только рекомендациям: грузим их, когда есть история просмотров. */
     private fun loadExtraDetails() {
         if (extraJob != null || history.value.isEmpty()) return
-        val items = _state.value.rows.filter { !it.home }.flatMap { it.items }
+        val items = _state.value.rows.filter { !it.home && it.tab == null }.flatMap { it.items }
         if (items.isEmpty()) return
         extraJob = viewModelScope.launch {
             loadWave(items, parallel = 2)
@@ -216,6 +261,11 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun removeFromHistory(key: String) = graph.history.remove(key)
+
+    companion object {
+        /** Новинки появляются каждый час: при открытии вкладки списки старше часа обновляются. */
+        private const val TAB_REFRESH_MS = 60 * 60_000L
+    }
 }
 
 /** Карточка фильма из записи истории (для «Продолжить просмотр» и «Вы смотрели»). */

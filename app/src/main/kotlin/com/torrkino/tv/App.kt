@@ -14,16 +14,20 @@ import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.torrkino.core.catalog.CatalogService
 import com.torrkino.core.catalog.Recommender
+import com.torrkino.core.net.CLOUDFLARE_COOKIE
 import com.torrkino.core.net.PersistentCookieJar
 import com.torrkino.core.net.defaultHttpClient
 import com.torrkino.core.search.SearchService
 import com.torrkino.core.search.TrackerClient
+import com.torrkino.core.suggest.TitleSuggester
 import com.torrkino.tv.data.AppPrefs
 import com.torrkino.tv.data.ConfigRepository
+import com.torrkino.tv.data.TvRepository
 import com.torrkino.tv.data.WatchHistory
 import com.torrkino.tv.engine.EngineManager
 import com.torrkino.tv.engine.PlaybackRepository
 import com.torrkino.tv.update.AppUpdater
+import com.torrkino.tv.web.WebViewSolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -66,13 +70,27 @@ class AppGraph(val app: Application) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val prefs = AppPrefs(app)
     val cookieJar = PersistentCookieJar(prefs.cookiePersistence)
-    val http = defaultHttpClient(cookieJar)
+    // Сайтам, где пройдена проверка браузера, представляемся тем же браузером: иначе cookie проверки не действует
+    val http = defaultHttpClient(cookieJar) { url ->
+        if (cookieJar.has(url, CLOUDFLARE_COOKIE)) prefs.browserUserAgent else null
+    }
+
+    /** Невидимый встроенный браузер для проверки Cloudflare. */
+    val solver = WebViewSolver(app, cookieJar, prefs)
     val configs = ConfigRepository(app, http, BuildConfig.UPDATE_REPO)
     val engine = EngineManager(app, http, prefs, scope)
     val playback = PlaybackRepository(this)
     val updater = AppUpdater(app, http)
     val search = SearchService({ trackerClients() })
     val history = WatchHistory(app)
+
+    /** Телеканалы: свой HTTP-клиент, без cookie трекеров. */
+    val tv: TvRepository by lazy {
+        TvRepository(app, defaultHttpClient(), BuildConfig.UPDATE_REPO) { configs.configs.value.tv }
+    }
+
+    /** Подсказки названий при вводе (Wikidata): отдельный клиент без cookie трекеров. */
+    val suggester: TitleSuggester by lazy { TitleSuggester(defaultHttpClient()) }
 
     /** Для постеров: отдельный клиент без cookie трекеров. */
     val imageHttp: OkHttpClient by lazy {
@@ -106,7 +124,7 @@ class AppGraph(val app: Application) {
         val cfg = configs.configs.value
         clientsCache?.let { (c, list) -> if (c === cfg) return list }
         val list = cfg.trackers.trackers.map { def ->
-            TrackerClient(def, http, cookieJar, { configs.configs.value.parser }, { prefs.credentials(def.id) })
+            TrackerClient(def, http, cookieJar, { configs.configs.value.parser }, { prefs.credentials(def.id) }, solver)
         }
         clientsCache = cfg to list
         return list

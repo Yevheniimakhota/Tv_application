@@ -1,5 +1,8 @@
 package com.torrkino.tv.ui.settings
 
+import android.app.Activity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,6 +51,7 @@ import com.torrkino.tv.ui.components.SectionTitle
 import com.torrkino.tv.ui.components.TvButton
 import com.torrkino.tv.ui.components.TvChip
 import com.torrkino.tv.ui.theme.Palette
+import com.torrkino.tv.web.BrowserActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -65,6 +69,19 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
     var loginFor by remember { mutableStateOf<TrackerDefinition?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     val firstFocus = remember { FocusRequester() }
+    // Вход через встроенный браузер (сайт включил проверку Cloudflare)
+    var browserFor by remember { mutableStateOf<TrackerDefinition?>(null) }
+    val browserLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+        val name = browserFor?.name ?: ""
+        message = if (res.resultCode == Activity.RESULT_OK) "$name: вход выполнен" else "$name: вход через браузер не завершён"
+        browserFor = null
+        tick++
+    }
+    fun openBrowser(def: TrackerDefinition) {
+        browserFor = def
+        runCatching { browserLauncher.launch(BrowserActivity.intent(context, def.id)) }
+            .onFailure { message = "Не удалось открыть встроенный браузер: ${it.message}" }
+    }
 
     LaunchedEffect(Unit) {
         if (!takeFocus) return@LaunchedEffect
@@ -153,6 +170,7 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
                     )
                     if (def.login != null) {
                         TvButton(if (creds == null) "Войти…" else "Аккаунт: ${creds.username}", onClick = { loginFor = def })
+                        TvButton("Через браузер", onClick = { openBrowser(def) })
                     }
                     Text(
                         when {
@@ -249,6 +267,10 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
             def = def,
             initial = prefs.credentials(def.id),
             onDismiss = { loginFor = null; tick++ },
+            onBrowser = {
+                loginFor = null
+                openBrowser(def)
+            },
             onLogout = {
                 prefs.setCredentials(def.id, null)
                 graph.trackerClients().firstOrNull { it.def.id == def.id }?.logout()
@@ -265,6 +287,8 @@ private fun LoginDialog(
     initial: Credentials?,
     onDismiss: () -> Unit,
     onLogout: () -> Unit,
+    /** Открыть встроенный браузер: сайт требует проверку, обычный вход не проходит. */
+    onBrowser: () -> Unit,
 ) {
     val graph = LocalContext.current.graph
     val scope = rememberCoroutineScope()
@@ -288,14 +312,15 @@ private fun LoginDialog(
     Dialog(onDismissRequest = onDismiss) {
         Column(
             Modifier
-                .width(560.dp)
+                .width(680.dp)
                 .background(Palette.Surface, RoundedCornerShape(16.dp))
                 .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text("Вход: ${def.name}", style = MaterialTheme.typography.titleLarge)
             Text(
-                "Логин и пароль хранятся только на этом устройстве.",
+                "Логин и пароль хранятся только на этом устройстве. Если сайт включил проверку браузера " +
+                    "(Cloudflare), нажмите «Через браузер»: откроется сайт, логин и пароль подставятся сами.",
                 color = Palette.TextDim,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -328,14 +353,28 @@ private fun LoginDialog(
                         val creds = Credentials(user.trim(), pass)
                         val r = runCatching { client.login(creds) }.getOrElse { LoginResult.Failure(it.message ?: "ошибка") }
                         busy = false
-                        status = when (r) {
-                            LoginResult.Success -> {
+                        status = when {
+                            r == LoginResult.Success -> {
                                 graph.prefs.setCredentials(def.id, creds)
                                 "✓ Вход выполнен"
                             }
-                            is LoginResult.Failure -> "Не удалось войти: ${r.message}"
+                            r is LoginResult.Failure && r.needsBrowser -> {
+                                // Логин и пароль сохраняем: браузер подставит их в форму сам
+                                graph.prefs.setCredentials(def.id, creds)
+                                "Сайт просит проверку браузера — открываем встроенный браузер…"
+                            }
+                            r is LoginResult.Failure -> "Не удалось войти: ${r.message}"
+                            else -> null
+                        }
+                        if (r is LoginResult.Failure && r.needsBrowser) {
+                            delay(1200)
+                            onBrowser()
                         }
                     }
+                })
+                TvButton("Через браузер", onClick = {
+                    if (user.isNotBlank() && pass.isNotEmpty()) graph.prefs.setCredentials(def.id, Credentials(user.trim(), pass))
+                    onBrowser()
                 })
                 if (initial != null) TvButton("Выйти", onClick = onLogout)
                 TvButton("Закрыть", onClick = onDismiss)

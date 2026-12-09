@@ -30,7 +30,14 @@ suspend fun Call.await(): Response = suspendCancellableCoroutine { cont ->
 const val USER_AGENT =
     "Mozilla/5.0 (Linux; Android 11; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 
-fun defaultHttpClient(cookieJar: CookieJar = CookieJar.NO_COOKIES): OkHttpClient =
+/**
+ * userAgentFor — свой User-Agent для отдельных адресов. Нужен сайтам, где пройдена проверка браузера:
+ * cookie cf_clearance действует только с User-Agent того браузера, в котором её получили.
+ */
+fun defaultHttpClient(
+    cookieJar: CookieJar = CookieJar.NO_COOKIES,
+    userAgentFor: ((HttpUrl) -> String?)? = null,
+): OkHttpClient =
     OkHttpClient.Builder()
         .cookieJar(cookieJar)
         .connectTimeout(12, TimeUnit.SECONDS)
@@ -41,7 +48,7 @@ fun defaultHttpClient(cookieJar: CookieJar = CookieJar.NO_COOKIES): OkHttpClient
         .addInterceptor { chain ->
             val req = chain.request()
             val b = req.newBuilder()
-            if (req.header("User-Agent") == null) b.header("User-Agent", USER_AGENT)
+            if (req.header("User-Agent") == null) b.header("User-Agent", userAgentFor?.invoke(req.url) ?: USER_AGENT)
             if (req.header("Accept-Language") == null) b.header("Accept-Language", "ru-RU,ru;q=0.9,en;q=0.6")
             chain.proceed(b.build())
         }
@@ -121,6 +128,12 @@ class PersistentCookieJar(private val persistence: CookiePersistence? = null) : 
 
     /** Есть ли cookie с таким именем для адреса. */
     fun has(url: HttpUrl, name: String): Boolean = loadForRequest(url).any { it.name == name && it.value.isNotEmpty() }
+
+    /** Все cookie для адреса (чтобы передать их во встроенный браузер). */
+    fun cookiesFor(url: HttpUrl): List<Cookie> = loadForRequest(url)
+
+    /** Сохранить cookie, взятые из встроенного браузера. */
+    fun putAll(url: HttpUrl, cookies: List<Cookie>) = saveFromResponse(url, cookies)
 
     /** Удалить cookie сайта (выход из аккаунта). */
     fun clearFor(host: String) = synchronized(lock) {

@@ -55,11 +55,21 @@ sealed interface PlaySource {
 
 sealed interface LoginResult {
     data object Success : LoginResult
-    data class Failure(val message: String) : LoginResult
+    /** needsBrowser — сайт требует проверку браузера (Cloudflare): войти можно только во встроенном браузере. */
+    data class Failure(val message: String, val needsBrowser: Boolean = false) : LoginResult
 }
 
 /** Ошибка, которую можно показать пользователю как есть. */
 open class UserFacingException(message: String, cause: Throwable? = null) : Exception(message, cause)
+
+/** Сайт показывает проверку браузера Cloudflare, и пройти её без участия человека не удалось. */
+class CloudflareChallengeException(trackerName: String, canLogin: Boolean) : UserFacingException(
+    if (canLogin) {
+        "$trackerName: сайт просит пройти проверку браузера. Настройки → Трекеры → $trackerName → «Через браузер»"
+    } else {
+        "$trackerName: сайт включил проверку браузера Cloudflare, попробуйте позже"
+    },
+)
 
 class LoginRequiredException(trackerName: String) :
     UserFacingException("$trackerName: нужен вход. Укажите логин и пароль в настройках.")

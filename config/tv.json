@@ -1,0 +1,256 @@
+{
+  "comment": "Каналы вкладки «ТВ». Порядок в файле = порядок на экране. Типы источников: hls/dash (поле url), tvp (поле product — номер эфира на vod.tvp.pl), youtube (поле channel — id канала UC…). Если первый источник не открылся, берётся следующий. epgId — id канала в телепрограмме epgshare01. После правки увеличьте version.",
+  "version": 1,
+  "groups": [
+    {
+      "id": "ua",
+      "title": "Украина",
+      "channels": [
+        {
+          "id": "ictv_fakty",
+          "name": "ICTV · Факти",
+          "note": "Єдині новини",
+          "epgId": "Єдині.новини.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UCG26bSkEjJc7SqGsxoHNnbA"},
+            {"type": "youtube", "channel": "UCa85JIfBxZgcrsd8Ar7Z9nw"}
+          ]
+        },
+        {
+          "id": "tsn",
+          "name": "1+1 · ТСН",
+          "note": "новини ТСН",
+          "sources": [
+            {"type": "youtube", "channel": "UCXoJ8kY9zpLBEz-8saaT3ew"},
+            {"type": "youtube", "channel": "UCVEaAWKfv7fE1c-ZuBs7TKQ"}
+          ]
+        },
+        {
+          "id": "inter_podrobytsi",
+          "name": "Інтер · Подробиці",
+          "note": "новини",
+          "sources": [
+            {"type": "youtube", "channel": "UC9SqppNMkijU0fCJRDDg9YA"}
+          ]
+        },
+        {
+          "id": "kanal24",
+          "name": "24 Канал",
+          "note": "новини",
+          "epgId": "24.канал.HD.[UA-UA].ua",
+          "sources": [
+            {"type": "hls", "url": "https://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8"},
+            {"type": "youtube", "channel": "UCja992VI_u2e52c9FHQXw5A"}
+          ]
+        },
+        {
+          "id": "rada",
+          "name": "Рада",
+          "note": "Єдині новини",
+          "epgId": "Рада.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UC5V8mErVFOpcQXEb3y9IMZw"}
+          ]
+        },
+        {
+          "id": "suspilne",
+          "name": "Суспільне Новини",
+          "note": "новини",
+          "sources": [
+            {"type": "youtube", "channel": "UCPY6gj8G7dqwPxg9KwHrj5Q"}
+          ]
+        },
+        {
+          "id": "kanal5",
+          "name": "5 канал",
+          "note": "новини",
+          "epgId": "5.канал.HD.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UCkyrSWEcjZKpIwMxiPfOcgg"}
+          ]
+        },
+        {
+          "id": "priamyi",
+          "name": "Прямий",
+          "note": "новини",
+          "epgId": "Прямий.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UCH9H_b9oJtSHBovh94yB5HA"}
+          ]
+        },
+        {
+          "id": "espreso",
+          "name": "Еспресо",
+          "note": "новини",
+          "epgId": "Еспресо.TV.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UCMEiyV8N2J93GdPNltPYM6w"}
+          ]
+        },
+        {
+          "id": "my_ukraina",
+          "name": "Ми — Україна",
+          "note": "Єдині новини",
+          "epgId": "Ми-Україна.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UCEduOt4TK8TtOaznB45TrhA"}
+          ]
+        },
+        {
+          "id": "freedom",
+          "name": "FREEДОМ",
+          "note": "новини",
+          "epgId": "FreeДОМ.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UCt3igz3aIXfS108KV_jZsMA"},
+            {"type": "youtube", "channel": "UCOqFkpNwNLPGOb8EC-mwZYg"}
+          ]
+        },
+        {
+          "id": "kyiv24",
+          "name": "Київ 24",
+          "note": "новини Києва",
+          "epgId": "Київ.24.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UCT8m5Ltxs5tkhRzvHeAPrtA"}
+          ]
+        },
+        {
+          "id": "novyny_live",
+          "name": "Новини.LIVE",
+          "note": "новини",
+          "sources": [
+            {"type": "youtube", "channel": "UC_q55Ow2RZ_vd0Q_Fa0ky3Q"}
+          ]
+        },
+        {
+          "id": "apostrof",
+          "name": "Апостроф TV",
+          "note": "новини",
+          "epgId": "Апостроф.TV.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UC0lnIB2qcArjFJPtq79WGZA"}
+          ]
+        },
+        {
+          "id": "dim",
+          "name": "Дім",
+          "note": "міжнародний канал",
+          "epgId": "Дім.[UA-UA].ua",
+          "sources": [
+            {"type": "youtube", "channel": "UC1RFIiqw8xaYyVXq3zc6hPw"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl",
+      "title": "Польша",
+      "channels": [
+        {
+          "id": "tvp1",
+          "name": "TVP1",
+          "epgId": "TVP.1.pl",
+          "sources": [{"type": "tvp", "product": 399697}]
+        },
+        {
+          "id": "tvp2",
+          "name": "TVP2",
+          "epgId": "TVP.2.pl",
+          "sources": [{"type": "tvp", "product": 399698}]
+        },
+        {
+          "id": "republika",
+          "name": "Republika",
+          "note": "wiadomości",
+          "epgId": "TV.Republika.pl",
+          "sources": [{"type": "youtube", "channel": "UCc282c_TN8xIba_Z6GaDnQw"}]
+        },
+        {
+          "id": "tvp_info",
+          "name": "TVP Info",
+          "note": "wiadomości",
+          "epgId": "TVP.Info.pl",
+          "sources": [
+            {"type": "tvp", "product": 399699},
+            {"type": "youtube", "channel": "UCzQZbOb86WvhOPoR7jgAfsA"}
+          ]
+        },
+        {
+          "id": "tv_puls",
+          "name": "TV Puls",
+          "epgId": "TV.Puls.pl",
+          "sources": [{"type": "hls", "url": "https://edge01.cdn.emitel.pl/bpk-tv/Puls_HD/hbbtv-hls/index.m3u8"}]
+        },
+        {
+          "id": "tvp3",
+          "name": "TVP3 Warszawa",
+          "epgId": "TVP.3.Warszawa.pl",
+          "sources": [{"type": "tvp", "product": 399754}]
+        },
+        {
+          "id": "puls2",
+          "name": "Puls 2",
+          "epgId": "PULS.2.pl",
+          "sources": [
+            {"type": "hls", "url": "https://edge01.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8"},
+            {"type": "hls", "url": "https://edge06.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8"}
+          ]
+        },
+        {
+          "id": "wpolsce24",
+          "name": "wPolsce24",
+          "note": "wiadomości",
+          "epgId": "wPolsce.pl.pl",
+          "sources": [
+            {"type": "hls", "url": "https://str.onnetwork.tv/hls/onnet-358726_hi/index.m3u8"},
+            {"type": "youtube", "channel": "UCPiu4CZlknkTworskK79CPg"}
+          ]
+        },
+        {
+          "id": "tvp_seriale",
+          "name": "TVP Seriale",
+          "epgId": "TVP.Seriale.pl",
+          "sources": [{"type": "tvp", "product": 957438}]
+        },
+        {
+          "id": "tvp_abc",
+          "name": "TVP ABC",
+          "note": "dla dzieci",
+          "epgId": "TVP.ABC.pl",
+          "sources": [{"type": "tvp", "product": 399704}]
+        },
+        {
+          "id": "tvp_sport",
+          "name": "TVP Sport",
+          "epgId": "TVP.Sport.pl",
+          "sources": [{"type": "tvp", "product": 3606260}]
+        },
+        {
+          "id": "tvp_historia",
+          "name": "TVP Historia",
+          "epgId": "TVP.Historia.pl",
+          "sources": [{"type": "tvp", "product": 399703}]
+        },
+        {
+          "id": "tv_trwam",
+          "name": "TV Trwam",
+          "epgId": "TV.Trwam.pl",
+          "sources": [{"type": "dash", "url": "https://live-ch1.trwam.cf.insyscd.net/out/v1/b99041a282774d4a8fe84a54243af5de/trwamtv-live-ch1.mpd"}]
+        },
+        {
+          "id": "tvp_kultura",
+          "name": "TVP Kultura",
+          "epgId": "TVP.Kultura.pl",
+          "sources": [{"type": "tvp", "product": 399700}]
+        },
+        {
+          "id": "tvp_rozrywka",
+          "name": "TVP Rozrywka",
+          "epgId": "TVP.Rozrywka.pl",
+          "sources": [{"type": "tvp", "product": 399724}]
+        }
+      ]
+    }
+  ]
+}

@@ -10,6 +10,11 @@ import com.torrkino.core.catalog.WatchedTitle
 import com.torrkino.core.catalog.parseCatalogConfig
 import com.torrkino.core.net.PersistentCookieJar
 import com.torrkino.core.net.defaultHttpClient
+import com.torrkino.core.search.TorrentResult
+import com.torrkino.core.util.addedLabel
+import com.torrkino.core.util.parseTrackerDate
+import java.time.LocalDate
+import java.time.ZoneId
 import com.torrkino.core.search.TrackerClient
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
@@ -192,6 +197,130 @@ class CatalogTest {
             assertTrue(snapshot.rows[2].items.isNotEmpty())
         } finally {
             server.shutdown()
+        }
+    }
+
+    @Test
+    fun newFilmsTab() {
+        val pages = mapOf(
+            "/browse/0/1/0/0" to "rutor_new_foreign.html",
+            "/browse/0/7/0/0" to "rutor_new_cartoons.html",
+        ).mapValues { (_, f) -> requireNotNull(javaClass.getResourceAsStream("/samples/$f")).readBytes().toString(Charsets.UTF_8) }
+        val asked = java.util.concurrent.ConcurrentLinkedQueue<String>()
+        val server = MockWebServer()
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                asked += request.path ?: ""
+                val html = pages[request.path] ?: return MockResponse().setResponseCode(404)
+                return MockResponse().setHeader("Content-Type", "text/html; charset=utf-8").setBody(html)
+            }
+        }
+        server.start()
+        try {
+            val cfg = config.copy(sections = config.sections.filter { it.tab == "new" })
+            assertEquals(listOf("new_foreign", "new_our", "new_cartoons"), cfg.sections.map { it.id })
+            val jar = PersistentCookieJar()
+            val client = TrackerClient(
+                TestConfigs.tracker(cfg.tracker).copy(mirrors = listOf(server.url("/").toString())),
+                defaultHttpClient(jar), jar, { TestConfigs.parser }, { null },
+            )
+            // «Сегодня» — день, когда сохранены страницы
+            val today = LocalDate.of(2026, 12, 9)
+            val now = today.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() + 12 * 3600_000L
+            val snapshot = runBlocking {
+                CatalogService({ cfg }, { client }, { TestConfigs.parser.qualityOrder }, cacheDir = null, now = { now }).rows(force = true)
+            }
+            // Вторая страница зарубежных запрошена (здесь её нет — ряд собран из первой)
+            assertTrue("/browse/1/1/0/0" in asked)
+            assertEquals(listOf("new_foreign", "new_cartoons"), snapshot.rows.map { it.id })
+            assertTrue(snapshot.rows.all { it.tab == "new" && !it.home })
+
+            val foreign = snapshot.rows.first { it.id == "new_foreign" }.items
+            // Старые фильмы в новых раздачах (1992, 1984...) — не новинки
+            assertTrue(foreign.all { (it.year ?: 0) >= 2025 }, foreign.map { "${it.title} ${it.year}" }.toString())
+            assertTrue(foreign.size >= 15, "${foreign.size}")
+            // Порядок — от самых свежих: первый фильм 2026 года на странице
+            assertEquals("Али Джи: Кто я?", foreign.first().title)
+            assertEquals("сегодня", addedLabel(foreign.first().addedAt, today))
+            assertTrue(foreign.none { it.title == "Стукач" })
+
+            val cartoons = snapshot.rows.first { it.id == "new_cartoons" }.items
+            assertTrue(cartoons.none { it.title.startsWith("Маша и медведь") }, cartoons.map { it.title }.toString())
+            assertTrue(cartoons.any { it.title == "Ведьмин лес" })
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    fun addedDates() {
+        val today = LocalDate.of(2026, 12, 9)
+        assertEquals(LocalDate.of(2026, 12, 9), parseTrackerDate("09\u00a0Дек\u00a026"))
+        assertEquals("сегодня", addedLabel("09 Дек 26", today))
+        assertEquals("вчера", addedLabel("08 Дек 26", today))
+        assertEquals("6 дек", addedLabel("06 Дек 26", today))
+        assertEquals("15 мая", addedLabel("15 Май 26", today))
+        assertEquals("3 мар", addedLabel("2026-03-03", today))
+        assertNull(addedLabel("вчера вечером", today))
+        assertNull(addedLabel(null, today))
+    }
+
+    @Test
+    fun camOnlyFilms() {
+        fun r(title: String) = TorrentResult(
+            trackerId = "rutor", trackerName = "Rutor", title = title, detailsUrl = "/torrent/${title.hashCode()}",
+            magnet = null, torrentUrl = null, sizeBytes = null, seeders = 5, leechers = 0, date = "09 Дек 26", category = null,
+            info = TestConfigs.parser.parse(title),
+        )
+        val items = parser.group(
+            listOf(
+                r("Новинка / Brand New (2026) CAMRip | Звук с TS"),
+                r("Новинка / Brand New (2026) TS 1080p"),
+                r("Другая / Other (2026) CAMRip"),
+                r("Другая / Other (2026) WEB-DL 1080p"),
+            ),
+            "movie", TestConfigs.parser.qualityOrder,
+        )
+        assertEquals(listOf(true, false), items.map { it.camOnly })
+        assertEquals("09 Дек 26", items[0].addedAt)
+    }
+
+    @Test
+    fun cacheFromOlderRulesIsRefreshed() {
+        val html = requireNotNull(javaClass.getResourceAsStream("/samples/rutor_top.html")).readBytes().toString(Charsets.UTF_8)
+        var requests = 0
+        val server = MockWebServer()
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                requests++
+                return MockResponse().setHeader("Content-Type", "text/html; charset=utf-8").setBody(html)
+            }
+        }
+        server.start()
+        val dir = kotlin.io.path.createTempDirectory("catalog").toFile()
+        try {
+            val cfg = config.copy(sections = config.sections.filter { it.id == "top_foreign" })
+            val jar = PersistentCookieJar()
+            val client = TrackerClient(
+                TestConfigs.tracker(cfg.tracker).copy(mirrors = listOf(server.url("/").toString())),
+                defaultHttpClient(jar), jar, { TestConfigs.parser }, { null },
+            )
+            // Сохранённая витрина свежая, но собрана по прошлой версии правил (в ней ещё нет новых рядов)
+            File(dir, "catalog_rows.json").writeText(
+                """{"rows":[{"id":"old","title":"Старый ряд","kind":"movie","home":true,"items":[{"key":"movie:x:2020","title":"X"}]}],""" +
+                    """"fetchedAt":${System.currentTimeMillis()}}""",
+            )
+            val service = CatalogService({ cfg }, { client }, { TestConfigs.parser.qualityOrder }, cacheDir = dir)
+            val snap = runBlocking { service.rows() }
+            assertEquals(1, requests)
+            assertEquals(listOf("top_foreign"), snap.rows.map { it.id })
+            assertEquals(cfg.version, snap.configVersion)
+            // Теперь кэш по текущим правилам — сеть не нужна
+            runBlocking { service.rows() }
+            assertEquals(1, requests)
+        } finally {
+            server.shutdown()
+            dir.deleteRecursively()
         }
     }
 }

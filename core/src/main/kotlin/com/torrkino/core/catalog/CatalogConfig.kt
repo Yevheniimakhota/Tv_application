@@ -40,6 +40,16 @@ data class CatalogSection(
     val home: Boolean = true,
     /** Не повторять фильмы, которые уже есть в рядах выше (чтобы ряды не дублировали друг друга). */
     val skipShown: Boolean = false,
+    /** Вкладка ряда: не задано — Главная, "new" — «Новые фильмы». */
+    val tab: String? = null,
+    /** Продолжение списка на следующих страницах сайта (раздачи идут подряд после path). */
+    val morePaths: List<String> = emptyList(),
+    /** Только фильмы последних лет: год выхода ≥ текущий год − recentYears. Раздачи без года не берутся. */
+    val recentYears: Int? = null,
+    /** Без сериалов: раздачи с сезоном или номерами серий пропускаются. */
+    val skipSeries: Boolean = false,
+    /** Сколько фильмов в ряду, если нужно не maxItemsPerRow. */
+    val maxItems: Int? = null,
 )
 
 /** Как достать описание фильма со страницы раздачи. */
