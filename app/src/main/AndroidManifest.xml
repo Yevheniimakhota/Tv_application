@@ -30,12 +30,13 @@
         android:supportsRtl="false"
         android:theme="@style/Theme.TorrKino">
 
+        <!-- Ориентация экрана задаётся при запуске (Device.applyOrientation): ТВ — горизонтально,
+             телефон — интерфейс поворачивается, видео — горизонтально -->
         <activity
             android:name=".ui.MainActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
             android:exported="true"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
             android:windowSoftInputMode="adjustNothing">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -48,21 +49,18 @@
             android:name=".player.PlayerActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
             android:exported="false"
-            android:screenOrientation="landscape"
             android:theme="@style/Theme.TorrKino.Player" />
 
         <activity
             android:name=".web.BrowserActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
             android:exported="false"
-            android:screenOrientation="landscape"
             android:windowSoftInputMode="adjustPan" />
 
         <activity
             android:name=".player.LivePlayerActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
             android:exported="false"
-            android:screenOrientation="landscape"
             android:theme="@style/Theme.TorrKino.Player" />
 
         <receiver

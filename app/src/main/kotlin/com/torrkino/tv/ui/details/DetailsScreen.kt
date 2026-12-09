@@ -33,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.PosterRow
 import com.torrkino.tv.ui.components.Tag
@@ -75,13 +76,13 @@ fun DetailsScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 40.dp, end = 40.dp, top = 28.dp, bottom = 40.dp),
+        contentPadding = PaddingValues(start = LocalUi.current.edge(40.dp), end = LocalUi.current.edge(40.dp), top = 20.dp, bottom = 40.dp),
     ) {
         item(key = "head") {
-            Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
+            val compact = LocalUi.current.compact
+            val posterBox: @Composable (Modifier) -> Unit = { m ->
                 Box(
-                    Modifier
-                        .size(220.dp, 330.dp)
+                    m
                         .clip(RoundedCornerShape(14.dp))
                         .background(Palette.Surface),
                 ) {
@@ -101,7 +102,30 @@ fun DetailsScreen(
                         )
                     }
                 }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            }
+            val buttons: @Composable () -> Unit = {
+                if (entry != null && entry.canResume) {
+                    TvButton(
+                        "▶ Продолжить с ${formatTime(entry.positionMs)}",
+                        onClick = { onResume(entry) },
+                        primary = true,
+                        modifier = Modifier.focusRequester(mainFocus),
+                    )
+                    TvButton("Выбрать раздачу", onClick = { onChooseRelease(item) })
+                } else {
+                    TvButton(
+                        "▶ Выбрать раздачу и смотреть",
+                        onClick = { onChooseRelease(item) },
+                        primary = true,
+                        modifier = Modifier.focusRequester(mainFocus),
+                    )
+                }
+                if (entry != null) {
+                    TvButton("Убрать из истории", onClick = { vm.removeFromHistory(item.key) })
+                }
+            }
+            val info: @Composable (Modifier) -> Unit = { m ->
+                Column(m, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(item.title, style = MaterialTheme.typography.headlineMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val line = listOfNotNull(
                         item.originalTitle,
@@ -118,42 +142,41 @@ fun DetailsScreen(
                             "${f.label}: ${f.value}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = Palette.TextDim,
-                            maxLines = 1,
+                            maxLines = if (compact) 2 else 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                    // На телефоне кнопки сразу под названием: описание длинное, листать до них неудобно
+                    if (compact) {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            buttons()
+                        }
+                    }
                     d?.description?.let {
-                        Text(it, style = MaterialTheme.typography.bodyLarge, maxLines = 6, overflow = TextOverflow.Ellipsis)
+                        Text(it, style = MaterialTheme.typography.bodyLarge, maxLines = if (compact) 12 else 6, overflow = TextOverflow.Ellipsis)
                     }
                     if (d == null && entry == null) {
                         Text("Загружаем описание…", style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
                     }
-                    HRow(spacing = 16.dp, modifier = Modifier.padding(top = 8.dp)) {
-                        if (entry != null && entry.canResume) {
-                            TvButton(
-                                "▶ Продолжить с ${formatTime(entry.positionMs)}",
-                                onClick = { onResume(entry) },
-                                primary = true,
-                                modifier = Modifier.focusRequester(mainFocus),
-                            )
-                            TvButton("Выбрать раздачу", onClick = { onChooseRelease(item) })
-                        } else {
-                            TvButton(
-                                "▶ Выбрать раздачу и смотреть",
-                                onClick = { onChooseRelease(item) },
-                                primary = true,
-                                modifier = Modifier.focusRequester(mainFocus),
-                            )
-                        }
-                        if (entry != null) {
-                            TvButton("Убрать из истории", onClick = { vm.removeFromHistory(item.key) })
-                        }
+                    if (!compact) {
+                        HRow(spacing = 16.dp, modifier = Modifier.padding(top = 8.dp)) { buttons() }
                     }
                     Text(
                         "Откроется поиск по всем трекерам: выберите качество и озвучку.",
                         style = MaterialTheme.typography.labelMedium,
                         color = Palette.TextDim,
                     )
+                }
+            }
+            if (compact) {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    posterBox(Modifier.align(Alignment.CenterHorizontally).size(160.dp, 240.dp))
+                    info(Modifier.fillMaxWidth())
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
+                    posterBox(Modifier.size(220.dp, 330.dp))
+                    info(Modifier.weight(1f))
                 }
             }
         }

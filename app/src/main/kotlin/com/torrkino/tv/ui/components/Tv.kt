@@ -6,10 +6,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -48,13 +50,15 @@ fun TvFocusable(
     content: @Composable (focused: Boolean) -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val focused by interaction.collectIsFocusedAsState()
+    val focused by interaction.collectFocusVisibleAsState()
+    // Касание на телефоне: фокуса нет, поэтому подсвечиваем элемент, пока на него нажимают
+    val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (focused) focusScale else 1f, label = "focusScale")
     Box(
         modifier = modifier
             .scale(scale)
             .clip(shape)
-            .background(if (focused) focusedColor else color, shape)
+            .background(if (focused || pressed) focusedColor else color, shape)
             .border(BorderStroke(if (focused) 3.dp else 0.dp, if (focused) Color.White else Color.Transparent), shape)
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, onClick = onClick)
             .padding(padding),
@@ -131,20 +135,38 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     )
 }
 
+/**
+ * Ряд элементов. На узком экране (телефон вертикально) — с переносом на следующую строку,
+ * чтобы кнопки не обрезались; [wrap] = false — всегда в одну строку.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun HRow(spacing: Dp = 10.dp, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(spacing),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content,
-    )
+fun HRow(
+    spacing: Dp = 10.dp,
+    modifier: Modifier = Modifier,
+    wrap: Boolean = LocalUi.current.compact,
+    content: @Composable RowScope.() -> Unit,
+) {
+    if (wrap) {
+        FlowRow(
+            modifier = modifier,
+            horizontalArrangement = Arrangement.spacedBy(spacing),
+            verticalArrangement = Arrangement.spacedBy(spacing),
+        ) { content() }
+    } else {
+        Row(
+            modifier = modifier,
+            horizontalArrangement = Arrangement.spacedBy(spacing),
+            verticalAlignment = Alignment.CenterVertically,
+            content = content,
+        )
+    }
 }
 
 /** Сообщение на весь экран: ошибка, ожидание, пустой результат. */
 @Composable
 fun CenterMessage(title: String, details: String? = null, actions: @Composable RowScope.() -> Unit = {}) {
-    Box(Modifier.padding(48.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.padding(LocalUi.current.edge(48.dp)), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge, color = Palette.Text)
             if (!details.isNullOrBlank()) {

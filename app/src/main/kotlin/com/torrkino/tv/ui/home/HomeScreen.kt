@@ -23,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.core.util.addedLabel
 import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.PosterCard
@@ -63,7 +64,7 @@ fun HomeScreen(
     LazyColumn(
         state = vm.homeList,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 28.dp, end = 28.dp, bottom = 40.dp),
+        contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
     ) {
         if (resume.isNotEmpty()) {
             item(key = "resume") {

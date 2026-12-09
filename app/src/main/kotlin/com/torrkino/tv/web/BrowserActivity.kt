@@ -32,6 +32,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import com.torrkino.core.config.TrackerDefinition
 import com.torrkino.tv.graph
+import com.torrkino.tv.ui.Device
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.json.JSONObject
 import kotlin.math.min
@@ -68,6 +69,11 @@ class BrowserActivity : ComponentActivity() {
     private var lastInputAt = 0L
     /** Неудачные запросы страницы («адрес — ошибка»): показываем, если проверка не проходит. */
     private val failed = LinkedHashMap<String, String>()
+    /** Телефон: на страницу нажимают пальцем, указатель не нужен. */
+    private var phone = false
+
+    /** Подсказка для пульта или для касаний. */
+    private fun hint(remote: String, touch: String) = if (phone) touch else remote
 
     private val poller = object : Runnable {
         override fun run() {
@@ -88,6 +94,8 @@ class BrowserActivity : ComponentActivity() {
         }
         def = found
         startUrl = loginUrl(0)
+        phone = !Device.isTv(this)
+        Device.applyOrientation(this, video = false)
 
         val root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         web = try {
@@ -151,10 +159,13 @@ class BrowserActivity : ComponentActivity() {
             ellipsize = TextUtils.TruncateAt.END
             setBackgroundColor(0xFF161A22.toInt())
             setPadding(dp(24), dp(6), dp(24), dp(6))
+            setOnClickListener { retryAfterError() }
+            isFocusable = false
         }
         root.addView(status, FrameLayout.LayoutParams(MATCH_PARENT, dp(STATUS_DP)))
 
         cursor = CursorView(this)
+        if (phone) cursor.visibility = View.GONE
         root.addView(cursor, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         setContentView(root)
 
@@ -165,7 +176,8 @@ class BrowserActivity : ComponentActivity() {
     }
 
     private fun setStatus(text: String) {
-        status.text = "${def.name}: вход через браузер.  Стрелки — указатель, ОК — нажать, «Назад» — выйти.\n$text"
+        status.text = "${def.name}: вход через браузер.  " +
+            hint("Стрелки — указатель, ОК — нажать, «Назад» — выйти.", "«Назад» — выйти.") + "\n$text"
     }
 
     private fun loginUrl(i: Int): String = def.mirrors[i % def.mirrors.size].trimEnd('/') + (def.login?.path ?: "/")
@@ -200,9 +212,18 @@ class BrowserActivity : ComponentActivity() {
         } else {
             setStatus(
                 "Сайт не открылся ($host — $why). Проверьте интернет; если включены VPN или «Частный DNS» — " +
-                    "попробуйте без них. ОК — открыть ещё раз.",
+                    "попробуйте без них. " + hint("ОК — открыть ещё раз.", "Нажмите на эту строку — открыть ещё раз."),
             )
         }
+    }
+
+    /** Сайт так и не открылся — открыть снова (ОК на пульте или касание строки состояния). */
+    private fun retryAfterError(): Boolean {
+        if (mainError == null || errorRetries < MAX_ERROR_RETRIES) return false
+        errorRetries = 0
+        setStatus("Открываем сайт…")
+        reload(loginUrl(mirror))
+        return true
     }
 
     /** Подсказка, если проверка Cloudflare так и не прошла. */
@@ -266,18 +287,22 @@ class BrowserActivity : ComponentActivity() {
                 val xy = raw.substringAfter('|', "").split(',').mapNotNull { it.toFloatOrNull() }
                 if (xy.size == 2 && !cursorOnCheckbox) {
                     cursorOnCheckbox = true
-                    cursor.moveTo(web.left + xy[0], web.top + xy[1])
+                    if (!phone) cursor.moveTo(web.left + xy[0], web.top + xy[1])
                 }
                 setStatus(
-                    if (cursorOnCheckbox) {
-                        "Сайт проверяет браузер. Указатель — на флажке «Я не робот» (Verify you are human): нажмите ОК."
-                    } else {
-                        "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — наведите на него указатель и нажмите ОК."
+                    when {
+                        phone && cursorOnCheckbox -> "Сайт проверяет браузер. Нажмите на флажок «Я не робот» (Verify you are human)."
+                        phone -> "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — нажмите на него."
+                        cursorOnCheckbox -> "Сайт проверяет браузер. Указатель — на флажке «Я не робот» (Verify you are human): нажмите ОК."
+                        else -> "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — наведите на него указатель и нажмите ОК."
                     },
                 )
             }
             "captcha" -> setStatus(
-                "Сайт просит код с картинки: наведите указатель на поле кода, нажмите ОК, наберите код и нажмите «Вход».",
+                hint(
+                    "Сайт просит код с картинки: наведите указатель на поле кода, нажмите ОК, наберите код и нажмите «Вход».",
+                    "Сайт просит код с картинки: нажмите на поле кода, введите код и нажмите «Вход».",
+                ),
             )
             "submitted" -> {
                 autoSubmitted = true
@@ -287,7 +312,10 @@ class BrowserActivity : ComponentActivity() {
                 if (autoSubmitted) {
                     "Сайт не принял вход. Проверьте логин и пароль на странице и нажмите «Вход»."
                 } else {
-                    "Наведите указатель на поле, нажмите ОК и введите логин и пароль, затем нажмите «Вход»."
+                    hint(
+                        "Наведите указатель на поле, нажмите ОК и введите логин и пароль, затем нажмите «Вход».",
+                        "Нажмите на поле и введите логин и пароль, затем нажмите «Вход».",
+                    )
                 },
             )
             "page" -> if (loggedIn()) success() else setStatus("Откройте страницу входа на сайте.")
@@ -362,14 +390,7 @@ return window.__tkSent?'submitted':'form';
             KeyEvent.KEYCODE_DPAD_DOWN -> { if (down) move(0, 1, event.repeatCount); return true }
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                 if (down && event.repeatCount == 0) {
-                    if (mainError != null && errorRetries >= MAX_ERROR_RETRIES) {
-                        // Сайт не открылся — ОК открывает его снова
-                        errorRetries = 0
-                        setStatus("Открываем сайт…")
-                        reload(loginUrl(mirror))
-                    } else {
-                        click()
-                    }
+                    if (!retryAfterError()) click()
                 }
                 return true
             }

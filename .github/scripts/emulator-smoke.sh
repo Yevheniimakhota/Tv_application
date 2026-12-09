@@ -206,6 +206,20 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     shot 24-resume-info
     sleep 15
     shot 25-resume-playing
+    log "Режим экрана: «Меню» на пульте — «Заполнить»"
+    adb shell input keyevent KEYCODE_MENU
+    sleep 2
+    shot 26-scale-zoom
+    log "Кнопка «⛶ Экран» на панели плеера: «вверх» с кнопок панели, ОК — «Растянуть», ОК — «Вписать»"
+    adb shell input keyevent KEYCODE_DPAD_UP
+    sleep 1.5
+    shot 27-scale-button-focus
+    adb shell input keyevent KEYCODE_DPAD_CENTER
+    sleep 2
+    shot 28-scale-stretch
+    adb shell input keyevent KEYCODE_DPAD_CENTER
+    sleep 2
+    shot 29-scale-fit
   fi
 fi
 
@@ -380,6 +394,63 @@ if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | grep -q "Process: $PKG
   grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | head -n 60
   FAIL=1
 fi
+
+log "Телефон: вид «телефон» на экране телефона, вертикально"
+adb shell am force-stop "$PKG"
+adb shell wm size 1080x2340
+adb shell wm density 420
+sleep 3
+adb logcat -c || true
+adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_ui_mode phone
+sleep 15
+shot 60-phone-home
+adb shell input swipe 540 1900 540 900 500
+sleep 3
+shot 61-phone-home-scrolled
+adb shell input swipe 540 900 540 1900 500
+sleep 2
+wake
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_CENTER
+sleep 6
+shot 62-phone-details
 key KEYCODE_BACK
+sleep 2
+log "Телефон: вкладка «Поиск» и «Настройки» (вкладки прокручиваются)"
+wake
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 2
+shot 63-phone-search
+key KEYCODE_DPAD_RIGHT
+sleep 3
+shot 64-phone-settings
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+sleep 2
+shot 65-phone-settings-screen
+log "Телефон: горизонтально"
+adb shell wm size 2340x1080
+sleep 4
+shot 66-phone-landscape
+if [ -n "${FILE_ID:-}" ]; then
+  log "Телефон: плеер"
+  adb shell "am start -n $PKG/.player.PlayerActivity --es hash $BBB_HASH --ei file_id $FILE_ID --es file_name 'Big Buck Bunny.mp4' --es title 'Big Buck Bunny'"
+  sleep 15
+  adb shell input tap 1170 540
+  sleep 1.5
+  shot 67-phone-player
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
+fi
+adb logcat -d > "$OUT/logcat-phone.txt" || true
+if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-phone.txt" | grep -q "Process: $PKG"; then
+  log "ОШИБКА: приложение упало в виде «телефон»"
+  grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-phone.txt" | head -n 60
+  FAIL=1
+fi
+adb shell wm size reset
+adb shell wm density reset
+adb shell am force-stop "$PKG"
+adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_ui_mode auto >/dev/null 2>&1 || true
 sleep 2
 exit $FAIL

@@ -4,11 +4,15 @@ import android.app.Activity
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +39,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,7 +58,9 @@ import com.torrkino.tv.player.LivePlayerActivity
 import com.torrkino.tv.player.PlayerActivity
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
+import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.TvFocusable
+import com.torrkino.tv.ui.components.UiLayout
 import com.torrkino.tv.ui.details.DetailsScreen
 import com.torrkino.tv.ui.home.CatalogViewModel
 import com.torrkino.tv.ui.home.ForYouScreen
@@ -102,10 +110,20 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Отладочная сборка: вид интерфейса задаётся при запуске (проверка вида «телефон» на эмуляторе)
+        if (BuildConfig.DEBUG) intent.getStringExtra("debug_ui_mode")?.let { graph.prefs.uiMode = it }
+        val tv = Device.isTv(this)
+        Device.applyOrientation(this, video = false)
+        // Телефон: экранная клавиатура сдвигает интерфейс, а не закрывает результаты поиска
+        if (!tv) window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         setContent {
-            TorrKinoTheme {
-                Box(Modifier.fillMaxSize().background(Palette.Background)) {
-                    AppRoot()
+            val width = LocalConfiguration.current.screenWidthDp
+            val ui = remember(tv, width) { UiLayout(phone = !tv, compact = !tv && width < 600) }
+            TorrKinoTheme(phone = !tv) {
+                CompositionLocalProvider(LocalUi provides ui) {
+                    Box(Modifier.fillMaxSize().background(Palette.Background)) {
+                        AppRoot()
+                    }
                 }
             }
         }
@@ -299,22 +317,29 @@ private fun TabBar(
 ) {
     val scope = rememberCoroutineScope()
     var pending by remember { mutableStateOf<Job?>(null) }
+    val ui = LocalUi.current
+    val edge = ui.edge(36.dp)
+    // На телефоне вкладки не помещаются в ширину экрана — их ряд прокручивается пальцем
+    val scroll = if (ui.phone) Modifier.horizontalScroll(rememberScrollState()) else Modifier
     HRow(
-        spacing = 10.dp,
+        spacing = if (ui.compact) 6.dp else 10.dp,
+        wrap = false,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 36.dp, end = 36.dp, top = 14.dp, bottom = 6.dp),
+            .then(scroll)
+            .padding(start = edge, end = edge, top = if (ui.phone) 8.dp else 14.dp, bottom = 6.dp),
     ) {
         Text(
             "ТоррКино",
             style = MaterialTheme.typography.headlineSmall,
             color = Palette.Accent,
-            modifier = Modifier.padding(end = 18.dp),
+            modifier = Modifier.padding(end = if (ui.compact) 6.dp else 18.dp),
         )
         // Сверху из списка фокус попадает на текущую вкладку, а не на ближайшую к карточке.
         // Только при переходе стрелками: прямой requestFocus (например, «Назад» → «Главная») не перенаправляется.
         HRow(
-            spacing = 10.dp,
+            spacing = if (ui.compact) 4.dp else 10.dp,
+            wrap = false,
             modifier = Modifier
                 .onFocusChanged { onFocus(it.hasFocus) }
                 .focusProperties {
@@ -332,6 +357,7 @@ private fun TabBar(
                     shape = RoundedCornerShape(50),
                     color = if (isSel) Palette.ChipSelected else Color.Transparent,
                     focusedColor = if (isSel) Palette.Accent else Palette.SurfaceFocused,
+                    padding = if (ui.compact) PaddingValues(horizontal = 12.dp, vertical = 8.dp) else PaddingValues(horizontal = 18.dp, vertical = 10.dp),
                     modifier = Modifier
                         .focusRequester(focus.getValue(t))
                         .onFocusChanged { st ->

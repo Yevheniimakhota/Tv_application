@@ -50,6 +50,7 @@ import com.torrkino.core.tv.playableSources
 import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.engine.StorageInfo
 import com.torrkino.tv.graph
+import com.torrkino.tv.ui.Device
 import com.torrkino.tv.ui.tv.formatTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -104,6 +105,9 @@ class LivePlayerActivity : ComponentActivity() {
     private lateinit var infoNow: TextView
     private lateinit var infoProgress: ProgressBar
     private lateinit var infoNext: TextView
+    private lateinit var scaleChip: TextView
+    private lateinit var scaler: VideoScaler
+    private var tv = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -118,7 +122,45 @@ class LivePlayerActivity : ComponentActivity() {
         // Отладочная сборка: проверка встроенного плеера YouTube на конкретном видео (для эмулятора)
         val debugVideo = if (BuildConfig.DEBUG) intent.getStringExtra("debug_youtube_video") else null
         sources = if (debugVideo != null) listOf(TvSource("youtube", video = debugVideo)) else ch.playableSources()
+        tv = Device.isTv(this)
+        Device.applyOrientation(this, video = true)
+        scaler = VideoScaler(graph.prefs) { applyScale(it) }
         setContentView(buildViews())
+        enterVideoFullscreen()
+    }
+
+    /** Режим экрана: обычный поток — средствами плеера; эфир YouTube — масштабом страницы (кадр 16:9). */
+    private fun applyScale(v: VideoScale) {
+        playerView.resizeMode = v.resizeMode
+        web?.let { scaleWeb(it) }
+        scaleChip.text = scaleLabel(v)
+        showInfo()
+    }
+
+    private fun scaleWeb(w: WebView) {
+        val sw = root.width.toFloat()
+        val sh = root.height.toFloat()
+        if (sw <= 0f || sh <= 0f) {
+            root.post { if (web === w) scaleWeb(w) }
+            return
+        }
+        val screen = sw / sh
+        val video = 16f / 9f
+        val (sx, sy) = when (scaler.current) {
+            VideoScale.FIT -> 1f to 1f
+            VideoScale.ZOOM -> (if (screen > video) screen / video else video / screen).let { it to it }
+            VideoScale.STRETCH -> if (screen > video) screen / video to 1f else 1f to video / screen
+        }
+        w.scaleX = sx
+        w.scaleY = sy
+    }
+
+    private fun scaleLabel(v: VideoScale) = "⛶ ${v.label}" + if (tv) "  ▲" else ""
+
+    /** Касание экрана (телефон): канал не открылся — повторить; иначе показать название и программу. */
+    private fun onTap() {
+        if (statusBox.visibility == View.VISIBLE && statusSpinner.visibility != View.VISIBLE) startSource(0)
+        showInfo()
     }
 
     override fun onStart() {
@@ -360,6 +402,7 @@ class LivePlayerActivity : ComponentActivity() {
         w.webChromeClient = WebChromeClient()
         w.addJavascriptInterface(YouTubeBridge(stream, w), "TK")
         root.addView(w, 1, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        scaleWeb(w)
         // Плееру YouTube нужен адрес страницы-«владельца»: без него встроенный плеер отказывается играть
         val origin = "https://" + packageName
         w.loadDataWithBaseURL("$origin/", youtubeHtml(stream, origin), "text/html", "utf-8", null)
@@ -469,6 +512,13 @@ class LivePlayerActivity : ComponentActivity() {
     // ---- Пульт ----
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // «Вверх», пока видна строка с названием канала, «Меню» или «Формат экрана» — сменить режим экрана
+        val scaleKey = event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_TV_ZOOM_MODE ||
+            (event.keyCode == KeyEvent.KEYCODE_DPAD_UP && ::info.isInitialized && info.visibility == View.VISIBLE && statusBox.visibility != View.VISIBLE)
+        if (scaleKey && event.action == KeyEvent.ACTION_DOWN && ::scaleChip.isInitialized) {
+            if (event.repeatCount == 0) scaler.next()
+            return true
+        }
         if (event.action == KeyEvent.ACTION_DOWN) {
             when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_INFO,
@@ -576,7 +626,16 @@ class LivePlayerActivity : ComponentActivity() {
             setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
             isFocusable = false
         }
+        playerView.resizeMode = scaler.current.resizeMode
         root.addView(playerView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
+        // Касания (телефон): над видео и над страницей YouTube — она вставляется под этот слой
+        val touchLayer = View(this).apply {
+            isFocusable = false
+            setOnClickListener { onTap() }
+        }
+        scaler.attachPinch(touchLayer)
+        root.addView(touchLayer, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
         // Подключение / ошибка — по центру
         statusSpinner = ProgressBar(this)
@@ -591,7 +650,7 @@ class LivePlayerActivity : ComponentActivity() {
             addView(statusText)
             addView(statusHint, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
         }
-        root.addView(statusBox, FrameLayout.LayoutParams(dp(640), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        root.addView(statusBox, FrameLayout.LayoutParams(minOf(dp(640), resources.displayMetrics.widthPixels - dp(32)), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
 
         // Название канала и программа — внизу
         infoTitle = text(26f, bold = true)
@@ -600,11 +659,20 @@ class LivePlayerActivity : ComponentActivity() {
             setPadding(dp(8), dp(2), dp(8), dp(2))
             background = GradientDrawable().apply { cornerRadius = dp(5).toFloat(); setColor(0xFFE53935.toInt()) }
         }
+        // Режим экрана: на телефоне — нажать, на ТВ — «вверх» на пульте
+        scaleChip = text(15f).apply {
+            text = scaleLabel(scaler.current)
+            setPadding(dp(12), dp(4), dp(12), dp(4))
+            background = GradientDrawable().apply { cornerRadius = dp(14).toFloat(); setColor(0x66FFFFFF) }
+            setOnClickListener { scaler.next() }
+            isFocusable = false
+        }
         val titleRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             addView(live, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(12) })
-            addView(infoTitle)
+            addView(infoTitle, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(scaleChip, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(16) })
         }
         infoNow = text(19f)
         infoProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {

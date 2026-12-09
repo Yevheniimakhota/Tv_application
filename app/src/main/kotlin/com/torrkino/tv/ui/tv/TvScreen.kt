@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,6 +49,8 @@ import com.torrkino.core.tv.TvGroup
 import com.torrkino.core.tv.visibleGroups
 import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.graph
+import com.torrkino.tv.ui.components.collectFocusVisibleAsState
+import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.PosterRow
 import com.torrkino.tv.ui.components.focusEntryModifier
@@ -104,7 +105,7 @@ fun TvScreen(vm: TvViewModel, entry: FocusEntry, onOpen: (TvChannel) -> Unit) {
     LazyColumn(
         state = vm.list,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 28.dp, end = 28.dp, bottom = 40.dp),
+        contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
     ) {
         if (groups.isEmpty()) {
             item(key = "empty") {
@@ -151,7 +152,7 @@ private val TileHeight = 118.dp
 @Composable
 private fun ChannelCard(channel: TvChannel, nowNext: NowNext?, now: Long, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val interaction = remember { MutableInteractionSource() }
-    val focused by interaction.collectIsFocusedAsState()
+    val focused by interaction.collectFocusVisibleAsState()
     val scale by animateFloatAsState(if (focused) 1.07f else 1f, label = "channelScale")
     if (BuildConfig.DEBUG) LaunchedEffect(focused) { if (focused) Log.d("TorrKinoFocus", "card ${channel.name}") }
     val shape = RoundedCornerShape(10.dp)
