@@ -2,6 +2,8 @@ package com.torrkino.tv.ui
 
 import android.app.Activity
 import android.os.Bundle
+import android.util.Log
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -37,6 +39,7 @@ import com.torrkino.core.search.PlaySource
 import com.torrkino.core.search.TorrentResult
 import com.torrkino.core.torrserver.TorrentFile
 import com.torrkino.tv.AppGraph
+import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.data.CardInfo
 import com.torrkino.tv.data.WatchEntry
 import com.torrkino.tv.engine.OpenedTorrent
@@ -78,6 +81,15 @@ private sealed interface Screen {
 }
 
 class MainActivity : ComponentActivity() {
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val handled = super.dispatchKeyEvent(event)
+        // Отладочная сборка: нажатия пульта и обработаны ли они (для проверки на эмуляторе)
+        if (BuildConfig.DEBUG && event.action == KeyEvent.ACTION_DOWN) {
+            Log.d("TorrKinoKey", "${KeyEvent.keyCodeToString(event.keyCode)} handled=$handled")
+        }
+        return handled
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
@@ -294,6 +306,7 @@ private fun TabBar(
                         .focusRequester(focus.getValue(t))
                         .onFocusChanged { st ->
                             pending?.cancel()
+                            if (BuildConfig.DEBUG && st.isFocused) Log.d("TorrKinoFocus", "tab ${t.title}")
                             if (st.isFocused && t != selected) {
                                 pending = scope.launch {
                                     delay(350)

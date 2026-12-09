@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui.components
 
+import android.util.Log
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -36,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.ui.theme.Palette
 
 val PosterWidth = 124.dp
@@ -60,6 +63,8 @@ fun PosterCard(
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val scale by animateFloatAsState(if (focused) 1.08f else 1f, label = "posterScale")
+    // Отладочная сборка: куда перешёл фокус (для проверки на эмуляторе)
+    if (BuildConfig.DEBUG) LaunchedEffect(focused) { if (focused) Log.d("TorrKinoFocus", "card $title") }
     val shape = RoundedCornerShape(10.dp)
     Column(
         modifier = modifier

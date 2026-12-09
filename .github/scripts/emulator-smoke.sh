@@ -66,7 +66,13 @@ shot 02-home
 key KEYCODE_DPAD_DOWN
 sleep 1
 shot 03-home-first-card
-key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_DOWN
+key KEYCODE_DPAD_RIGHT
+sleep 2
+shot 03a-right
+key KEYCODE_DPAD_RIGHT
+sleep 2
+shot 03b-right
+key KEYCODE_DPAD_DOWN
 sleep 2
 shot 04-home-second-row
 key KEYCODE_DPAD_UP
@@ -215,12 +221,14 @@ adb shell "run-as $PKG cat files/history.json" > "$OUT/history.json" 2>/dev/null
 log "Логи"
 adb logcat -d > "$OUT/logcat-full.txt"
 grep -E "AndroidRuntime|FATAL|TorrKino|torrkino|ExoPlayer|MediaCodec.*error|Engine" "$OUT/logcat-full.txt" | tail -n 400 > "$OUT/logcat-app.txt" || true
+grep -E "TorrKinoKey|TorrKinoFocus" "$OUT/logcat-full.txt" > "$OUT/focus.txt" || true
 for f in $(adb shell "find /data/data/$PKG -name '*.log'" 2>/dev/null | tr -d '\r'); do
   adb shell "tail -c 20000 $f" > "$OUT/$(basename "$f")" 2>/dev/null || true
 done
-if grep -q "FATAL EXCEPTION" "$OUT/logcat-full.txt"; then
+# Падения только нашего приложения (системные приложения эмулятора иногда падают сами)
+if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-full.txt" | grep -q "Process: $PKG"; then
   log "ОШИБКА: приложение упало"
-  grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-full.txt" | head -n 80
+  grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-full.txt" | grep -A 29 "Process: $PKG" | head -n 80
   FAIL=1
 fi
 if adb shell pidof "$PKG" >/dev/null; then log "Процесс приложения жив"; else log "Процесса приложения нет"; fi
