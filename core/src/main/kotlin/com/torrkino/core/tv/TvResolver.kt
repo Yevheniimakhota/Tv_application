@@ -10,6 +10,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import java.io.IOException
 
 /** Что открыть в плеере. */
 sealed interface TvStream {
@@ -57,7 +58,11 @@ class TvResolver(
         val req = Request.Builder().url("$youtubeBase/channel/$channel/live")
             .header("Cookie", "CONSENT=YES+cb; SOCS=CAI")
             .get().build()
-        val body = runCatching { http.newCall(req).await().use { it.body?.string() } }.getOrNull() ?: return@withContext null
+        val body = try {
+            http.newCall(req).await().use { it.body?.string() }
+        } catch (e: IOException) {
+            null
+        } ?: return@withContext null
         parseYoutubeLiveVideo(body)
     }
 }

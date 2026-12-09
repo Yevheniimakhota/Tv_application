@@ -47,13 +47,16 @@ import com.torrkino.core.tv.TvSourceException
 import com.torrkino.core.tv.TvStream
 import com.torrkino.core.tv.findChannel
 import com.torrkino.core.tv.playableSources
+import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.engine.StorageInfo
 import com.torrkino.tv.graph
 import com.torrkino.tv.ui.tv.formatTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 
 /**
@@ -112,7 +115,9 @@ class LivePlayerActivity : ComponentActivity() {
             return
         }
         channel = ch
-        sources = ch.playableSources()
+        // Отладочная сборка: проверка встроенного плеера YouTube на конкретном видео (для эмулятора)
+        val debugVideo = if (BuildConfig.DEBUG) intent.getStringExtra("debug_youtube_video") else null
+        sources = if (debugVideo != null) listOf(TvSource("youtube", video = debugVideo)) else ch.playableSources()
         setContentView(buildViews())
     }
 
@@ -315,9 +320,27 @@ class LivePlayerActivity : ComponentActivity() {
 
     // ---- YouTube ----
 
-    @SuppressLint("SetJavaScriptEnabled")
+    /**
+     * Эфир канала YouTube. Сначала узнаём id идущего сейчас видео и открываем его — так надёжнее,
+     * чем «эфир канала» (live_stream?channel=…). Не узнали — открываем эфир канала.
+     */
     private fun playYouTube(stream: TvStream.YouTube) {
         playerView.visibility = View.GONE
+        val channelId = stream.channel
+        if (stream.video != null || channelId == null) {
+            openYouTubePlayer(stream)
+            return
+        }
+        job = lifecycleScope.launch {
+            val video = withTimeoutOrNull(8_000) { graph.tv.resolver.youtubeLiveVideo(channelId) }
+            ensureActive()
+            Log.i(TAG, "youtube live video $channelId: $video")
+            if (!stopped) openYouTubePlayer(stream.copy(video = video))
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun openYouTubePlayer(stream: TvStream.YouTube) {
         val w = try {
             WebView(this)
         } catch (e: Exception) {
