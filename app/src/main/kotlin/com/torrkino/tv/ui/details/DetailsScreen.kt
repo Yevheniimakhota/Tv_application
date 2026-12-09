@@ -1,5 +1,8 @@
 package com.torrkino.tv.ui.details
 
+import com.torrkino.core.util.factLabel
+import com.torrkino.core.util.genreLabel
+import com.torrkino.core.util.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -106,22 +109,22 @@ fun DetailsScreen(
             val buttons: @Composable () -> Unit = {
                 if (entry != null && entry.canResume) {
                     TvButton(
-                        "▶ Продолжить с ${formatTime(entry.positionMs)}",
+                        tr("▶ Продолжить с ", "▶ Продовжити з ") + formatTime(entry.positionMs),
                         onClick = { onResume(entry) },
                         primary = true,
                         modifier = Modifier.focusRequester(mainFocus),
                     )
-                    TvButton("Выбрать раздачу", onClick = { onChooseRelease(item) })
+                    TvButton(tr("Выбрать раздачу", "Вибрати роздачу"), onClick = { onChooseRelease(item) })
                 } else {
                     TvButton(
-                        "▶ Выбрать раздачу и смотреть",
+                        tr("▶ Выбрать раздачу и смотреть", "▶ Вибрати роздачу й дивитися"),
                         onClick = { onChooseRelease(item) },
                         primary = true,
                         modifier = Modifier.focusRequester(mainFocus),
                     )
                 }
                 if (entry != null) {
-                    TvButton("Убрать из истории", onClick = { vm.removeFromHistory(item.key) })
+                    TvButton(tr("Убрать из истории", "Прибрати з історії"), onClick = { vm.removeFromHistory(item.key) })
                 }
             }
             val info: @Composable (Modifier) -> Unit = { m ->
@@ -130,16 +133,16 @@ fun DetailsScreen(
                     val line = listOfNotNull(
                         item.originalTitle,
                         item.year?.toString(),
-                        if (item.kind == "series") "сериал" else "фильм",
-                        d?.takeIf { (it.votes ?: 0) >= 3 }?.rating?.let { "★ $it на Rutor" },
+                        if (item.kind == "series") tr("сериал", "серіал") else tr("фильм", "фільм"),
+                        d?.takeIf { (it.votes ?: 0) >= 3 }?.rating?.let { tr("★ $it на Rutor", "★ $it на Rutor") },
                     ).joinToString("  ·  ")
                     Text(line, style = MaterialTheme.typography.titleMedium, color = Palette.TextDim)
                     if (genres.isNotEmpty()) {
-                        HRow(spacing = 8.dp) { genres.take(5).forEach { Tag(it.replaceFirstChar { c -> c.uppercase() }) } }
+                        HRow(spacing = 8.dp) { genres.take(5).forEach { Tag(genreLabel(it).replaceFirstChar { c -> c.uppercase() }) } }
                     }
                     d?.facts?.forEach { f ->
                         Text(
-                            "${f.label}: ${f.value}",
+                            "${factLabel(f.label)}: ${f.value}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = Palette.TextDim,
                             maxLines = if (compact) 2 else 1,
@@ -156,13 +159,13 @@ fun DetailsScreen(
                         Text(it, style = MaterialTheme.typography.bodyLarge, maxLines = if (compact) 12 else 6, overflow = TextOverflow.Ellipsis)
                     }
                     if (d == null && entry == null) {
-                        Text("Загружаем описание…", style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
+                        Text(tr("Загружаем описание…", "Завантажуємо опис…"), style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
                     }
                     if (!compact) {
                         HRow(spacing = 16.dp, modifier = Modifier.padding(top = 8.dp)) { buttons() }
                     }
                     Text(
-                        "Откроется поиск по всем трекерам: выберите качество и озвучку.",
+                        tr("Откроется поиск по всем трекерам: выберите качество и озвучку.", "Відкриється пошук по всіх трекерах: виберіть якість та озвучення."),
                         style = MaterialTheme.typography.labelMedium,
                         color = Palette.TextDim,
                     )
@@ -182,7 +185,7 @@ fun DetailsScreen(
         }
         if (similar.isNotEmpty()) {
             item(key = "similar") {
-                PosterRow("Похожие", vm.rowState("similar:${item.key}"), Modifier.fillMaxWidth().padding(top = 18.dp)) {
+                PosterRow(tr("Похожие", "Схожі"), vm.rowState("similar:${item.key}"), Modifier.fillMaxWidth().padding(top = 18.dp)) {
                     catalogCards(vm, "details:${item.key}", "similar", similar, similarFocus, entry = null, onOpen = onOpen)
                 }
             }

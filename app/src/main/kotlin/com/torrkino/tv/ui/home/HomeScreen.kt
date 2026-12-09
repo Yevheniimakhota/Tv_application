@@ -1,5 +1,8 @@
 package com.torrkino.tv.ui.home
 
+import com.torrkino.core.util.genreLabel
+import com.torrkino.core.util.Lang
+import com.torrkino.core.util.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -77,18 +80,18 @@ fun HomeScreen(
                 when {
                     state.loading -> HRow(modifier = Modifier.padding(top = 40.dp, start = 8.dp)) {
                         CircularProgressIndicator(color = Palette.Accent)
-                        Text("Загружаем популярное…", style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Загружаем популярное…", "Завантажуємо популярне…"), style = MaterialTheme.typography.titleMedium)
                     }
                     else -> Column(Modifier.padding(top = 30.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text("Не удалось загрузить популярное", style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Не удалось загрузить популярное", "Не вдалося завантажити популярне"), style = MaterialTheme.typography.titleMedium)
                         state.error?.let { Text(it, color = Palette.TextDim) }
-                        HRow { TvButton("Повторить", onClick = { vm.load(force = true) }, primary = true) }
+                        HRow { TvButton(tr("Повторить", "Повторити"), onClick = { vm.load(force = true) }, primary = true) }
                     }
                 }
             }
         }
         itemsIndexed(homeRows, key = { _, r -> r.id }) { i, row ->
-            PosterRow(row.title, vm.rowState(row.id)) {
+            PosterRow(row.displayTitle, vm.rowState(row.id)) {
                 // Вход сверху — на первую карточку первого ряда
                 val first = if (i == 0 && resume.isEmpty()) entry else null
                 catalogCards(vm, "home", row.id, row.items, returnFocus, first, onOpen)
@@ -98,15 +101,16 @@ fun HomeScreen(
             item(key = "footer") {
                 HRow(spacing = 16.dp, modifier = Modifier.padding(top = 20.dp, start = 8.dp)) {
                     val time = remember(state.fetchedAt) {
-                        SimpleDateFormat("d MMM, HH:mm", Locale("ru")).format(Date(state.fetchedAt))
+                        SimpleDateFormat("d MMM, HH:mm", Locale(Lang.code)).format(Date(state.fetchedAt))
                     }
                     Text(
-                        if (state.loading) "Обновляем списки…" else "Списки популярного с Rutor, обновлены $time" +
-                            (state.error?.let { " (не удалось обновить: $it)" } ?: ""),
+                        if (state.loading) tr("Обновляем списки…", "Оновлюємо списки…")
+                        else tr("Списки популярного с Rutor, обновлены $time", "Списки популярного з Rutor, оновлено $time") +
+                            (state.error?.let { tr(" (не удалось обновить: $it)", " (не вдалося оновити: $it)") } ?: ""),
                         style = MaterialTheme.typography.labelMedium,
                         color = Palette.TextDim,
                     )
-                    TvButton("Обновить", onClick = { vm.load(force = true) })
+                    TvButton(tr("Обновить", "Оновити"), onClick = { vm.load(force = true) })
                 }
             }
         }
@@ -129,9 +133,9 @@ fun LazyListScope.catalogCards(
         val d = item.detailsUrl?.let { vm.details[it] }
         val sub = listOfNotNull(
             if (showAdded) addedLabel(item.addedAt) ?: item.year?.toString() else item.year?.toString(),
-            d?.genres?.firstOrNull(),
+            d?.genres?.firstOrNull()?.let(::genreLabel),
             item.bestQuality?.let { if (it == "2160p") "4K" else it },
-            if (item.camOnly) "экранка" else null,
+            if (item.camOnly) tr("экранка", "екранка") else null,
         ).joinToString(" · ")
         PosterCard(
             title = item.title,
@@ -157,11 +161,11 @@ fun ResumeRow(
     entry: FocusEntry?,
     onResume: (WatchEntry) -> Unit,
 ) {
-    PosterRow("Продолжить просмотр", vm.rowState("resume")) {
+    PosterRow(tr("Продолжить просмотр", "Продовжити перегляд"), vm.rowState("resume")) {
         itemsIndexed(entries, key = { _, it -> "r:" + it.key }) { i, e ->
             PosterCard(
                 title = e.title,
-                subtitle = "${formatTime(e.positionMs)}" + if (e.durationMs > 0) " из ${formatTime(e.durationMs)}" else "",
+                subtitle = formatTime(e.positionMs) + if (e.durationMs > 0) tr(" из ", " з ") + formatTime(e.durationMs) else "",
                 posterUrl = e.posterUrl,
                 progress = e.progress,
                 onClick = {

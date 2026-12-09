@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui.search
 
+import com.torrkino.core.util.tr
 import android.app.Application
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.lifecycle.AndroidViewModel
@@ -79,10 +80,10 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     val qualityLabels: List<Pair<String, String>>
-        get() = graph.configs.configs.value.tags.qualities.map { it.id to it.label }
+        get() = graph.configs.configs.value.tags.qualities.map { it.id to it.displayLabel }
 
     val voiceLabels: List<Pair<String, String>>
-        get() = graph.configs.configs.value.tags.voices.map { it.id to it.label }
+        get() = graph.configs.configs.value.tags.voices.map { it.id to it.displayLabel }
 
     fun setQuery(q: String) = _state.update { it.copy(query = q) }
 
@@ -110,7 +111,7 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
     private fun knownTitles(): List<TitleSuggestion> {
         val out = ArrayList<TitleSuggestion>()
         fun add(title: String?, year: Int?, kind: String) {
-            if (!title.isNullOrBlank()) out += TitleSuggestion(title, year, if (kind == "series") "сериал" else null)
+            if (!title.isNullOrBlank()) out += TitleSuggestion(title, year, if (kind == "series") tr("сериал", "серіал") else null)
         }
         graph.history.entries.value.forEach { add(it.title, it.year, it.kind); add(it.originalTitle, it.year, it.kind) }
         graph.catalog.cached()?.rows?.forEach { row ->
@@ -168,7 +169,7 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
                 val out = withContext(Dispatchers.Default) { graph.search.search(q, graph.enabledTrackerIds(), altQuery) }
                 val err = if (out.results.isEmpty()) {
                     val problems = out.statuses.mapNotNull { it.error }
-                    if (problems.isEmpty()) "Ничего не найдено по запросу «$q»" else problems.joinToString("\n")
+                    if (problems.isEmpty()) tr("Ничего не найдено по запросу «$q»", "Нічого не знайдено за запитом «$q»") else problems.joinToString("\n")
                 } else {
                     null
                 }
@@ -179,7 +180,7 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.update { it.copy(loading = false, error = "Ошибка поиска: ${e.message}") }
+                _state.update { it.copy(loading = false, error = tr("Ошибка поиска: ", "Помилка пошуку: ") + e.message) }
             }
         }
     }

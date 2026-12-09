@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui.settings
 
+import com.torrkino.core.util.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,14 +32,14 @@ import kotlinx.coroutines.delay
 fun UpdatePanel(vm: UpdateViewModel, showCheckButton: Boolean, onLater: (() -> Unit)? = null) {
     val state by vm.state.collectAsStateWithLifecycle()
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Установлена версия ${vm.versionName}", style = MaterialTheme.typography.bodyLarge)
+        Text(tr("Установлена версия ${vm.versionName}", "Встановлено версію ${vm.versionName}"), style = MaterialTheme.typography.bodyLarge)
         when (val s = state) {
             UpdateUi.Idle -> Unit
-            UpdateUi.Checking -> Text("Проверяем…", color = Palette.TextDim)
-            UpdateUi.UpToDate -> Text("У вас последняя версия", color = Palette.Good)
+            UpdateUi.Checking -> Text(tr("Проверяем…", "Перевіряємо…"), color = Palette.TextDim)
+            UpdateUi.UpToDate -> Text(tr("У вас последняя версия", "У вас остання версія"), color = Palette.Good)
             is UpdateUi.Available -> {
                 Text(
-                    "Доступна версия ${s.update.versionName} (${formatSize(s.update.apkSize)})",
+                    tr("Доступна версия", "Доступна версія") + " ${s.update.versionName} (${formatSize(s.update.apkSize)})",
                     style = MaterialTheme.typography.titleMedium,
                     color = Palette.Warn,
                 )
@@ -46,30 +47,34 @@ fun UpdatePanel(vm: UpdateViewModel, showCheckButton: Boolean, onLater: (() -> U
                     Text(s.update.notes.take(400), style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
                 }
                 HRow {
-                    TvButton("Обновить", onClick = { vm.install(s.update) }, primary = true)
-                    if (onLater != null) TvButton("Позже", onClick = { vm.later(s.update); onLater() })
+                    TvButton(tr("Обновить", "Оновити"), onClick = { vm.install(s.update) }, primary = true)
+                    if (onLater != null) TvButton(tr("Позже", "Пізніше"), onClick = { vm.later(s.update); onLater() })
                 }
             }
             is UpdateUi.Downloading -> {
-                Text("Скачивание… ${(s.progress * 100).toInt()}%")
+                Text(tr("Скачивание…", "Завантаження…") + " ${(s.progress * 100).toInt()}%")
                 LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.width(360.dp), color = Palette.Accent)
             }
             is UpdateUi.NeedPermission -> {
                 Text(
-                    "Разрешите ТоррКино устанавливать приложения: в открывшихся настройках включите " +
-                        "«Разрешить из этого источника» (или «Неизвестные источники» → ТоррКино), затем вернитесь и нажмите «Обновить».",
+                    tr(
+                        "Разрешите ТоррКино устанавливать приложения: в открывшихся настройках включите " +
+                            "«Разрешить из этого источника» (или «Неизвестные источники» → ТоррКино), затем вернитесь и нажмите «Обновить».",
+                        "Дозвольте ТоррКино встановлювати застосунки: у налаштуваннях, що відкриються, увімкніть " +
+                            "«Дозволити з цього джерела» (або «Невідомі джерела» → ТоррКино), потім поверніться й натисніть «Оновити».",
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 HRow {
-                    TvButton("Открыть настройки", onClick = { vm.openPermissionSettings() }, primary = true)
-                    TvButton("Обновить", onClick = { vm.install(s.update) })
+                    TvButton(tr("Открыть настройки", "Відкрити налаштування"), onClick = { vm.openPermissionSettings() }, primary = true)
+                    TvButton(tr("Обновить", "Оновити"), onClick = { vm.install(s.update) })
                 }
             }
-            UpdateUi.Installing -> Text("Открываем установщик… Подтвердите установку.", color = Palette.Good)
+            UpdateUi.Installing -> Text(tr("Открываем установщик… Подтвердите установку.", "Відкриваємо інсталятор… Підтвердьте встановлення."), color = Palette.Good)
             is UpdateUi.Error -> Text(s.message, color = Palette.Bad)
         }
         if (showCheckButton) {
-            TvButton("Проверить обновления", onClick = { vm.check() })
+            TvButton(tr("Проверить обновления", "Перевірити оновлення"), onClick = { vm.check() })
         }
     }
 }
@@ -92,7 +97,7 @@ fun UpdatePromptDialog(vm: UpdateViewModel) {
                 .padding(24.dp)
                 .focusRequester(focus),
         ) {
-            Text("Новая версия ТоррКино", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 12.dp))
+            Text(tr("Новая версия ТоррКино", "Нова версія ТоррКино"), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 12.dp))
             Column(Modifier.fillMaxWidth()) {
                 UpdatePanel(vm, showCheckButton = false, onLater = { vm.showPrompt.value = false })
             }

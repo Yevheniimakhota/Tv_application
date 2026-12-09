@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui.torrent
 
+import com.torrkino.core.util.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -58,7 +59,7 @@ fun TorrentScreen(
     val graph = LocalContext.current.graph
     TorrentScreen(
         title = result.title,
-        subtitle = "${result.trackerName} • ${formatSize(result.sizeBytes)} • сидов: ${result.seeders ?: "?"}",
+        subtitle = "${result.trackerName} • ${formatSize(result.sizeBytes)} • " + tr("сидов", "сідів") + ": ${result.seeders ?: "?"}",
         openKey = result.key,
         open = { progress -> graph.playback.open(result, progress) },
         preferFileId = null,
@@ -81,11 +82,11 @@ fun TorrentScreen(
     onPlay: (opened: OpenedTorrent, file: TorrentFile, replaceScreen: Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
-    var ui by remember { mutableStateOf<TorrentUi>(TorrentUi.Loading("Подготовка…")) }
+    var ui by remember { mutableStateOf<TorrentUi>(TorrentUi.Loading(tr("Подготовка…", "Підготовка…"))) }
     var attempt by remember { mutableStateOf(0) }
 
     LaunchedEffect(openKey, attempt) {
-        ui = TorrentUi.Loading("Подготовка…")
+        ui = TorrentUi.Loading(tr("Подготовка…", "Підготовка…"))
         try {
             val opened = open { msg -> ui = TorrentUi.Loading(msg) }
             val preferred = preferFileId?.let { id -> opened.videoFiles.firstOrNull { it.id == id } }
@@ -97,9 +98,9 @@ fun TorrentScreen(
         } catch (e: CancellationException) {
             throw e
         } catch (e: UserFacingException) {
-            ui = TorrentUi.Error(e.message ?: "Ошибка")
+            ui = TorrentUi.Error(e.message ?: tr("Ошибка", "Помилка"))
         } catch (e: Exception) {
-            ui = TorrentUi.Error("Ошибка: ${e.javaClass.simpleName}: ${e.message}")
+            ui = TorrentUi.Error(tr("Ошибка", "Помилка") + ": ${e.javaClass.simpleName}: ${e.message}")
         }
     }
 
@@ -128,9 +129,9 @@ fun TorrentScreen(
                     delay(50)
                     runCatching { retryFocus.requestFocus() }
                 }
-                CenterMessage("Не получилось открыть раздачу", s.message) {
-                    TvButton("Повторить", onClick = { attempt++ }, primary = true, modifier = Modifier.focusRequester(retryFocus))
-                    TvButton("Назад", onClick = onBack)
+                CenterMessage(tr("Не получилось открыть раздачу", "Не вдалося відкрити роздачу"), s.message) {
+                    TvButton(tr("Повторить", "Повторити"), onClick = { attempt++ }, primary = true, modifier = Modifier.focusRequester(retryFocus))
+                    TvButton(tr("Назад", "Назад"), onClick = onBack)
                 }
             }
 
@@ -148,7 +149,7 @@ private fun FileList(opened: OpenedTorrent, onPick: (TorrentFile) -> Unit) {
         runCatching { first.requestFocus() }
     }
     Text(
-        "Видеофайлов: ${opened.videoFiles.size}. Выберите, что смотреть:",
+        tr("Видеофайлов: ${opened.videoFiles.size}. Выберите, что смотреть:", "Відеофайлів: ${opened.videoFiles.size}. Виберіть, що дивитися:"),
         style = MaterialTheme.typography.titleMedium,
         modifier = Modifier.padding(bottom = 8.dp),
     )

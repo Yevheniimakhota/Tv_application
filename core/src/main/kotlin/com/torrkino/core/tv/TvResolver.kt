@@ -1,5 +1,6 @@
 package com.torrkino.core.tv
 
+import com.torrkino.core.util.tr
 import com.torrkino.core.net.await
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -38,16 +39,16 @@ class TvResolver(
         TvSource.Kind.DASH -> TvStream.Media(source.url!!, dash = true, headers = source.headers)
         TvSource.Kind.TVP -> resolveTvp(source.product!!)
         TvSource.Kind.YOUTUBE -> TvStream.YouTube(source.channel?.takeIf { it.isNotBlank() }, source.video?.takeIf { it.isNotBlank() })
-        null -> throw TvSourceException("Неизвестный тип источника: ${source.type}")
+        null -> throw TvSourceException(tr("Неизвестный тип источника: ", "Невідомий тип джерела: ") + source.type)
     }
 
     /** Поток эфира TVP по номеру из vod.tvp.pl. */
     suspend fun resolveTvp(product: Long): TvStream.Media = withContext(Dispatchers.IO) {
         val url = "$tvpBase/api/products/$product/videos/playlist?platform=SMART_TV&videoType=LIVE"
         val (code, body) = http.newCall(Request.Builder().url(url).get().build()).await().use { r -> r.code to r.body?.string().orEmpty() }
-        if (code == 403 && body.contains("GEOIP")) throw TvSourceException("TVP показывает этот канал только в Польше")
-        if (code !in 200..299) throw TvSourceException("TVP не ответил (код $code)")
-        parseTvpPlaylist(body) ?: throw TvSourceException("TVP не прислал ссылку на поток")
+        if (code == 403 && body.contains("GEOIP")) throw TvSourceException(tr("TVP показывает этот канал только в Польше", "TVP показує цей канал лише в Польщі"))
+        if (code !in 200..299) throw TvSourceException(tr("TVP не ответил (код $code)", "TVP не відповів (код $code)"))
+        parseTvpPlaylist(body) ?: throw TvSourceException(tr("TVP не прислал ссылку на поток", "TVP не надіслав посилання на потік"))
     }
 
     /**

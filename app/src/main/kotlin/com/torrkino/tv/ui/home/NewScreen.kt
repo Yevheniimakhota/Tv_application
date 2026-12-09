@@ -1,5 +1,7 @@
 package com.torrkino.tv.ui.home
 
+import com.torrkino.core.util.Lang
+import com.torrkino.core.util.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -75,8 +77,12 @@ fun NewScreen(
     ) {
         item(key = "intro") {
             Text(
-                "Фильмы этого и прошлого года, которые недавно появились на трекере, — даже если их ещё мало кто смотрит. " +
-                    "Сначала самые свежие; на карточке — когда появилась раздача.",
+                tr(
+                    "Фильмы этого и прошлого года, которые недавно появились на трекере, — даже если их ещё мало кто смотрит. " +
+                        "Сначала самые свежие; на карточке — когда появилась раздача.",
+                    "Фільми цього й минулого року, які нещодавно з'явилися на трекері, — навіть якщо їх ще мало хто дивиться. " +
+                        "Спершу найсвіжіші; на картці — коли з'явилася роздача.",
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Palette.TextDim,
                 modifier = Modifier.padding(start = 8.dp, top = 4.dp, bottom = 2.dp),
@@ -87,24 +93,24 @@ fun NewScreen(
                 when {
                     state.loading -> HRow(modifier = Modifier.padding(top = 40.dp, start = 8.dp)) {
                         CircularProgressIndicator(color = Palette.Accent)
-                        Text("Загружаем новинки…", style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Загружаем новинки…", "Завантажуємо новинки…"), style = MaterialTheme.typography.titleMedium)
                     }
                     else -> Column(Modifier.padding(top = 30.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(
-                            if (state.error != null) "Не удалось загрузить новинки" else "Новых фильмов пока нет",
+                            if (state.error != null) tr("Не удалось загрузить новинки", "Не вдалося завантажити новинки") else tr("Новых фильмов пока нет", "Нових фільмів поки немає"),
                             style = MaterialTheme.typography.titleMedium,
                         )
                         state.error?.let { Text(it, color = Palette.TextDim) }
                         HRow {
-                            TvButton("Повторить", onClick = { vm.load(force = true) }, primary = true)
-                            if (hideCam && camCount > 0) TvButton("Показать экранки ($camCount)", onClick = { vm.toggleHideCam() })
+                            TvButton(tr("Повторить", "Повторити"), onClick = { vm.load(force = true) }, primary = true)
+                            if (hideCam && camCount > 0) TvButton(tr("Показать экранки ($camCount)", "Показати екранки ($camCount)"), onClick = { vm.toggleHideCam() })
                         }
                     }
                 }
             }
         }
         itemsIndexed(rows, key = { _, r -> r.id }) { i, row ->
-            PosterRow(row.title, vm.rowState(row.id)) {
+            PosterRow(row.displayTitle, vm.rowState(row.id)) {
                 catalogCards(vm, TAB, row.id, row.items, returnFocus, if (i == 0) entry else null, onOpen, showAdded = true)
             }
         }
@@ -112,20 +118,21 @@ fun NewScreen(
             item(key = "footer") {
                 HRow(spacing = 16.dp, modifier = Modifier.padding(top = 20.dp, start = 8.dp)) {
                     val time = remember(state.fetchedAt) {
-                        SimpleDateFormat("d MMM, HH:mm", Locale("ru")).format(Date(state.fetchedAt))
+                        SimpleDateFormat("d MMM, HH:mm", Locale(Lang.code)).format(Date(state.fetchedAt))
                     }
                     Text(
-                        if (state.loading) "Обновляем списки…" else "Новые раздачи с Rutor, обновлено $time" +
-                            (state.error?.let { " (не удалось обновить: $it)" } ?: ""),
+                        if (state.loading) tr("Обновляем списки…", "Оновлюємо списки…")
+                        else tr("Новые раздачи с Rutor, обновлено $time", "Нові роздачі з Rutor, оновлено $time") +
+                            (state.error?.let { tr(" (не удалось обновить: $it)", " (не вдалося оновити: $it)") } ?: ""),
                         style = MaterialTheme.typography.labelMedium,
                         color = Palette.TextDim,
                     )
                     TvChip(
-                        if (hideCam) "Экранки скрыты" else "Экранки показаны",
+                        if (hideCam) tr("Экранки скрыты", "Екранки приховано") else tr("Экранки показаны", "Екранки показано"),
                         selected = hideCam,
                         onClick = { vm.toggleHideCam() },
                     )
-                    TvButton("Обновить", onClick = { vm.load(force = true) })
+                    TvButton(tr("Обновить", "Оновити"), onClick = { vm.load(force = true) })
                 }
             }
         }

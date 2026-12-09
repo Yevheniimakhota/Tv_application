@@ -1,11 +1,16 @@
 package com.torrkino.core.search
 
+import com.torrkino.core.util.tr
+
 /** Порядок сортировки результатов. */
-enum class SortOrder(val label: String) {
-    SEEDERS("По сидам"),
-    QUALITY("По качеству"),
-    SIZE_DESC("Сначала большие"),
-    SIZE_ASC("Сначала маленькие"),
+enum class SortOrder(private val ru: String, private val uk: String) {
+    SEEDERS("По сидам", "За сідами"),
+    QUALITY("По качеству", "За якістю"),
+    SIZE_DESC("Сначала большие", "Спершу великі"),
+    SIZE_ASC("Сначала маленькие", "Спершу малі"),
+    ;
+
+    val label: String get() = tr(ru, uk)
 }
 
 /**

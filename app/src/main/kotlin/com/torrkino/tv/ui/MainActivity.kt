@@ -1,5 +1,9 @@
 package com.torrkino.tv.ui
 
+import com.torrkino.core.util.Lang
+import com.torrkino.core.util.tr
+import android.content.Context
+import com.torrkino.tv.applyAppLanguage
 import android.app.Activity
 import android.os.Bundle
 import android.util.Log
@@ -82,13 +86,16 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private enum class Tab(val title: String) {
-    HOME("Главная"),
-    NEW("Новые фильмы"),
-    FOR_YOU("Для вас"),
-    TV("ТВ"),
-    SEARCH("Поиск"),
-    SETTINGS("Настройки"),
+private enum class Tab(private val ru: String, private val uk: String) {
+    HOME("Главная", "Головна"),
+    NEW("Новые фильмы", "Нові фільми"),
+    FOR_YOU("Для вас", "Для вас"),
+    TV("ТВ", "ТБ"),
+    SEARCH("Поиск", "Пошук"),
+    SETTINGS("Настройки", "Налаштування"),
+    ;
+
+    val title: String get() = tr(ru, uk)
 }
 
 /** Экраны поверх вкладок. «Назад» закрывает верхний. */
@@ -108,10 +115,17 @@ class MainActivity : ComponentActivity() {
         return handled
     }
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        applyAppLanguage()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Отладочная сборка: вид интерфейса задаётся при запуске (проверка вида «телефон» на эмуляторе)
         if (BuildConfig.DEBUG) intent.getStringExtra("debug_ui_mode")?.let { graph.prefs.uiMode = it }
+        // Отладочная сборка: язык интерфейса при запуске (снимки на украинском на эмуляторе)
+        if (BuildConfig.DEBUG) intent.getStringExtra("debug_lang")?.let { graph.prefs.language = it; Lang.code = it }
         val tv = Device.isTv(this)
         Device.applyOrientation(this, video = false)
         // Телефон: экранная клавиатура сдвигает интерфейс, а не закрывает результаты поиска
@@ -288,7 +302,7 @@ private fun AppRoot() {
                 val e = top.entry
                 TorrentScreen(
                     title = e.title,
-                    subtitle = "Продолжение просмотра • ${e.releaseTitle}",
+                    subtitle = tr("Продолжение просмотра", "Продовження перегляду") + " • ${e.releaseTitle}",
                     openKey = e.hash,
                     open = { progress -> graph.playback.reopen(e, progress) },
                     preferFileId = e.fileId,

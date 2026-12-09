@@ -1,5 +1,8 @@
 package com.torrkino.tv.player
 
+import com.torrkino.core.util.Lang
+import com.torrkino.core.util.tr
+import com.torrkino.tv.applyAppLanguage
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -28,6 +31,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
@@ -109,6 +113,11 @@ class PlayerActivity : ComponentActivity() {
     private var errorRetries = 0
     private var lastErrorAt = 0L
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        applyAppLanguage()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -143,7 +152,7 @@ class PlayerActivity : ComponentActivity() {
 
     private fun prepare() {
         prepareJob?.cancel()
-        showOverlay(title, "Подготовка…", indeterminate = true, primary = null, secondary = "Назад" to { finish() })
+        showOverlay(title, tr("Подготовка…", "Підготовка…"), indeterminate = true, primary = null, secondary = tr("Назад", "Назад") to { finish() })
         prepareJob = lifecycleScope.launch {
             try {
                 val ts = ensureTorrent()
@@ -171,9 +180,9 @@ class PlayerActivity : ComponentActivity() {
 
     private suspend fun runPreload(ts: TorrServerClient) {
         showOverlay(
-            title, "Набираем буфер…", indeterminate = true,
-            primary = "Смотреть сейчас" to { preloadJob?.cancel() },
-            secondary = "Назад" to { finish() },
+            title, tr("Набираем буфер…", "Набираємо буфер…"), indeterminate = true,
+            primary = tr("Смотреть сейчас", "Дивитися зараз") to { preloadJob?.cancel() },
+            secondary = tr("Назад", "Назад") to { finish() },
         )
         val started = System.currentTimeMillis()
         preloadJob = lifecycleScope.launch { runCatching { ts.preload(hash, fileId) } }
@@ -194,11 +203,23 @@ class PlayerActivity : ComponentActivity() {
             overlayProgress.progress = (st.preloadedBytes * 1000 / st.preloadSize).toInt().coerceIn(0, 1000)
         }
         val sb = StringBuilder()
-        if (st.preloadSize > 0) sb.append("Буфер: ${formatSize(st.preloadedBytes)} из ${formatSize(st.preloadSize)}\n")
-        sb.append("Скорость ${formatSpeed(st.downloadSpeed)} • пиров ${st.activePeers} из ${st.totalPeers} • сидов ${st.connectedSeeders}")
+        if (st.preloadSize > 0) {
+            sb.append(tr("Буфер: ${formatSize(st.preloadedBytes)} из ${formatSize(st.preloadSize)}", "Буфер: ${formatSize(st.preloadedBytes)} з ${formatSize(st.preloadSize)}")).append("\n")
+        }
+        sb.append(
+            tr(
+                "Скорость ${formatSpeed(st.downloadSpeed)} • пиров ${st.activePeers} из ${st.totalPeers} • сидов ${st.connectedSeeders}",
+                "Швидкість ${formatSpeed(st.downloadSpeed)} • пірів ${st.activePeers} з ${st.totalPeers} • сідів ${st.connectedSeeders}",
+            ),
+        )
         val waited = (System.currentTimeMillis() - started) / 1000
         if (waited > 40 && st.downloadSpeed < 300 * 1024) {
-            sb.append("\n\nМедленно: у раздачи мало раздающих. Можно начать смотреть сейчас (возможны паузы) или выбрать раздачу с бо́льшим числом сидов.")
+            sb.append("\n\n").append(
+                tr(
+                    "Медленно: у раздачи мало раздающих. Можно начать смотреть сейчас (возможны паузы) или выбрать раздачу с бо́льшим числом сидов.",
+                    "Повільно: у роздачі мало тих, хто роздає. Можна почати дивитися зараз (можливі паузи) або вибрати роздачу з більшою кількістю сідів.",
+                ),
+            )
         }
         overlayStatus.text = sb.toString()
     }
@@ -215,7 +236,7 @@ class PlayerActivity : ComponentActivity() {
         p.prepare()
         p.playWhenReady = true
         if (resumePosition > 0 && !playbackStarted) {
-            showInfo("Продолжаем с ${formatTime(resumePosition)}")
+            showInfo(tr("Продолжаем с ", "Продовжуємо з ") + formatTime(resumePosition))
         }
         playbackStarted = true
         playerView.requestFocus()
@@ -258,9 +279,10 @@ class PlayerActivity : ComponentActivity() {
                 true,
             )
             .build()
-        // Русская дорожка по умолчанию; субтитры выключены
+        // Дорожка на языке интерфейса (украинская или русская), затем другая из двух; субтитры выключены
+        val audio = if (Lang.isUk) arrayOf("uk", "ukr", "ru", "rus", "en") else arrayOf("ru", "rus", "uk", "ukr", "en")
         p.trackSelectionParameters = p.trackSelectionParameters.buildUpon()
-            .setPreferredAudioLanguages("ru", "rus", "uk", "en")
+            .setPreferredAudioLanguages(*audio)
             .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
             .build()
         p.addListener(object : Player.Listener {
@@ -280,20 +302,27 @@ class PlayerActivity : ComponentActivity() {
             }
 
             override fun onPlayerError(error: PlaybackException) = handleError(error)
+
+            override fun onVideoSizeChanged(videoSize: VideoSize) {
+                if (::scaler.isInitialized) playerView.applyVideoScale(scaler.current, videoSize)
+            }
         })
         return p
     }
 
     private fun showBufferStats() {
         statsJob?.cancel()
-        badge.text = "Буферизация…"
+        badge.text = tr("Буферизация…", "Буферизація…")
         badge.visibility = View.VISIBLE
         statsJob = lifecycleScope.launch {
             delay(1200)
             while (isActive) {
                 val st = runCatching { graph.engine.client.get(hash) }.getOrNull()
                 if (st != null) {
-                    badge.text = "Буферизация… ${formatSpeed(st.downloadSpeed)} • пиров ${st.activePeers} • сидов ${st.connectedSeeders}"
+                    badge.text = tr(
+                        "Буферизация… ${formatSpeed(st.downloadSpeed)} • пиров ${st.activePeers} • сидов ${st.connectedSeeders}",
+                        "Буферизація… ${formatSpeed(st.downloadSpeed)} • пірів ${st.activePeers} • сідів ${st.connectedSeeders}",
+                    )
                 }
                 delay(1000)
             }
@@ -325,21 +354,32 @@ class PlayerActivity : ComponentActivity() {
         val unsupported = code in 4000..4999 || code == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED
         if (unsupported) {
             showError(
-                "Телевизор не может воспроизвести этот файл (${error.errorCodeName}).\n" +
-                    "Выберите другую раздачу: например, 1080p вместо 4K или без HDR.",
+                tr(
+                    "Телевизор не может воспроизвести этот файл (${error.errorCodeName}).\n" +
+                        "Выберите другую раздачу: например, 1080p вместо 4K или без HDR.",
+                    "Пристрій не може відтворити цей файл (${error.errorCodeName}).\n" +
+                        "Виберіть іншу роздачу: наприклад, 1080p замість 4K або без HDR.",
+                ),
             )
             return
         }
         if (errorRetries >= MAX_RETRIES) {
             showError(
-                "Воспроизведение прервалось (${error.errorCodeName}).\n" +
-                    "Проверьте интернет или выберите раздачу с бо́льшим числом сидов.",
+                tr(
+                    "Воспроизведение прервалось (${error.errorCodeName}).\n" +
+                        "Проверьте интернет или выберите раздачу с бо́льшим числом сидов.",
+                    "Відтворення перервалося (${error.errorCodeName}).\n" +
+                        "Перевірте інтернет або виберіть роздачу з більшою кількістю сідів.",
+                ),
             )
             return
         }
         errorRetries++
         lastErrorAt = System.currentTimeMillis()
-        badge.text = "Восстанавливаем воспроизведение… (попытка $errorRetries из $MAX_RETRIES)"
+        badge.text = tr(
+            "Восстанавливаем воспроизведение… (попытка $errorRetries из $MAX_RETRIES)",
+            "Відновлюємо відтворення… (спроба $errorRetries з $MAX_RETRIES)",
+        )
         badge.visibility = View.VISIBLE
         recoverJob?.cancel()
         recoverJob = lifecycleScope.launch {
@@ -364,8 +404,8 @@ class PlayerActivity : ComponentActivity() {
     }
 
     private fun messageOf(e: Exception): String = when (e) {
-        is UserFacingException -> e.message ?: "Ошибка"
-        else -> "Ошибка: ${e.javaClass.simpleName}: ${e.message}"
+        is UserFacingException -> e.message ?: tr("Ошибка", "Помилка")
+        else -> tr("Ошибка", "Помилка") + ": ${e.javaClass.simpleName}: ${e.message}"
     }
 
     // ------------------------------------------------------------------ жизненный цикл
@@ -469,8 +509,8 @@ class PlayerActivity : ComponentActivity() {
         hideBadge()
         player?.stop()
         showOverlay(
-            "Не получилось воспроизвести", message, indeterminate = false,
-            primary = "Повторить" to {
+            tr("Не получилось воспроизвести", "Не вдалося відтворити"), message, indeterminate = false,
+            primary = tr("Повторить", "Повторити") to {
                 errorRetries = 0
                 if (playbackStarted && resumePosition >= 60_000) {
                     lifecycleScope.launch {
@@ -487,7 +527,7 @@ class PlayerActivity : ComponentActivity() {
                     prepare()
                 }
             },
-            secondary = "Назад" to { finish() },
+            secondary = tr("Назад", "Назад") to { finish() },
             showProgress = false,
         )
     }
@@ -524,7 +564,7 @@ class PlayerActivity : ComponentActivity() {
 
     private fun dp(v: Int): Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 
-    private fun scaleLabel(v: VideoScale) = "⛶ Экран: ${v.label}"
+    private fun scaleLabel(v: VideoScale) = tr("⛶ Экран: ", "⛶ Екран: ") + v.label
 
     /**
      * Кнопка режима экрана — в правом верхнем углу панели управления: появляется и прячется вместе с ней.
@@ -567,7 +607,8 @@ class PlayerActivity : ComponentActivity() {
         val down = event.action == KeyEvent.ACTION_DOWN
         when (event.keyCode) {
             KeyEvent.KEYCODE_DPAD_UP -> {
-                if (scaleButton.hasFocus() || !playerView.isControllerFullyVisible) return false
+                // Панель видна (или ещё гаснет) — сразу на кнопку; спрятанную панель покажет сам плеер
+                if (scaleButton.hasFocus()) return false
                 if (down) {
                     scaleButton.requestFocus()
                     playerView.showController()
@@ -584,7 +625,12 @@ class PlayerActivity : ComponentActivity() {
             }
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                 if (!scaleButton.hasFocus()) return false
-                if (down && event.repeatCount == 0) scaleButton.performClick()
+                if (down && event.repeatCount == 0) {
+                    scaleButton.performClick()
+                    // Нажатие мимо панели плеера не продлевает её показ: без этого панель пряталась
+                    // через 5 с после последней стрелки, и следующее ОК терялось
+                    playerView.showController()
+                }
                 return true
             }
         }
@@ -613,11 +659,11 @@ class PlayerActivity : ComponentActivity() {
         }
         scaler = VideoScaler(graph.prefs) { v ->
             Log.i("TorrKinoPlayer", "scale ${v.id}")
-            playerView.resizeMode = v.resizeMode
+            playerView.applyVideoScale(v, player?.videoSize)
             scaleButton.text = scaleLabel(v)
-            showInfo("Экран: ${v.label} — ${v.hint}")
+            showInfo(tr("Экран: ", "Екран: ") + "${v.label} — ${v.hint}")
         }
-        playerView.resizeMode = scaler.current.resizeMode
+        playerView.applyVideoScale(scaler.current, null)
         scaler.attachPinch(playerView)
         root.addView(playerView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
@@ -640,6 +686,8 @@ class PlayerActivity : ComponentActivity() {
         info = TextView(this).apply {
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+            // Длинная подсказка переносится, а не наезжает на кнопку «⛶ Экран» справа вверху
+            maxWidth = (resources.displayMetrics.widthPixels * 0.65f).toInt()
             setPadding(dp(16), dp(10), dp(16), dp(10))
             background = rounded(0xCC000000.toInt(), 10)
             visibility = View.GONE

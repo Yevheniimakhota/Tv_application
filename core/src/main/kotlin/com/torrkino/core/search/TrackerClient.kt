@@ -1,5 +1,6 @@
 package com.torrkino.core.search
 
+import com.torrkino.core.util.tr
 import com.torrkino.core.config.FieldRule
 import com.torrkino.core.config.TrackerDefinition
 import com.torrkino.core.net.ChallengeSolver
@@ -81,11 +82,11 @@ class TrackerClient(
                 val page = fetch(request)
                 if (isCloudflareChallenge(page)) {
                     if (challenged == null) challenged = base to request
-                    lastError = IOException("проверка браузера Cloudflare")
+                    lastError = IOException(tr("проверка браузера Cloudflare", "перевірка браузера Cloudflare"))
                     continue
                 }
                 if (page.code >= 500 || page.code == 429 || page.code == 403 && page.bytes.size < 512) {
-                    lastError = IOException(if (page.code == 429) "сайт перегружен, HTTP 429" else "HTTP ${page.code}")
+                    lastError = IOException(if (page.code == 429) tr("сайт перегружен, HTTP 429", "сайт перевантажений, HTTP 429") else "HTTP ${page.code}")
                     continue
                 }
                 activeMirror = base
@@ -99,7 +100,7 @@ class TrackerClient(
             activeMirror = base
             return page
         }
-        throw UserFacingException("${def.name}: сайт недоступен (${lastError?.message ?: "нет ответа"})", lastError)
+        throw UserFacingException("${def.name}: " + tr("сайт недоступен", "сайт недоступний") + " (${lastError?.message ?: tr("нет ответа", "немає відповіді")})", lastError)
     }
 
     /**
@@ -173,7 +174,7 @@ class TrackerClient(
             b.build()
         }
         if (isJson) {
-            if (page.code !in 200..299) throw UserFacingException("${def.name}: сайт ответил ошибкой ${page.code}")
+            if (page.code !in 200..299) throw UserFacingException("${def.name}: " + tr("сайт ответил ошибкой", "сайт відповів помилкою") + " ${page.code}")
             return parseJsonResults(String(page.bytes, charset))
         }
         val doc = parseHtml(page)
@@ -207,7 +208,7 @@ class TrackerClient(
         val page = fetchWithMirrors { base ->
             Request.Builder().url(if (pathOrUrl.startsWith("http")) pathOrUrl else absolute(base, pathOrUrl)).get().build()
         }
-        if (page.code !in 200..299) throw UserFacingException("${def.name}: сайт ответил ошибкой ${page.code}")
+        if (page.code !in 200..299) throw UserFacingException("${def.name}: " + tr("сайт ответил ошибкой", "сайт відповів помилкою") + " ${page.code}")
         return parseHtml(page)
     }
 
@@ -216,7 +217,7 @@ class TrackerClient(
         val root = try {
             Json.parseToJsonElement(text)
         } catch (e: Exception) {
-            throw UserFacingException("${def.name}: сайт вернул неожиданный ответ", e)
+            throw UserFacingException("${def.name}: " + tr("сайт вернул неожиданный ответ", "сайт повернув неочікувану відповідь"), e)
         }
         val rows = jsonAt(root, def.search.rows) as? JsonArray ?: return emptyList()
         val base = "$activeMirror/".toHttpUrlOrNull()
@@ -327,9 +328,9 @@ class TrackerClient(
                     .build()
             }
         } catch (e: CloudflareChallengeException) {
-            return LoginResult.Failure("сайт просит пройти проверку браузера — войдите через встроенный браузер", needsBrowser = true)
+            return LoginResult.Failure(tr("сайт просит пройти проверку браузера — войдите через встроенный браузер", "сайт просить пройти перевірку браузера — увійдіть через вбудований браузер"), needsBrowser = true)
         } catch (e: UserFacingException) {
-            return LoginResult.Failure(e.message ?: "сайт недоступен")
+            return LoginResult.Failure(e.message ?: tr("сайт недоступен", "сайт недоступний"))
         }
         val doc = parseHtml(page)
         val byCookie = ld.successCookie?.let { name ->
@@ -343,11 +344,14 @@ class TrackerClient(
         if (ok) return LoginResult.Success
         if (!ld.captchaSelector.isNullOrBlank() && doc.selectFirst(ld.captchaSelector) != null) {
             return LoginResult.Failure(
-                "сайт просит ввести капчу. Войдите один раз на сайт с телефона или ПК, подождите и попробуйте снова.",
+                tr(
+                    "сайт просит ввести капчу. Войдите один раз на сайт с телефона или ПК, подождите и попробуйте снова.",
+                    "сайт просить ввести капчу. Увійдіть один раз на сайт з телефона або ПК, зачекайте й спробуйте знову.",
+                ),
             )
         }
         val err = ld.errorSelector?.let { doc.selectFirst(it)?.text()?.trim() }?.takeIf { it.isNotEmpty() }
-        return LoginResult.Failure(err ?: "неверный логин или пароль")
+        return LoginResult.Failure(err ?: tr("неверный логин или пароль", "неправильний логін або пароль"))
     }
 
     // ---------------------------------------------------------------- получение торрента
@@ -377,7 +381,7 @@ class TrackerClient(
             return PlaySource.TorrentFile(downloadTorrent(url), "${def.id}.torrent")
         }
         if (pageError is UserFacingException) throw pageError
-        throw UserFacingException("${def.name}: не удалось получить ссылку на торрент")
+        throw UserFacingException("${def.name}: " + tr("не удалось получить ссылку на торрент", "не вдалося отримати посилання на торент"))
     }
 
     private fun withDisplayName(magnetOrHash: String, title: String): String {
@@ -441,7 +445,7 @@ class TrackerClient(
             break
         }
         if (def.requiresLogin && credentials() == null) throw LoginRequiredException(def.name)
-        throw UserFacingException("${def.name}: не удалось скачать .torrent-файл (проверьте вход в настройках)")
+        throw UserFacingException("${def.name}: " + tr("не удалось скачать .torrent-файл (проверьте вход в настройках)", "не вдалося завантажити .torrent-файл (перевірте вхід у налаштуваннях)"))
     }
 
     /** Для тестов: адрес текущего зеркала. */

@@ -1,5 +1,7 @@
 package com.torrkino.tv.web
 
+import com.torrkino.core.util.tr
+import com.torrkino.tv.applyAppLanguage
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -84,6 +86,11 @@ class BrowserActivity : ComponentActivity() {
     }
 
     @SuppressLint("SetJavaScriptEnabled")
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        applyAppLanguage()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val id = intent.getStringExtra(EXTRA_TRACKER)
@@ -102,7 +109,7 @@ class BrowserActivity : ComponentActivity() {
             WebView(this)
         } catch (e: Throwable) {
             Log.w(TAG, "no WebView", e)
-            Toast.makeText(this, "На телевизоре нет встроенного браузера (Android System WebView)", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, tr("На устройстве нет встроенного браузера (Android System WebView)", "На пристрої немає вбудованого браузера (Android System WebView)"), Toast.LENGTH_LONG).show()
             finish()
             return
         }
@@ -145,7 +152,7 @@ class BrowserActivity : ComponentActivity() {
                 Log.w(TAG, "renderer gone (crash=${detail.didCrash()})")
                 done = true
                 (view.parent as? ViewGroup)?.removeView(view)
-                Toast.makeText(this@BrowserActivity, "Встроенный браузер закрылся из-за ошибки. Попробуйте ещё раз.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@BrowserActivity, tr("Встроенный браузер закрылся из-за ошибки. Попробуйте ещё раз.", "Вбудований браузер закрився через помилку. Спробуйте ще раз."), Toast.LENGTH_LONG).show()
                 finish()
                 return true
             }
@@ -169,15 +176,18 @@ class BrowserActivity : ComponentActivity() {
         root.addView(cursor, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         setContentView(root)
 
-        setStatus("Открываем сайт…")
+        setStatus(tr("Открываем сайт…", "Відкриваємо сайт…"))
         web.loadUrl(startUrl)
         web.requestFocus()
         handler.postDelayed(poller, 2000)
     }
 
     private fun setStatus(text: String) {
-        status.text = "${def.name}: вход через браузер.  " +
-            hint("Стрелки — указатель, ОК — нажать, «Назад» — выйти.", "«Назад» — выйти.") + "\n$text"
+        status.text = "${def.name}: " + tr("вход через браузер.  ", "вхід через браузер.  ") +
+            hint(
+                tr("Стрелки — указатель, ОК — нажать, «Назад» — выйти.", "Стрілки — вказівник, ОК — натиснути, «Назад» — вийти."),
+                tr("«Назад» — выйти.", "«Назад» — вийти."),
+            ) + "\n$text"
     }
 
     private fun loginUrl(i: Int): String = def.mirrors[i % def.mirrors.size].trimEnd('/') + (def.login?.path ?: "/")
@@ -192,11 +202,11 @@ class BrowserActivity : ComponentActivity() {
     }
 
     private fun describe(error: WebResourceError): String = when (error.errorCode) {
-        WebViewClient.ERROR_HOST_LOOKUP -> "адрес не найден (DNS)"
-        WebViewClient.ERROR_CONNECT -> "нет соединения"
-        WebViewClient.ERROR_TIMEOUT -> "нет ответа"
-        WebViewClient.ERROR_FAILED_SSL_HANDSHAKE -> "ошибка защищённого соединения"
-        else -> error.description?.toString()?.removePrefix("net::")?.takeIf { it.isNotBlank() } ?: "ошибка ${error.errorCode}"
+        WebViewClient.ERROR_HOST_LOOKUP -> tr("адрес не найден (DNS)", "адресу не знайдено (DNS)")
+        WebViewClient.ERROR_CONNECT -> tr("нет соединения", "немає з'єднання")
+        WebViewClient.ERROR_TIMEOUT -> tr("нет ответа", "немає відповіді")
+        WebViewClient.ERROR_FAILED_SSL_HANDSHAKE -> tr("ошибка защищённого соединения", "помилка захищеного з'єднання")
+        else -> error.description?.toString()?.removePrefix("net::")?.takeIf { it.isNotBlank() } ?: tr("ошибка ${error.errorCode}", "помилка ${error.errorCode}")
     }
 
     /** Сайт не открылся: несколько раз пробуем снова, по очереди через все зеркала. */
@@ -207,12 +217,17 @@ class BrowserActivity : ComponentActivity() {
             errorRetries++
             mirror++
             val next = loginUrl(mirror)
-            setStatus("Сайт не открылся ($host — $why). Пробуем ещё раз: ${next.toHttpUrlOrNull()?.host ?: next}…")
+            setStatus(tr("Сайт не открылся ($host — $why). Пробуем ещё раз: ", "Сайт не відкрився ($host — $why). Пробуємо ще раз: ") + "${next.toHttpUrlOrNull()?.host ?: next}…")
             handler.postDelayed({ if (!done) reload(next) }, 3000)
         } else {
             setStatus(
-                "Сайт не открылся ($host — $why). Проверьте интернет; если включены VPN или «Частный DNS» — " +
-                    "попробуйте без них. " + hint("ОК — открыть ещё раз.", "Нажмите на эту строку — открыть ещё раз."),
+                tr(
+                    "Сайт не открылся ($host — $why). Проверьте интернет; если включены VPN или «Частный DNS» — попробуйте без них. ",
+                    "Сайт не відкрився ($host — $why). Перевірте інтернет; якщо увімкнено VPN або «Приватний DNS» — спробуйте без них. ",
+                ) + hint(
+                    tr("ОК — открыть ещё раз.", "ОК — відкрити ще раз."),
+                    tr("Нажмите на эту строку — открыть ещё раз.", "Натисніть на цей рядок — відкрити ще раз."),
+                ),
             )
         }
     }
@@ -221,25 +236,25 @@ class BrowserActivity : ComponentActivity() {
     private fun retryAfterError(): Boolean {
         if (mainError == null || errorRetries < MAX_ERROR_RETRIES) return false
         errorRetries = 0
-        setStatus("Открываем сайт…")
+        setStatus(tr("Открываем сайт…", "Відкриваємо сайт…"))
         reload(loginUrl(mirror))
         return true
     }
 
     /** Подсказка, если проверка Cloudflare так и не прошла. */
     private fun stuckHint(): String {
-        val engine = BrowserCookies.engineVersion() ?: "неизвестно"
+        val engine = BrowserCookies.engineVersion() ?: tr("неизвестно", "невідомо")
         val old = (BrowserCookies.engineMajor() ?: Int.MAX_VALUE) < MIN_ENGINE
         val errors = failed.entries.take(2).joinToString("; ") { "${it.key} — ${it.value}" }
         return buildString {
-            append("Проверка не проходит.")
-            if (errors.isNotEmpty()) append(" Не загрузилось: $errors.")
+            append(tr("Проверка не проходит.", "Перевірка не проходить."))
+            if (errors.isNotEmpty()) append(tr(" Не загрузилось: $errors.", " Не завантажилося: $errors."))
             if (old) {
-                append(" Браузер устарел ($engine): обновите «Android System WebView» в Google Play.")
+                append(tr(" Браузер устарел ($engine): обновите «Android System WebView» в Google Play.", " Браузер застарів ($engine): оновіть «Android System WebView» у Google Play."))
             } else {
-                append(" Браузер: $engine. Попробуйте другую сеть или без VPN.")
+                append(tr(" Браузер: $engine. Попробуйте другую сеть или без VPN.", " Браузер: $engine. Спробуйте іншу мережу або без VPN."))
             }
-            append(" Раздачи RuTracker и так есть в поиске — через Jacred.")
+            append(tr(" Раздачи RuTracker и так есть в поиске — через Jacred.", " Роздачі RuTracker і так є в пошуку — через Jacred."))
         }
     }
 
@@ -272,7 +287,7 @@ class BrowserActivity : ComponentActivity() {
                         challengeReloads++
                         Log.i(TAG, "challenge stalled, restart #$challengeReloads; failed=$failed")
                         def.mirrors.forEach { BrowserCookies.clearCloudflare(it, withClearance = true) }
-                        setStatus("Проверка не завершилась — начинаем её заново…")
+                        setStatus(tr("Проверка не завершилась — начинаем её заново…", "Перевірка не завершилася — починаємо її заново…"))
                         reload(loginUrl(mirror))
                         return
                     }
@@ -291,34 +306,61 @@ class BrowserActivity : ComponentActivity() {
                 }
                 setStatus(
                     when {
-                        phone && cursorOnCheckbox -> "Сайт проверяет браузер. Нажмите на флажок «Я не робот» (Verify you are human)."
-                        phone -> "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — нажмите на него."
-                        cursorOnCheckbox -> "Сайт проверяет браузер. Указатель — на флажке «Я не робот» (Verify you are human): нажмите ОК."
-                        else -> "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — наведите на него указатель и нажмите ОК."
+                        phone && cursorOnCheckbox -> tr(
+                            "Сайт проверяет браузер. Нажмите на флажок «Я не робот» (Verify you are human).",
+                            "Сайт перевіряє браузер. Натисніть на прапорець «Я не робот» (Verify you are human).",
+                        )
+                        phone -> tr(
+                            "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — нажмите на него.",
+                            "Сайт перевіряє браузер, зачекайте. Якщо з'явиться прапорець «Я не робот» — натисніть на нього.",
+                        )
+                        cursorOnCheckbox -> tr(
+                            "Сайт проверяет браузер. Указатель — на флажке «Я не робот» (Verify you are human): нажмите ОК.",
+                            "Сайт перевіряє браузер. Вказівник — на прапорці «Я не робот» (Verify you are human): натисніть ОК.",
+                        )
+                        else -> tr(
+                            "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — наведите на него указатель и нажмите ОК.",
+                            "Сайт перевіряє браузер, зачекайте. Якщо з'явиться прапорець «Я не робот» — наведіть на нього вказівник і натисніть ОК.",
+                        )
                     },
                 )
             }
             "captcha" -> setStatus(
                 hint(
-                    "Сайт просит код с картинки: наведите указатель на поле кода, нажмите ОК, наберите код и нажмите «Вход».",
-                    "Сайт просит код с картинки: нажмите на поле кода, введите код и нажмите «Вход».",
+                    tr(
+                        "Сайт просит код с картинки: наведите указатель на поле кода, нажмите ОК, наберите код и нажмите «Вход».",
+                        "Сайт просить код із картинки: наведіть вказівник на поле коду, натисніть ОК, наберіть код і натисніть «Вход».",
+                    ),
+                    tr(
+                        "Сайт просит код с картинки: нажмите на поле кода, введите код и нажмите «Вход».",
+                        "Сайт просить код із картинки: натисніть на поле коду, введіть код і натисніть «Вход».",
+                    ),
                 ),
             )
             "submitted" -> {
                 autoSubmitted = true
-                setStatus("Отправили логин и пароль из настроек, ждём ответ сайта…")
+                setStatus(tr("Отправили логин и пароль из настроек, ждём ответ сайта…", "Надіслали логін і пароль із налаштувань, чекаємо на відповідь сайту…"))
             }
             "form" -> setStatus(
                 if (autoSubmitted) {
-                    "Сайт не принял вход. Проверьте логин и пароль на странице и нажмите «Вход»."
+                    tr(
+                        "Сайт не принял вход. Проверьте логин и пароль на странице и нажмите «Вход».",
+                        "Сайт не прийняв вхід. Перевірте логін і пароль на сторінці та натисніть «Вход».",
+                    )
                 } else {
                     hint(
-                        "Наведите указатель на поле, нажмите ОК и введите логин и пароль, затем нажмите «Вход».",
-                        "Нажмите на поле и введите логин и пароль, затем нажмите «Вход».",
+                        tr(
+                            "Наведите указатель на поле, нажмите ОК и введите логин и пароль, затем нажмите «Вход».",
+                            "Наведіть вказівник на поле, натисніть ОК і введіть логін і пароль, потім натисніть «Вход».",
+                        ),
+                        tr(
+                            "Нажмите на поле и введите логин и пароль, затем нажмите «Вход».",
+                            "Натисніть на поле та введіть логін і пароль, потім натисніть «Вход».",
+                        ),
                     )
                 },
             )
-            "page" -> if (loggedIn()) success() else setStatus("Откройте страницу входа на сайте.")
+            "page" -> if (loggedIn()) success() else setStatus(tr("Откройте страницу входа на сайте.", "Відкрийте сторінку входу на сайті."))
         }
     }
 
@@ -334,8 +376,8 @@ class BrowserActivity : ComponentActivity() {
         listOfNotNull(web.url, startUrl).distinct().forEach { BrowserCookies.fromWebView(g.cookieJar, it) }
         g.solver.reset()
         Log.i(TAG, "browser login ${def.id}: ok")
-        setStatus("✓ Готово: вход выполнен, поиск по ${def.name} работает.")
-        Toast.makeText(this, "${def.name}: вход выполнен", Toast.LENGTH_SHORT).show()
+        setStatus(tr("✓ Готово: вход выполнен, поиск по ${def.name} работает.", "✓ Готово: вхід виконано, пошук по ${def.name} працює."))
+        Toast.makeText(this, tr("${def.name}: вход выполнен", "${def.name}: вхід виконано"), Toast.LENGTH_SHORT).show()
         setResult(RESULT_OK)
         handler.postDelayed({ finish() }, 1500)
     }

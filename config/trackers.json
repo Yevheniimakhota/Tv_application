@@ -1,10 +1,10 @@
 {
-  "version": 4,
+  "version": 5,
   "trackers": [
     {
       "id": "jacred",
       "name": "Jacred",
-      "note": "Сборник раздач RuTracker, Kinozal, NNM-Club, Rutor, Megapeer, Bitru и других — без входа",
+      "note": "Сборник раздач RuTracker, Kinozal, NNM-Club, Rutor, Megapeer, Bitru и других — без входа", "noteUk": "Збірник роздач RuTracker, Kinozal, NNM-Club, Rutor, Megapeer, Bitru та інших — без входу",
       "enabled": true,
       "requiresLogin": false,
       "mirrors": [
@@ -191,7 +191,7 @@
     {
       "id": "tpb",
       "name": "The Pirate Bay",
-      "note": "Зарубежный: много сидов, обычно оригинальная дорожка. Ищет по английскому названию сам",
+      "note": "Зарубежный: много сидов, обычно оригинальная дорожка. Ищет по английскому названию сам", "noteUk": "Зарубіжний: багато сідів, зазвичай оригінальна доріжка. Сам шукає за англійською назвою",
       "language": "en",
       "enabled": true,
       "requiresLogin": false,
@@ -219,7 +219,7 @@
     {
       "id": "knaben",
       "name": "Knaben",
-      "note": "Зарубежный сборник (The Pirate Bay, 1337x и др.): оригинальная дорожка. Ищет по английскому названию сам",
+      "note": "Зарубежный сборник (The Pirate Bay, 1337x и др.): оригинальная дорожка. Ищет по английскому названию сам", "noteUk": "Зарубіжний збірник (The Pirate Bay, 1337x та ін.): оригінальна доріжка. Сам шукає за англійською назвою",
       "language": "en",
       "enabled": true,
       "requiresLogin": false,
@@ -250,7 +250,7 @@
     {
       "id": "torrentscsv",
       "name": "Torrents-CSV",
-      "note": "Зарубежная открытая база раздач: оригинальная дорожка. Ищет по английскому названию сам",
+      "note": "Зарубежная открытая база раздач: оригинальная дорожка. Ищет по английскому названию сам", "noteUk": "Зарубіжна відкрита база роздач: оригінальна доріжка. Сам шукає за англійською назвою",
       "language": "en",
       "enabled": true,
       "requiresLogin": false,

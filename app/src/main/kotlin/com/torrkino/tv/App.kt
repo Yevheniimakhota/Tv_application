@@ -1,7 +1,9 @@
 package com.torrkino.tv
 
+import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.content.res.Configuration
 import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -20,6 +22,7 @@ import com.torrkino.core.net.defaultHttpClient
 import com.torrkino.core.search.SearchService
 import com.torrkino.core.search.TrackerClient
 import com.torrkino.core.suggest.TitleSuggester
+import com.torrkino.core.util.Lang
 import com.torrkino.tv.data.AppPrefs
 import com.torrkino.tv.data.ConfigRepository
 import com.torrkino.tv.data.TvRepository
@@ -37,6 +40,7 @@ import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import okio.Path.Companion.toOkioPath
 import java.io.File
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 class App : Application(), SingletonImageLoader.Factory {
@@ -45,6 +49,7 @@ class App : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        Lang.code = AppPrefs(this).language
         graph = AppGraph(this)
         graph.onAppStart()
     }
@@ -64,6 +69,14 @@ class App : Application(), SingletonImageLoader.Factory {
 }
 
 val Context.graph: AppGraph get() = (applicationContext as App).graph
+
+/**
+ * Язык экранов: системные надписи (меню плеера, подсказки кнопок) — на языке приложения, а не телефона.
+ * Вызывать в attachBaseContext каждого экрана.
+ */
+fun Activity.applyAppLanguage() {
+    applyOverrideConfiguration(Configuration().apply { setLocale(Locale(Lang.code)) })
+}
 
 /** Все долгоживущие объекты приложения. */
 class AppGraph(val app: Application) {

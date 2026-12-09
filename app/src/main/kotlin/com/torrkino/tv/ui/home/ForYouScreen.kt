@@ -1,5 +1,7 @@
 package com.torrkino.tv.ui.home
 
+import com.torrkino.core.util.genreLabel
+import com.torrkino.core.util.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -63,10 +65,14 @@ fun ForYouScreen(
         if (history.isEmpty()) {
             item(key = "empty") {
                 Column(Modifier.padding(top = 30.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Здесь появятся рекомендации", style = MaterialTheme.typography.titleLarge)
+                    Text(tr("Здесь появятся рекомендации", "Тут з'являться рекомендації"), style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Посмотрите что-нибудь — с Главной или через Поиск. ТоррКино запомнит жанры " +
-                            "и подберёт похожие фильмы из того, что сейчас популярно.",
+                        tr(
+                            "Посмотрите что-нибудь — с Главной или через Поиск. ТоррКино запомнит жанры " +
+                                "и подберёт похожие фильмы из того, что сейчас популярно.",
+                            "Перегляньте щось — з Головної або через Пошук. ТоррКино запам'ятає жанри " +
+                                "й добере схожі фільми з того, що зараз популярне.",
+                        ),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Palette.TextDim,
                     )
@@ -75,8 +81,11 @@ fun ForYouScreen(
         } else if (recommendations.isEmpty()) {
             item(key = "wait") {
                 Text(
-                    if (state.loading) "Подбираем рекомендации…"
-                    else "Пока не из чего выбрать: жанры просмотренного ещё не известны или популярное не загрузилось.",
+                    if (state.loading) tr("Подбираем рекомендации…", "Добираємо рекомендації…")
+                    else tr(
+                        "Пока не из чего выбрать: жанры просмотренного ещё не известны или популярное не загрузилось.",
+                        "Поки немає з чого обрати: жанри переглянутого ще невідомі або популярне не завантажилося.",
+                    ),
                     style = MaterialTheme.typography.bodyLarge,
                     color = Palette.TextDim,
                     modifier = Modifier.padding(top = 24.dp, start = 8.dp),
@@ -91,11 +100,11 @@ fun ForYouScreen(
         }
         if (history.isNotEmpty()) {
             item(key = "history") {
-                PosterRow("Вы смотрели", vm.rowState("history")) {
+                PosterRow(tr("Вы смотрели", "Ви дивилися"), vm.rowState("history")) {
                     itemsIndexed(history.take(30), key = { _, it -> "h:" + it.key }) { i, e ->
                         PosterCard(
                             title = e.title,
-                            subtitle = listOfNotNull(e.year?.toString(), e.genres.firstOrNull()).joinToString(" · "),
+                            subtitle = listOfNotNull(e.year?.toString(), e.genres.firstOrNull()?.let(::genreLabel)).joinToString(" · "),
                             posterUrl = e.posterUrl,
                             onClick = {
                                 vm.lastOpened["foryou"] = "h:" + e.key

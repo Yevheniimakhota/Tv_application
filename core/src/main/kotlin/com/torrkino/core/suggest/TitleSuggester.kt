@@ -1,5 +1,6 @@
 package com.torrkino.core.suggest
 
+import com.torrkino.core.util.tr
 import com.torrkino.core.net.await
 import com.torrkino.core.util.normalizeTitle
 import kotlinx.coroutines.Dispatchers
@@ -107,7 +108,7 @@ fun parseWikidataSuggestions(json: String): List<TitleSuggestion> {
         TitleSuggestion(
             title = label,
             year = YEAR.find(desc)?.value?.toInt(),
-            note = if (series) "сериал" else null,
+            note = if (series) tr("сериал", "серіал") else null,
         )
     }.distinctBy { normalizeTitle(it.title) + "|" + it.year }
 }

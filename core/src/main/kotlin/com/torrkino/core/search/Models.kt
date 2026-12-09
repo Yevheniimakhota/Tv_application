@@ -1,5 +1,6 @@
 package com.torrkino.core.search
 
+import com.torrkino.core.util.tr
 import com.torrkino.core.release.ReleaseInfo
 import com.torrkino.core.util.infoHashFromMagnet
 
@@ -65,11 +66,22 @@ open class UserFacingException(message: String, cause: Throwable? = null) : Exce
 /** Сайт показывает проверку браузера Cloudflare, и пройти её без участия человека не удалось. */
 class CloudflareChallengeException(trackerName: String, canLogin: Boolean) : UserFacingException(
     if (canLogin) {
-        "$trackerName: сайт просит пройти проверку браузера. Настройки → Трекеры → $trackerName → «Через браузер»"
+        tr(
+            "$trackerName: сайт просит пройти проверку браузера. Настройки → Трекеры → $trackerName → «Через браузер»",
+            "$trackerName: сайт просить пройти перевірку браузера. Налаштування → Трекери → $trackerName → «Через браузер»",
+        )
     } else {
-        "$trackerName: сайт включил проверку браузера Cloudflare, попробуйте позже"
+        tr(
+            "$trackerName: сайт включил проверку браузера Cloudflare, попробуйте позже",
+            "$trackerName: сайт увімкнув перевірку браузера Cloudflare, спробуйте пізніше",
+        )
     },
 )
 
 class LoginRequiredException(trackerName: String) :
-    UserFacingException("$trackerName: нужен вход. Укажите логин и пароль в настройках.")
+    UserFacingException(
+        tr(
+            "$trackerName: нужен вход. Укажите логин и пароль в настройках.",
+            "$trackerName: потрібен вхід. Вкажіть логін і пароль у налаштуваннях.",
+        ),
+    )

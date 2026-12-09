@@ -6,6 +6,7 @@ import java.time.temporal.ChronoUnit
 /** Начала названий месяцев: «мар» проверяется раньше «ма» (май, мая). */
 private val MONTH_PREFIXES = listOf("янв", "фев", "мар", "апр", "ма", "июн", "июл", "авг", "сен", "окт", "ноя", "дек")
 private val MONTH_SHORT = listOf("янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек")
+private val MONTH_SHORT_UK = listOf("січ", "лют", "бер", "квіт", "трав", "черв", "лип", "серп", "вер", "жовт", "лист", "груд")
 private val RU_DATE = Regex("""(\d{1,2})[\s ]+([А-Яа-яЁё]{3,})\.?[\s ]+(\d{2,4})""")
 private val ISO_DATE = Regex("""(\d{4})-(\d{2})-(\d{2})""")
 
@@ -26,8 +27,8 @@ fun parseTrackerDate(raw: String?): LocalDate? {
 fun addedLabel(raw: String?, today: LocalDate = LocalDate.now()): String? {
     val d = parseTrackerDate(raw) ?: return null
     return when (ChronoUnit.DAYS.between(d, today)) {
-        0L -> "сегодня"
-        1L -> "вчера"
-        else -> "${d.dayOfMonth} ${MONTH_SHORT[d.monthValue - 1]}"
+        0L -> tr("сегодня", "сьогодні")
+        1L -> tr("вчера", "вчора")
+        else -> "${d.dayOfMonth} ${(if (Lang.isUk) MONTH_SHORT_UK else MONTH_SHORT)[d.monthValue - 1]}"
     }
 }

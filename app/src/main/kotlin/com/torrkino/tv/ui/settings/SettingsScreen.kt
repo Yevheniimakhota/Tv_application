@@ -1,5 +1,7 @@
 package com.torrkino.tv.ui.settings
 
+import com.torrkino.core.util.Lang
+import com.torrkino.core.util.tr
 import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -76,14 +78,14 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
     var browserFor by remember { mutableStateOf<TrackerDefinition?>(null) }
     val browserLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
         val name = browserFor?.name ?: ""
-        message = if (res.resultCode == Activity.RESULT_OK) "$name: вход выполнен" else "$name: вход через браузер не завершён"
+        message = if (res.resultCode == Activity.RESULT_OK) tr("$name: вход выполнен", "$name: вхід виконано") else tr("$name: вход через браузер не завершён", "$name: вхід через браузер не завершено")
         browserFor = null
         tick++
     }
     fun openBrowser(def: TrackerDefinition) {
         browserFor = def
         runCatching { browserLauncher.launch(BrowserActivity.intent(context, def.id)) }
-            .onFailure { message = "Не удалось открыть встроенный браузер: ${it.message}" }
+            .onFailure { message = tr("Не удалось открыть встроенный браузер: ", "Не вдалося відкрити вбудований браузер: ") + it.message }
     }
 
     LaunchedEffect(Unit) {
@@ -95,9 +97,9 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
     fun applyEngine() {
         tick++
         scope.launch {
-            message = "Применяем настройки движка…"
+            message = tr("Применяем настройки движка…", "Застосовуємо налаштування рушія…")
             message = runCatching { graph.engine.reapplySettings() }
-                .fold({ "Настройки применены" }, { "Ошибка: ${it.message}" })
+                .fold({ tr("Настройки применены", "Налаштування застосовано") }, { tr("Ошибка: ", "Помилка: ") + it.message })
         }
     }
 
@@ -110,44 +112,79 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
             item { Text(m, color = Palette.Warn) }
         }
 
+        // ---------------- язык
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionTitle("Язык · Мова")
+                HRow {
+                    listOf(Lang.RU to "Русский", Lang.UK to "Українська").forEachIndexed { i, (id, label) ->
+                        TvChip(
+                            label,
+                            selected = Lang.code == id,
+                            onClick = {
+                                if (Lang.code != id) {
+                                    prefs.language = id
+                                    Lang.code = id
+                                    // Все надписи берутся при построении экрана — пересобрать его
+                                    (context as? Activity)?.recreate()
+                                }
+                            },
+                            modifier = if (i == 0) Modifier.focusRequester(firstFocus) else Modifier,
+                        )
+                    }
+                }
+                Text(
+                    tr(
+                        "Названия фильмов и описания показываются так, как они написаны на трекерах (по-русски).",
+                        "Назви фільмів та описи показуються так, як вони написані на трекерах (російською).",
+                    ),
+                    color = Palette.TextDim,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+
         // ---------------- кеш
         item {
             val t = tick
             val usb = remember(t) { StorageInfo.usbStorages(context).firstOrNull() }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SectionTitle("Кеш и буфер")
+                SectionTitle(tr("Кеш и буфер", "Кеш і буфер"))
                 Text(
-                    "Кеш — место, куда движок заранее докачивает фильм. На флешке кеш больше, " +
-                        "поэтому просмотр идёт ровнее и перемотка быстрее.",
+                    tr(
+                        "Кеш — место, куда движок заранее докачивает фильм. На флешке кеш больше, " +
+                            "поэтому просмотр идёт ровнее и перемотка быстрее.",
+                        "Кеш — місце, куди рушій заздалегідь докачує фільм. На флешці кеш більший, " +
+                            "тому перегляд іде рівніше, а перемотування швидше.",
+                    ),
                     color = Palette.TextDim,
                 )
                 HRow {
                     TvChip(
-                        "Память ТВ",
+                        tr("Память ТВ", "Пам'ять ТБ"),
                         selected = prefs.cacheLocation == CacheLocation.RAM,
                         onClick = { prefs.cacheLocation = CacheLocation.RAM; applyEngine() },
-                        modifier = Modifier.focusRequester(firstFocus),
                     )
                     TvChip(
-                        "USB-флешка",
+                        tr("USB-флешка", "USB-флешка"),
                         selected = prefs.cacheLocation == CacheLocation.USB,
                         onClick = { prefs.cacheLocation = CacheLocation.USB; applyEngine() },
                     )
                     Text(
-                        if (usb != null) "Флешка найдена: свободно ${formatSize(usb.freeBytes)}" else "Флешка не найдена",
+                        if (usb != null) tr("Флешка найдена: свободно ", "Флешку знайдено: вільно ") + formatSize(usb.freeBytes) else tr("Флешка не найдена", "Флешку не знайдено"),
                         color = if (usb != null) Palette.Good else Palette.TextDim,
                     )
                 }
                 if (prefs.cacheLocation == CacheLocation.USB) {
                     HRow {
-                        Text("Размер кеша на флешке:", color = Palette.TextDim)
+                        Text(tr("Размер кеша на флешке:", "Розмір кешу на флешці:"), color = Palette.TextDim)
                         listOf(1, 2, 4, 8).forEach { gb ->
                             TvChip("$gb ГБ", selected = prefs.usbCacheGb == gb, onClick = { prefs.usbCacheGb = gb; applyEngine() })
                         }
                     }
                 }
                 HRow {
-                    Text("Буфер перед стартом:", color = Palette.TextDim)
+                    Text(tr("Буфер перед стартом:", "Буфер перед стартом:"), color = Palette.TextDim)
                     BufferLevel.entries.forEach { level ->
                         TvChip(level.label, selected = prefs.bufferLevel == level, onClick = { prefs.bufferLevel = level; applyEngine() })
                     }
@@ -161,15 +198,15 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
             val t = tick
             val mode = remember(t) { prefs.uiMode }
             val scale = remember(t) { VideoScale.of(prefs.videoScale) }
-            val detected = remember { if (Device.looksLikeTv(context)) "телевизор" else "телефон" }
+            val detected = remember { if (Device.looksLikeTv(context)) tr("телевизор", "телевізор") else tr("телефон", "телефон") }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SectionTitle("Экран")
+                SectionTitle(tr("Экран", "Екран"))
                 HRow {
-                    Text("Вид интерфейса:", color = Palette.TextDim)
+                    Text(tr("Вид интерфейса:", "Вигляд інтерфейсу:"), color = Palette.TextDim)
                     listOf(
-                        Device.MODE_AUTO to "Автоматически ($detected)",
-                        Device.MODE_TV to "Телевизор",
-                        Device.MODE_PHONE to "Телефон",
+                        Device.MODE_AUTO to tr("Автоматически ($detected)", "Автоматично ($detected)"),
+                        Device.MODE_TV to tr("Телевизор", "Телевізор"),
+                        Device.MODE_PHONE to tr("Телефон", "Телефон"),
                     ).forEach { (id, label) ->
                         TvChip(label, selected = mode == id, onClick = {
                             if (mode != id) {
@@ -182,20 +219,28 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
                     }
                 }
                 Text(
-                    "Телевизор — крупно, управление пультом, всегда горизонтально. Телефон — компактно, для пальцев, " +
-                        "экран поворачивается вслед за телефоном; видео всегда горизонтально.",
+                    tr(
+                        "Телевизор — крупно, управление пультом, всегда горизонтально. Телефон — компактно, для пальцев, " +
+                            "экран поворачивается вслед за телефоном; видео всегда горизонтально.",
+                        "Телевізор — великим, керування пультом, завжди горизонтально. Телефон — компактно, для пальців, " +
+                            "екран повертається разом із телефоном; відео завжди горизонтально.",
+                    ),
                     color = Palette.TextDim,
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 HRow {
-                    Text("Видео в плеере:", color = Palette.TextDim)
+                    Text(tr("Видео в плеере:", "Відео в плеєрі:"), color = Palette.TextDim)
                     VideoScale.entries.forEach { v ->
                         TvChip(v.label, selected = scale == v, onClick = { prefs.videoScale = v.id; tick++ })
                     }
                 }
                 Text(
-                    "${scale.label}: ${scale.hint}. Во время просмотра режим меняется кнопкой «⛶ Экран» на панели плеера " +
-                        "(с пульта — «вверх» с кнопок панели), на телефоне — ещё и щипком двумя пальцами.",
+                    "${scale.label}: ${scale.hint}. " + tr(
+                        "Во время просмотра режим меняется кнопкой «⛶ Экран» на панели плеера " +
+                            "(с пульта — «вверх» с кнопок панели), на телефоне — ещё и щипком двумя пальцами.",
+                        "Під час перегляду режим змінюється кнопкою «⛶ Екран» на панелі плеєра " +
+                            "(з пульта — «вгору» з кнопок панелі), на телефоні — ще й щипком двома пальцями.",
+                    ),
                     color = Palette.TextDim,
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -203,7 +248,7 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
         }
 
         // ---------------- трекеры
-        item { SectionTitle("Трекеры") }
+        item { SectionTitle(tr("Трекеры", "Трекери")) }
         configs.trackers.trackers.forEach { def ->
             item(key = "tracker_${def.id}") {
                 val t = tick
@@ -213,21 +258,21 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
                 HRow {
                     Text(def.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.width(150.dp))
                     TvChip(
-                        if (enabled) "Включён" else "Выключен",
+                        if (enabled) tr("Включён", "Увімкнено") else tr("Выключен", "Вимкнено"),
                         selected = enabled,
                         onClick = { prefs.setTrackerEnabled(def.id, !enabled); tick++ },
                     )
                     if (def.login != null) {
-                        TvButton(if (creds == null) "Войти…" else "Аккаунт: ${creds.username}", onClick = { loginFor = def })
-                        TvButton("Через браузер", onClick = { openBrowser(def) })
+                        TvButton(if (creds == null) tr("Войти…", "Увійти…") else tr("Аккаунт: ", "Акаунт: ") + creds.username, onClick = { loginFor = def })
+                        TvButton(tr("Через браузер", "Через браузер"), onClick = { openBrowser(def) })
                     }
                     Text(
                         when {
-                            def.login == null -> def.note ?: "вход не нужен"
-                            loggedIn -> "вход выполнен"
-                            creds != null -> "логин сохранён, вход при поиске"
-                            def.requiresLogin -> "нужен вход для поиска"
-                            else -> "вход не обязателен; если раздача не открывается — войдите"
+                            def.login == null -> def.displayNote ?: tr("вход не нужен", "вхід не потрібен")
+                            loggedIn -> tr("вход выполнен", "вхід виконано")
+                            creds != null -> tr("логин сохранён, вход при поиске", "логін збережено, вхід під час пошуку")
+                            def.requiresLogin -> tr("нужен вход для поиска", "потрібен вхід для пошуку")
+                            else -> tr("вход не обязателен; если раздача не открывается — войдите", "вхід не обов'язковий; якщо роздача не відкривається — увійдіть")
                         },
                         color = if (loggedIn || def.login == null) Palette.Good else Palette.TextDim,
                         maxLines = 2,
@@ -241,16 +286,20 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
         item {
             val history by graph.history.entries.collectAsStateWithLifecycle()
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SectionTitle("История просмотров")
+                SectionTitle(tr("История просмотров", "Історія переглядів"))
                 Text(
-                    "По истории работают «Продолжить просмотр» и рекомендации во вкладке «Для вас». " +
-                        "Хранится только на этом телевизоре. Сейчас в истории: ${history.size}.",
+                    tr(
+                        "По истории работают «Продолжить просмотр» и рекомендации во вкладке «Для вас». " +
+                            "Хранится только на этом устройстве. Сейчас в истории: ${history.size}.",
+                        "За історією працюють «Продовжити перегляд» і рекомендації на вкладці «Для вас». " +
+                            "Зберігається лише на цьому пристрої. Зараз в історії: ${history.size}.",
+                    ),
                     color = Palette.TextDim,
                 )
                 HRow {
-                    TvButton("Очистить историю", enabled = history.isNotEmpty(), onClick = {
+                    TvButton(tr("Очистить историю", "Очистити історію"), enabled = history.isNotEmpty(), onClick = {
                         graph.history.clear()
-                        message = "История просмотров очищена"
+                        message = tr("История просмотров очищена", "Історію переглядів очищено")
                     })
                 }
             }
@@ -259,7 +308,7 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
         // ---------------- обновления
         item {
             Column {
-                SectionTitle("Обновление приложения")
+                SectionTitle(tr("Обновление приложения", "Оновлення застосунку"))
                 UpdatePanel(updateVm, showCheckButton = true)
             }
         }
@@ -267,33 +316,40 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
         // ---------------- движок и конфиги
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SectionTitle("Движок и правила трекеров")
+                SectionTitle(tr("Движок и правила трекеров", "Рушій і правила трекерів"))
                 Text(
                     when (val s = engineState) {
-                        is EngineState.Running -> "Движок TorrServer работает (${s.version})"
-                        EngineState.Starting -> "Движок запускается…"
-                        EngineState.Stopped -> "Движок остановлен (запустится при поиске/просмотре)"
-                        is EngineState.Failed -> "Ошибка движка: ${s.message}"
+                        is EngineState.Running -> tr("Движок TorrServer работает (${s.version})", "Рушій TorrServer працює (${s.version})")
+                        EngineState.Starting -> tr("Движок запускается…", "Рушій запускається…")
+                        EngineState.Stopped -> tr("Движок остановлен (запустится при поиске/просмотре)", "Рушій зупинено (запуститься під час пошуку/перегляду)")
+                        is EngineState.Failed -> tr("Ошибка движка: ", "Помилка рушія: ") + s.message
                     },
                     color = if (engineState is EngineState.Failed) Palette.Bad else Palette.Text,
                 )
                 Text(
-                    "Правила трекеров: версия ${configs.trackers.version}, словари раздач: версия ${configs.tags.version}, " +
-                        "витрина: версия ${configs.catalog.version}",
+                    tr(
+                        "Правила трекеров: версия ${configs.trackers.version}, словари раздач: версия ${configs.tags.version}, " +
+                            "витрина: версия ${configs.catalog.version}",
+                        "Правила трекерів: версія ${configs.trackers.version}, словники роздач: версія ${configs.tags.version}, " +
+                            "вітрина: версія ${configs.catalog.version}",
+                    ),
                     color = Palette.TextDim,
                 )
                 HRow {
-                    TvButton("Перезапустить движок", onClick = {
+                    TvButton(tr("Перезапустить движок", "Перезапустити рушій"), onClick = {
                         scope.launch {
-                            message = "Перезапуск движка…"
-                            message = runCatching { graph.engine.restart() }.fold({ "Движок перезапущен" }, { "Ошибка: ${it.message}" })
+                            message = tr("Перезапуск движка…", "Перезапуск рушія…")
+                            message = runCatching { graph.engine.restart() }
+                                .fold({ tr("Движок перезапущен", "Рушій перезапущено") }, { tr("Ошибка: ", "Помилка: ") + it.message })
                         }
                     })
-                    TvButton("Обновить правила трекеров", onClick = {
+                    TvButton(tr("Обновить правила трекеров", "Оновити правила трекерів"), onClick = {
                         scope.launch {
-                            message = "Проверяем правила на GitHub…"
-                            message = runCatching { graph.configs.refresh() }
-                                .fold({ if (it) "Правила обновлены" else "Новых правил нет" }, { "Ошибка: ${it.message}" })
+                            message = tr("Проверяем правила на GitHub…", "Перевіряємо правила на GitHub…")
+                            message = runCatching { graph.configs.refresh() }.fold(
+                                { if (it) tr("Правила обновлены", "Правила оновлено") else tr("Новых правил нет", "Нових правил немає") },
+                                { tr("Ошибка: ", "Помилка: ") + it.message },
+                            )
                         }
                     })
                 }
@@ -302,8 +358,12 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
 
         item {
             Text(
-                "ТоррКино — программа для личного использования: поиск по трекерам и просмотр через торрент-движок TorrServer. " +
-                    "За содержание того, что вы смотрите, отвечаете вы.",
+                tr(
+                    "ТоррКино — программа для личного использования: поиск по трекерам и просмотр через торрент-движок TorrServer. " +
+                        "За содержание того, что вы смотрите, отвечаете вы.",
+                    "ТоррКино — програма для особистого використання: пошук по трекерах і перегляд через торент-рушій TorrServer. " +
+                        "За зміст того, що ви дивитеся, відповідаєте ви.",
+                ),
                 color = Palette.TextDim,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = 18.dp, bottom = 30.dp),
@@ -366,17 +426,21 @@ private fun LoginDialog(
                 .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Вход: ${def.name}", style = MaterialTheme.typography.titleLarge)
+            Text(tr("Вход: ", "Вхід: ") + def.name, style = MaterialTheme.typography.titleLarge)
             Text(
-                "Логин и пароль хранятся только на этом устройстве. Если сайт включил проверку браузера " +
-                    "(Cloudflare), нажмите «Через браузер»: откроется сайт, логин и пароль подставятся сами.",
+                tr(
+                    "Логин и пароль хранятся только на этом устройстве. Если сайт включил проверку браузера " +
+                        "(Cloudflare), нажмите «Через браузер»: откроется сайт, логин и пароль подставятся сами.",
+                    "Логін і пароль зберігаються лише на цьому пристрої. Якщо сайт увімкнув перевірку браузера " +
+                        "(Cloudflare), натисніть «Через браузер»: відкриється сайт, логін і пароль підставляться самі.",
+                ),
                 color = Palette.TextDim,
                 style = MaterialTheme.typography.bodyMedium,
             )
             OutlinedTextField(
                 value = user,
                 onValueChange = { user = it },
-                label = { Text("Логин") },
+                label = { Text(tr("Логин", "Логін")) },
                 singleLine = true,
                 colors = fieldColors,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -385,7 +449,7 @@ private fun LoginDialog(
             OutlinedTextField(
                 value = pass,
                 onValueChange = { pass = it },
-                label = { Text("Пароль") },
+                label = { Text(tr("Пароль", "Пароль")) },
                 singleLine = true,
                 colors = fieldColors,
                 visualTransformation = PasswordVisualTransformation(),
@@ -394,25 +458,25 @@ private fun LoginDialog(
             )
             status?.let { Text(it, color = if (it.startsWith("✓")) Palette.Good else Palette.Warn) }
             HRow {
-                TvButton(if (busy) "Входим…" else "Войти", enabled = !busy && user.isNotBlank() && pass.isNotEmpty(), primary = true, onClick = {
+                TvButton(if (busy) tr("Входим…", "Входимо…") else tr("Войти", "Увійти"), enabled = !busy && user.isNotBlank() && pass.isNotEmpty(), primary = true, onClick = {
                     val client = graph.trackerClients().firstOrNull { it.def.id == def.id } ?: return@TvButton
                     busy = true
                     status = null
                     scope.launch {
                         val creds = Credentials(user.trim(), pass)
-                        val r = runCatching { client.login(creds) }.getOrElse { LoginResult.Failure(it.message ?: "ошибка") }
+                        val r = runCatching { client.login(creds) }.getOrElse { LoginResult.Failure(it.message ?: tr("ошибка", "помилка")) }
                         busy = false
                         status = when {
                             r == LoginResult.Success -> {
                                 graph.prefs.setCredentials(def.id, creds)
-                                "✓ Вход выполнен"
+                                tr("✓ Вход выполнен", "✓ Вхід виконано")
                             }
                             r is LoginResult.Failure && r.needsBrowser -> {
                                 // Логин и пароль сохраняем: браузер подставит их в форму сам
                                 graph.prefs.setCredentials(def.id, creds)
-                                "Сайт просит проверку браузера — открываем встроенный браузер…"
+                                tr("Сайт просит проверку браузера — открываем встроенный браузер…", "Сайт просить перевірку браузера — відкриваємо вбудований браузер…")
                             }
-                            r is LoginResult.Failure -> "Не удалось войти: ${r.message}"
+                            r is LoginResult.Failure -> tr("Не удалось войти: ", "Не вдалося увійти: ") + r.message
                             else -> null
                         }
                         if (r is LoginResult.Failure && r.needsBrowser) {
@@ -421,12 +485,12 @@ private fun LoginDialog(
                         }
                     }
                 })
-                TvButton("Через браузер", onClick = {
+                TvButton(tr("Через браузер", "Через браузер"), onClick = {
                     if (user.isNotBlank() && pass.isNotEmpty()) graph.prefs.setCredentials(def.id, Credentials(user.trim(), pass))
                     onBrowser()
                 })
-                if (initial != null) TvButton("Выйти", onClick = onLogout)
-                TvButton("Закрыть", onClick = onDismiss)
+                if (initial != null) TvButton(tr("Выйти", "Вийти"), onClick = onLogout)
+                TvButton(tr("Закрыть", "Закрити"), onClick = onDismiss)
             }
         }
     }

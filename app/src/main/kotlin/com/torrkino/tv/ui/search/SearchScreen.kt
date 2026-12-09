@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui.search
 
+import com.torrkino.core.util.tr
 import android.content.Context
 import android.content.Intent
 import android.hardware.display.DisplayManager
@@ -107,7 +108,7 @@ fun SearchScreen(
         Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ru-RU")
-            .putExtra(RecognizerIntent.EXTRA_PROMPT, "Скажите название фильма")
+            .putExtra(RecognizerIntent.EXTRA_PROMPT, tr("Скажите название фильма", "Скажіть назву фільму російською або англійською"))
     }
     val voiceAvailable = remember { voiceIntent.resolveActivity(context.packageManager) != null }
 
@@ -147,7 +148,7 @@ fun SearchScreen(
                     vm.onType(it.text)
                 },
                 singleLine = true,
-                placeholder = { Text("Название фильма или сериала") },
+                placeholder = { Text(tr("Название фильма или сериала", "Назва фільму або серіалу")) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = {
                     keyboard?.hide()
@@ -176,13 +177,13 @@ fun SearchScreen(
                         }
                     },
             )
-            TvButton("Найти", onClick = { keyboard?.hide(); vm.search() }, primary = true)
+            TvButton(tr("Найти", "Знайти"), onClick = { keyboard?.hide(); vm.search() }, primary = true)
             if (voiceAvailable) {
-                TvButton("🎤 Голосом", onClick = { runCatching { voiceLauncher.launch(voiceIntent) } })
+                TvButton(tr("🎤 Голосом", "🎤 Голосом"), onClick = { runCatching { voiceLauncher.launch(voiceIntent) } })
             }
             // Последней — чтобы «вправо, ОК» из строки по-прежнему запускало поиск, а не стирало текст
             if (state.query.isNotEmpty() || state.outcome != null || state.error != null) {
-                TvButton("✕ Очистить", onClick = {
+                TvButton(tr("✕ Очистить", "✕ Очистити"), onClick = {
                     vm.clear()
                     field = TextFieldValue("")
                     scope.launch {
@@ -203,7 +204,7 @@ fun SearchScreen(
                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
             ) {
                 item {
-                    Text("Может быть:", style = MaterialTheme.typography.labelLarge, color = Palette.TextDim)
+                    Text(tr("Может быть:", "Можливо:"), style = MaterialTheme.typography.labelLarge, color = Palette.TextDim)
                 }
                 items(suggestions) { s ->
                     TvChip(s.label, selected = false, onClick = {
@@ -222,14 +223,14 @@ fun SearchScreen(
                 append(st.trackerName).append(": ")
                 append(
                     when {
-                        st.needsLogin -> "нужен вход (Настройки)"
+                        st.needsLogin -> tr("нужен вход (Настройки)", "потрібен вхід (Налаштування)")
                         st.error != null -> shortError(st.error!!)
                         st.note != null -> st.note!!
                         else -> "${st.found}"
                     },
                 )
             }
-            state.outcome?.foreignQuery?.let { append("   •   зарубежные — по «").append(it).append("»") }
+            state.outcome?.foreignQuery?.let { append(tr("   •   зарубежные — по «", "   •   зарубіжні — за «")).append(it).append("»") }
         }
         if (statusLine.isNotEmpty() || engineWarning != null) {
             Text(
@@ -245,13 +246,17 @@ fun SearchScreen(
         when {
             state.loading -> HRow(modifier = Modifier.padding(top = 40.dp)) {
                 CircularProgressIndicator(color = Palette.Accent)
-                Text("Ищем на трекерах…", style = MaterialTheme.typography.titleMedium)
+                Text(tr("Ищем на трекерах…", "Шукаємо на трекерах…"), style = MaterialTheme.typography.titleMedium)
             }
 
             state.outcome == null && state.error == null -> Column(Modifier.padding(top = 40.dp)) {
-                Text("Введите название и нажмите «Найти».", style = MaterialTheme.typography.titleMedium)
+                Text(tr("Введите название и нажмите «Найти».", "Введіть назву й натисніть «Знайти»."), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Поиск идёт сразу по всем включённым трекерам. Фильтры качества и озвучки запоминаются.",
+                    tr(
+                        "Поиск идёт сразу по всем включённым трекерам. Фильтры качества и озвучки запоминаются.",
+                        "Пошук іде одразу по всіх увімкнених трекерах. Трекери російськомовні — шукайте назву російською або англійською. " +
+                            "Фільтри якості та озвучення запам'ятовуються.",
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Palette.TextDim,
                     modifier = Modifier.padding(top = 8.dp),
@@ -275,7 +280,7 @@ fun SearchScreen(
                 if (state.visible.isEmpty() && (state.outcome?.results?.isNotEmpty() == true)) {
                     item(key = "empty") {
                         Text(
-                            "Под выбранные фильтры ничего не подходит. Снимите часть фильтров.",
+                            tr("Под выбранные фильтры ничего не подходит. Снимите часть фильтров.", "Під вибрані фільтри нічого не підходить. Зніміть частину фільтрів."),
                             style = MaterialTheme.typography.bodyLarge,
                             color = Palette.Warn,
                         )
@@ -321,38 +326,38 @@ private fun Filters(vm: SearchViewModel, state: SearchUiState, onStudio: () -> U
     val f = state.filter
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         state.card?.let { c ->
-            FilterRow("Фильм") {
+            FilterRow(tr("Фильм", "Фільм")) {
                 item {
                     TvChip(
-                        "Только «${c.title}»" + (if (c.kind != "series" && c.year != null) ", ${c.year}" else "") +
-                            "   (нажмите — показать все раздачи)",
+                        tr("Только «${c.title}»", "Лише «${c.title}»") + (if (c.kind != "series" && c.year != null) ", ${c.year}" else "") +
+                            tr("   (нажмите — показать все раздачи)", "   (натисніть — показати всі роздачі)"),
                         selected = true,
                         onClick = { vm.clearCard() },
                     )
                 }
             }
         }
-        FilterRow("Качество") {
-            item { TvChip("Любое", selected = f.qualityIds.isEmpty(), onClick = { vm.toggleQuality(null) }) }
+        FilterRow(tr("Качество", "Якість")) {
+            item { TvChip(tr("Любое", "Будь-яка"), selected = f.qualityIds.isEmpty(), onClick = { vm.toggleQuality(null) }) }
             items(vm.qualityLabels) { (id, label) ->
                 TvChip(label, selected = id in f.qualityIds, onClick = { vm.toggleQuality(id) })
             }
         }
-        FilterRow("Озвучка") {
-            item { TvChip("Любая", selected = f.voiceIds.isEmpty(), onClick = { vm.toggleVoice(null) }) }
+        FilterRow(tr("Озвучка", "Озвучення")) {
+            item { TvChip(tr("Любая", "Будь-яке"), selected = f.voiceIds.isEmpty(), onClick = { vm.toggleVoice(null) }) }
             items(vm.voiceLabels) { (id, label) ->
                 TvChip(label, selected = id in f.voiceIds, onClick = { vm.toggleVoice(id) })
             }
         }
-        FilterRow("Ещё") {
-            item { TvChip("Студия: ${f.studio ?: "любая"}", selected = f.studio != null, onClick = onStudio) }
+        FilterRow(tr("Ещё", "Ще")) {
+            item { TvChip(tr("Студия", "Студія") + ": ${f.studio ?: tr("любая", "будь-яка")}", selected = f.studio != null, onClick = onStudio) }
             item { TvChip(f.sort.label, selected = false, onClick = { vm.nextSort() }) }
-            item { TvChip("Скрывать без сидов", selected = f.hideDead, onClick = { vm.toggleHideDead() }) }
+            item { TvChip(tr("Скрывать без сидов", "Приховувати без сідів"), selected = f.hideDead, onClick = { vm.toggleHideDead() }) }
         }
         val total = state.outcome?.results?.size ?: 0
         Text(
-            "Показано ${state.visible.size} из $total" +
-                if (f.voiceIds.isNotEmpty()) "   (раздачи без указания озвучки скрыты)" else "",
+            tr("Показано ${state.visible.size} из $total", "Показано ${state.visible.size} з $total") +
+                if (f.voiceIds.isNotEmpty()) tr("   (раздачи без указания озвучки скрыты)", "   (роздачі без зазначеного озвучення приховано)") else "",
             style = MaterialTheme.typography.labelMedium,
             color = Palette.TextDim,
         )
@@ -390,7 +395,7 @@ private fun ResultRow(
             HRow(spacing = 8.dp) {
                 r.info.qualityLabel?.let { Tag(it, color = Palette.ChipSelected) }
                 if (r.info.hdr) Tag("HDR")
-                if (r.info.qualityId == "2160p" && !tvSupports4k) Tag("экран не 4K", color = Palette.Warn, textColor = Color.Black)
+                if (r.info.qualityId == "2160p" && !tvSupports4k) Tag(tr("экран не 4K", "екран не 4K"), color = Palette.Warn, textColor = Color.Black)
                 r.info.sourceLabel?.let { Tag(it, color = if (r.info.sourceId == "cam") Palette.Warn else Palette.Chip) }
                 r.info.voiceIds.mapNotNull { voiceLabels[it] }.take(3).forEach { Tag(it) }
                 r.info.studios.take(3).forEach { Tag(it) }
@@ -422,10 +427,10 @@ private fun StudioDialog(studios: List<String>, selected: String?, onSelect: (St
                 .padding(20.dp),
         ) {
             TvFocusable(onClick = { onSelect(null) }, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-                Text(if (selected == null) "✓ Любая студия" else "Любая студия")
+                Text((if (selected == null) "✓ " else "") + tr("Любая студия", "Будь-яка студія"))
             }
             if (studios.isEmpty()) {
-                Text("В результатах не найдено названий студий", color = Palette.TextDim)
+                Text(tr("В результатах не найдено названий студий", "У результатах не знайдено назв студій"), color = Palette.TextDim)
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp), contentPadding = PaddingValues(4.dp)) {
                 items(studios) { s ->
@@ -448,10 +453,11 @@ private fun displaySupports4k(context: Context): Boolean = runCatching {
 private fun shortError(message: String): String {
     val m = message.lowercase()
     return when {
-        "через браузер" in m -> "нужен вход через браузер (Настройки)"
-        "cloudflare" in m || "проверку браузера" in m -> "проверка Cloudflare"
-        "недоступ" in m || "timeout" in m || "timed out" in m || "connect" in m -> "сайт недоступен"
-        "логин" in m || "вход" in m || "парол" in m -> "ошибка входа"
-        else -> "ошибка"
+        // Сообщения бывают на обоих языках интерфейса
+        "через браузер" in m -> tr("нужен вход через браузер (Настройки)", "потрібен вхід через браузер (Налаштування)")
+        "cloudflare" in m || "проверку браузера" in m || "перевірку браузера" in m -> tr("проверка Cloudflare", "перевірка Cloudflare")
+        "недоступ" in m || "timeout" in m || "timed out" in m || "connect" in m -> tr("сайт недоступен", "сайт недоступний")
+        "логин" in m || "логін" in m || "вход" in m || "вхід" in m || "парол" in m -> tr("ошибка входа", "помилка входу")
+        else -> tr("ошибка", "помилка")
     }
 }

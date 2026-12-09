@@ -1,5 +1,6 @@
 package com.torrkino.core.torrserver
 
+import com.torrkino.core.util.tr
 import com.torrkino.core.net.await
 import com.torrkino.core.search.UserFacingException
 import kotlinx.coroutines.Dispatchers
@@ -226,4 +227,4 @@ class TorrServerClient(
     }
 }
 
-class EngineException(val code: Int, message: String) : UserFacingException("Движок: $message")
+class EngineException(val code: Int, message: String) : UserFacingException(tr("Движок: ", "Рушій: ") + message)

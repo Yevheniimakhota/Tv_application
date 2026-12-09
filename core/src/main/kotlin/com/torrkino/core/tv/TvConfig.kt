@@ -1,5 +1,6 @@
 package com.torrkino.core.tv
 
+import com.torrkino.core.util.Lang
 import com.torrkino.core.config.ConfigJson
 import kotlinx.serialization.Serializable
 
@@ -24,7 +25,11 @@ data class TvGroup(
     /** Заголовок ряда на экране. */
     val title: String,
     val channels: List<TvChannel> = emptyList(),
-)
+    /** Заголовок по-украински (если не задан — как title). */
+    val titleUk: String? = null,
+) {
+    val displayTitle: String get() = if (Lang.isUk) titleUk ?: title else title
+}
 
 @Serializable
 data class TvChannel(
