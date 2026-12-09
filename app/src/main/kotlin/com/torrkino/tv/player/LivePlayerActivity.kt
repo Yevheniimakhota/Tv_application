@@ -131,6 +131,7 @@ class LivePlayerActivity : ComponentActivity() {
 
     /** Режим экрана: обычный поток — средствами плеера; эфир YouTube — масштабом страницы (кадр 16:9). */
     private fun applyScale(v: VideoScale) {
+        Log.i(TAG, "scale ${v.id}")
         playerView.resizeMode = v.resizeMode
         web?.let { scaleWeb(it) }
         scaleChip.text = scaleLabel(v)

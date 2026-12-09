@@ -223,6 +223,12 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     adb shell input keyevent KEYCODE_DPAD_CENTER
     sleep 2
     shot 29-scale-fit
+    scales=$(adb logcat -d -s TorrKinoPlayer:I | grep -o "scale [a-z]*" | tail -n 3 | tr '\n' ' ')
+    log "Режимы экрана по порядку: $scales"
+    if [ "$scales" != "scale zoom scale stretch scale fit " ]; then
+      log "ОШИБКА: режим экрана переключился не так: ожидали zoom → stretch → fit"
+      FAIL=1
+    fi
   fi
 fi
 

@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
+import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
@@ -410,6 +411,7 @@ class PlayerActivity : ComponentActivity() {
             }
             return true
         }
+        if (handleScaleButtonKey(event)) return true
         if (event.action == KeyEvent.ACTION_DOWN && !playerView.isControllerFullyVisible) {
             when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_LEFT -> {
@@ -555,6 +557,40 @@ class PlayerActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Кнопка «⛶ Экран» с пульта, без расчёта на поиск фокуса Android (он мог увести на шестерёнку):
+     * «вверх» с любой кнопки панели — на неё, «вниз» с неё — на паузу, ОК на ней срабатывает,
+     * даже когда панель уже начала прятаться.
+     */
+    private fun handleScaleButtonKey(event: KeyEvent): Boolean {
+        if (!::scaleButton.isInitialized || !scaleButton.isShown) return false
+        val down = event.action == KeyEvent.ACTION_DOWN
+        when (event.keyCode) {
+            KeyEvent.KEYCODE_DPAD_UP -> {
+                if (scaleButton.hasFocus() || !playerView.isControllerFullyVisible) return false
+                if (down) {
+                    scaleButton.requestFocus()
+                    playerView.showController()
+                }
+                return true
+            }
+            KeyEvent.KEYCODE_DPAD_DOWN -> {
+                if (!scaleButton.hasFocus()) return false
+                if (down) {
+                    mediaId("exo_play_pause")?.let { playerView.findViewById<View>(it) }?.requestFocus()
+                    playerView.showController()
+                }
+                return true
+            }
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                if (!scaleButton.hasFocus()) return false
+                if (down && event.repeatCount == 0) scaleButton.performClick()
+                return true
+            }
+        }
+        return false
+    }
+
     /** Идентификатор элемента стандартной панели плеера по имени (без жёсткой привязки к версии библиотеки). */
     @android.annotation.SuppressLint("DiscouragedApi")
     private fun mediaId(name: String): Int? = resources.getIdentifier(name, "id", packageName).takeIf { it != 0 }
@@ -576,6 +612,7 @@ class PlayerActivity : ComponentActivity() {
             isFocusableInTouchMode = true
         }
         scaler = VideoScaler(graph.prefs) { v ->
+            Log.i("TorrKinoPlayer", "scale ${v.id}")
             playerView.resizeMode = v.resizeMode
             scaleButton.text = scaleLabel(v)
             showInfo("Экран: ${v.label} — ${v.hint}")
