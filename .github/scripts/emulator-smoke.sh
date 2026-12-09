@@ -105,6 +105,10 @@ sleep 2
 key KEYCODE_DPAD_DOWN
 sleep 1
 log "Поиск свободного фильма и открытие из результатов"
+# В поле остался запрос из карточки фильма — стереть
+adb shell input keyevent KEYCODE_MOVE_END
+adb shell input keyevent $(for i in $(seq 1 40); do printf 'KEYCODE_DEL '; done)
+sleep 2
 adb shell input text "Big%sBuck%sBunny"
 key KEYCODE_ENTER
 sleep 30

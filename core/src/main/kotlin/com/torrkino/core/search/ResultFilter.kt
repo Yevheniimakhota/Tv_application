@@ -36,15 +36,24 @@ fun applyFilter(
             (!filter.hideDead || r.seeders == null || r.seeders > 0)
     }
     val bySeeders = compareByDescending<TorrentResult> { it.seeders ?: -1 }
-    val comparator: Comparator<TorrentResult> = when (filter.sort) {
+    val order: Comparator<TorrentResult> = when (filter.sort) {
         SortOrder.SEEDERS -> bySeeders
         SortOrder.QUALITY -> compareBy<TorrentResult> { qualityOrder[it.info.qualityId] ?: Int.MAX_VALUE }
             .then(bySeeders)
         SortOrder.SIZE_DESC -> compareByDescending<TorrentResult> { it.sizeBytes ?: -1 }
         SortOrder.SIZE_ASC -> compareBy<TorrentResult> { it.sizeBytes ?: Long.MAX_VALUE }
     }
+    // Раздачи только с оригинальной дорожкой (зарубежные трекеры) — после раздач с русской озвучкой,
+    // даже если сидов у них больше. Кто выбрал в фильтре «Оригинал», получает обычный порядок.
+    val originalLast = ORIGINAL_VOICE !in filter.voiceIds
+    val comparator = if (originalLast) compareBy<TorrentResult> { it.isOriginalOnly() }.then(order) else order
     return filtered.sortedWith(comparator)
 }
+
+const val ORIGINAL_VOICE = "original"
+
+/** В раздаче только оригинальная дорожка, без перевода. */
+fun TorrentResult.isOriginalOnly(): Boolean = info.voiceIds.isNotEmpty() && info.voiceIds.all { it == ORIGINAL_VOICE }
 
 /** Студии, встречающиеся в результатах, по частоте — для выпадающего списка. */
 fun studiosIn(results: List<TorrentResult>): List<String> =
