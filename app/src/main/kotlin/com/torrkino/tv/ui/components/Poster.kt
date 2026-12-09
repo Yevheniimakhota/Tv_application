@@ -126,18 +126,20 @@ fun PosterCard(
             title,
             style = MaterialTheme.typography.labelLarge,
             color = if (focused) Palette.Text else Palette.TextDim,
+            // Все карточки одной высоты (название — всегда две строки, подпись — всегда одна):
+            // иначе «вниз» с короткой карточки уводит фокус на соседнюю высокую в том же ряду
+            minLines = 2,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        if (!subtitle.isNullOrBlank()) {
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.labelSmall,
-                color = Palette.TextDim,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        Text(
+            subtitle.orEmpty(),
+            style = MaterialTheme.typography.labelSmall,
+            color = Palette.TextDim,
+            minLines = 1,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
