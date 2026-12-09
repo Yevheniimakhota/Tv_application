@@ -48,9 +48,23 @@ private val typography = Typography(
     labelMedium = TextStyle(fontSize = 14.sp),
 )
 
+// На телефоне экран близко к глазам — шрифт обычного размера
+private val phoneTypography = Typography(
+    headlineMedium = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold),
+    headlineSmall = TextStyle(fontSize = 21.sp, fontWeight = FontWeight.Bold),
+    titleLarge = TextStyle(fontSize = 19.sp, fontWeight = FontWeight.SemiBold),
+    titleMedium = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium),
+    titleSmall = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium),
+    bodyLarge = TextStyle(fontSize = 15.sp),
+    bodyMedium = TextStyle(fontSize = 14.sp),
+    labelLarge = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium),
+    labelMedium = TextStyle(fontSize = 12.sp),
+    labelSmall = TextStyle(fontSize = 11.sp),
+)
+
 @Composable
-fun TorrKinoTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = colors, typography = typography) {
+fun TorrKinoTheme(phone: Boolean = false, content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = colors, typography = if (phone) phoneTypography else typography) {
         // Цвет текста по умолчанию — светлый (без этого текст вне Surface получается чёрным)
         CompositionLocalProvider(LocalContentColor provides Palette.Text, content = content)
     }

@@ -30,6 +30,7 @@ import com.torrkino.core.torrserver.TorrentFile
 import com.torrkino.core.util.formatSize
 import com.torrkino.tv.engine.OpenedTorrent
 import com.torrkino.tv.graph
+import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.CenterMessage
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.TvButton
@@ -102,7 +103,7 @@ fun TorrentScreen(
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 24.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = LocalUi.current.edge(40.dp), vertical = 20.dp)) {
         Text(
             title,
             style = MaterialTheme.typography.titleLarge,

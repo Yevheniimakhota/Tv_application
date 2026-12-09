@@ -46,6 +46,9 @@ import com.torrkino.tv.data.CacheLocation
 import com.torrkino.tv.engine.EngineState
 import com.torrkino.tv.engine.StorageInfo
 import com.torrkino.tv.graph
+import com.torrkino.tv.player.VideoScale
+import com.torrkino.tv.ui.Device
+import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.SectionTitle
 import com.torrkino.tv.ui.components.TvButton
@@ -99,7 +102,7 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
     }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 20.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = LocalUi.current.edge(40.dp), vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         contentPadding = PaddingValues(6.dp),
     ) {
@@ -150,6 +153,52 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
                     }
                 }
                 engineWarning?.let { Text("⚠ $it", color = Palette.Warn) }
+            }
+        }
+
+        // ---------------- экран
+        item {
+            val t = tick
+            val mode = remember(t) { prefs.uiMode }
+            val scale = remember(t) { VideoScale.of(prefs.videoScale) }
+            val detected = remember { if (Device.looksLikeTv(context)) "телевизор" else "телефон" }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionTitle("Экран")
+                HRow {
+                    Text("Вид интерфейса:", color = Palette.TextDim)
+                    listOf(
+                        Device.MODE_AUTO to "Автоматически ($detected)",
+                        Device.MODE_TV to "Телевизор",
+                        Device.MODE_PHONE to "Телефон",
+                    ).forEach { (id, label) ->
+                        TvChip(label, selected = mode == id, onClick = {
+                            if (mode != id) {
+                                prefs.uiMode = id
+                                tick++
+                                // Шрифты, отступы и поворот экрана выбираются при запуске окна
+                                (context as? Activity)?.recreate()
+                            }
+                        })
+                    }
+                }
+                Text(
+                    "Телевизор — крупно, управление пультом, всегда горизонтально. Телефон — компактно, для пальцев, " +
+                        "экран поворачивается вслед за телефоном; видео всегда горизонтально.",
+                    color = Palette.TextDim,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                HRow {
+                    Text("Видео в плеере:", color = Palette.TextDim)
+                    VideoScale.entries.forEach { v ->
+                        TvChip(v.label, selected = scale == v, onClick = { prefs.videoScale = v.id; tick++ })
+                    }
+                }
+                Text(
+                    "${scale.label}: ${scale.hint}. Во время просмотра режим меняется кнопкой «⛶ Экран» на панели плеера " +
+                        "(с пульта — «вверх» с кнопок панели), на телефоне — ещё и щипком двумя пальцами.",
+                    color = Palette.TextDim,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
         }
 

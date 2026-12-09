@@ -109,6 +109,16 @@ class AppPrefs(context: Context) {
         get() = p.getBoolean("hide_cam_new", true)
         set(v) = p.edit().putBoolean("hide_cam_new", v).apply()
 
+    /** Вид интерфейса: auto — по устройству, tv — телевизор, phone — телефон. */
+    var uiMode: String
+        get() = p.getString("ui_mode", null) ?: "auto"
+        set(v) = p.edit().putString("ui_mode", v).apply()
+
+    /** Режим экрана в плеере: fit — вписать, zoom — заполнить (края обрезаются), stretch — растянуть. */
+    var videoScale: String
+        get() = p.getString("video_scale", null) ?: "fit"
+        set(v) = p.edit().putString("video_scale", v).apply()
+
     /** User-Agent встроенного браузера: с ним сайт принимает cookie проверки Cloudflare. */
     var browserUserAgent: String?
         get() = p.getString("browser_ua", null)

@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.PosterCard
 import com.torrkino.tv.ui.components.PosterRow
@@ -54,7 +55,7 @@ fun ForYouScreen(
     LazyColumn(
         state = vm.forYouList,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 28.dp, end = 28.dp, bottom = 40.dp),
+        contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
     ) {
         if (resume.isNotEmpty()) {
             item(key = "resume") { ResumeRow(vm, "foryou", resume, returnFocus, entry, onResume) }

@@ -55,6 +55,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.search.TorrentResult
 import com.torrkino.core.util.formatSize
+import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.Tag
 import com.torrkino.tv.ui.components.TvButton
@@ -134,9 +135,11 @@ fun SearchScreen(
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(start = 36.dp, end = 36.dp, top = 8.dp, bottom = 12.dp)) {
+    Column(Modifier.fillMaxSize().padding(start = LocalUi.current.edge(36.dp), end = LocalUi.current.edge(36.dp), top = 8.dp, bottom = 12.dp)) {
         // ---------- верхняя панель
-        HRow(spacing = 14.dp, modifier = Modifier.fillMaxWidth()) {
+        val compact = LocalUi.current.compact
+        // Телефон вертикально: строка поиска на всю ширину, кнопки — под ней
+        HRow(spacing = if (compact) 8.dp else 14.dp, modifier = Modifier.fillMaxWidth()) {
             OutlinedTextField(
                 value = field,
                 onValueChange = {
@@ -159,7 +162,7 @@ fun SearchScreen(
                 ),
                 textStyle = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier
-                    .weight(1f)
+                    .then(if (compact) Modifier.fillMaxWidth() else Modifier.weight(1f))
                     .onFocusChanged { searchFocused = it.hasFocus }
                     .focusRequester(searchFocus)
                     .onPreviewKeyEvent { e ->

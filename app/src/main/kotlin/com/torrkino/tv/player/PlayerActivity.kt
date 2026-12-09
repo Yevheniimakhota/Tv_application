@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
+import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
@@ -43,6 +44,7 @@ import com.torrkino.core.util.formatSize
 import com.torrkino.core.util.formatSpeed
 import com.torrkino.tv.engine.StorageInfo
 import com.torrkino.tv.graph
+import com.torrkino.tv.ui.Device
 import com.torrkino.tv.ui.torrent.formatTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -90,6 +92,8 @@ class PlayerActivity : ComponentActivity() {
     private lateinit var btnSecondary: Button
     private lateinit var badge: TextView
     private lateinit var info: TextView
+    private lateinit var scaler: VideoScaler
+    private lateinit var scaleButton: Button
 
     private var player: ExoPlayer? = null
     private var prepareJob: Job? = null
@@ -113,7 +117,9 @@ class PlayerActivity : ComponentActivity() {
         fileName = intent.getStringExtra(EXTRA_FILE_NAME) ?: "video"
         title = intent.getStringExtra(EXTRA_TITLE) ?: fileName
 
+        Device.applyOrientation(this, video = true)
         setContentView(buildViews())
+        enterVideoFullscreen()
         resumePosition = graph.prefs.savedPosition(hash, fileId)
 
         onBackPressedDispatcher.addCallback(this) {
@@ -397,6 +403,15 @@ class PlayerActivity : ComponentActivity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (overlay.visibility == View.VISIBLE) return super.dispatchKeyEvent(event)
+        // Кнопка «Меню» или «Формат экрана» на пульте — сменить режим экрана
+        if (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_TV_ZOOM_MODE) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                scaler.next()
+                playerView.showController()
+            }
+            return true
+        }
+        if (handleScaleButtonKey(event)) return true
         if (event.action == KeyEvent.ACTION_DOWN && !playerView.isControllerFullyVisible) {
             when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_LEFT -> {
@@ -509,6 +524,77 @@ class PlayerActivity : ComponentActivity() {
 
     private fun dp(v: Int): Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 
+    private fun scaleLabel(v: VideoScale) = "⛶ Экран: ${v.label}"
+
+    /**
+     * Кнопка режима экрана — в правом верхнем углу панели управления: появляется и прячется вместе с ней.
+     * С пульта: «вверх» с кнопок панели.
+     */
+    private fun addScaleButton() {
+        scaleButton = tvButton().apply {
+            id = View.generateViewId()
+            textSize = 15f
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+            text = scaleLabel(scaler.current)
+            setOnClickListener {
+                scaler.next()
+                playerView.showController()
+            }
+        }
+        val params = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
+            .apply { setMargins(dp(24), dp(20), dp(24), dp(20)) }
+        val controller = mediaId("exo_controller")?.let { playerView.findViewById<View>(it) } as? FrameLayout
+        if (controller != null) {
+            controller.addView(scaleButton, params)
+            val playPause = mediaId("exo_play_pause")
+            listOf("exo_play_pause", "exo_rew", "exo_ffwd", "exo_prev", "exo_next", "exo_progress", "exo_settings").forEach { name ->
+                mediaId(name)?.let { controller.findViewById<View>(it) }?.nextFocusUpId = scaleButton.id
+            }
+            playPause?.let { scaleButton.nextFocusDownId = it }
+        } else {
+            // Панели нет (другая версия плеера) — кнопка поверх видео, всегда видна
+            (playerView.parent as? FrameLayout ?: playerView.rootView as? FrameLayout)?.addView(scaleButton, params)
+        }
+    }
+
+    /**
+     * Кнопка «⛶ Экран» с пульта, без расчёта на поиск фокуса Android (он мог увести на шестерёнку):
+     * «вверх» с любой кнопки панели — на неё, «вниз» с неё — на паузу, ОК на ней срабатывает,
+     * даже когда панель уже начала прятаться.
+     */
+    private fun handleScaleButtonKey(event: KeyEvent): Boolean {
+        if (!::scaleButton.isInitialized || !scaleButton.isShown) return false
+        val down = event.action == KeyEvent.ACTION_DOWN
+        when (event.keyCode) {
+            KeyEvent.KEYCODE_DPAD_UP -> {
+                if (scaleButton.hasFocus() || !playerView.isControllerFullyVisible) return false
+                if (down) {
+                    scaleButton.requestFocus()
+                    playerView.showController()
+                }
+                return true
+            }
+            KeyEvent.KEYCODE_DPAD_DOWN -> {
+                if (!scaleButton.hasFocus()) return false
+                if (down) {
+                    mediaId("exo_play_pause")?.let { playerView.findViewById<View>(it) }?.requestFocus()
+                    playerView.showController()
+                }
+                return true
+            }
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                if (!scaleButton.hasFocus()) return false
+                if (down && event.repeatCount == 0) scaleButton.performClick()
+                return true
+            }
+        }
+        return false
+    }
+
+    /** Идентификатор элемента стандартной панели плеера по имени (без жёсткой привязки к версии библиотеки). */
+    @android.annotation.SuppressLint("DiscouragedApi")
+    private fun mediaId(name: String): Int? = resources.getIdentifier(name, "id", packageName).takeIf { it != 0 }
+
     private fun buildViews(): View {
         val root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
 
@@ -525,6 +611,14 @@ class PlayerActivity : ComponentActivity() {
             isFocusable = true
             isFocusableInTouchMode = true
         }
+        scaler = VideoScaler(graph.prefs) { v ->
+            Log.i("TorrKinoPlayer", "scale ${v.id}")
+            playerView.resizeMode = v.resizeMode
+            scaleButton.text = scaleLabel(v)
+            showInfo("Экран: ${v.label} — ${v.hint}")
+        }
+        playerView.resizeMode = scaler.current.resizeMode
+        scaler.attachPinch(playerView)
         root.addView(playerView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
         badge = TextView(this).apply {
@@ -539,7 +633,7 @@ class PlayerActivity : ComponentActivity() {
         }
         root.addView(
             badge,
-            FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.CENTER_HORIZONTAL)
                 .apply { setMargins(dp(24), dp(24), dp(24), dp(24)) },
         )
 
@@ -596,8 +690,10 @@ class PlayerActivity : ComponentActivity() {
         overlay.addView(buttons)
         root.addView(
             overlay,
-            FrameLayout.LayoutParams(dp(680), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER),
+            // На телефоне экран уже — окно не шире экрана
+            FrameLayout.LayoutParams(minOf(dp(680), resources.displayMetrics.widthPixels - dp(32)), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER),
         )
+        addScaleButton()
         return root
     }
 }

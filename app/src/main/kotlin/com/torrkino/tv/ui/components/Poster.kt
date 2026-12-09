@@ -6,7 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,8 +61,10 @@ fun PosterCard(
     height: Dp = PosterHeight,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val focused by interaction.collectIsFocusedAsState()
-    val scale by animateFloatAsState(if (focused) 1.08f else 1f, label = "posterScale")
+    val focused by interaction.collectFocusVisibleAsState()
+    val pressed by interaction.collectIsPressedAsState()
+    // Пульт: в фокусе карточка крупнее; палец: при нажатии чуть «проседает»
+    val scale by animateFloatAsState(if (focused) 1.08f else if (pressed) 0.96f else 1f, label = "posterScale")
     // Отладочная сборка: куда перешёл фокус (для проверки на эмуляторе)
     if (BuildConfig.DEBUG) LaunchedEffect(focused) { if (focused) Log.d("TorrKinoFocus", "card $title") }
     val shape = RoundedCornerShape(10.dp)
