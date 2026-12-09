@@ -3,6 +3,7 @@ package com.torrkino.core.live
 import com.torrkino.core.TestConfigs
 import com.torrkino.core.net.PersistentCookieJar
 import com.torrkino.core.net.defaultHttpClient
+import com.torrkino.core.search.CloudflareChallengeException
 import com.torrkino.core.search.Credentials
 import com.torrkino.core.search.LoginResult
 import com.torrkino.core.search.PlaySource
@@ -77,8 +78,9 @@ class LiveTrackersTest {
                     }
                 }
             } catch (e: Exception) {
-                if (e.message?.contains("сайт недоступен") == true) {
-                    // С серверов GitHub часть трекеров закрыта (Cloudflare, блокировки) — это не ошибка парсера
+                if (e.message?.contains("сайт недоступен") == true || e is CloudflareChallengeException) {
+                    // С серверов GitHub часть трекеров закрыта (Cloudflare, блокировки) — это не ошибка парсера.
+                    // Проверку браузера на ТВ проходит встроенный браузер, здесь его нет.
                     report.appendLine("⚠️  ${def.name}: недоступен с этого сервера — ${e.message}")
                 } else {
                     failures++
