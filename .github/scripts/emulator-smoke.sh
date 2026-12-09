@@ -215,18 +215,14 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     sleep 1.5
     shot 27-scale-button-focus
     adb shell input keyevent KEYCODE_DPAD_CENTER
-    sleep 2
+    sleep 1.5
     shot 28-scale-stretch
-    # Панель прячется через 5 с без нажатий: «вверх» (фокус остаётся на кнопке) — панель снова на экране
-    adb shell input keyevent KEYCODE_DPAD_UP
-    sleep 0.5
+    # ОК подряд: каждое нажатие продлевает показ панели, фокус остаётся на кнопке
     adb shell input keyevent KEYCODE_DPAD_CENTER
-    sleep 2
+    sleep 1.5
     shot 29-scale-original
-    adb shell input keyevent KEYCODE_DPAD_UP
-    sleep 0.5
     adb shell input keyevent KEYCODE_DPAD_CENTER
-    sleep 2
+    sleep 1.5
     shot 29b-scale-fit
     scales=$(adb logcat -d -s TorrKinoPlayer:I | grep -o "scale [a-z]*" | tail -n 4 | tr '\n' ' ')
     log "Режимы экрана по порядку: $scales"
@@ -234,6 +230,13 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
       log "ОШИБКА: режим экрана переключился не так: ожидали zoom → stretch → original → fit"
       FAIL=1
     fi
+    # «100%»: область видео получила размер кадра (на экране 1080p видео 1080p выглядит как «Вписать»)
+    frame=$(adb logcat -d -s TorrKinoPlayer:* | grep -oE "frame [0-9]+x[0-9]+|video frame not found" | tail -n 1)
+    log "100%: ${frame:-нет записи о размере области видео}"
+    case "$frame" in
+      "frame "[1-9]*) ;;
+      *) log "ОШИБКА: режим «100%» не задал размер области видео"; FAIL=1 ;;
+    esac
   fi
 fi
 

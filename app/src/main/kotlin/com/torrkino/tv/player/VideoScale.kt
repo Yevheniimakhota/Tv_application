@@ -5,6 +5,7 @@ package com.torrkino.tv.player
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Build
+import android.util.Log
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
@@ -125,8 +126,12 @@ fun PlayerView.applyVideoScale(v: VideoScale, size: VideoSize?) {
     resizeMode = v.resizeMode
     @Suppress("DiscouragedApi")
     val frameId = resources.getIdentifier("exo_content_frame", "id", context.packageName)
-    val frame = (if (frameId != 0) findViewById<View>(frameId) else null) ?: return
-    val lp = frame.layoutParams as? FrameLayout.LayoutParams ?: return
+    val frame = (if (frameId != 0) findViewById<View>(frameId) else null)
+    val lp = frame?.layoutParams as? FrameLayout.LayoutParams
+    if (frame == null || lp == null) {
+        Log.w("TorrKinoPlayer", "video frame not found")
+        return
+    }
     var w = ViewGroup.LayoutParams.MATCH_PARENT
     var h = ViewGroup.LayoutParams.MATCH_PARENT
     if (v == VideoScale.ORIGINAL && size != null && size.width > 0 && size.height > 0) {
@@ -139,6 +144,7 @@ fun PlayerView.applyVideoScale(v: VideoScale, size: VideoSize?) {
         lp.height = h
         lp.gravity = Gravity.CENTER
         frame.layoutParams = lp
+        Log.i("TorrKinoPlayer", "frame ${w}x$h")
     }
 }
 

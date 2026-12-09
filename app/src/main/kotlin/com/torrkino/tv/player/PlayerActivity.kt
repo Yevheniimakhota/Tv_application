@@ -624,7 +624,12 @@ class PlayerActivity : ComponentActivity() {
             }
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                 if (!scaleButton.hasFocus()) return false
-                if (down && event.repeatCount == 0) scaleButton.performClick()
+                if (down && event.repeatCount == 0) {
+                    scaleButton.performClick()
+                    // Нажатие мимо панели плеера не продлевает её показ: без этого панель пряталась
+                    // через 5 с после последней стрелки, и следующее ОК терялось
+                    playerView.showController()
+                }
                 return true
             }
         }
