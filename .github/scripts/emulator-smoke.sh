@@ -217,6 +217,9 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     adb shell input keyevent KEYCODE_DPAD_CENTER
     sleep 2
     shot 28-scale-stretch
+    # Панель прячется через 5 с без нажатий: «вверх» (фокус остаётся на кнопке) — панель снова на экране
+    adb shell input keyevent KEYCODE_DPAD_UP
+    sleep 0.5
     adb shell input keyevent KEYCODE_DPAD_CENTER
     sleep 2
     shot 29-scale-fit
@@ -301,7 +304,16 @@ log "ТВ: TVP Info (эфир TVP, доступен и вне Польши)"
 key KEYCODE_DPAD_LEFT
 sleep 1
 key KEYCODE_DPAD_CENTER
-if live_wait tvp_info 40; then log "TVP Info играет"; else log "ОШИБКА: TVP Info не запустился"; FAIL=1; fi
+if live_wait tvp_info 40; then
+  log "TVP Info играет"
+elif adb logcat -d -s TorrKinoLive:I | grep -A12 "source 1/2 tvp tvp_info" | grep -q "Response code: 403"; then
+  # Адрес эфира от TVP получен, но сам поток TVP закрыл для этой страны (так бывает с отдельными передачами).
+  # Проверка идёт из США — в Польше канал открывается.
+  log "⚠ TVP Info: TVP закрыл поток для страны проверки (ответ 403) — адрес эфира приложение получило"
+else
+  log "ОШИБКА: TVP Info не запустился"
+  FAIL=1
+fi
 sleep 5
 shot 35h-tvp-info
 key KEYCODE_BACK
@@ -410,9 +422,14 @@ shot 61-phone-home-scrolled
 adb shell input swipe 540 900 540 1900 500
 sleep 2
 wake
-key KEYCODE_DPAD_DOWN KEYCODE_DPAD_CENTER
+# Первый ряд — «Продолжить просмотр» (если Big Buck Bunny смотрели), фильм — в следующем
+if [ -n "${FILE_ID:-}" ]; then key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; else key KEYCODE_DPAD_DOWN; fi
+key KEYCODE_DPAD_CENTER
 sleep 6
 shot 62-phone-details
+adb shell input swipe 540 1900 540 700 500
+sleep 2
+shot 62a-phone-details-scrolled
 key KEYCODE_BACK
 sleep 2
 log "Телефон: вкладка «Поиск» и «Настройки» (вкладки прокручиваются)"
