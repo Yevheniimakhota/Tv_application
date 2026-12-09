@@ -116,8 +116,14 @@ class BrowserActivity : ComponentActivity() {
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                 val host = request.url.host ?: return
                 val why = describe(error)
-                failed[host] = why
-                if (request.isForMainFrame) onMainError(host, why)
+                if (request.isForMainFrame) {
+                    failed[host] = why
+                    onMainError(host, why)
+                } else if (!host.endsWith(".challenges.cloudflare.com")) {
+                    // Проверка сама нарочно обращается к несуществующим адресам вида
+                    // xxx.challenges.cloudflare.com (так везде, где она проходит) — это не сбой сети
+                    failed[host] = why
+                }
             }
 
             override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, response: WebResourceResponse) {
