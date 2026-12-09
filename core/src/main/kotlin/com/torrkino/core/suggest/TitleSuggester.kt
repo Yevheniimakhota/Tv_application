@@ -71,16 +71,24 @@ private val FILM_WORDS = listOf("фильм", "сериал", "мультфил�
 private val NOT_FILM_WORDS = listOf(
     "эпизод", "сезон", "серия ", "саундтрек", "альбом", "песня", "сингл", "персонаж", "видеоигра", "компьютерная игра",
     "episode", "season", "soundtrack", "character", "video game", "список", "актёр", "актер", "актриса", "режиссёр", "режиссер",
+    "франшиз", "вселенная", "вымышлен", "franchise", "universe", "fictional",
 )
+private val SERIES_WORDS = setOf("сериал", "мультсериал", "series")
 /**
  * Описание — про фильм или сериал: слово «фильм»/«сериал» стоит раньше слов вроде «саундтрек», «эпизод», «актриса».
  * «фильм 2015 года режиссёра Гая Ричи» — да; «саундтрек к фильму», «эпизод телесериала», «актриса телесериалов» — нет.
  */
 private fun describesFilm(desc: String): Boolean {
-    val film = FILM_WORDS.mapNotNull { w -> desc.indexOf(w).takeIf { it >= 0 } }.minOrNull() ?: return false
+    val film = firstFilmWord(desc)?.second ?: return false
     val other = NOT_FILM_WORDS.mapNotNull { w -> desc.indexOf(w).takeIf { it >= 0 } }.minOrNull() ?: return true
     return film < other
 }
+
+/** Первое слово-тип в описании и где оно стоит: «фильм 2019 года, продолжение сериала…» → «фильм». */
+private fun firstFilmWord(desc: String): Pair<String, Int>? =
+    FILM_WORDS.mapNotNull { w -> desc.indexOf(w).takeIf { it >= 0 }?.let { w to it } }
+        // «мультсериал» и «сериал» на одном месте: выигрывает более длинное слово, которое начинается раньше
+        .minWithOrNull(compareBy<Pair<String, Int>> { it.second }.thenByDescending { it.first.length })
 
 private val YEAR = Regex("""\b(18[89]\d|19\d{2}|20\d{2})\b""")
 
@@ -92,8 +100,10 @@ fun parseWikidataSuggestions(json: String): List<TitleSuggestion> {
         val label = o["label"]?.jsonPrimitive?.content?.trim().orEmpty()
         val desc = o["description"]?.jsonPrimitive?.content?.lowercase().orEmpty()
         if (label.isEmpty() || desc.isEmpty()) return@mapNotNull null
+        // Названия понятий пишутся со строчной буквы («дюна» — песчаный холм), фильмов — с заглавной
+        if (label.first().let { it.isLowerCase() && it in 'а'..'я' }) return@mapNotNull null
         if (!describesFilm(desc)) return@mapNotNull null
-        val series = desc.contains("сериал") || desc.contains("series")
+        val series = firstFilmWord(desc)?.first?.let { it in SERIES_WORDS } == true
         TitleSuggestion(
             title = label,
             year = YEAR.find(desc)?.value?.toInt(),

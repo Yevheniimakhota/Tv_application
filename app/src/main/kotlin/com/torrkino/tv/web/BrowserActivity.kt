@@ -47,6 +47,8 @@ class BrowserActivity : ComponentActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private var autoSubmitted = false
     private var done = false
+    /** Указатель уже поставлен на флажок проверки — второй раз не двигаем, чтобы не мешать человеку. */
+    private var cursorOnCheckbox = false
 
     private val poller = object : Runnable {
         override fun run() {
@@ -124,11 +126,25 @@ class BrowserActivity : ComponentActivity() {
         }
     }
 
-    private fun onState(state: String) {
+    private fun onState(raw: String) {
+        val state = raw.substringBefore('|')
+        if (state != "challenge") cursorOnCheckbox = false
         when (state) {
-            "challenge" -> setStatus(
-                "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — наведите на него указатель и нажмите ОК.",
-            )
+            "challenge" -> {
+                // Флажок «Я не робот» нашёлся — ставим на него указатель; нажимает человек
+                val xy = raw.substringAfter('|', "").split(',').mapNotNull { it.toFloatOrNull() }
+                if (xy.size == 2 && !cursorOnCheckbox) {
+                    cursorOnCheckbox = true
+                    cursor.moveTo(web.left + xy[0], web.top + xy[1])
+                }
+                setStatus(
+                    if (cursorOnCheckbox) {
+                        "Сайт проверяет браузер. Указатель — на флажке «Я не робот» (Verify you are human): нажмите ОК."
+                    } else {
+                        "Сайт проверяет браузер, подождите. Если появится флажок «Я не робот» — наведите на него указатель и нажмите ОК."
+                    },
+                )
+            }
             "captcha" -> setStatus(
                 "Сайт просит код с картинки: наведите указатель на поле кода, нажмите ОК, наберите код и нажмите «Вход».",
             )
@@ -180,7 +196,13 @@ class BrowserActivity : ComponentActivity() {
         return """(function(UF,PF,U,P,AUTO,CAP){
 var d=document,h=d.documentElement?d.documentElement.outerHTML:'';
 if(location.href==='about:blank'||d.readyState==='loading')return 'wait';
-if(window._cf_chl_opt||/<title>\s*(Just a moment|Один момент|Attention Required)/i.test(h))return 'challenge';
+if(window._cf_chl_opt||/<title>\s*(Just a moment|Один момент|Attention Required)/i.test(h)){
+var box=null,w=d.querySelector('input[name="cf-turnstile-response"],input[id^="cf-chl-widget"]');
+if(w)box=w.parentElement;
+if(!box)box=d.querySelector('iframe[src*="challenges.cloudflare.com"]');
+if(box){var b=box.getBoundingClientRect(),v=window.visualViewport,k=(v?v.scale:1)*(window.devicePixelRatio||1);
+if(b.width>120&&b.height>30)return 'challenge|'+Math.round((b.left-(v?v.offsetLeft:0)+22)*k)+','+Math.round((b.top-(v?v.offsetTop:0)+b.height/2)*k);}
+return 'challenge';}
 var uf=UF?d.querySelector('input[name="'+UF+'"]'):null;
 if(!uf)return 'page';
 var pf=PF?d.querySelector('input[name="'+PF+'"]'):null;
@@ -215,7 +237,7 @@ return window.__tkSent?'submitted':'form';
 
     /** Сдвинуть указатель; у края экрана — прокрутить страницу. Чем дольше держать кнопку, тем быстрее. */
     private fun move(dx: Int, dy: Int, repeat: Int) {
-        val step = dp(9) * (1f + min(repeat, 15) / 3f)
+        val step = dp(16) * (1f + min(repeat, 12) / 4f)
         val left = web.left.toFloat()
         val top = web.top.toFloat()
         val right = web.right - 1f

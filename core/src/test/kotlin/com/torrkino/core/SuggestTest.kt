@@ -43,6 +43,30 @@ class SuggestTest {
     }
 
     @Test
+    fun filmIsNotSeriesBecauseOfItsDescription() {
+        val s = parseWikidataSuggestions(
+            """
+            {"search":[
+              {"label":"Во все тяжкие","description":"Американский криминально-драматический телесериал (2008–2013)"},
+              {"label":"Путь: Во все тяжкие. Фильм","description":"американский фильм 2019 года, продолжение сериала «Во все тяжкие»"},
+              {"label":"Вселенная «Во все тяжкие»","description":"медиафраншиза: телесериалы и фильм"},
+              {"label":"вселенная Гиллигана","description":"вымышленная вселенная телесериалов Винса Гиллигана"},
+              {"label":"дюна","description":"песчаный холм, упоминается в фильме"},
+              {"label":"Гравити Фолз","description":"американский мультсериал 2012 года"}
+            ]}
+            """.trimIndent(),
+        )
+        assertEquals(
+            listOf(
+                TitleSuggestion("Во все тяжкие", 2008, "сериал"),
+                TitleSuggestion("Путь: Во все тяжкие. Фильм", 2019, null),
+                TitleSuggestion("Гравити Фолз", 2012, "сериал"),
+            ),
+            s,
+        )
+    }
+
+    @Test
     fun localMatchesWordStarts() {
         val known = listOf(
             TitleSuggestion("Агенты А.Н.К.Л.", 2015),
