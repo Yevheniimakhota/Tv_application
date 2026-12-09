@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -36,7 +37,15 @@ class WebViewSolver(
     private val mutex = Mutex()
     private val failedAt = ConcurrentHashMap<String, Long>()
 
+    /**
+     * Открыт видимый браузер: незаметную проверку не запускаем — два браузера с общими cookie
+     * мешают друг другу пройти проверку Cloudflare.
+     */
+    @Volatile
+    var paused = false
+
     override suspend fun solve(url: String): BrowserPage? {
+        if (paused) return null
         val host = url.toHttpUrlOrNull()?.host ?: return null
         failedAt[host]?.let { if (System.currentTimeMillis() - it < COOLDOWN_MS) return null }
         return mutex.withLock {
@@ -100,6 +109,13 @@ class WebViewSolver(
             // Сайт не открылся вовсе (нет сети, DNS) — страница ошибки WebView нам не нужна
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                 if (request.isForMainFrame) finish(null)
+            }
+
+            // Движок браузера упал — без этого вместе с ним закрылось бы всё приложение
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                Log.w(TAG, "renderer gone (crash=${detail.didCrash()})")
+                finish(null)
+                return true
             }
         }
         cont.invokeOnCancellation { handler.post { finish(null) } }

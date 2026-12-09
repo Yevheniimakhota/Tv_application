@@ -10,14 +10,20 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.text.TextUtils
 import android.util.Log
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.inputmethod.InputMethodManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
@@ -49,6 +55,19 @@ class BrowserActivity : ComponentActivity() {
     private var done = false
     /** Указатель уже поставлен на флажок проверки — второй раз не двигаем, чтобы не мешать человеку. */
     private var cursorOnCheckbox = false
+    /** Какое зеркало открыто: если сайт не открылся, пробуем следующее. */
+    private var mirror = 0
+    /** Страница не открылась (нет сети, DNS): «адрес — причина». */
+    private var mainError: String? = null
+    private var errorRetries = 0
+    /** С какого момента на экране проверка Cloudflare и сколько раз начинали её заново. */
+    private var challengeSince = 0L
+    private var challengeReloads = 0
+    private var stuck = false
+    /** Когда человек последний раз нажимал кнопку пульта или касался экрана. */
+    private var lastInputAt = 0L
+    /** Неудачные запросы страницы («адрес — ошибка»): показываем, если проверка не проходит. */
+    private val failed = LinkedHashMap<String, String>()
 
     private val poller = object : Runnable {
         override fun run() {
@@ -68,7 +87,7 @@ class BrowserActivity : ComponentActivity() {
             return
         }
         def = found
-        startUrl = def.mirrors.first().trimEnd('/') + (def.login?.path ?: "/")
+        startUrl = loginUrl(0)
 
         val root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         web = try {
@@ -81,6 +100,10 @@ class BrowserActivity : ComponentActivity() {
         }
         BrowserCookies.setup(web)
         graph.prefs.browserUserAgent = web.settings.userAgentString
+        // Пока открыт этот браузер, невидимый не запускаем; служебные cookie Cloudflare, испорченные
+        // раньше (их переносило приложение), убираем — проверка начнётся с чистого листа
+        graph.solver.paused = true
+        def.mirrors.forEach { BrowserCookies.clearCloudflare(it) }
         BrowserCookies.toWebView(graph.cookieJar, startUrl)
         web.isFocusable = true
         web.isFocusableInTouchMode = true
@@ -89,17 +112,47 @@ class BrowserActivity : ComponentActivity() {
             override fun onPageFinished(view: WebView, url: String) {
                 if (url != "about:blank") check()
             }
+
+            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                val host = request.url.host ?: return
+                val why = describe(error)
+                if (request.isForMainFrame) {
+                    failed[host] = why
+                    onMainError(host, why)
+                } else if (!host.endsWith(".challenges.cloudflare.com")) {
+                    // Проверка сама нарочно обращается к несуществующим адресам вида
+                    // xxx.challenges.cloudflare.com (так везде, где она проходит) — это не сбой сети
+                    failed[host] = why
+                }
+            }
+
+            override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, response: WebResourceResponse) {
+                val host = request.url.host ?: return
+                // 403 у самой страницы — это и есть проверка Cloudflare, а 401 и 400 бывают в ней по ходу дела;
+                // важны только сбои сервера
+                if (response.statusCode >= 500) failed[host] = "HTTP ${response.statusCode}"
+            }
+
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                Log.w(TAG, "renderer gone (crash=${detail.didCrash()})")
+                done = true
+                (view.parent as? ViewGroup)?.removeView(view)
+                Toast.makeText(this@BrowserActivity, "Встроенный браузер закрылся из-за ошибки. Попробуйте ещё раз.", Toast.LENGTH_LONG).show()
+                finish()
+                return true
+            }
         }
-        root.addView(web, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT).apply { topMargin = dp(64) })
+        root.addView(web, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT).apply { topMargin = dp(STATUS_DP) })
 
         status = TextView(this).apply {
             setTextColor(Color.WHITE)
             textSize = 15f
-            maxLines = 2
+            maxLines = 3
+            ellipsize = TextUtils.TruncateAt.END
             setBackgroundColor(0xFF161A22.toInt())
-            setPadding(dp(24), dp(8), dp(24), dp(8))
+            setPadding(dp(24), dp(6), dp(24), dp(6))
         }
-        root.addView(status, FrameLayout.LayoutParams(MATCH_PARENT, dp(64)))
+        root.addView(status, FrameLayout.LayoutParams(MATCH_PARENT, dp(STATUS_DP)))
 
         cursor = CursorView(this)
         root.addView(cursor, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
@@ -115,6 +168,60 @@ class BrowserActivity : ComponentActivity() {
         status.text = "${def.name}: вход через браузер.  Стрелки — указатель, ОК — нажать, «Назад» — выйти.\n$text"
     }
 
+    private fun loginUrl(i: Int): String = def.mirrors[i % def.mirrors.size].trimEnd('/') + (def.login?.path ?: "/")
+
+    /** Открыть страницу входа заново. */
+    private fun reload(url: String) {
+        mainError = null
+        challengeSince = 0L
+        cursorOnCheckbox = false
+        failed.clear()
+        web.loadUrl(url)
+    }
+
+    private fun describe(error: WebResourceError): String = when (error.errorCode) {
+        WebViewClient.ERROR_HOST_LOOKUP -> "адрес не найден (DNS)"
+        WebViewClient.ERROR_CONNECT -> "нет соединения"
+        WebViewClient.ERROR_TIMEOUT -> "нет ответа"
+        WebViewClient.ERROR_FAILED_SSL_HANDSHAKE -> "ошибка защищённого соединения"
+        else -> error.description?.toString()?.removePrefix("net::")?.takeIf { it.isNotBlank() } ?: "ошибка ${error.errorCode}"
+    }
+
+    /** Сайт не открылся: несколько раз пробуем снова, по очереди через все зеркала. */
+    private fun onMainError(host: String, why: String) {
+        if (done) return
+        mainError = "$host — $why"
+        if (errorRetries < MAX_ERROR_RETRIES) {
+            errorRetries++
+            mirror++
+            val next = loginUrl(mirror)
+            setStatus("Сайт не открылся ($host — $why). Пробуем ещё раз: ${next.toHttpUrlOrNull()?.host ?: next}…")
+            handler.postDelayed({ if (!done) reload(next) }, 3000)
+        } else {
+            setStatus(
+                "Сайт не открылся ($host — $why). Проверьте интернет; если включены VPN или «Частный DNS» — " +
+                    "попробуйте без них. ОК — открыть ещё раз.",
+            )
+        }
+    }
+
+    /** Подсказка, если проверка Cloudflare так и не прошла. */
+    private fun stuckHint(): String {
+        val engine = BrowserCookies.engineVersion() ?: "неизвестно"
+        val old = (BrowserCookies.engineMajor() ?: Int.MAX_VALUE) < MIN_ENGINE
+        val errors = failed.entries.take(2).joinToString("; ") { "${it.key} — ${it.value}" }
+        return buildString {
+            append("Проверка не проходит.")
+            if (errors.isNotEmpty()) append(" Не загрузилось: $errors.")
+            if (old) {
+                append(" Браузер устарел ($engine): обновите «Android System WebView» в Google Play.")
+            } else {
+                append(" Браузер: $engine. Попробуйте другую сеть или без VPN.")
+            }
+            append(" Раздачи RuTracker и так есть в поиске — через Jacred.")
+        }
+    }
+
     // ------------------------------------------------------------------ страница
 
     /** Узнать, что на странице, и подставить логин и пароль в форму входа. */
@@ -127,10 +234,34 @@ class BrowserActivity : ComponentActivity() {
     }
 
     private fun onState(raw: String) {
+        if (mainError != null) return // на экране страница ошибки WebView — сообщение уже показано
         val state = raw.substringBefore('|')
-        if (state != "challenge") cursorOnCheckbox = false
+        if (state != "challenge") {
+            cursorOnCheckbox = false
+            challengeSince = 0L
+            stuck = false
+        }
         when (state) {
             "challenge" -> {
+                val now = SystemClock.elapsedRealtime()
+                if (challengeSince == 0L) challengeSince = now
+                if (now - challengeSince > STALL_MS && now - lastInputAt > IDLE_MS) {
+                    if (challengeReloads < MAX_RELOADS) {
+                        // Проверка зависла: начинаем её заново, без старых cookie Cloudflare
+                        challengeReloads++
+                        Log.i(TAG, "challenge stalled, restart #$challengeReloads; failed=$failed")
+                        def.mirrors.forEach { BrowserCookies.clearCloudflare(it, withClearance = true) }
+                        setStatus("Проверка не завершилась — начинаем её заново…")
+                        reload(loginUrl(mirror))
+                        return
+                    }
+                    if (!stuck) Log.i(TAG, "challenge stuck; engine=${BrowserCookies.engineVersion()} failed=$failed")
+                    stuck = true
+                }
+                if (stuck) {
+                    setStatus(stuckHint())
+                    return
+                }
                 // Флажок «Я не робот» нашёлся — ставим на него указатель; нажимает человек
                 val xy = raw.substringAfter('|', "").split(',').mapNotNull { it.toFloatOrNull() }
                 if (xy.size == 2 && !cursorOnCheckbox) {
@@ -216,15 +347,30 @@ return window.__tkSent?'submitted':'form';
 
     // ------------------------------------------------------------------ пульт
 
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        lastInputAt = SystemClock.elapsedRealtime()
+        return super.dispatchTouchEvent(ev)
+    }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val down = event.action == KeyEvent.ACTION_DOWN
+        if (down) lastInputAt = SystemClock.elapsedRealtime()
         when (event.keyCode) {
             KeyEvent.KEYCODE_DPAD_LEFT -> { if (down) move(-1, 0, event.repeatCount); return true }
             KeyEvent.KEYCODE_DPAD_RIGHT -> { if (down) move(1, 0, event.repeatCount); return true }
             KeyEvent.KEYCODE_DPAD_UP -> { if (down) move(0, -1, event.repeatCount); return true }
             KeyEvent.KEYCODE_DPAD_DOWN -> { if (down) move(0, 1, event.repeatCount); return true }
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
-                if (down && event.repeatCount == 0) click()
+                if (down && event.repeatCount == 0) {
+                    if (mainError != null && errorRetries >= MAX_ERROR_RETRIES) {
+                        // Сайт не открылся — ОК открывает его снова
+                        errorRetries = 0
+                        setStatus("Открываем сайт…")
+                        reload(loginUrl(mirror))
+                    } else {
+                        click()
+                    }
+                }
                 return true
             }
             KeyEvent.KEYCODE_BACK -> {
@@ -265,13 +411,10 @@ return window.__tkSent?'submitted':'form';
         val y = cursor.cy - web.top
         if (x < 0 || y < 0) return
         web.requestFocus()
-        val t = SystemClock.uptimeMillis()
-        listOf(MotionEvent.ACTION_DOWN to t, MotionEvent.ACTION_UP to t + 60).forEach { (action, time) ->
-            val e = MotionEvent.obtain(t, time, action, x, y, 0)
-            e.source = InputDevice.SOURCE_TOUCHSCREEN
-            web.dispatchTouchEvent(e)
-            e.recycle()
-        }
+        // Как настоящее касание пальцем: палец, сила нажатия, размер; отпускаем через ~0,1 с
+        val downAt = SystemClock.uptimeMillis()
+        touch(MotionEvent.ACTION_DOWN, downAt, x, y)
+        handler.postDelayed({ touch(MotionEvent.ACTION_UP, downAt, x, y) }, 90)
         cursor.pulse()
         // Нажали в поле ввода — показать клавиатуру
         handler.postDelayed({
@@ -284,6 +427,28 @@ return window.__tkSent?'submitted':'form';
             }
             handler.postDelayed({ check() }, 600)
         }, 300)
+    }
+
+    private fun touch(action: Int, downAt: Long, x: Float, y: Float) {
+        val props = MotionEvent.PointerProperties().apply {
+            id = 0
+            toolType = MotionEvent.TOOL_TYPE_FINGER
+        }
+        val finger = 12f * resources.displayMetrics.density
+        val coords = MotionEvent.PointerCoords().apply {
+            this.x = x
+            this.y = y
+            pressure = if (action == MotionEvent.ACTION_UP) 0f else 0.8f
+            size = 0.08f
+            touchMajor = finger
+            touchMinor = finger
+        }
+        val e = MotionEvent.obtain(
+            downAt, SystemClock.uptimeMillis(), action, 1, arrayOf(props), arrayOf(coords),
+            0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0,
+        )
+        web.dispatchTouchEvent(e)
+        e.recycle()
     }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
@@ -300,6 +465,7 @@ return window.__tkSent?'submitted':'form';
 
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
+        graph.solver.paused = false
         if (::web.isInitialized) {
             runCatching {
                 web.stopLoading()
@@ -356,6 +522,14 @@ return window.__tkSent?'submitted':'form';
     companion object {
         private const val TAG = "TorrKinoWeb"
         const val EXTRA_TRACKER = "tracker"
+        private const val STATUS_DP = 84
+        /** Сколько ждать проверку, если человек ничего не нажимает, прежде чем начать её заново. */
+        private const val STALL_MS = 40_000L
+        private const val IDLE_MS = 15_000L
+        private const val MAX_RELOADS = 2
+        private const val MAX_ERROR_RETRIES = 3
+        /** Версии движка старше этой Cloudflare может не пропускать. */
+        private const val MIN_ENGINE = 115
 
         fun intent(context: Context, trackerId: String): Intent =
             Intent(context, BrowserActivity::class.java).putExtra(EXTRA_TRACKER, trackerId)
