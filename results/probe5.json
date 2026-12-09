@@ -1,0 +1,962 @@
+{
+ "jacred": {
+  "https://jac.red": {
+   "matrix": {
+    "code": 502,
+    "final": "https://jac.red/api/v2.0/indexers/all/results?apikey=&Query=matrix",
+    "ms": 647,
+    "len": 568,
+    "type": "text/html",
+    "server": "nginx/1.24.0 (Ubuntu)",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "502 Bad Gateway",
+    "body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and"
+   },
+   "Матрица": {
+    "code": 429,
+    "final": "https://jac.red/api/v2.0/indexers/all/results?apikey=&Query=%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0",
+    "ms": 413,
+    "len": 580,
+    "type": "text/html",
+    "server": "nginx/1.24.0 (Ubuntu)",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "429 Too Many Requests",
+    "body": "<html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disa"
+   }
+  },
+  "https://jacred.su": {
+   "matrix": {
+    "code": 200,
+    "final": "https://jacred.su/api/v2.0/indexers/all/results?apikey=&Query=matrix",
+    "ms": 855,
+    "len": 2553,
+    "type": "application/json; charset=utf-8",
+    "server": "nginx/1.29.5",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "",
+    "results": 2,
+    "first": "Шматрица *Шмотри и шмейся* / Matrix (2004) DVDRip",
+    "trackers": [
+     "rutor"
+    ]
+   },
+   "Матрица": {
+    "code": 200,
+    "final": "https://jacred.su/api/v2.0/indexers/all/results?apikey=&Query=%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0",
+    "ms": 1203,
+    "len": 335421,
+    "type": "application/json; charset=utf-8",
+    "server": "nginx/1.29.5",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "",
+    "results": 128,
+    "first": "Матрица / The Matrix (Remastered) / 1999 / ДБ, 3 x ПМ, 3 x ПД, 9 x АП, СТ / Blu-",
+    "trackers": [
+     "bitru",
+     "bitru, kinozal",
+     "bitru, rutor",
+     "bitru, rutor, kinozal",
+     "bitru, rutor, megapeer",
+     "kinozal",
+     "kinozal, megapeer, rutor",
+     "kinozal, nnmclub",
+     "kinozal, rutor",
+     "megapeer, rutor",
+     "nnmclub",
+     "nnmclub, bitru"
+    ]
+   }
+  },
+  "https://jacred.stream": {
+   "matrix": {
+    "code": 403,
+    "final": "https://jacred.stream/api/v2.0/indexers/all/results?apikey=&Query=matrix",
+    "ms": 326,
+    "len": 5663,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [
+     "challenge-platform",
+     "captcha"
+    ],
+    "title": "Attention Required! | Cloudflare",
+    "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+   },
+   "Матрица": {
+    "code": 403,
+    "final": "https://jacred.stream/api/v2.0/indexers/all/results?apikey=&Query=%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0",
+    "ms": 43,
+    "len": 5663,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [
+     "challenge-platform",
+     "captcha"
+    ],
+    "title": "Attention Required! | Cloudflare",
+    "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+   }
+  },
+  "https://jac-red.ru": {
+   "matrix": {
+    "code": 200,
+    "final": "https://jac-red.ru/api/v2.0/indexers/all/results?apikey=&Query=matrix",
+    "ms": 7053,
+    "len": 5352,
+    "type": "application/json; charset=utf-8",
+    "server": "nginx/1.24.0 (Ubuntu)",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "",
+    "results": 4,
+    "first": "[HDRip-1080p-x264-ITA-AC3]Matrix - 1999[CR-Bt] | The Pirate Bay",
+    "trackers": [
+     "knaben",
+     "rutor"
+    ]
+   },
+   "Матрица": {
+    "code": 200,
+    "final": "https://jac-red.ru/api/v2.0/indexers/all/results?apikey=&Query=%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0",
+    "ms": 6824,
+    "len": 418930,
+    "type": "application/json; charset=utf-8",
+    "server": "nginx/1.24.0 (Ubuntu)",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "",
+    "results": 131,
+    "first": "Матрица / The Matrix (Энди Вачовски, Ларри Вачовски / Andy Wachowski, Larry Wach",
+    "trackers": [
+     "bitru",
+     "bitru, kinozal",
+     "bitru, rutor",
+     "bitru, rutor, kinozal",
+     "bitru, rutor, megapeer",
+     "bitru, rutor, rutracker",
+     "kinozal",
+     "kinozal, megapeer, rutor",
+     "kinozal, nnmclub",
+     "kinozal, rutor",
+     "kinozal, rutor, megapeer",
+     "korsars, bitru, rutor"
+    ]
+   }
+  },
+  "https://ru.jacred.pro": {
+   "matrix": {
+    "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+    "ms": 150,
+    "body": ""
+   },
+   "Матрица": {
+    "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+    "ms": 74,
+    "body": ""
+   }
+  },
+  "https://jacred.pro": {
+   "matrix": {
+    "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+    "ms": 80,
+    "body": ""
+   },
+   "Матрица": {
+    "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+    "ms": 63,
+    "body": ""
+   }
+  },
+  "https://freebie.tom.ru": {
+   "matrix": {
+    "code": 404,
+    "final": "https://freebie.tom.ru/api/v2.0/indexers/all/results?apikey=&Query=matrix",
+    "ms": 1224,
+    "len": 555,
+    "type": "text/html",
+    "server": "nginx/1.22.1",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "404 Not Found",
+    "body": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.22.1</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome frien"
+   },
+   "Матрица": {
+    "code": 404,
+    "final": "https://freebie.tom.ru/api/v2.0/indexers/all/results?apikey=&Query=%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0",
+    "ms": 1075,
+    "len": 555,
+    "type": "text/html",
+    "server": "nginx/1.22.1",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "404 Not Found",
+    "body": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.22.1</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome frien"
+   }
+  },
+  "https://jacred.xyz": {
+   "matrix": {
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
+    "ms": 114,
+    "body": ""
+   },
+   "Матрица": {
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
+    "ms": 112,
+    "body": ""
+   }
+  },
+  "https://jacred.viewbox.dev": {
+   "matrix": {
+    "code": 522,
+    "final": "https://jacred.viewbox.dev/api/v2.0/indexers/all/results?apikey=&Query=matrix",
+    "ms": 19556,
+    "len": 7255,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "viewbox.dev | 522: Connection timed out",
+    "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+   },
+   "Матрица": {
+    "code": 522,
+    "final": "https://jacred.viewbox.dev/api/v2.0/indexers/all/results?apikey=&Query=%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0",
+    "ms": 19456,
+    "len": 7255,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "viewbox.dev | 522: Connection timed out",
+    "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-"
+   }
+  },
+  "https://jr.maxvol.pro": {
+   "matrix": {
+    "code": 200,
+    "final": "https://jr.maxvol.pro/api/v2.0/indexers/all/results?apikey=&Query=matrix",
+    "ms": 516,
+    "len": 2553,
+    "type": "application/json; charset=utf-8",
+    "server": "Kestrel",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "",
+    "results": 2,
+    "first": "Шматрица *Шмотри и шмейся* / Matrix (2004) DVDRip",
+    "trackers": [
+     "rutor"
+    ]
+   },
+   "Матрица": {
+    "code": 200,
+    "final": "https://jr.maxvol.pro/api/v2.0/indexers/all/results?apikey=&Query=%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0",
+    "ms": 1098,
+    "len": 406017,
+    "type": "application/json; charset=utf-8",
+    "server": "Kestrel",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "",
+    "results": 131,
+    "first": "Матрица / The Matrix (Энди Вачовски / Andy Wachowski, Ларри Вачовски / Larry Wac",
+    "trackers": [
+     "bitru",
+     "bitru, kinozal",
+     "bitru, nnmclub",
+     "bitru, rutor",
+     "bitru, rutor, kinozal",
+     "bitru, rutor, megapeer",
+     "kinozal",
+     "kinozal, megapeer, rutor",
+     "kinozal, nnmclub",
+     "kinozal, rutor",
+     "kinozal, rutor, megapeer",
+     "kinozal, rutracker"
+    ]
+   }
+  },
+  "https://jacred.ru": {
+   "matrix": {
+    "code": 200,
+    "final": "https://www.aviasales.ru/?marker=13684.Zze99353520fb245858331aa8e-13684&erid=2Vtzqv74TQ6",
+    "ms": 875,
+    "len": 917161,
+    "type": "text/html; charset=utf-8",
+    "server": "",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [
+     "_asdcp"
+    ],
+    "markers": [
+     "captcha"
+    ],
+    "title": "Купить авиабилеты дёшево онлайн | Авиасейлс — поиск самых дешевых билетов на самолет",
+    "body": "\n        <!DOCTYPE html>\n        <html data-market=\"ru\" data-currency=\"rub\" lang=\"ru\">\n          <head>\n            \n<link rel=\"preconnect\" href=\"https://flagr.aviasales.com\" crossorigin=\"anonymous\" /"
+   },
+   "Матрица": {
+    "code": 200,
+    "final": "https://www.aviasales.ru/?marker=13684.Zz17f4f2271f69464381eb1c47-13684&erid=2Vtzqv74TQ6",
+    "ms": 831,
+    "len": 917061,
+    "type": "text/html; charset=utf-8",
+    "server": "",
+    "cf_ray": false,
+    "cf_mitigated": "",
+    "cookies": [
+     "_asdcp"
+    ],
+    "markers": [
+     "captcha"
+    ],
+    "title": "Купить авиабилеты дёшево онлайн | Авиасейлс — поиск самых дешевых билетов на самолет",
+    "body": "\n        <!DOCTYPE html>\n        <html data-market=\"ru\" data-currency=\"rub\" lang=\"ru\">\n          <head>\n            \n<link rel=\"preconnect\" href=\"https://flagr.aviasales.com\" crossorigin=\"anonymous\" /"
+   }
+  },
+  "https://redapi.cfhttp.top": {
+   "matrix": {
+    "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+    "ms": 30,
+    "body": ""
+   },
+   "Матрица": {
+    "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+    "ms": 31,
+    "body": ""
+   }
+  }
+ },
+ "rutracker": {
+  "https://rutracker.org app": {
+   "index": {
+    "code": 200,
+    "final": "https://rutracker.org/forum/index.php",
+    "ms": 540,
+    "len": 97611,
+    "type": "text/html; charset=Windows-1251",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [
+     "challenge-platform"
+    ],
+    "title": "RuTracker.org"
+   },
+   "login_get": {
+    "code": 403,
+    "final": "https://rutracker.org/forum/login.php",
+    "ms": 17,
+    "len": 5234,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment..."
+   },
+   "login_post": {
+    "code": 403,
+    "final": "https://rutracker.org/forum/login.php",
+    "ms": 18,
+    "len": 5504,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment...",
+    "snippet": " Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-cont"
+   },
+   "search": {
+    "code": 403,
+    "final": "https://rutracker.org/forum/tracker.php?nm=matrix",
+    "ms": 23,
+    "len": 5296,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment..."
+   }
+  },
+  "https://rutracker.org new": {
+   "index": {
+    "code": 200,
+    "final": "https://rutracker.org/forum/index.php",
+    "ms": 231,
+    "len": 97611,
+    "type": "text/html; charset=Windows-1251",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [
+     "challenge-platform"
+    ],
+    "title": "RuTracker.org"
+   },
+   "login_get": {
+    "code": 403,
+    "final": "https://rutracker.org/forum/login.php",
+    "ms": 23,
+    "len": 5230,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment..."
+   },
+   "login_post": {
+    "code": 403,
+    "final": "https://rutracker.org/forum/login.php",
+    "ms": 20,
+    "len": 5505,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment...",
+    "snippet": " Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-cont"
+   },
+   "search": {
+    "code": 403,
+    "final": "https://rutracker.org/forum/tracker.php?nm=matrix",
+    "ms": 15,
+    "len": 5293,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment..."
+   }
+  },
+  "https://rutracker.net app": {
+   "index": {
+    "code": 200,
+    "final": "https://rutracker.net/forum/index.php",
+    "ms": 536,
+    "len": 96391,
+    "type": "text/html; charset=Windows-1251",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "RuTracker.org"
+   },
+   "login_get": {
+    "code": 403,
+    "final": "https://rutracker.net/forum/login.php",
+    "ms": 28,
+    "len": 5246,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment..."
+   },
+   "login_post": {
+    "code": 403,
+    "final": "https://rutracker.net/forum/login.php",
+    "ms": 24,
+    "len": 5516,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment...",
+    "snippet": " Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-cont"
+   },
+   "search": {
+    "code": 403,
+    "final": "https://rutracker.net/forum/tracker.php?nm=matrix",
+    "ms": 38,
+    "len": 5307,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment..."
+   }
+  },
+  "https://rutracker.net new": {
+   "index": {
+    "code": 200,
+    "final": "https://rutracker.net/forum/index.php",
+    "ms": 559,
+    "len": 96391,
+    "type": "text/html; charset=Windows-1251",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "",
+    "cookies": [],
+    "markers": [],
+    "title": "RuTracker.org"
+   },
+   "login_get": {
+    "code": 403,
+    "final": "https://rutracker.net/forum/login.php",
+    "ms": 22,
+    "len": 5238,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment..."
+   },
+   "login_post": {
+    "code": 403,
+    "final": "https://rutracker.net/forum/login.php",
+    "ms": 25,
+    "len": 5511,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment...",
+    "snippet": " Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-cont"
+   },
+   "search": {
+    "code": 403,
+    "final": "https://rutracker.net/forum/tracker.php?nm=matrix",
+    "ms": 40,
+    "len": 5301,
+    "type": "text/html; charset=UTF-8",
+    "server": "cloudflare",
+    "cf_ray": true,
+    "cf_mitigated": "challenge",
+    "cookies": [],
+    "markers": [
+     "Just a moment",
+     "challenge-platform"
+    ],
+    "title": "Just a moment..."
+   }
+  }
+ },
+ "suggest": {
+  "Агенты А": [
+   [
+    "Агенты А.Н.К.Л.",
+    "британо-американский комедийный шпионский боевик 2015 года"
+   ],
+   [
+    "Агенты А.Н.К.Л.",
+    "1960s American television series"
+   ]
+  ],
+  "Агенты А (wiki)": [
+   "Агенты А.Н.К.Л.",
+   "Агенты «Щ.И.Т.»",
+   "Агент национальной безопасности",
+   "Агент Mail.ru",
+   "Агенты «Щ.И.Т.» (5-й сезон)",
+   "Агенты «Щ.И.Т.» (1-й сезон)",
+   "Агенты «Щ.И.Т.» (4-й сезон)",
+   "Агенты «Щ.И.Т.» (6-й сезон)",
+   "Агенты «Щ.И.Т.» (3-й сезон)",
+   "Агенты «Щ.И.Т.» (7-й сезон)"
+  ],
+  "Мстит": [
+   [
+    "Мстители: Финал",
+    "супергеройский фильм 2019 года производства Marvel Studios"
+   ],
+   [
+    "Мстители: Война бесконечности",
+    "супергеройский фильм 2018 года производства Marvel Studios"
+   ],
+   [
+    "Мстители",
+    "Команда супергероев"
+   ],
+   [
+    "Мстители",
+    "супергеройский фильм 2012 года производства Marvel Studios от режиссёра Джосса Уидона"
+   ],
+   [
+    "Мстители: Эра Альтрона",
+    "супергеройский фильм 2015 года производства Marvel Studios"
+   ],
+   [
+    "Мстители",
+    "espionage British television series created in the 1960s"
+   ],
+   [
+    "Мстители: Величайшие герои Земли",
+    "мультсериал США 2010 года"
+   ],
+   [
+    "Мстители: Доктор Дум",
+    "фильм Энтони и Джо Руссо (2026)"
+   ],
+   [
+    "Мстители",
+    "фильм Джеримайи С. Чечика 1998 года"
+   ],
+   [
+    "Мстители, общий сбор!",
+    "мультсериал США 2013 года"
+   ],
+   [
+    "Мститель",
+    "американский боевик 2008 года"
+   ],
+   [
+    "Мстители: Секретные войны",
+    "будущий фильм Энтони и Джо Руссо"
+   ],
+   [
+    "Мститель",
+    "американский боевик 1980 года"
+   ],
+   [
+    "Мстительница",
+    "1996 film directed by Raam Shetty"
+   ],
+   [
+    "Мститель",
+    "персонаж комиксов DC Comics"
+   ],
+   [
+    "Мстители (Кинематографическая вселенная Marvel)",
+    "вымышленная команда в Кинематографической вселенной Marvel"
+   ],
+   [
+    "Мстительница в парандже",
+    "пакистанский мультсериал 2013 года"
+   ],
+   [
+    "Мститель 2",
+    "фильм Марка Бунцмана 1984 года"
+   ],
+   [
+    "Мстители: Война бесконечности (саундтрек)",
+    "саундтрек-альбом Алана Сильвестри 2018 года"
+   ],
+   [
+    "Мстители: Эра Альтрона (саундтрек)",
+    "2015 soundtrack album by Brian Tyler and Danny Elfman"
+   ]
+  ],
+  "Мстит (wiki)": [
+   "Мстители: Доктор Дум",
+   "Мстители: Финал",
+   "Мстители: Эра Альтрона",
+   "Мстители (фильм, 2012)",
+   "Мстители (киновселенная Marvel)",
+   "Мстители (Marvel Comics)",
+   "Мстители: Война бесконечности",
+   "Мстители: Секретные войны",
+   "Мстители (саундтрек)",
+   "Мстители (телесериал)"
+  ],
+  "Интерстел": [
+   [
+    "Интерстеллар",
+    "фильм Кристофера Нолана 2014 года"
+   ],
+   [
+    "Интерстелла 5555: и5тория 5екретной 5олнечной 5истемы",
+    "японский анимационный мюзикл, видеоряд к альбому группы \"Daft Punk\""
+   ],
+   [
+    "Интерстеллар. Наука за кадром",
+    "научно-популярная книга физика-теоретика и астронома Кипа Торна"
+   ],
+   [
+    "межзвёздная среда",
+    "вещество и поля, заполняющие пространство между звёздными системами внутри галактик"
+   ]
+  ],
+  "Интерстел (wiki)": [
+   "Интерстеллар",
+   "Интерстелла 5555: История секретной звёздной системы",
+   "Интерстеллар. Наука за кадром",
+   "Интерсекс",
+   "Интер (телеканал)",
+   "Интерсекциональность",
+   "Интерскол",
+   "Интертекст",
+   "Интерсекс в истории",
+   "Интертел"
+  ],
+  "Дюна": [
+   [
+    "дюна",
+    "песчаный холм"
+   ],
+   [
+    "Дюна",
+    "роман Фрэнка Герберта (1965)"
+   ],
+   [
+    "Дюна",
+    "фильм Дени Вильнёва 2021 года по одноимённому роману Фрэнка Герберта"
+   ],
+   [
+    "Дюна",
+    "американский фантастический фильм 1984 года режиссёра Дэвида Линча"
+   ],
+   [
+    "Арракис",
+    "пустынная планета во вселенной «Дюны»"
+   ],
+   [
+    "Dune",
+    "компьютерная игра 1992 года"
+   ],
+   [
+    "Дюна",
+    "трехсерийный мини-сериал 2000 года"
+   ],
+   [
+    "Дюна",
+    "медиафраншиза"
+   ],
+   [
+    "(23617) Дюна",
+    "астероид"
+   ],
+   [
+    "Дюна",
+    "цикл научно-фантастических романов писателя Фрэнка Герберта"
+   ],
+   [
+    "волна",
+    "поля дюн на планете"
+   ],
+   [
+    "Дюна",
+    "советская и российская музыкальная группа из Долгопрудного"
+   ],
+   [
+    "Дюна",
+    "abandoned movie by Alejandro Jodorowsky based on Dune"
+   ],
+   [
+    "Дюна",
+    "коллекционная карточная игра 1997 года"
+   ],
+   [
+    "Дюна",
+    "серия фильмов"
+   ],
+   [
+    "Дюна",
+    "short story by Stephen King"
+   ],
+   [
+    "Даугавпилс",
+    "город государственного значения в Латвии"
+   ],
+   [
+    "Дюна",
+    null
+   ],
+   [
+    "Дюна",
+    "настольная игра (2019)"
+   ],
+   [
+    "Анри Дюнан",
+    "швейцарский предприниматель и общественный деятель"
+   ]
+  ],
+  "Дюна (wiki)": [
+   "Дюна",
+   "Дюна (фильм, 2021)",
+   "Дюна (роман)",
+   "Дюна: Часть вторая",
+   "Дюна (фильм, 1984)",
+   "Дюна: Часть третья",
+   "Дюна (группа)",
+   "Дюна: Пророчество",
+   "Дюна (франшиза)",
+   "Дюна (мини-сериал)"
+  ],
+  "Breaking Ba": [
+   [
+    "Breaking Bad: Criminal Elements",
+    "компьютерная игра 2019 года"
+   ],
+   [
+    "Во все тяжкие",
+    "Американский криминально-драматический телесериал (2008–2013)"
+   ],
+   [
+    "Путь: Во все тяжкие. Фильм",
+    "американский фильм 2019 года, продолжение сериала «Во все тяжкие»"
+   ],
+   [
+    "список эпизодов телесериала «Во все тяжкие»",
+    "статья-список в проекте Викимедиа"
+   ],
+   [
+    "Во все тяжкие (сезон 2)",
+    "сезон телесериала"
+   ],
+   [
+    "Во все тяжкие (сезон 1)",
+    "сезон телесериала"
+   ],
+   [
+    "Во все тяжкие (сезон 5)",
+    "сезон телесериала"
+   ],
+   [
+    "Во все тяжкие (сезон 3)",
+    "сезон телесериала"
+   ],
+   [
+    "Во все тяжкие (сезон 4)",
+    "сезон телесериала"
+   ],
+   [
+    "Пилот",
+    "первая серия телесериала «Во все тяжкие»"
+   ],
+   [
+    "Во все тяжкие",
+    "медиафраншиза"
+   ],
+   [
+    "вселенная Гиллигана",
+    "сеттинг сериалов «Во все тяжкие» и «Лучше звоните Солу»"
+   ],
+   [
+    "breaking ball",
+    "baseball pitch that does not travel straight"
+   ],
+   [
+    "Breaking Barriers: Travel and the State in Early Modern Japan",
+    "book 1994"
+   ],
+   [
+    "Breaking Barbi",
+    "2019 film"
+   ],
+   [
+    "Breaking Bad and Cinematic Television",
+    "2019"
+   ],
+   [
+    "Во все тяжкие",
+    "episode of Better Call Saul (S6 E11)"
+   ],
+   [
+    "Breaking Bad",
+    "episode of Marriage Boot Camp (S14 E7)"
+   ],
+   [
+    "Breaking Bad News",
+    "episode of Game Shakers (S3 E14)"
+   ],
+   [
+    "Breaking Bank",
+    "episode of Storage Wars: New York (S2 E12)"
+   ]
+  ],
+  "Breaking Ba (wiki)": [
+   "Breaking Bad",
+   "Breaking Bad Movie",
+   "Breaking Benjamin",
+   "Breaking Brad",
+   "Breaking the Fourth Wall",
+   "Breaking the Habit",
+   "Breaking the Girl",
+   "Breaking Me",
+   "Breaking the Law",
+   "Breaking the Silence (НКО)"
+  ]
+ }
+}
