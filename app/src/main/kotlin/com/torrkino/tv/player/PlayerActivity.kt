@@ -607,7 +607,8 @@ class PlayerActivity : ComponentActivity() {
         val down = event.action == KeyEvent.ACTION_DOWN
         when (event.keyCode) {
             KeyEvent.KEYCODE_DPAD_UP -> {
-                if (scaleButton.hasFocus() || !playerView.isControllerFullyVisible) return false
+                // Панель видна (или ещё гаснет) — сразу на кнопку; спрятанную панель покажет сам плеер
+                if (scaleButton.hasFocus()) return false
                 if (down) {
                     scaleButton.requestFocus()
                     playerView.showController()

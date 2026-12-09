@@ -208,26 +208,35 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     shot 25-resume-playing
     log "Режим экрана: «Меню» на пульте — «Заполнить»"
     adb shell input keyevent KEYCODE_MENU
-    sleep 2
+    sleep 1.5
     shot 26-scale-zoom
     log "Кнопка «⛶ Экран» на панели плеера: «вверх» с кнопок панели, ОК — «Растянуть», «100%», «Вписать»"
-    adb shell input keyevent KEYCODE_DPAD_UP
-    sleep 1.5
+    # Снимок экрана на эмуляторе занимает несколько секунд — за это время панель может спрятаться.
+    # Два «вверх»: первое при спрятанной панели только показывает её, второе — фокус на «⛶ Экран».
+    up2() { adb shell input keyevent KEYCODE_DPAD_UP; sleep 0.4; adb shell input keyevent KEYCODE_DPAD_UP; sleep 0.4; }
+    up2
+    sleep 0.6
     shot 27-scale-button-focus
+    up2
     adb shell input keyevent KEYCODE_DPAD_CENTER
     sleep 1.5
     shot 28-scale-stretch
-    # ОК подряд: каждое нажатие продлевает показ панели, фокус остаётся на кнопке
+    up2
     adb shell input keyevent KEYCODE_DPAD_CENTER
     sleep 1.5
     shot 29-scale-original
+    up2
     adb shell input keyevent KEYCODE_DPAD_CENTER
     sleep 1.5
     shot 29b-scale-fit
-    scales=$(adb logcat -d -s TorrKinoPlayer:I | grep -o "scale [a-z]*" | tail -n 4 | tr '\n' ' ')
+    log "ОК на «⛶ Экран» четыре раза подряд, по 2 с (дольше, чем панель видна без нажатий)"
+    up2
+    for _ in 1 2 3 4; do adb shell input keyevent KEYCODE_DPAD_CENTER; sleep 2; done
+    shot 29c-scale-ok-x4
+    scales=$(adb logcat -d -s TorrKinoPlayer:I | grep -o "scale [a-z]*" | tail -n 8 | sed 's/scale //' | tr '\n' ' ')
     log "Режимы экрана по порядку: $scales"
-    if [ "$scales" != "scale zoom scale stretch scale original scale fit " ]; then
-      log "ОШИБКА: режим экрана переключился не так: ожидали zoom → stretch → original → fit"
+    if [ "$scales" != "zoom stretch original fit zoom stretch original fit " ]; then
+      log "ОШИБКА: режим экрана переключился не так: ожидали zoom → stretch → original → fit, затем ещё раз то же по ОК подряд"
       FAIL=1
     fi
     # «100%»: область видео получила размер кадра (на экране 1080p видео 1080p выглядит как «Вписать»)
