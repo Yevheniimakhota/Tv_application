@@ -1,0 +1,1660 @@
+{
+ "runner": "{\n  \"ip\": \"20.168.94.29\",\n  \"city\": \"Phoenix\",\n  \"region\": \"Arizona\",\n  \"country\": \"US\",\n  \"loc\": \"33.4484,-112.0740\",\n  \"org\": \"AS8075 Microsoft Corporation\",\n  \"postal\": \"85003\",\n  \"timezone\": \"America/Phoenix\",\n  \"readme\": \"https://ipinfo.io/missingauth\"\n}",
+ "pages": [
+  {
+   "name": "ua:Суспільне",
+   "url": "https://suspilne.media/online/",
+   "status": 403,
+   "final": "https://suspilne.media/online/",
+   "ms": 96,
+   "title": "Attention Required! | Cloudflare",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Суспільне",
+   "url": "https://suspilne.media/live/",
+   "status": 404,
+   "final": "https://suspilne.media/live/",
+   "ms": 308,
+   "title": "Cторінка не існує",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Суспільне",
+   "url": "https://tv.suspilne.media/",
+   "status": 200,
+   "final": "https://suspilne.media/news/schedule/tv/",
+   "ms": 969,
+   "title": "Перший - Дивитись онлайн Розклад за Грудень 09, 2026",
+   "streams": [],
+   "youtube": [
+    "@SuspilneNews"
+   ],
+   "iframes": [
+    {
+     "src": "https://live-nstu-ua1.cosmonova-broadcast.tv/player",
+     "status": 200,
+     "streams": [],
+     "youtube": []
+    }
+   ],
+   "keywords": {
+    "player": 22
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:1+1 Марафон",
+   "url": "https://1plus1.video/tvguide/1plus1marafon/online",
+   "status": 404,
+   "final": "https://1plus1.video/tvguide/1plus1marafon/online",
+   "ms": 1658,
+   "title": "Український VOD портал - 1+1 video",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:1+1 Марафон",
+   "url": "https://1plus1.ua/marafon",
+   "status": 404,
+   "final": "https://1plus1.ua/marafon",
+   "ms": 1182,
+   "title": "Офіційний сайт каналу 1+1",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:1+1 Україна",
+   "url": "https://1plus1.video/tvguide/1plus1/online",
+   "status": 200,
+   "final": "https://1plus1.video/tvguide/1plus1/online",
+   "ms": 2037,
+   "title": "Український VOD портал - 1+1 video",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 18
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:ТЕТ",
+   "url": "https://1plus1.video/tvguide/tet/online",
+   "status": 200,
+   "final": "https://1plus1.video/tvguide/tet/online",
+   "ms": 2027,
+   "title": "Український VOD портал - 1+1 video",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 18
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:2+2",
+   "url": "https://1plus1.video/tvguide/2plus2/online",
+   "status": 200,
+   "final": "https://1plus1.video/tvguide/2plus2/online",
+   "ms": 1992,
+   "title": "Український VOD портал - 1+1 video",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 18
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:ICTV",
+   "url": "https://teleportal.ua/online/ictv",
+   "status": 404,
+   "final": "https://teleportal.ua/online/ictv",
+   "ms": 926,
+   "title": "Сторінку не знайдено — Teleportal",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:ICTV",
+   "url": "https://ictv.ua/online/",
+   "status": 403,
+   "final": "https://ictv.ua/online/",
+   "ms": 128,
+   "title": "Just a moment...",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:СТБ",
+   "url": "https://teleportal.ua/online/stb",
+   "status": 404,
+   "final": "https://teleportal.ua/online/stb",
+   "ms": 703,
+   "title": "Сторінку не знайдено — Teleportal",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Новий",
+   "url": "https://teleportal.ua/online/novyi",
+   "status": 404,
+   "final": "https://teleportal.ua/online/novyi",
+   "ms": 918,
+   "title": "Сторінку не знайдено — Teleportal",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Інтер",
+   "url": "https://inter.ua/uk/live",
+   "status": 200,
+   "final": "https://inter.ua/uk/live",
+   "ms": 957,
+   "title": "Inter",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 1
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Інтер",
+   "url": "https://inter.ua/live",
+   "status": 200,
+   "final": "https://inter.ua/live",
+   "ms": 367,
+   "title": "Inter",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 1
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Рада",
+   "url": "https://www.rada.tv/online",
+   "status": 0,
+   "final": "https://www.rada.tv/online",
+   "ms": 2207,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Рада",
+   "url": "https://rada.tv/",
+   "status": 0,
+   "final": "https://rada.tv/",
+   "ms": 515,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Рада",
+   "url": "https://www.rada.tv/",
+   "status": 0,
+   "final": "https://www.rada.tv/",
+   "ms": 481,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:5 канал",
+   "url": "https://www.5.ua/live",
+   "status": 200,
+   "final": "https://www.5.ua/live/",
+   "ms": 949,
+   "title": "Телевізійний ефір наживо | Дивитись 5 канал онлайн | Трансляція — 5 канал",
+   "streams": [],
+   "youtube": [
+    "N8Vq3TBSg7M"
+   ],
+   "iframes": [
+    {
+     "src": "https://dyvy.tv/api/v1/partner/776067/5/embed-player",
+     "status": 200,
+     "streams": [],
+     "youtube": []
+    }
+   ],
+   "keywords": {
+    "hls": 5,
+    "player": 13
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:5 канал",
+   "url": "https://www.5.ua/onlajn",
+   "status": 404,
+   "final": "https://www.5.ua/onlajn",
+   "ms": 837,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:5 канал",
+   "url": "https://www.5.ua/",
+   "status": 200,
+   "final": "https://www.5.ua/",
+   "ms": 563,
+   "title": "Твій український інформаційний телеканал &quot;5 канал&quot; - останні новини дня в Україні та світі",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "hls": 5,
+    "player": 12
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Прямий",
+   "url": "https://prm.ua/online/",
+   "status": 200,
+   "final": "https://prm.ua/online/",
+   "ms": 1048,
+   "title": "Телеканал Прямий онлайн, дивитися прямий ефір телеканалу Прямий на сайті",
+   "streams": [],
+   "youtube": [
+    "channel/UCH9H_b9oJtSHBovh94yB5HA",
+    "nvGDS3JwTww"
+   ],
+   "iframes": [
+    {
+     "src": "https://www.youtube.com/embed/nvGDS3JwTww",
+     "status": 200,
+     "streams": [],
+     "youtube": [
+      "nvGDS3JwTww"
+     ]
+    }
+   ],
+   "keywords": {
+    "player": 3
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Прямий",
+   "url": "https://prm.ua/live/",
+   "status": 404,
+   "final": "https://prm.ua/live/",
+   "ms": 990,
+   "title": "Page Not Found - Прямий",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Прямий",
+   "url": "https://prm.ua/",
+   "status": 200,
+   "final": "https://prm.ua/",
+   "ms": 762,
+   "title": "Прямий канал: Новини України та Світу онлайн - останні новини",
+   "streams": [],
+   "youtube": [
+    "channel/UCH9H_b9oJtSHBovh94yB5HA"
+   ],
+   "iframes": [],
+   "keywords": {
+    "player": 3
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Еспресо",
+   "url": "https://espreso.tv/online",
+   "status": 403,
+   "final": "https://espreso.tv/online",
+   "ms": 84,
+   "title": "Attention Required! | Cloudflare",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Еспресо",
+   "url": "https://espreso.tv/",
+   "status": 403,
+   "final": "https://espreso.tv/",
+   "ms": 60,
+   "title": "Attention Required! | Cloudflare",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:24 Канал",
+   "url": "https://24tv.ua/online/",
+   "status": 200,
+   "final": "https://24tv.ua/online/",
+   "ms": 980,
+   "title": "Прямий ефір на 24 Каналі - новини онлайн - 24 Канал",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:24 Канал",
+   "url": "https://24tv.ua/",
+   "status": 200,
+   "final": "https://24tv.ua/",
+   "ms": 340,
+   "title": "Новини 24 – останні новини України та світу, події, свіжі репортажі, ТБ ефір каналу – 24 Канал",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 18
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Новини.LIVE",
+   "url": "https://novyny.live/live",
+   "status": 200,
+   "final": "https://novyny.live/live",
+   "ms": 731,
+   "title": "Новини України — прямий ефір 24/7 онлайн | Новини.LIVE",
+   "streams": [],
+   "youtube": [
+    "POe383lVinM",
+    "channel/UC7Rwwb_LNJMhixpuVmjCEeA"
+   ],
+   "iframes": [],
+   "keywords": {
+    "player": 1
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Новини.LIVE",
+   "url": "https://novyny.live/tv",
+   "status": 404,
+   "final": "https://novyny.live/tv",
+   "ms": 731,
+   "title": "Сторінку не знайдено – сайт новин Novyny Live Україна",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Новини.LIVE",
+   "url": "https://novyny.live/",
+   "status": 200,
+   "final": "https://novyny.live/",
+   "ms": 547,
+   "title": "Новини.LIVE - новини України та події світу в режимі онлайн",
+   "streams": [],
+   "youtube": [
+    "@novynylive",
+    "channel/UC7Rwwb_LNJMhixpuVmjCEeA"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Київ",
+   "url": "https://kyivtv.com.ua/",
+   "status": 0,
+   "final": "https://kyivtv.com.ua/",
+   "ms": 20640,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Київ",
+   "url": "https://tvkyiv.ua/online",
+   "status": 0,
+   "final": "https://tvkyiv.ua/online",
+   "ms": 70,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Київ",
+   "url": "https://kyiv.media/live",
+   "status": 403,
+   "final": "https://kyiv.media/live",
+   "ms": 194,
+   "title": "Just a moment...",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:FREEДОМ",
+   "url": "https://uatv.ua/uk/online/",
+   "status": 200,
+   "final": "https://uatv.ua/en/online-flashmob-support-petition-release-oleh-sentsov-started-ukraine/",
+   "ms": 1511,
+   "title": "Online Flashmob in Support of Petition to Release Oleh Sentsov Started in Ukraine - Freedom",
+   "streams": [],
+   "youtube": [
+    "channel/UCOmfcmDrWs7iJrXx7V5Cnwg"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:FREEДОМ",
+   "url": "https://uatv.ua/online/",
+   "status": 200,
+   "final": "https://uatv.ua/en/online-flashmob-support-petition-release-oleh-sentsov-started-ukraine/",
+   "ms": 1293,
+   "title": "Online Flashmob in Support of Petition to Release Oleh Sentsov Started in Ukraine - Freedom",
+   "streams": [],
+   "youtube": [
+    "channel/UCOmfcmDrWs7iJrXx7V5Cnwg"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:FREEДОМ",
+   "url": "https://uatv.ua/",
+   "status": 200,
+   "final": "https://uatv.ua/",
+   "ms": 567,
+   "title": "Главная - Freedom",
+   "streams": [],
+   "youtube": [
+    "@FREEDOM_KAVKAZ",
+    "@FREEDOM_TV"
+   ],
+   "iframes": [
+    {
+     "src": "https://tunein.com/embed/player/s335089/",
+     "status": 200,
+     "streams": [],
+     "youtube": []
+    },
+    {
+     "src": "https://tunein.com/embed/player/s335089/",
+     "status": 200,
+     "streams": [],
+     "youtube": []
+    },
+    {
+     "src": "https://tunein.com/embed/player/s335089/",
+     "status": 200,
+     "streams": [],
+     "youtube": []
+    }
+   ],
+   "keywords": {
+    "player": 8
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Дім",
+   "url": "https://kanaldim.tv/online/",
+   "status": 404,
+   "final": "https://kanaldim.tv/online/",
+   "ms": 613,
+   "title": "Сторінку не знайдено",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Дім",
+   "url": "https://kanaldim.tv/",
+   "status": 200,
+   "final": "https://kanaldim.tv/",
+   "ms": 755,
+   "title": "Дивитись відео проєктів ДІМ | Читати новини України - Телеканал Дім",
+   "streams": [],
+   "youtube": [
+    "-pMmynXV3Po",
+    "@kanalDIM",
+    "FmDHmkeUYPU",
+    "dPwUptvGvqg",
+    "erxGkPrgKaM",
+    "kzjmonsIH50",
+    "nKYu1MY1Dsw",
+    "qg6HiRqywn4",
+    "vXpklhym3XE",
+    "wIUaucA8HJs"
+   ],
+   "iframes": [],
+   "keywords": {
+    "player": 4
+   },
+   "script_streams": []
+  },
+  {
+   "name": "ua:Армія TV",
+   "url": "https://armytv.com.ua/live",
+   "status": 0,
+   "final": "https://armytv.com.ua/live",
+   "ms": 246,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Армія TV",
+   "url": "https://armytv.com.ua/",
+   "status": 0,
+   "final": "https://armytv.com.ua/",
+   "ms": 127,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:ATR",
+   "url": "https://atr.ua/live",
+   "status": 200,
+   "final": "https://atr.ua/live",
+   "ms": 875,
+   "title": "Перший кримськотатарський телеканал ATR.UA",
+   "streams": [],
+   "youtube": [
+    "channel/UC_FR3B7aW2Ke2acWi54PWTA"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:ATR",
+   "url": "https://atr.ua/",
+   "status": 200,
+   "final": "https://atr.ua/",
+   "ms": 4611,
+   "title": "Перший кримськотатарський телеканал ATR.UA",
+   "streams": [],
+   "youtube": [
+    "channel/UC_FR3B7aW2Ke2acWi54PWTA"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Апостроф TV",
+   "url": "https://apostrophe.ua/tv",
+   "status": 200,
+   "final": "https://apostrophe.ua/tv",
+   "ms": 844,
+   "title": "Апостроф TV",
+   "streams": [],
+   "youtube": [
+    "@ApostropheTV"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Апостроф TV",
+   "url": "https://apostrophe.ua/",
+   "status": 200,
+   "final": "https://apostrophe.ua/",
+   "ms": 820,
+   "title": "Апостроф — останні новини онлайн про Україну",
+   "streams": [],
+   "youtube": [
+    "@ApostropheTV"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:I-UA.tv",
+   "url": "https://i-ua.tv/",
+   "status": 200,
+   "final": "https://i-ua.tv/",
+   "ms": 181,
+   "title": "Телеканал I-UA.tv — Волонтерське громадське телебачення: програми, аналітика, останні новини України та світу, репортажі",
+   "streams": [],
+   "youtube": [
+    "channel/UCapHFyWEHTibvOyEgneMr6g"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:I-UA.tv",
+   "url": "https://i-ua.tv/online",
+   "status": 200,
+   "final": "https://i-ua.tv/",
+   "ms": 276,
+   "title": "Телеканал I-UA.tv — Волонтерське громадське телебачення: програми, аналітика, останні новини України та світу, репортажі",
+   "streams": [],
+   "youtube": [
+    "channel/UCapHFyWEHTibvOyEgneMr6g"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Обозреватель TV",
+   "url": "https://www.obozrevatel.com/tv/",
+   "status": 200,
+   "final": "https://news.obozrevatel.com/tv/",
+   "ms": 1164,
+   "title": "Видеоновости в удобном формате на OBOZ TV",
+   "streams": [],
+   "youtube": [
+    "channel/UC97O_ce8Rm7rE0hjE82joaA",
+    "channel/UCMlCPwzF9ibXfCTjFF9Ihmg"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "ua:Обозреватель TV",
+   "url": "https://tv.obozrevatel.com/",
+   "status": 0,
+   "final": "https://tv.obozrevatel.com/",
+   "ms": 51,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:TVP Stream",
+   "url": "https://stream.tvp.pl/",
+   "status": 200,
+   "final": "https://stream.tvp.pl/",
+   "ms": 2072,
+   "title": "TVP Stream - Telewizja Polska S.A.",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 2
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:TVP Stream",
+   "url": "https://tvpstream.vod.tvp.pl/",
+   "status": 200,
+   "final": "https://stream.tvp.pl/",
+   "ms": 3259,
+   "title": "TVP Stream - Telewizja Polska S.A.",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 2
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:Republika",
+   "url": "https://tvrepublika.pl/live",
+   "status": 200,
+   "final": "https://tvrepublika.pl/live",
+   "ms": 737,
+   "title": "Na żywo | TV Republika",
+   "streams": [],
+   "youtube": [
+    "@Telewizja_Republika",
+    "OEansC9AKP4",
+    "channel/UCc282c_TN8xIba_Z6GaDnQw",
+    "vcQ05GitXUM"
+   ],
+   "iframes": [
+    {
+     "src": "https://tvrepublika.pl/media/oembed?url=https%3A//www.youtube.com/watch%3Fv%3DdzntyCTgJMQ&max_width=854&max_height=480&hash=WuPyv_wKzVqzkUI5TE1w615rIhFeTdNALQHT3JJBBtw",
+     "status": 200,
+     "streams": [],
+     "youtube": [
+      "dzntyCTgJMQ"
+     ]
+    },
+    {
+     "src": "https://tvrepublika.pl/media/oembed?url=https%3A//youtu.be/C_OC2QvBvPs&max_width=854&max_height=480&hash=JAE-V3vyKiV4ZuyVlK6Tjryu5gD79-tPWMw1VkGNw_0",
+     "status": 200,
+     "streams": [],
+     "youtube": [
+      "C_OC2QvBvPs"
+     ]
+    },
+    {
+     "src": "https://tvrepublika.pl/media/oembed?url=https%3A//youtu.be/04ny8mlSY-E&max_width=854&max_height=480&hash=BlHXBu3lCZKAYf5iCnnkMtczc67AsZyLf2PWz_UGURM",
+     "status": 200,
+     "streams": [],
+     "youtube": [
+      "04ny8mlSY-E"
+     ]
+    },
+    {
+     "src": "https://tvrepublika.pl/media/oembed?url=https%3A//youtu.be/u6gd_0jRltI%3Fsi%3D0wI6CeS9TSyKQSL5&max_width=854&max_height=480&hash=SHIggEp7kW8ifz43uXyFlUh8C0owuq1rcVVpTeDS69w",
+     "status": 200,
+     "streams": [],
+     "youtube": [
+      "u6gd_0jRltI"
+     ]
+    },
+    {
+     "src": "https://tvrepublika.pl/media/oembed?url=https%3A//youtu.be/z55A5TI7XOk&max_width=854&max_height=480&hash=5KkR_0ipfVCsuwHDoc7IcSFH9JdqfAEBWPxEcTBI4sk",
+     "status": 200,
+     "streams": [],
+     "youtube": [
+      "z55A5TI7XOk"
+     ]
+    }
+   ],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:Republika",
+   "url": "https://tvrepublika.pl/",
+   "status": 200,
+   "final": "https://tvrepublika.pl/",
+   "ms": 864,
+   "title": "TV Republika - Strona główna",
+   "streams": [],
+   "youtube": [
+    "2eI9o8Gbb_4",
+    "49d0KVBYCzI",
+    "7SjfcFgSUaE",
+    "@Telewizja_Republika",
+    "OEansC9AKP4",
+    "UJ6tSLUXHgg",
+    "YDs63Qh_jOs",
+    "channel/UCc282c_TN8xIba_Z6GaDnQw",
+    "eJpGWZ8pVYk"
+   ],
+   "iframes": [],
+   "keywords": {
+    "darmow": 2
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:Republika",
+   "url": "https://tvrepublika.pl/na-zywo",
+   "status": 200,
+   "final": "https://tvrepublika.pl/tag/na-zywo",
+   "ms": 1800,
+   "title": "na żywo | TV Republika",
+   "streams": [],
+   "youtube": [
+    "@Telewizja_Republika",
+    "OEansC9AKP4",
+    "channel/UCc282c_TN8xIba_Z6GaDnQw"
+   ],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:Polsat News",
+   "url": "https://www.polsatnews.pl/na-zywo/",
+   "status": 404,
+   "final": "https://www.polsatnews.pl/na-zywo/",
+   "ms": 831,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 1
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:Polsat News",
+   "url": "https://www.polsatnews.pl/",
+   "status": 200,
+   "final": "https://www.polsatnews.pl/",
+   "ms": 1251,
+   "title": "Najnowsze wiadomości z kraju i ze świata - PolsatNews.pl",
+   "streams": [],
+   "youtube": [
+    "@polsatnewsplofc"
+   ],
+   "iframes": [
+    {
+     "src": "https://widget.twojapogoda.pl/smog",
+     "status": 200,
+     "streams": [],
+     "youtube": []
+    }
+   ],
+   "keywords": {
+    "player": 17
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:Polsat Box Go",
+   "url": "https://polsatboxgo.pl/",
+   "status": 200,
+   "final": "https://polsatboxgo.pl/start?pk=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3NHcm91cHMiOlsiYXBwOmFsbCIsImFwcDpicm93c2VyIiwiYXBwOmNocm9tZSIsImJ1aWxkOjMiLCJjcHVzZXI6ZmFsc2UiLCJkZXY6YWxsIiwiZGV2OnBjIiwiZm9yY2VwbDpmYWxzZSIsImxlZ2FjeV91c2VyOmZhbHNlIiwibG9jOmFsbCIsImxvYzp3b3JsZCIsImxvZ2dlZDpmYWxzZSIsIm9zOmFsbCIsIm9zOndpbmRvd3MiLCJwbGF5ZXI6YWxsIiwicGxheWVyOmh0bWwiLCJwbHVzdXNlcjpmYWxzZSIsInBvcnRhbDpwYmciLCJwcmVzczpmYWxzZSIsInRlc3RlcjpmYWxzZSIsInRlc3Rlcl9wZXI6ZmFsc2UiLCJ2ZXJpZmllZDpmYWxzZSIsInZwbjpmYWxzZSJdLCJjb25zdGFudHMiOlsicm9kb0V4dGVybmFsQ29va2llc0VuYWJsZWQiXX0.43Fd7FZjsnxbgW9f_9RAkfNvVPX-ZYtPxEcyNryC-xw",
+   "ms": 1783,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 12
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:Polsat Box Go",
+   "url": "https://polsatboxgo.pl/kanaly-tv",
+   "status": 200,
+   "final": "https://polsatboxgo.pl/kanaly-tv?pk=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3NHcm91cHMiOlsiYXBwOmFsbCIsImFwcDpicm93c2VyIiwiYXBwOmNocm9tZSIsImJ1aWxkOjMiLCJjcHVzZXI6ZmFsc2UiLCJkZXY6YWxsIiwiZGV2OnBjIiwiZm9yY2VwbDpmYWxzZSIsImxlZ2FjeV91c2VyOmZhbHNlIiwibG9jOmFsbCIsImxvYzp3b3JsZCIsImxvZ2dlZDpmYWxzZSIsIm9zOmFsbCIsIm9zOndpbmRvd3MiLCJwbGF5ZXI6YWxsIiwicGxheWVyOmh0bWwiLCJwbHVzdXNlcjpmYWxzZSIsInBvcnRhbDpwYmciLCJwcmVzczpmYWxzZSIsInRlc3RlcjpmYWxzZSIsInRlc3Rlcl9wZXI6ZmFsc2UiLCJ2ZXJpZmllZDpmYWxzZSIsInZwbjpmYWxzZSJdLCJjb25zdGFudHMiOlsicm9kb0V4dGVybmFsQ29va2llc0VuYWJsZWQiXX0.43Fd7FZjsnxbgW9f_9RAkfNvVPX-ZYtPxEcyNryC-xw",
+   "ms": 1681,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 12
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:Player TVN",
+   "url": "https://player.pl/kanaly-tv",
+   "status": 404,
+   "final": "https://player.pl/kanaly-tv",
+   "ms": 686,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 13
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:Player TVN",
+   "url": "https://tvn24.pl/na-zywo",
+   "status": 404,
+   "final": "https://tvn24.pl/na-zywo",
+   "ms": 928,
+   "title": "404 - TVN24",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:wPolsce24",
+   "url": "https://wpolsce24.tv/",
+   "status": 200,
+   "final": "https://wpolsce24.tv/",
+   "ms": 1431,
+   "title": "Strona główna | wPolsce24",
+   "streams": [],
+   "youtube": [
+    "@TelewizjaPasmo",
+    "@TelewizjawPolsce24",
+    "bzLoxxvVzx0",
+    "tcZHzNRFbyE"
+   ],
+   "iframes": [],
+   "keywords": {
+    "player": 7
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:wPolsce24",
+   "url": "https://wpolsce24.tv/live",
+   "status": 404,
+   "final": "https://wpolsce24.tv/live",
+   "ms": 627,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:TV Puls",
+   "url": "https://tv.puls.pl/",
+   "status": 0,
+   "final": "https://tv.puls.pl/",
+   "ms": 20623,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:TV Puls",
+   "url": "https://pulstv.pl/",
+   "status": 0,
+   "final": "https://pulstv.pl/",
+   "ms": 203,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:TV Puls",
+   "url": "https://tvpuls.pl/",
+   "status": 200,
+   "final": "https://tvpuls.pl/",
+   "ms": 1817,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 2
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:TV Trwam",
+   "url": "https://tv-trwam.pl/na-zywo",
+   "status": 200,
+   "final": "https://tv-trwam.pl/na-zywo",
+   "ms": 801,
+   "title": "TV Trwam",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 19
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:TV Trwam",
+   "url": "https://tv-trwam.pl/",
+   "status": 200,
+   "final": "https://tv-trwam.pl/",
+   "ms": 810,
+   "title": "TV Trwam",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {
+    "player": 19
+   },
+   "script_streams": []
+  },
+  {
+   "name": "pl:Nowa TV",
+   "url": "https://nowatv.pl/",
+   "status": 200,
+   "final": "https://nowatv.pl/verify_main.html",
+   "ms": 736,
+   "title": "Just a moment...",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:Nowa TV",
+   "url": "https://nowatv.pl/na-zywo",
+   "status": 200,
+   "final": "https://nowatv.pl/na-zywo",
+   "ms": 359,
+   "title": "Just a moment...",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:Eska TV",
+   "url": "https://www.eskago.pl/tv",
+   "status": 404,
+   "final": "https://www.eskago.pl/tv",
+   "ms": 799,
+   "title": "Błąd 404",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:Eska TV",
+   "url": "https://eskatv.pl/",
+   "status": 403,
+   "final": "https://eskatv.pl/",
+   "ms": 2166,
+   "title": "",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  },
+  {
+   "name": "pl:Super Express TV",
+   "url": "https://www.se.pl/tv/",
+   "status": 404,
+   "final": "https://www.se.pl/tv/",
+   "ms": 368,
+   "title": "Błąd 404",
+   "streams": [],
+   "youtube": [],
+   "iframes": [],
+   "keywords": {},
+   "script_streams": []
+  }
+ ],
+ "streams": [
+  {
+   "name": "ua:24 Канал luxnet",
+   "url": "https://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8",
+   "status": 200,
+   "final": "https://streamvideol1.luxnet.ua/news24/livenews.m3u8",
+   "ms": 1534,
+   "type": "application/vnd.apple.mpegurl",
+   "kind": "hls",
+   "variants": [
+    "640x360",
+    "1280x720",
+    "1920x1080"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 1556
+  },
+  {
+   "name": "ua:24 Канал live-tv.cloud",
+   "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/news24-abr/playlist.m3u8",
+   "status": 200,
+   "final": "https://cdn15.live-tv.cloud/ua_infinitas_tv/news24-abr/playlist.m3u8",
+   "ms": 761,
+   "type": "application/vnd.apple.mpegurl",
+   "kind": "hls",
+   "variants": [
+    "1280x720",
+    "640x360"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 1628
+  },
+  {
+   "name": "ua:FREEДОМ cosmonova",
+   "url": "https://freedom.cdn-01.cosmonova.net.ua/mobile-app/main/freedom/master.m3u8",
+   "status": 0,
+   "final": "https://freedom.cdn-01.cosmonova.net.ua/mobile-app/main/freedom/master.m3u8",
+   "ms": 20318,
+   "type": "",
+   "error": "<urlopen error timed out>"
+  },
+  {
+   "name": "ua:ATR cosmonova",
+   "url": "https://atr-live.cdn-01.cosmonova.net.ua/hls/atr_ua_hi/index.m3u8",
+   "status": 0,
+   "final": "https://atr-live.cdn-01.cosmonova.net.ua/hls/atr_ua_hi/index.m3u8",
+   "ms": 20517,
+   "type": "",
+   "error": "<urlopen error timed out>"
+  },
+  {
+   "name": "ua:I-UA.tv",
+   "url": "https://kie2.cdn.i-ua.tv/hlsme/iuatv.m3u8",
+   "status": 404,
+   "final": "https://kie2.cdn.i-ua.tv/hlsme/iuatv.m3u8",
+   "ms": 561,
+   "type": "",
+   "error": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.19.1</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome frien"
+  },
+  {
+   "name": "ua:Апостроф nashnet",
+   "url": "https://ext.cdn.nashnet.tv/228.0.2.165/index.m3u8",
+   "status": 404,
+   "final": "https://ext.cdn.nashnet.tv/228.0.2.165/index.m3u8",
+   "ms": 1003,
+   "type": "",
+   "error": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.24.0</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome frien"
+  },
+  {
+   "name": "ua:Обозреватель nashnet",
+   "url": "https://ext.cdn.nashnet.tv/228.0.0.148/index.m3u8",
+   "status": 404,
+   "final": "https://ext.cdn.nashnet.tv/228.0.0.148/index.m3u8",
+   "ms": 998,
+   "type": "",
+   "error": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.24.0</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome frien"
+  },
+  {
+   "name": "ua:Перший ipnet",
+   "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742505.m3u8",
+   "status": 200,
+   "final": "https://api-tv.ipnet.ua/api/v1/manifest/2118742505.m3u8",
+   "ms": 1140,
+   "type": "application/x-mpegURL",
+   "kind": "hls",
+   "variants": [
+    "?"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 2485
+  },
+  {
+   "name": "ua:5 канал ipnet",
+   "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742539.m3u8",
+   "status": 200,
+   "final": "https://api-tv.ipnet.ua/api/v1/manifest/2118742539.m3u8",
+   "ms": 1141,
+   "type": "application/x-mpegURL",
+   "kind": "hls",
+   "variants": [
+    "?"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 1981
+  },
+  {
+   "name": "ua:Еспресо ipnet",
+   "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8",
+   "status": 200,
+   "final": "https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8",
+   "ms": 1128,
+   "type": "application/x-mpegURL",
+   "kind": "hls",
+   "variants": [
+    "?"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 1989
+  },
+  {
+   "name": "ua:Київ ipnet",
+   "url": "https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8",
+   "status": 200,
+   "final": "https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8",
+   "ms": 1140,
+   "type": "application/x-mpegURL",
+   "kind": "hls",
+   "variants": [
+    "?"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 2156
+  },
+  {
+   "name": "ua:Армія ipnet",
+   "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742632.m3u8",
+   "status": 200,
+   "final": "https://api-tv.ipnet.ua/api/v1/manifest/2118742632.m3u8",
+   "ms": 1131,
+   "type": "application/x-mpegURL",
+   "kind": "hls",
+   "variants": [
+    "?"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 2149
+  },
+  {
+   "name": "ua:Рада live-tv.cloud",
+   "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/rada-abr/playlist.m3u8",
+   "status": 200,
+   "final": "https://cdn15.live-tv.cloud/ua_infinitas_tv/rada-abr/playlist.m3u8",
+   "ms": 916,
+   "type": "application/vnd.apple.mpegurl",
+   "kind": "hls",
+   "variants": [
+    "1280x720",
+    "854x480",
+    "640x360"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 2314
+  },
+  {
+   "name": "ua:Суспільне Культура",
+   "url": "https://cdn15.live-tv.cloud/suspilne/kultura-abr/playlist.m3u8",
+   "status": 403,
+   "final": "https://cdn15.live-tv.cloud/suspilne/kultura-abr/playlist.m3u8",
+   "ms": 916,
+   "type": "",
+   "error": "<html><head><title>Forbidden</title></head><body>Forbidden</body></html>"
+  },
+  {
+   "name": "pl:TV Puls emitel",
+   "url": "https://edge01.cdn.emitel.pl/bpk-tv/Puls_HD/hbbtv-hls/index.m3u8",
+   "status": 200,
+   "final": "https://edge01.cdn.emitel.pl/bpk-tv/Puls_HD/hbbtv-hls/index.m3u8",
+   "ms": 651,
+   "type": "application/vnd.apple.mpegurl",
+   "kind": "hls",
+   "variants": [
+    "1280x720",
+    "1280x720",
+    "1920x1080",
+    "1920x1080"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 352312,
+   "segment_ms": 2412
+  },
+  {
+   "name": "pl:Puls 2 emitel",
+   "url": "https://edge01.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8",
+   "status": 200,
+   "final": "https://edge01.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8",
+   "ms": 785,
+   "type": "application/vnd.apple.mpegurl",
+   "kind": "hls",
+   "variants": [
+    "1280x720",
+    "1280x720",
+    "1920x1080",
+    "1920x1080",
+    "?"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 400,
+   "segment_bytes": 0,
+   "segment_ms": 673
+  },
+  {
+   "name": "pl:Polsat News pluscdn",
+   "url": "https://cdn-s-lb2.pluscdn.pl/lv/1517830/349/hls/f03a76f3/masterlist.m3u8",
+   "status": 403,
+   "final": "https://cdn-s-lb2.pluscdn.pl/lv/1517830/349/hls/f03a76f3/masterlist.m3u8",
+   "ms": 2726,
+   "type": "",
+   "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <title>403"
+  },
+  {
+   "name": "pl:Polsat pluscdn",
+   "url": "https://cdn-s-playnow-live.pluscdn.pl/ch/1502600/308/dash/20a18c30/live.mpd",
+   "status": 403,
+   "final": "https://cdn-s-playnow-live.pluscdn.pl/ch/1502600/308/dash/20a18c30/live.mpd",
+   "ms": 2279,
+   "type": "",
+   "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <title>403"
+  },
+  {
+   "name": "pl:TV4 pluscdn",
+   "url": "https://cdn-s-playnow-live.pluscdn.pl/ch/1502601/309/dash/e25c2c93/live.mpd",
+   "status": 403,
+   "final": "https://cdn-s-playnow-live.pluscdn.pl/ch/1502601/309/dash/e25c2c93/live.mpd",
+   "ms": 1799,
+   "type": "",
+   "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <title>403"
+  },
+  {
+   "name": "pl:TVP Polonia redge",
+   "url": "https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/tvp_polonia/live.livx/playlist.m3u8",
+   "status": 200,
+   "final": "https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/tvp_polonia/live.livx/playlist.m3u8",
+   "ms": 993,
+   "type": "application/x-mpegURL",
+   "kind": "hls",
+   "variants": [
+    "640x360",
+    "960x540",
+    "960x540"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 196084,
+   "segment_ms": 977
+  },
+  {
+   "name": "pl:wPolsce24 onnetwork",
+   "url": "https://str.onnetwork.tv/hls/onnet-358726_hi/index.m3u8",
+   "status": 200,
+   "final": "https://str.onnetwork.tv/hls/onnet-358726_hi/index.m3u8",
+   "ms": 815,
+   "type": "application/vnd.apple.mpegurl",
+   "kind": "hls",
+   "variants": [],
+   "drm": false,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 1096
+  },
+  {
+   "name": "pl:TV Trwam insys",
+   "url": "https://live-ch1.trwam.cf.insyscd.net/out/v1/b99041a282774d4a8fe84a54243af5de/trwamtv-live-ch1.mpd",
+   "status": 200,
+   "final": "https://live-ch1.trwam.cf.insyscd.net/out/v1/b99041a282774d4a8fe84a54243af5de/trwamtv-live-ch1.mpd",
+   "ms": 244,
+   "type": "application/dash+xml",
+   "kind": "dash",
+   "drm": false,
+   "reps": [
+    "1080",
+    "720",
+    "480",
+    "360",
+    "240"
+   ]
+  },
+  {
+   "name": "pl:Euronews PL",
+   "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8",
+   "status": 200,
+   "final": "https://cdn-euronews.akamaized.net/live/eds/euronews-pl/26382/index.m3u8",
+   "ms": 487,
+   "type": "application/x-mpegURL",
+   "kind": "hls",
+   "variants": [
+    "428x240",
+    "640x360",
+    "854x480",
+    "1024x576",
+    "1280x720",
+    "1280x720"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 286136,
+   "segment_ms": 1226
+  },
+  {
+   "name": "pl:Super Express TV",
+   "url": "https://prx-y5cf8.mediatool.tv/playout/sepl-abr67/index.m3u8",
+   "status": 200,
+   "final": "https://prx-y5cf8.mediatool.tv/playout/sepl-abr67/index.m3u8",
+   "ms": 954,
+   "type": "application/vnd.apple.mpegurl",
+   "kind": "hls",
+   "variants": [
+    "640x360",
+    "960x540",
+    "1280x720",
+    "1920x1080"
+   ],
+   "drm": false,
+   "variant_status": 200,
+   "segment_status": 200,
+   "segment_bytes": 400000,
+   "segment_ms": 1675
+  }
+ ],
+ "found": [],
+ "tvp": {
+  "https://stream.tvp.pl/api/tvp-stream/program-tv/stations": {
+   "status": 200,
+   "body": "{\"error\":null,\"data\":[{\"id\":\"5d1dccc1fa06f9682b0f9922\",\"name\":\"TVP1\",\"type\":\"STATION\",\"code\":\"T1D\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s4.tvp.pl\\/images2\\/d\\/1\\/3\\/uid_d13d3595a363e430c90fe662190d3d321621243833503_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":360,\"height\":180,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s8.tvp.pl\\/images2\\/8\\/a\\/c\\/uid_8ac2b72c379abf831e4d27a56988eae11638275540325_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1001,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#009ADA\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9923\",\"name\":\"TVP2\",\"type\":\"STATION\",\"code\":\"T2D\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s1.tvp.pl\\/images2\\/a\\/4\\/8\\/uid_a4899a17639a9f8bc78fef6df16821101621243975758_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":360,\"height\":180,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s3.tvp.pl\\/images2\\/3\\/8\\/3\\/uid_38313bd81e2ec78f92fa8d360e738b921638275558292_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1001,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#F5822B\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9924\",\"name\":\"TVP Info\",\"type\":\"STATION\",\"code\":\"INF\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s5.tvp.pl\\/images2\\/5\\/1\\/c\\/uid_51ce99f1cdfa4222b3e415311c59e5aa_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":562,\"height\":317,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s4.tvp.pl\\/images2\\/4\\/a\\/d\\/uid_4ad77ef5d9314477a07a2372b0bc10a9_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":552,\"height\":120,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#2C2C55\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9936\",\"name\":\"TVP Kultura\",\"type\":\"STATION\",\"code\":\"T5D\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s4.tvp.pl\\/images2\\/4\\/9\\/e\\/uid_49e39de714678a99b6a010cf6bdf7cb81620918147417_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":331,\"height\":155,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s9.tvp.pl\\/images2\\/9\\/6\\/1\\/uid_96117b8fceb8a7db897a9757240316451638275727542_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1001,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#1a1919\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9938\",\"name\":\"TVP Historia\",\"type\":\"STATION\",\"code\":\"TKH\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s1.tvp.pl\\/images2\\/1\\/5\\/2\\/uid_1526d3395bd8ac657762b0ae2fbb69931621243214542_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":360,\"height\":180,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s4.tvp.pl\\/images2\\/d\\/5\\/e\\/uid_d5e250a46a37955df5b33847a1f661921638275686065_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1000,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#FFFFFF\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9939\",\"name\":\"TVP ABC\",\"type\":\"STATION\",\"code\":\"ABC\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s10.tvp.pl\\/images2\\/0\\/1\\/f\\/uid_01f98b36bb921d31a9f74d985c76de121620918121358_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":115,\"height\":108,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s5.tvp.pl\\/images2\\/5\\/c\\/8\\/uid_5c8ba79e2229bf9909ffa4ea9907595e1638275665760_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1000,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#FFFFFF\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f993a\",\"name\":\"TVP Sport\",\"type\":\"STATION\",\"code\":\"KSP\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s3.tvp.pl\\/images2\\/3\\/4\\/a\\/uid_34a991b6f710b0a9756af5588bcdc9811631602211322_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":552,\"height\":120,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s9.tvp.pl\\/images2\\/9\\/6\\/b\\/uid_96b6b3e217181c3d3925ba783fe68a131638275633849_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1001,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#2c273d\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"61f2552dac8460678216e2a3\",\"name\":\"TVP World\",\"type\":\"STATION\",\"code\":\"PIE\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s9.tvp.pl\\/images2\\/9\\/2\\/b\\/uid_92bb4b73eaa3953c7342b01d49aac7281646054408421_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":720,\"height\":360,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s3.tvp.pl\\/images2\\/3\\/1\\/a\\/uid_31a1cb9f553a4e62fdc1a68311068b931639054119238_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1000,\"height\":1000,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#009ADA\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f993d\",\"name\":\"TV Bielsat\",\"type\":\"STATION\",\"code\":\"TVBI\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s1.tvp.pl\\/images2\\/a\\/8\\/b\\/uid_a8bcb1ceb052ce3f12d5aa7404afdf6f163894"
+  },
+  "https://tvpstream.vod.tvp.pl/api/tvp-stream/program-tv/stations": {
+   "status": 200,
+   "body": "{\"error\":null,\"data\":[{\"id\":\"5d1dccc1fa06f9682b0f9922\",\"name\":\"TVP1\",\"type\":\"STATION\",\"code\":\"T1D\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s4.tvp.pl\\/images2\\/d\\/1\\/3\\/uid_d13d3595a363e430c90fe662190d3d321621243833503_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":360,\"height\":180,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s8.tvp.pl\\/images2\\/8\\/a\\/c\\/uid_8ac2b72c379abf831e4d27a56988eae11638275540325_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1001,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#009ADA\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9923\",\"name\":\"TVP2\",\"type\":\"STATION\",\"code\":\"T2D\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s1.tvp.pl\\/images2\\/a\\/4\\/8\\/uid_a4899a17639a9f8bc78fef6df16821101621243975758_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":360,\"height\":180,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s3.tvp.pl\\/images2\\/3\\/8\\/3\\/uid_38313bd81e2ec78f92fa8d360e738b921638275558292_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1001,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#F5822B\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9924\",\"name\":\"TVP Info\",\"type\":\"STATION\",\"code\":\"INF\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s5.tvp.pl\\/images2\\/5\\/1\\/c\\/uid_51ce99f1cdfa4222b3e415311c59e5aa_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":562,\"height\":317,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s4.tvp.pl\\/images2\\/4\\/a\\/d\\/uid_4ad77ef5d9314477a07a2372b0bc10a9_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":552,\"height\":120,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#2C2C55\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9936\",\"name\":\"TVP Kultura\",\"type\":\"STATION\",\"code\":\"T5D\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s4.tvp.pl\\/images2\\/4\\/9\\/e\\/uid_49e39de714678a99b6a010cf6bdf7cb81620918147417_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":331,\"height\":155,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s9.tvp.pl\\/images2\\/9\\/6\\/1\\/uid_96117b8fceb8a7db897a9757240316451638275727542_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1001,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#1a1919\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9938\",\"name\":\"TVP Historia\",\"type\":\"STATION\",\"code\":\"TKH\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s1.tvp.pl\\/images2\\/1\\/5\\/2\\/uid_1526d3395bd8ac657762b0ae2fbb69931621243214542_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":360,\"height\":180,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s4.tvp.pl\\/images2\\/d\\/5\\/e\\/uid_d5e250a46a37955df5b33847a1f661921638275686065_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1000,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#FFFFFF\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f9939\",\"name\":\"TVP ABC\",\"type\":\"STATION\",\"code\":\"ABC\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s10.tvp.pl\\/images2\\/0\\/1\\/f\\/uid_01f98b36bb921d31a9f74d985c76de121620918121358_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":115,\"height\":108,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s5.tvp.pl\\/images2\\/5\\/c\\/8\\/uid_5c8ba79e2229bf9909ffa4ea9907595e1638275665760_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1000,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#FFFFFF\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f993a\",\"name\":\"TVP Sport\",\"type\":\"STATION\",\"code\":\"KSP\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s3.tvp.pl\\/images2\\/3\\/4\\/a\\/uid_34a991b6f710b0a9756af5588bcdc9811631602211322_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":552,\"height\":120,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s9.tvp.pl\\/images2\\/9\\/6\\/b\\/uid_96b6b3e217181c3d3925ba783fe68a131638275633849_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1001,\"height\":1001,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#2c273d\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"61f2552dac8460678216e2a3\",\"name\":\"TVP World\",\"type\":\"STATION\",\"code\":\"PIE\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s9.tvp.pl\\/images2\\/9\\/2\\/b\\/uid_92bb4b73eaa3953c7342b01d49aac7281646054408421_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":720,\"height\":360,\"description\":null},\"image_square\":{\"type\":\"IMAGE_DIFFERENT\",\"title\":\"img square\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s3.tvp.pl\\/images2\\/3\\/1\\/a\\/uid_31a1cb9f553a4e62fdc1a68311068b931639054119238_width_{width}_play_0_pos_0_gs_0_height_{height}.png\",\"width\":1000,\"height\":1000,\"description\":null},\"image_player_placeholder\":null,\"background_color\":\"#009ADA\",\"stream_type\":\"LIVE_CHANNEL\"},{\"id\":\"5d1dccc1fa06f9682b0f993d\",\"name\":\"TV Bielsat\",\"type\":\"STATION\",\"code\":\"TVBI\",\"image\":{\"type\":\"IMAGE_LOGO\",\"title\":\"image logo\",\"point_of_origin\":null,\"url\":\"https:\\/\\/s1.tvp.pl\\/images2\\/a\\/8\\/b\\/uid_a8bcb1ceb052ce3f12d5aa7404afdf6f163894"
+  },
+  "https://stream.tvp.pl/api/tvp-stream/stations": {
+   "status": 404,
+   "body": "{\"error\":{\"code\":404,\"message\":null},\"data\":null}"
+  },
+  "https://vod.tvp.pl/api/products/lives?platform=BROWSER&lang=pl": {
+   "status": 200,
+   "body": "{\"meta\":{\"totalCount\":46,\"firstResult\":0,\"maxResults\":100},\"items\":[{\"id\":399699,\"externalUid\":\"51696820\",\"title\":\"TVP INFO\",\"lead\":\"\",\"type\":\"LIVE\",\"uhd\":false,\"since\":\"2023-04-26T14:58:17+02:00\",\"images\":{\"16x9\":[{\"url\":\"//s.tvp.pl/images/images/2/1/a/uid_21a7bcdcc30c449f898220839177c884_width_315_play_0_pos_0_gs_0_height_177.png\",\"source\":\"https://s.tvp.pl/images/images/2/1/a/uid_21a7bcdcc30c449f898220839177c884_width_1920_play_0_pos_0_gs_0_height_1080.png?objectId=82582838&filename=21a7bcdcc30c449f898220839177c884.png&width=1920&height=1080\",\"templateUrl\":\"//s.tvp.pl/images/images/2/1/a/uid_21a7bcdcc30c449f898220839177c884_width_{width:315}_play_0_pos_0_gs_0_height_{height:177}.png\"}]},\"mainCategory\":{\"id\":1,\"name\":\"Telewizja na żywo\",\"seoNameSingular\":\"Telewizja na żywo\",\"slug\":\"live\",\"type\":\"LIVE\"},\"genres\":[],\"displaySchedules\":[{\"since\":\"2023-04-26T15:31:58+02:00\",\"type\":\"NORMAL\"}],\"webUrl\":\"https://vod.tvp.pl/live,1/tvp-info,399699\",\"chromecastAvailable\":true,\"titleImages\":{},\"showPlayerRecommendations\":true,\"artworks\":{\"16x9\":[{\"url\":\"//s.tvp.pl/images/images/a/8/e/uid_a8e2c3e89fe641779ba8cf2cb5baa0fb_width_1920_play_0_pos_0_gs_0_height_1080.png\",\"source\":\"https://s.tvp.pl/images/images/a/8/e/uid_a8e2c3e89fe641779ba8cf2cb5baa0fb_width_1920_play_0_pos_0_gs_0_height_1080.png?objectId=82582839&filename=a8e2c3e89fe641779ba8cf2cb5baa0fb.png&width=1920&height=1080\",\"templateUrl\":\"//s.tvp.pl/images/images/a/8/e/uid_a8e2c3e89fe641779ba8cf2cb5baa0fb_width_{width:1920}_play_0_pos_0_gs_0_height_{height:1080}.png\"}]},\"payable\":false,\"rank\":0,\"coverAsSlides\":false,\"logoImages\":{\"1x1\":[{\"url\":\"//s.tvp.pl/images/images/b/7/1/uid_b717ffa725ad4907bab2682d9eb5ab88_width_317_play_0_pos_0_gs_0_height_317.png\",\"source\":\"https://s.tvp.pl/images/images/b/7/1/uid_b717ffa725ad4907bab2682d9eb5ab88_width_300_play_0_pos_0_gs_0_height_300.png?objectId=82583860&filename=b717ffa725ad4907bab2682d9eb5ab88.png&width=300&height=300\",\"templateUrl\":\"//s.tvp.pl/images/images/b/7/1/uid_b717ffa725ad4907bab2682d9eb5ab88_width_{width:317}_play_0_pos_0_gs_0_height_{height:317}.png\"}]},\"showRecommendations\":true,\"programmesDisplayDuration\":{\"forward\":0,\"backward\":9},\"color\":\"\",\"epgLogoColor\":\"#2C2D55\",\"epgProgressbarColor\":\"#2C2D55\",\"visibleOnEpg\":true,\"loginRequired\":false,\"catchupAccess\":\"FREE\",\"timeshiftAccess\":\"FREE\",\"slug\":\"tvp-info\"},{\"id\":399697,\"externalUid\":\"51689486\",\"title\":\"TVP 1\",\"lead\":\"\",\"type\":\"LIVE\",\"uhd\":false,\"since\":\"2023-04-26T14:48:49+02:00\",\"images\":{\"16x9\":[{\"url\":\"//s.tvp.pl/images/images/a/8/9/uid_a89e60e8041e4e4bb367c0e091759d69_width_315_play_0_pos_0_gs_0_height_177.png\",\"source\":\"https://s.tvp.pl/images/images/a/8/9/uid_a89e60e8041e4e4bb367c0e091759d69_width_1920_play_0_pos_0_gs_0_height_1080.png?objectId=73184559&filename=a89e60e8041e4e4bb367c0e091759d69.png&width=1920&height=1080\",\"templateUrl\":\"//s.tvp.pl/images/images/a/8/9/uid_a89e60e8041e4e4bb367c0e091759d69_width_{width:315}_play_0_pos_0_gs_0_height_{height:177}.png\"}],\"3x4\":[{\"url\":\"//s.tvp.pl/images/images/8/b/4/uid_8b4619990d4e4455a76db7d4a499ac87_width_560_play_0_pos_0_gs_0_height_746.png\",\"source\":\"https://s.tvp.pl/images/images/8/b/4/uid_8b4619990d4e4455a76db7d4a499ac87_width_1444_play_0_pos_0_gs_0_height_1920.png?objectId=74468167&filename=8b4619990d4e4455a76db7d4a499ac87.png&width=1444&height=1920\",\"templateUrl\":\"//s.tvp.pl/images/images/8/b/4/uid_8b4619990d4e4455a76db7d4a499ac87_width_{width:560}_play_0_pos_0_gs_0_height_{height:746}.png\"}]},\"mainCategory\":{\"id\":1,\"name\":\"Telewizja na żywo\",\"seoNameSingular\":\"Telewizja na żywo\",\"slug\":\"live\",\"type\":\"LIVE\"},\"genres\":[],\"displaySchedules\":[{\"since\":\"2023-04-26T15:26:58+02:00\",\"type\":\"NORMAL\"}],\"webUrl\":\"https://vod.tvp.pl/live,1/tvp-1,399697\",\"chromecastAvailable\":true,\"titleImages\":{},\"showPlayerRecommendations\":true,\"artworks\":{\"16x9\":[{\"url\":\"//s.tvp.pl/images/images/d/6/e/uid_d6e1fd835f2d44439764a416c047e8f2_width_1920_play_0_pos_0_gs_0_height_1080.png\",\"source\":\"https://s.tvp.pl/images/images/d/6/e/uid_d6e1fd835f2d44439764a416c047e8f2_width_1920_play_0_pos_0_gs_0_height_1080.png?objectId=74251422&filename=d6e1fd835f2d44439764a416c047e8f2.png&width=1920&height=1080\",\"templateUrl\":\"//s.tvp.pl/images/images/d/6/e/uid_d6e1fd835f2d44439764a416c047e8f2_width_{width:1920}_play_0_pos_0_gs_0_height_{height:1080}.png\"}],\"3x4\":[{\"url\":\"//s.tvp.pl/images/images/7/c/7/uid_7c7fdc3d755d4e38b80ddf3a03a551ed_width_560_play_0_pos_0_gs_0_height_746.png\",\"source\":\"https://s.tvp.pl/images/images/7/c/7/uid_7c7fdc3d755d4e38b80ddf3a03a551ed_width_1444_play_0_pos_0_gs_0_height_1920.png?objectId=74468333&filename=7c7fdc3d755d4e38b80ddf3a03a551ed.png&width=1444&height=1920\",\"templateUrl\":\"//s.tvp.pl/images/images/7/c/7/uid_7c7fdc3d755d4e38b80ddf3a03a551ed_width_{width:560}_play_0_pos_0_gs_0_height_{height:746}.png\"}]},\"payable\":false,\"rank\":1,\"coverAsSlides\":false,\"logoImages\":{\"1x1\":[{\"url\":\"//s.tvp.pl/images/images/e/a/1/uid_ea1d3a165cb646eba158738a3d0aabdd_width_317_play_0_pos_0_gs_0_height_317.png\",\"source\":\"https://s.tvp.pl/images/images/e/a/1/uid_ea1d3a165cb646eba158738a3d0aabdd_width_132_play_0_pos_0_gs_0_height_132.png?objectId=79567569&filename=ea1d3a165cb646eba158738a3d0aabdd.png&width=132&height=132\",\"templateUrl\":\"//s.tvp.pl/images/images/e/a/1/uid_ea1d3a165cb646eba158738a3d0aabdd_width_{width:317}_play_0_pos_0_gs_0_height_{height:317}.png\"}]},\"showRecommendations\":true,\"programmesDisplayDuration\":{\"forward\":0,\"backward\":9},\"color\":\"\",\"epgLogoColor\":\"#0090D3\",\"epgProgressbarColor\":\"#006594\",\"visibleOnEpg\":true,\"loginRequired\":false,\"catchupAccess\":\"FREE\",\"timeshiftAccess\":\"FREE\",\"slug\":\"tvp-1\"},{\"id\":399698,\"externalUid\":\"51696811\",\"title\":\"TVP 2\",\"lead\":\"\",\"type\":\"LIVE\",\"uhd\":false,\"since\":\"2023-04-26T14:57:40+02:00\",\"images\":{\"16x9\":[{\"url\":\"//s.tvp.pl/images/images/b/e/7/uid_be7f798113e8417fb927d64c23c9d7e7_width_315_play_0_pos_0_gs_0_height_177.png\",\"source\":\"https://s.tvp.pl/images/images/b/e/7/uid_be7f798113e8417fb927d64c23c9d7e7_width_1920_play_0_pos_0_gs_0_height_1080.png?objectId"
+  },
+  "ids": [
+   "5d1dccc1fa06f9682b0f9922",
+   "T1D",
+   "5d1dccc1fa06f9682b0f9923",
+   "T2D",
+   "5d1dccc1fa06f9682b0f9924",
+   "INF",
+   "5d1dccc1fa06f9682b0f9936",
+   "T5D",
+   "5d1dccc1fa06f9682b0f9938",
+   "TKH",
+   "5d1dccc1fa06f9682b0f9939",
+   "ABC",
+   "5d1dccc1fa06f9682b0f993a",
+   "KSP",
+   "61f2552dac8460678216e2a3",
+   "PIE",
+   "5d1dccc1fa06f9682b0f993d",
+   "TVBI",
+   "5d1dccc1fa06f9682b0f9922",
+   "T1D",
+   "5d1dccc1fa06f9682b0f9923",
+   "T2D",
+   "5d1dccc1fa06f9682b0f9924",
+   "INF",
+   "5d1dccc1fa06f9682b0f9936",
+   "T5D",
+   "5d1dccc1fa06f9682b0f9938",
+   "TKH",
+   "5d1dccc1fa06f9682b0f9939",
+   "ABC",
+   "5d1dccc1fa06f9682b0f993a",
+   "KSP",
+   "61f2552dac8460678216e2a3",
+   "PIE",
+   "5d1dccc1fa06f9682b0f993d",
+   "TVBI",
+   "404",
+   "399699",
+   "1",
+   "399697",
+   "1",
+   "399698"
+  ],
+  "tokenizer": {
+   "404": {
+    "status": 200,
+    "body": "{\"url\":\"\",\"status\":\"NOT_FOUND\",\"videoId\":404,\"platform\":\"sdt-v2\",\"userIp\":\"20.168.94.29\",\"adaptive\":null,\"live\":null,\"title\":\"\",\"duration\":0,\"countryIsDefault\":null,\"mimeType\":\"unknown\",\"ads_enabled\":null,\"payment_type\":null,\"distribution_model\":\"\",\"access_provider\":null,\"useFormats\":false,\"timeShift\":false,\"$assetId\":404,\"$hostname\":null,\"$type\":null,\"$date\":\"20261209\",\"$ip\":346578461,\"$token\":null,\"formats\":null,\"status_failed_server_id\":null,\"isGeoBlocked\":false,\"drm\":false,\"licenseServers\":null,\"geoBlocked\":false}"
+   },
+   "399699": {
+    "status": 200,
+    "body": "{\"url\":\"\",\"status\":\"NOT_FOUND\",\"videoId\":399699,\"platform\":\"sdt-v2\",\"userIp\":\"20.168.94.29\",\"adaptive\":null,\"live\":null,\"title\":\"\",\"duration\":0,\"countryIsDefault\":null,\"mimeType\":\"unknown\",\"ads_enabled\":null,\"payment_type\":null,\"distribution_model\":\"\",\"access_provider\":null,\"useFormats\":false,\"timeShift\":false,\"$assetId\":399699,\"$hostname\":null,\"$type\":null,\"$date\":\"20261209\",\"$ip\":346578461,\"$token\":null,\"formats\":null,\"status_failed_server_id\":null,\"isGeoBlocked\":false,\"drm\":false,\"licenseServers\":null,\"geoBlocked\":false}"
+   },
+   "1": {
+    "status": 200,
+    "body": "{\"url\":\"\",\"status\":\"NOT_FOUND\",\"videoId\":1,\"platform\":\"sdt-v2\",\"userIp\":\"20.168.94.29\",\"adaptive\":null,\"live\":null,\"title\":\"\",\"duration\":0,\"countryIsDefault\":null,\"mimeType\":\"unknown\",\"ads_enabled\":null,\"payment_type\":null,\"distribution_model\":\"\",\"access_provider\":null,\"useFormats\":false,\"timeShift\":false,\"$assetId\":1,\"$hostname\":null,\"$type\":null,\"$date\":\"20261209\",\"$ip\":346578461,\"$token\":null,\"formats\":null,\"status_failed_server_id\":null,\"isGeoBlocked\":false,\"drm\":false,\"licenseServers\":null,\"geoBlocked\":false}"
+   },
+   "399697": {
+    "status": 200,
+    "body": "{\"url\":\"\",\"status\":\"NOT_FOUND\",\"videoId\":399697,\"platform\":\"sdt-v2\",\"userIp\":\"20.168.94.29\",\"adaptive\":null,\"live\":null,\"title\":\"\",\"duration\":0,\"countryIsDefault\":null,\"mimeType\":\"unknown\",\"ads_enabled\":null,\"payment_type\":null,\"distribution_model\":\"\",\"access_provider\":null,\"useFormats\":false,\"timeShift\":false,\"$assetId\":399697,\"$hostname\":null,\"$type\":null,\"$date\":\"20261209\",\"$ip\":346578461,\"$token\":null,\"formats\":null,\"status_failed_server_id\":null,\"isGeoBlocked\":false,\"drm\":false,\"licenseServers\":null,\"geoBlocked\":false}"
+   },
+   "399698": {
+    "status": 200,
+    "body": "{\"url\":\"\",\"status\":\"NOT_FOUND\",\"videoId\":399698,\"platform\":\"sdt-v2\",\"userIp\":\"20.168.94.29\",\"adaptive\":null,\"live\":null,\"title\":\"\",\"duration\":0,\"countryIsDefault\":null,\"mimeType\":\"unknown\",\"ads_enabled\":null,\"payment_type\":null,\"distribution_model\":\"\",\"access_provider\":null,\"useFormats\":false,\"timeShift\":false,\"$assetId\":399698,\"$hostname\":null,\"$type\":null,\"$date\":\"20261209\",\"$ip\":346578461,\"$token\":null,\"formats\":null,\"status_failed_server_id\":null,\"isGeoBlocked\":false,\"drm\":false,\"licenseServers\":null,\"geoBlocked\":false}"
+   }
+  }
+ },
+ "epg": [
+  {
+   "name": "epgshare01 PL1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_PL1.xml.gz",
+   "status": 200,
+   "bytes": 63490567,
+   "channels": 0,
+   "programmes": 108802,
+   "sample": [],
+   "head": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<tv generator-info-name=\"none\" generator-info-url=\"none\">\n  <channel id=\"AXN.pl\">\n    <url>http://www.tv.wp.pl</url>\n    <display-name lang=\"pl\">AXN</display-name>\n  </channel>\n  <channel id=\"Fokus.TV.pl\">\n    <url>http://www.tv.wp.pl</url>\n    <display-name l"
+  },
+  {
+   "name": "epgshare01 UA1",
+   "url": "https://epgshare01.online/epgshare01/epg_ripper_UA1.xml.gz",
+   "status": 200,
+   "bytes": 32227994,
+   "channels": 0,
+   "programmes": 153482,
+   "sample": [],
+   "head": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<tv generator-info-name=\"none\" generator-info-url=\"none\">\n  <channel id=\"NavigatorTV.[UA-RU].ua\">\n    <url>http://www.vsetv.com</url>\n    <display-name lang=\"ru\">NavigatorTV [UA-RU]</display-name>\n  </channel>\n  <channel id=\"Niki.Kids.[UA-RU].ua\">\n    <url>htt"
+  },
+  {
+   "name": "open-epg poland1",
+   "url": "https://www.open-epg.com/files/poland1.xml",
+   "status": 404,
+   "bytes": 0,
+   "channels": 0,
+   "programmes": 0,
+   "sample": [],
+   "head": ""
+  },
+  {
+   "name": "open-epg poland2",
+   "url": "https://www.open-epg.com/files/poland2.xml",
+   "status": 404,
+   "bytes": 0,
+   "channels": 0,
+   "programmes": 0,
+   "sample": [],
+   "head": ""
+  },
+  {
+   "name": "open-epg ukraine1",
+   "url": "https://www.open-epg.com/files/ukraine1.xml",
+   "status": 404,
+   "bytes": 0,
+   "channels": 0,
+   "programmes": 0,
+   "sample": [],
+   "head": ""
+  },
+  {
+   "name": "open-epg ukraine2",
+   "url": "https://www.open-epg.com/files/ukraine2.xml",
+   "status": 404,
+   "bytes": 0,
+   "channels": 0,
+   "programmes": 0,
+   "sample": [],
+   "head": ""
+  },
+  {
+   "name": "iptvx.one",
+   "url": "https://iptvx.one/EPG_LITE",
+   "status": 200,
+   "bytes": 21057744,
+   "channels": 0,
+   "programmes": 0,
+   "sample": [],
+   "head": "\u001f�\b\b\u0005\u001e\u0019k\u0000�epg.xml\u0000��i��ƙ���~\n�/�hB\u00072��7�v�7.�:�\u00163N�EU���B\u0001e\u0000���W�$/\u0013�X�e{B�-Q��9o|C�D��H*��~\u0000���~��\u000b��\u0004�'3qBAI�|2��2\u0001��?N��u�F�\u0017\u0006�����}�r�a8򂣿���\u000b�����?�_���\u001b;\u0007��ܳ�ck�����k���I2���\u0007?pgG'/\u0005n�\u0003�Tr��(\u0019}�� �Gn�FN\u0012F�\u0017\u001c�v�Lݿ���͋�R��/\u0007�#���4iRñ\u0013\u0004�oy#Bh���\u000f7��$�a��������\u0010n]�]6�a`�Ѱ��\u0019\f_\u001a�N�R\u0012�~0���\u000fHv/"
+  }
+ ]
+}
