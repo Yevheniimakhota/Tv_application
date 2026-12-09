@@ -86,6 +86,11 @@ class AppPrefs(context: Context) {
         get() = p.getStringSet("filter_voices", emptySet())!!.toSet()
         set(v) = p.edit().putStringSet("filter_voices", v).apply()
 
+    /** Фильтр по языку озвучки (uk, ru). */
+    var filterLanguages: Set<String>
+        get() = p.getStringSet("filter_languages", emptySet())!!.toSet()
+        set(v) = p.edit().putStringSet("filter_languages", v).apply()
+
     var sortOrder: SortOrder
         get() = runCatching { SortOrder.valueOf(p.getString("sort_order", null) ?: "SEEDERS") }.getOrDefault(SortOrder.SEEDERS)
         set(v) = p.edit().putString("sort_order", v.name).apply()

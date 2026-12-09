@@ -87,6 +87,13 @@ shot 06-card-search
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
 sleep 1
 shot 07-card-search-focus
+log "Фильтр раздач: фокус на кнопках фильтра (вверх от результатов)"
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+sleep 1
+shot 07a-filter-focus
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+sleep 1
+shot 07b-filter-focus-up
 log "Назад — к карточке, ещё назад — на Главную"
 key KEYCODE_BACK
 sleep 3

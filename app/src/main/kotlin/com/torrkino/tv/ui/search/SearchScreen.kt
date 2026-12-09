@@ -8,7 +8,6 @@ import android.speech.RecognizerIntent
 import android.view.Display
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -21,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
@@ -52,7 +50,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.search.TorrentResult
 import com.torrkino.core.util.formatSize
@@ -62,6 +59,8 @@ import com.torrkino.tv.ui.components.Tag
 import com.torrkino.tv.ui.components.TvButton
 import com.torrkino.tv.ui.components.TvChip
 import com.torrkino.tv.ui.components.TvFocusable
+import com.torrkino.tv.ui.components.TvSwitch
+import com.torrkino.core.search.Facet
 import com.torrkino.tv.ui.theme.Palette
 import kotlinx.coroutines.delay
 import androidx.compose.ui.text.TextRange
@@ -89,7 +88,6 @@ fun SearchScreen(
     val searchFocus = remember { FocusRequester() }
     val firstResultFocus = remember { FocusRequester() }
     val returnFocus = remember { FocusRequester() }
-    var studioDialog by remember { mutableStateOf(false) }
     var searchFocused by remember { mutableStateOf(false) }
     // Значение поля с позицией курсора: нужно, чтобы «вправо» в конце текста переходило к кнопкам
     var field by remember { mutableStateOf(TextFieldValue(state.query, TextRange(state.query.length))) }
@@ -270,7 +268,7 @@ fun SearchScreen(
                 contentPadding = PaddingValues(vertical = 8.dp, horizontal = 6.dp),
             ) {
                 item(key = "filters") {
-                    Filters(vm, state, onStudio = { studioDialog = true })
+                    Filters(vm, state)
                 }
                 state.error?.let { err ->
                     item(key = "error") {
@@ -307,29 +305,21 @@ fun SearchScreen(
             }
         }
     }
-
-    if (studioDialog) {
-        StudioDialog(
-            studios = state.studios,
-            selected = state.filter.studio,
-            onSelect = {
-                vm.setStudio(it)
-                studioDialog = false
-            },
-            onDismiss = { studioDialog = false },
-        )
-    }
 }
 
+/** Сколько студий показывать кнопками (самые частые в результатах). */
+private const val MAX_STUDIOS = 14
+
 @Composable
-private fun Filters(vm: SearchViewModel, state: SearchUiState, onStudio: () -> Unit) {
+private fun Filters(vm: SearchViewModel, state: SearchUiState) {
     val f = state.filter
+    val c = state.counts
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        state.card?.let { c ->
+        state.card?.let { card ->
             FilterRow(tr("Фильм", "Фільм")) {
                 item {
                     TvChip(
-                        tr("Только «${c.title}»", "Лише «${c.title}»") + (if (c.kind != "series" && c.year != null) ", ${c.year}" else "") +
+                        tr("Только «${card.title}»", "Лише «${card.title}»") + (if (card.kind != "series" && card.year != null) ", ${card.year}" else "") +
                             tr("   (нажмите — показать все раздачи)", "   (натисніть — показати всі роздачі)"),
                         selected = true,
                         onClick = { vm.clearCard() },
@@ -337,31 +327,104 @@ private fun Filters(vm: SearchViewModel, state: SearchUiState, onStudio: () -> U
                 }
             }
         }
+        FilterSummary(vm, state)
         FilterRow(tr("Качество", "Якість")) {
-            item { TvChip(tr("Любое", "Будь-яка"), selected = f.qualityIds.isEmpty(), onClick = { vm.toggleQuality(null) }) }
+            item { TvChip(tr("Любое", "Будь-яка"), selected = f.qualityIds.isEmpty(), onClick = { vm.toggleQuality(null) }, count = c.total(Facet.QUALITY)) }
             items(vm.qualityLabels) { (id, label) ->
-                TvChip(label, selected = id in f.qualityIds, onClick = { vm.toggleQuality(id) })
+                TvChip(label, selected = id in f.qualityIds, onClick = { vm.toggleQuality(id) }, count = c.count(Facet.QUALITY, id))
+            }
+        }
+        val languages = vm.languageLabels
+        if (languages.isNotEmpty()) {
+            FilterRow(tr("Язык", "Мова")) {
+                item { TvChip(tr("Любой", "Будь-яка"), selected = f.languageIds.isEmpty(), onClick = { vm.toggleLanguage(null) }, count = c.total(Facet.LANGUAGE)) }
+                items(languages) { (id, label) ->
+                    TvChip(label, selected = id in f.languageIds, onClick = { vm.toggleLanguage(id) }, count = c.count(Facet.LANGUAGE, id))
+                }
             }
         }
         FilterRow(tr("Озвучка", "Озвучення")) {
-            item { TvChip(tr("Любая", "Будь-яке"), selected = f.voiceIds.isEmpty(), onClick = { vm.toggleVoice(null) }) }
+            item { TvChip(tr("Любая", "Будь-яке"), selected = f.voiceIds.isEmpty(), onClick = { vm.toggleVoice(null) }, count = c.total(Facet.VOICE)) }
             items(vm.voiceLabels) { (id, label) ->
-                TvChip(label, selected = id in f.voiceIds, onClick = { vm.toggleVoice(id) })
+                TvChip(label, selected = id in f.voiceIds, onClick = { vm.toggleVoice(id) }, count = c.count(Facet.VOICE, id))
+            }
+        }
+        // Студии — кнопками: выбранные и самые частые в найденных раздачах
+        val studios = f.studios.toList() + c.ranked(Facet.STUDIO).filter { it !in f.studios }.take(MAX_STUDIOS)
+        FilterRow(tr("Студия", "Студія")) {
+            item { TvChip(tr("Любая", "Будь-яка"), selected = f.studios.isEmpty(), onClick = { vm.toggleStudio(null) }, count = c.total(Facet.STUDIO)) }
+            if (studios.isEmpty()) {
+                item {
+                    Text(
+                        tr("в названиях найденных раздач студии не указаны", "у назвах знайдених роздач студії не вказано"),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Palette.TextDim,
+                        modifier = Modifier.padding(start = 6.dp),
+                    )
+                }
+            }
+            items(studios) { name ->
+                TvChip(name, selected = name in f.studios, onClick = { vm.toggleStudio(name) }, count = c.count(Facet.STUDIO, name))
             }
         }
         FilterRow(tr("Ещё", "Ще")) {
-            item { TvChip(tr("Студия", "Студія") + ": ${f.studio ?: tr("любая", "будь-яка")}", selected = f.studio != null, onClick = onStudio) }
-            item { TvChip(f.sort.label, selected = false, onClick = { vm.nextSort() }) }
-            item { TvChip(tr("Скрывать без сидов", "Приховувати без сідів"), selected = f.hideDead, onClick = { vm.toggleHideDead() }) }
+            item {
+                TvChip(
+                    tr("Сортировка: ", "Сортування: ") + f.sort.label.lowercase() + "  ▸",
+                    selected = false,
+                    onClick = { vm.nextSort() },
+                )
+            }
+            item {
+                TvSwitch(
+                    tr("Скрывать без сидов", "Приховувати без сідів"),
+                    checked = f.hideDead,
+                    onClick = { vm.toggleHideDead() },
+                    onLabel = tr("ВКЛ", "УВІМК"),
+                    offLabel = tr("ВЫКЛ", "ВИМК"),
+                )
+            }
         }
-        val total = state.outcome?.results?.size ?: 0
-        Text(
-            tr("Показано ${state.visible.size} из $total", "Показано ${state.visible.size} з $total") +
-                if (f.voiceIds.isNotEmpty()) tr("   (раздачи без указания озвучки скрыты)", "   (роздачі без зазначеного озвучення приховано)") else "",
-            style = MaterialTheme.typography.labelMedium,
-            color = Palette.TextDim,
-        )
     }
+}
+
+/** Что сейчас включено в фильтре, кнопка «Сбросить» и сколько раздач показано. */
+@Composable
+private fun FilterSummary(vm: SearchViewModel, state: SearchUiState) {
+    val f = state.filter
+    val on = buildList {
+        addAll(vm.qualityLabels.filter { it.first in f.qualityIds }.map { it.second })
+        addAll(vm.languageLabels.filter { it.first in f.languageIds }.map { it.second })
+        addAll(vm.voiceLabels.filter { it.first in f.voiceIds }.map { it.second })
+        addAll(f.studios)
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(
+            if (on.isEmpty()) {
+                tr("Фильтры выключены — показаны все раздачи", "Фільтри вимкнено — показано всі роздачі")
+            } else {
+                tr("Включено: ", "Увімкнено: ") + on.joinToString(" · ")
+            },
+            style = MaterialTheme.typography.titleMedium,
+            color = if (on.isEmpty()) Palette.TextDim else Palette.Text,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        if (f.isNarrowed) {
+            TvChip(tr("✕ Сбросить фильтры", "✕ Скинути фільтри"), selected = false, onClick = { vm.resetFilters() })
+        }
+    }
+    val hidden = when {
+        f.languageIds.isNotEmpty() -> tr("   (раздачи, где язык озвучки не указан, скрыты)", "   (роздачі, де мову озвучення не вказано, приховано)")
+        f.voiceIds.isNotEmpty() -> tr("   (раздачи без указания озвучки скрыты)", "   (роздачі без зазначеного озвучення приховано)")
+        else -> ""
+    }
+    Text(
+        tr("Показано ${state.visible.size} из ${state.total}", "Показано ${state.visible.size} з ${state.total}") + hidden,
+        style = MaterialTheme.typography.labelMedium,
+        color = Palette.TextDim,
+    )
 }
 
 @Composable
@@ -397,6 +460,7 @@ private fun ResultRow(
                 if (r.info.hdr) Tag("HDR")
                 if (r.info.qualityId == "2160p" && !tvSupports4k) Tag(tr("экран не 4K", "екран не 4K"), color = Palette.Warn, textColor = Color.Black)
                 r.info.sourceLabel?.let { Tag(it, color = if (r.info.sourceId == "cam") Palette.Warn else Palette.Chip) }
+                if ("uk" in r.info.languages) Tag("УКР", color = Palette.UkBlue, textColor = Palette.UkYellow)
                 r.info.voiceIds.mapNotNull { voiceLabels[it] }.take(3).forEach { Tag(it) }
                 r.info.studios.take(3).forEach { Tag(it) }
                 Spacer(Modifier.weight(1f))
@@ -412,32 +476,6 @@ private fun ResultRow(
                     },
                 )
                 Text(r.trackerName, style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
-            }
-        }
-    }
-}
-
-@Composable
-private fun StudioDialog(studios: List<String>, selected: String?, onSelect: (String?) -> Unit, onDismiss: () -> Unit) {
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier
-                .width(460.dp)
-                .background(Palette.Surface, RoundedCornerShape(16.dp))
-                .padding(20.dp),
-        ) {
-            TvFocusable(onClick = { onSelect(null) }, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-                Text((if (selected == null) "✓ " else "") + tr("Любая студия", "Будь-яка студія"))
-            }
-            if (studios.isEmpty()) {
-                Text(tr("В результатах не найдено названий студий", "У результатах не знайдено назв студій"), color = Palette.TextDim)
-            }
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp), contentPadding = PaddingValues(4.dp)) {
-                items(studios) { s ->
-                    TvFocusable(onClick = { onSelect(s) }, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (s == selected) "✓ $s" else s)
-                    }
-                }
             }
         }
     }
