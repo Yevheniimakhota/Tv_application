@@ -364,8 +364,17 @@ shot 50-browser
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT
 sleep 15
 shot 51-browser-cursor
+# Флажок никто не нажимает — через ~40 с браузер должен сам начать проверку заново
+sleep 30
+shot 52-browser-restart
 adb logcat -d > "$OUT/logcat-browser.txt" || true
 grep -E "TorrKinoWeb|chromium|cr_" "$OUT/logcat-browser.txt" | tail -n 40 > "$OUT/browser.txt" || true
+if grep -q "challenge stalled" "$OUT/logcat-browser.txt"; then
+  log "Браузер: зависшую проверку начал заново сам"
+  grep "challenge stalled" "$OUT/logcat-browser.txt" | head -n 2 >> "$OUT/browser.txt" || true
+else
+  log "Браузер: проверку заново не начинал (страница прошла или не открылась — см. скриншот 52)"
+fi
 if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | grep -q "Process: $PKG"; then
   log "ОШИБКА: встроенный браузер упал"
   grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | head -n 60
