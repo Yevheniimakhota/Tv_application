@@ -10,6 +10,8 @@ import com.torrkino.core.config.parseReleaseTagsConfig
 import com.torrkino.core.config.parseTrackersConfig
 import com.torrkino.core.net.await
 import com.torrkino.core.release.ReleaseParser
+import com.torrkino.core.tv.TvConfig
+import com.torrkino.core.tv.parseTvConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +21,8 @@ import okhttp3.Request
 import java.io.File
 
 /**
- * Конфиги трекеров (trackers.json), словари раздач (release_tags.json) и витрина Главной (catalog.json).
+ * Конфиги трекеров (trackers.json), словари раздач (release_tags.json), витрина Главной (catalog.json)
+ * и телеканалы (tv.json).
  *
  * Берётся самая свежая версия из двух источников: встроенной в приложение и скачанной
  * из репозитория на GitHub. Так исправления парсеров приходят без переустановки приложения.
@@ -34,6 +37,7 @@ class ConfigRepository(
         val tags: ReleaseTagsConfig,
         val parser: ReleaseParser,
         val catalog: CatalogConfig,
+        val tv: TvConfig,
     )
 
     private val dir = File(context.filesDir, "config").apply { mkdirs() }
@@ -47,7 +51,8 @@ class ConfigRepository(
         val trackers = pick("trackers.json", ::parseTrackersConfig) { it.version }
         val tags = pick("release_tags.json", ::parseReleaseTagsConfig) { it.version }
         val catalog = pick("catalog.json", ::parseCatalogConfig) { it.version }
-        return Configs(trackers, tags, ReleaseParser(tags), catalog)
+        val tv = pick("tv.json", ::parseTvConfig) { it.version }
+        return Configs(trackers, tags, ReleaseParser(tags), catalog, tv)
     }
 
     /** Встроенный файл или скачанный — какой новее. Испорченный скачанный файл игнорируется. */
@@ -64,7 +69,7 @@ class ConfigRepository(
      */
     suspend fun refresh(): Boolean = withContext(Dispatchers.IO) {
         var changed = false
-        for (name in listOf("trackers.json", "release_tags.json", "catalog.json")) {
+        for (name in listOf("trackers.json", "release_tags.json", "catalog.json", "tv.json")) {
             try {
                 val url = "https://raw.githubusercontent.com/$repo/main/config/$name"
                 val text = http.newCall(Request.Builder().url(url).get().build()).await().use { r ->
@@ -73,11 +78,13 @@ class ConfigRepository(
                 val newVersion = when (name) {
                     "trackers.json" -> parseTrackersConfig(text).version
                     "catalog.json" -> parseCatalogConfig(text).version
+                    "tv.json" -> parseTvConfig(text).version
                     else -> parseReleaseTagsConfig(text).version
                 }
                 val current = when (name) {
                     "trackers.json" -> _configs.value.trackers.version
                     "catalog.json" -> _configs.value.catalog.version
+                    "tv.json" -> _configs.value.tv.version
                     else -> _configs.value.tags.version
                 }
                 if (newVersion > current) {

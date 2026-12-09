@@ -95,12 +95,12 @@ key KEYCODE_BACK
 sleep 3
 shot 09-back-to-home
 
-log "Вкладки: Для вас, Поиск"
+log "Вкладки: Для вас, ТВ, Поиск"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
 key KEYCODE_DPAD_RIGHT
 sleep 2
 shot 10-foryou-empty
-key KEYCODE_DPAD_RIGHT
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 2
 key KEYCODE_DPAD_DOWN
 sleep 1
@@ -210,6 +210,72 @@ if [ "$last_tab" != "Для вас" ]; then
   log "ОШИБКА: вверх со вкладки «Для вас» — фокус на «$last_tab»"
   FAIL=1
 fi
+
+log "ТВ: список каналов"
+key KEYCODE_DPAD_RIGHT
+sleep 8
+shot 35a-tv
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 35b-tv-first-card
+# Ждём, пока плеер канала сообщит, что эфир пошёл (или покажет ошибку)
+live_wait() {
+  for i in $(seq 1 "$2"); do
+    if adb logcat -d -s TorrKinoLive:I | grep -q "playing $1"; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+log "ТВ: украинский канал (официальный эфир YouTube)"
+key KEYCODE_DPAD_CENTER
+sleep 25
+shot 35c-tv-youtube
+adb logcat -d -s TorrKinoLive:I | tail -n 8 | tee -a "$OUT/steps.txt"
+key KEYCODE_BACK
+sleep 3
+shot 35d-tv-back
+last_card=$(adb logcat -d -s TorrKinoFocus:D | grep " card " | tail -n 1 | sed 's/.* card //' | tr -d '\r')
+log "Фокус после выхода из канала: $last_card"
+log "ТВ: TV Puls (прямой поток HLS)"
+# Ряд «Польша»: TVP1, TVP2, Republika, TVP Info, TV Puls
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 1
+shot 35e-tv-puls-card
+key KEYCODE_DPAD_CENTER
+if live_wait tv_puls 40; then log "TV Puls играет"; else log "ОШИБКА: TV Puls не запустился"; FAIL=1; fi
+sleep 5
+shot 35f-tv-puls-playing
+key KEYCODE_DPAD_CENTER
+sleep 1
+shot 35g-tv-puls-info
+key KEYCODE_BACK
+sleep 3
+log "ТВ: TVP Info (эфир TVP, доступен и вне Польши)"
+key KEYCODE_DPAD_LEFT
+sleep 1
+key KEYCODE_DPAD_CENTER
+if live_wait tvp_info 40; then log "TVP Info играет"; else log "ОШИБКА: TVP Info не запустился"; FAIL=1; fi
+sleep 5
+shot 35h-tvp-info
+key KEYCODE_BACK
+sleep 3
+log "ТВ: TVP1 (из США недоступен — проверяем сообщение)"
+key KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT KEYCODE_DPAD_LEFT
+sleep 1
+key KEYCODE_DPAD_CENTER
+sleep 12
+shot 35i-tvp1-geo
+adb logcat -d -s TorrKinoLive:I | tail -n 6 | tee -a "$OUT/steps.txt"
+key KEYCODE_BACK
+sleep 3
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+if [ "$last_tab" != "ТВ" ]; then
+  log "ОШИБКА: вверх со вкладки «ТВ» — фокус на «$last_tab»"
+  FAIL=1
+fi
+adb logcat -d -s TorrKinoLive:I > "$OUT/live.txt" || true
+
 key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 2
 shot 36-settings

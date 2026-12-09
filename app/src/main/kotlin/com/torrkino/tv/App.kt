@@ -20,6 +20,7 @@ import com.torrkino.core.search.SearchService
 import com.torrkino.core.search.TrackerClient
 import com.torrkino.tv.data.AppPrefs
 import com.torrkino.tv.data.ConfigRepository
+import com.torrkino.tv.data.TvRepository
 import com.torrkino.tv.data.WatchHistory
 import com.torrkino.tv.engine.EngineManager
 import com.torrkino.tv.engine.PlaybackRepository
@@ -73,6 +74,11 @@ class AppGraph(val app: Application) {
     val updater = AppUpdater(app, http)
     val search = SearchService({ trackerClients() })
     val history = WatchHistory(app)
+
+    /** Телеканалы: свой HTTP-клиент, без cookie трекеров. */
+    val tv: TvRepository by lazy {
+        TvRepository(app, defaultHttpClient(), BuildConfig.UPDATE_REPO) { configs.configs.value.tv }
+    }
 
     /** Для постеров: отдельный клиент без cookie трекеров. */
     val imageHttp: OkHttpClient by lazy {

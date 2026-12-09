@@ -14,6 +14,10 @@
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>
+        <!-- Телеканалы: если встроенный плеер YouTube не сработал, эфир открывается в приложении YouTube -->
+        <package android:name="com.google.android.youtube.tv" />
+        <package android:name="com.google.android.youtube.googletv" />
+        <package android:name="com.google.android.youtube" />
     </queries>
 
     <application
@@ -42,6 +46,13 @@
 
         <activity
             android:name=".player.PlayerActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.TorrKino.Player" />
+
+        <activity
+            android:name=".player.LivePlayerActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
             android:exported="false"
             android:screenOrientation="landscape"

@@ -1,0 +1,45 @@
+# Телепрограмма для вкладки «ТВ».
+# Два раза в день собирает epg.json по каналам из config/tv.json и публикует его в ветку epg
+# (одна версия файла, без истории). Телевизор скачивает программу оттуда.
+# Отчёт о каналах — файл report.txt в той же ветке.
+name: Телепрограмма
+
+on:
+  schedule:
+    - cron: "23 3,15 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths:
+      - "config/tv.json"
+      - "epg/**"
+      - ".github/workflows/epg.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epg
+  cancel-in-progress: false
+
+jobs:
+  epg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать программу
+        run: python3 epg/build_epg.py config/tv.json out
+
+      - name: Опубликовать в ветку epg
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b epg
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Телепрограмма $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" epg
