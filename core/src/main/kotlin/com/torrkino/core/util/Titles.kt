@@ -81,3 +81,46 @@ private val seriesMarks = Regex("""\[\s*S\d|\bS\d{1,2}E\d|сезон|сери[и
 
 /** "series" для раздач сериалов (сезоны, серии), иначе "movie". */
 fun guessKind(releaseTitle: String): String = if (seriesMarks.containsMatchIn(releaseTitle)) "series" else "movie"
+
+/** Слова жанров в описании раздачи → жанр в написании, как на страницах Rutor. */
+private val genreWords: Map<String, String> = buildMap {
+    fun genre(name: String, vararg forms: String) {
+        forms.forEach { put(it, name) }
+    }
+    genre("боевик", "боевик", "боевики")
+    genre("триллер", "триллер", "триллеры")
+    genre("драма", "драма", "драмы")
+    genre("мелодрама", "мелодрама")
+    genre("комедия", "комедия", "комедии")
+    genre("фантастика", "фантастика")
+    genre("фэнтези", "фэнтези", "фентези")
+    genre("ужасы", "ужасы", "хоррор")
+    genre("детектив", "детектив", "детективы")
+    genre("приключения", "приключения", "приключенческий")
+    genre("криминал", "криминал", "криминальный")
+    genre("военный", "военный", "военная")
+    genre("история", "история", "исторический", "историческая")
+    genre("биография", "биография", "биографический", "биографическая")
+    genre("семейный", "семейный", "семейная")
+    genre("мультфильм", "мультфильм", "мультфильмы", "мультсериал", "анимация", "анимационный", "анимационная")
+    genre("аниме", "аниме")
+    genre("документальный", "документальный", "документальная")
+    genre("вестерн", "вестерн")
+    genre("мюзикл", "мюзикл")
+    genre("спорт", "спорт", "спортивный")
+}
+
+private val squareBrackets = Regex("""\[([^\]]*)]""")
+private val words = Regex("""\p{L}+""")
+
+/**
+ * Жанры из названия раздачи. На RuTracker и других трекерах их пишут в квадратных скобках:
+ * «… [2008, Нидерланды, короткометражный анимационный фильм, WEB-DL 720p]» → [мультфильм].
+ * Берётся только текст в скобках, чтобы слово из названия фильма («Ужасы …») не стало жанром.
+ */
+fun genresFromTitle(releaseTitle: String): List<String> =
+    squareBrackets.findAll(releaseTitle)
+        .flatMap { words.findAll(it.groupValues[1].lowercase().replace('ё', 'е')) }
+        .mapNotNull { genreWords[it.value] }
+        .distinct()
+        .toList()

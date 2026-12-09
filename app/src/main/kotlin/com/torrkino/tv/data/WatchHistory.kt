@@ -3,6 +3,7 @@ package com.torrkino.tv.data
 import android.content.Context
 import com.torrkino.core.catalog.CatalogParser
 import com.torrkino.core.catalog.WatchedTitle
+import com.torrkino.core.util.genresFromTitle
 import com.torrkino.core.util.guessKind
 import com.torrkino.core.util.splitReleaseTitle
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -108,7 +109,10 @@ class WatchHistory(context: Context) {
             originalTitle = card?.originalTitle ?: parts.original ?: prev?.originalTitle,
             year = card?.year ?: parts.year,
             kind = kind,
-            genres = card?.genres?.takeIf { it.isNotEmpty() } ?: prev?.genres.orEmpty(),
+            // Жанры: из карточки витрины, из прошлого просмотра или из названия раздачи («[2021, США, фантастика, …]»)
+            genres = card?.genres?.takeIf { it.isNotEmpty() }
+                ?: prev?.genres?.takeIf { it.isNotEmpty() }
+                ?: genresFromTitle(releaseTitle),
             posterUrl = card?.posterUrl ?: prev?.posterUrl,
             releaseTitle = releaseTitle,
             trackerName = trackerName,

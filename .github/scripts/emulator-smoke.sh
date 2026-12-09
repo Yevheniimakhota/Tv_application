@@ -118,6 +118,9 @@ sleep 20
 shot 12-bbb-open-20s
 sleep 40
 shot 13-bbb-open-60s
+# Досмотреть дольше минуты: тогда фильм попадёт в «Продолжить просмотр»
+sleep 60
+shot 13b-bbb-open-120s
 key KEYCODE_BACK KEYCODE_BACK
 sleep 3
 shot 14-bbb-closed
