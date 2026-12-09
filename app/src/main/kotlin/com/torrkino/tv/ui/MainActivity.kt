@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -292,7 +293,9 @@ private fun TabBar(
                 .onFocusChanged { onFocus(it.hasFocus) }
                 .focusRestorer(focus.getValue(selected)),
         ) {
-            Tab.entries.forEach { t ->
+            // key(t): focusRestorer узнаёт вкладку по позиции в композиции; без ключа все вкладки
+            // в цикле для него одинаковы, и сверху фокус попадал на «Главную», а не на текущую.
+            Tab.entries.forEach { t -> key(t) {
                 val isSel = t == selected
                 TvFocusable(
                     onClick = {
@@ -317,7 +320,7 @@ private fun TabBar(
                 ) {
                     Text(t.title, style = MaterialTheme.typography.titleMedium)
                 }
-            }
+            } }
         }
     }
 }

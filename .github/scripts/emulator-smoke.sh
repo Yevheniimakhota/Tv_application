@@ -204,6 +204,12 @@ key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
 sleep 1
 shot 35-foryou-down
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+# Сверху из списка фокус должен вернуться на текущую вкладку «Для вас», а не на «Главную»
+last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+if [ "$last_tab" != "Для вас" ]; then
+  log "ОШИБКА: вверх со вкладки «Для вас» — фокус на «$last_tab»"
+  FAIL=1
+fi
 key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 2
 shot 36-settings

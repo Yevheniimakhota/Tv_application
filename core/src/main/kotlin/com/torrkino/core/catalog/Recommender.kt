@@ -74,7 +74,7 @@ class Recommender(
 
         val rows = ArrayList<RecommendationRow>()
         val main = pool.map { it to score(it) }.filter { it.second > 0.15 }
-            .sortedByDescending { it.second }.map { it.first }.take(maxItems)
+            .sortedByDescending { it.second }.map { it.first }.distinctTitles().take(maxItems)
         if (main.isNotEmpty()) rows += RecommendationRow("Рекомендуем вам", main)
 
         // «Потому что вы смотрели…» — для трёх последних разных просмотров
@@ -86,14 +86,14 @@ class Recommender(
                 val overlap = g.count { it in h.genres }
                 if (overlap >= need && g.isNotEmpty()) Triple(c, overlap, popularity(c)) else null
             }.sortedWith(compareByDescending<Triple<CatalogItem, Int, Double>> { it.second }.thenByDescending { it.third })
-                .map { it.first }.take(maxItems)
+                .map { it.first }.distinctTitles().take(maxItems)
             if (similar.size >= 3) rows += RecommendationRow("Потому что вы смотрели «${h.title}»", similar)
         }
 
         // Любимые жанры отдельными рядами
         val topGenres = weights.entries.sortedByDescending { it.value }.take(2).map { it.key }
         for (g in topGenres) {
-            val items = pool.filter { g in genresOf[it.key].orEmpty() }.sortedByDescending { it.seeders }.take(maxItems)
+            val items = pool.filter { g in genresOf[it.key].orEmpty() }.sortedByDescending { it.seeders }.distinctTitles().take(maxItems)
             if (items.size >= 3) rows += RecommendationRow("Популярное: ${g.replaceFirstChar { it.uppercase() }}", items)
         }
         return rows
@@ -120,6 +120,13 @@ class Recommender(
             }
             .sortedWith(compareByDescending<Triple<CatalogItem, Int, Int>> { it.second }.thenByDescending { it.third })
             .map { it.first }
+            .distinctTitles()
             .take(maxItems)
     }
+
+    /**
+     * Один и тот же сериал или фильм под разными годами («Рик и Морти» 2013 и сезон 2026) —
+     * разные карточки, но в одном ряду достаточно одной: остаётся первая, то есть более подходящая.
+     */
+    private fun List<CatalogItem>.distinctTitles() = distinctBy { normalizeTitle(it.title) }
 }

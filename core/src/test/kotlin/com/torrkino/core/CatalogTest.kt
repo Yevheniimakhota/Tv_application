@@ -134,6 +134,29 @@ class CatalogTest {
     }
 
     @Test
+    fun recommendationsWithoutRepeatedTitles() {
+        val toon = listOf("мультфильм", "комедия")
+        val candidates = listOf(
+            CatalogItem(key = "series:рик и морти:2026", title = "Рик и Морти", kind = "series", seeders = 500, detailsUrl = "a"),
+            CatalogItem(key = "series:рик и морти:2013", title = "Рик и Морти", kind = "series", seeders = 50, detailsUrl = "b"),
+            item("Головоломка 2", 300),
+            item("Гадкий я 4", 200),
+        )
+        val details = { _: CatalogItem -> MovieDetails(genres = toon) }
+        val now = 100L * 86_400_000
+        val history = listOf(WatchedTitle("movie:кролик:2008", "Кролик", "movie", toon, now))
+        val rows = Recommender().recommend(history, candidates, details, now)
+        assertTrue(rows.isNotEmpty())
+        for (row in rows) {
+            val titles = row.items.map { it.title }
+            assertEquals(titles.distinct(), titles, row.title)
+            assertEquals(500, row.items.first { it.title == "Рик и Морти" }.seeders, row.title)
+        }
+        val similar = Recommender().similar("movie:кролик:2008", "Кролик", toon, candidates, details)
+        assertEquals(listOf("Рик и Морти", "Головоломка 2", "Гадкий я 4"), similar.map { it.title })
+    }
+
+    @Test
     fun skipShownRows() {
         val html = requireNotNull(javaClass.getResourceAsStream("/samples/rutor_top.html")).readBytes().toString(Charsets.UTF_8)
         val server = MockWebServer()
