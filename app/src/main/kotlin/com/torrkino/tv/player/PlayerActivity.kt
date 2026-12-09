@@ -686,6 +686,8 @@ class PlayerActivity : ComponentActivity() {
         info = TextView(this).apply {
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+            // Длинная подсказка переносится, а не наезжает на кнопку «⛶ Экран» справа вверху
+            maxWidth = (resources.displayMetrics.widthPixels * 0.65f).toInt()
             setPadding(dp(16), dp(10), dp(16), dp(10))
             background = rounded(0xCC000000.toInt(), 10)
             visibility = View.GONE
