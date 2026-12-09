@@ -58,14 +58,24 @@ m = get("https://edge01.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8")
 res["puls2_master"] = text(m["body"])[:1500]
 res["puls2_alt"] = stream_probe("Puls 2 edge06", "https://edge06.cdn.emitel.pl/bpk-tv/Puls2_HD/hbbtv-hls/index.m3u8")
 
-# Телепрограмма Украины: все каналы
-r = get("https://epgshare01.online/epgshare01/epg_ripper_UA1.xml.gz", limit=80_000_000)
-b = text(r["body"])
-res["ua_epg_channels"] = re.findall(r'<channel id="([^"]+)"', b)
-r = get("https://epgshare01.online/epgshare01/epg_ripper_PL1.xml.gz", limit=80_000_000)
-b = text(r["body"])
-m = re.search(r'<programme start="([^"]+)" stop="([^"]+)" channel="TVP\.1\.pl">\s*<title[^>]*>([^<]+)<', b)
-res["pl_epg_sample"] = m.groups() if m else None
-res["pl_epg_range"] = [re.findall(r'<programme start="(\d{8})', b)[i] for i in (0, -1)]
+# Телепрограмма Украины и Польши
+import gzip
+def gz(body):
+    try:
+        return gzip.decompress(body).decode("utf-8", "replace")
+    except Exception:
+        return text(body)
+for code in ("UA1", "PL1"):
+    try:
+        r = get(f"https://epgshare01.online/epgshare01/epg_ripper_{code}.xml.gz", limit=80_000_000)
+        b = gz(r["body"])
+        res[f"{code}_status"] = [r["status"], len(r["body"]), b[:300]]
+        res[f"{code}_channels"] = re.findall(r'<channel id="([^"]+)"', b)
+        starts = re.findall(r'<programme start="(\d{8})', b)
+        res[f"{code}_range"] = [starts[0], starts[-1]] if starts else None
+        m = re.search(r'<programme start="([^"]+)" stop="([^"]+)" channel="([^"]+)">\s*<title[^>]*>([^<]+)<', b)
+        res[f"{code}_sample"] = m.groups() if m else None
+    except Exception as e:
+        res[f"{code}_error"] = repr(e)
 json.dump(res, open(OUT, "w"), ensure_ascii=False, indent=1)
 print("done")
