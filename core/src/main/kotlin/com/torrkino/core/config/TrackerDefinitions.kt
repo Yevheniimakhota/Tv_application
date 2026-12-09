@@ -1,5 +1,6 @@
 package com.torrkino.core.config
 
+import com.torrkino.core.util.Lang
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -39,13 +40,18 @@ data class TrackerDefinition(
     val testQuery: String? = null,
     /** Пояснение для экрана настроек. */
     val note: String? = null,
+    /** Оно же по-украински (если не задано — как note). */
+    val noteUk: String? = null,
     /**
      * Язык названий раздач: "ru" — русские трекеры; "en" — зарубежные. Зарубежным трекерам
      * русский запрос не подходит: приложение ищет на них по оригинальному названию фильма
      * (берёт его из русских результатов, например «Интерстеллар / Interstellar»).
      */
     val language: String = "ru",
-)
+) {
+    /** Пояснение на языке интерфейса. */
+    val displayNote: String? get() = if (Lang.isUk) noteUk ?: note else note
+}
 
 @Serializable
 data class LoginDefinition(

@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui.settings
 
+import com.torrkino.core.util.tr
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -65,7 +66,7 @@ class UpdateViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                UpdateUi.Error("Не удалось проверить обновления: ${e.message}")
+                UpdateUi.Error(tr("Не удалось проверить обновления: ", "Не вдалося перевірити оновлення: ") + e.message)
             }
         }
     }
@@ -90,7 +91,7 @@ class UpdateViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.value = UpdateUi.Error("Обновление не удалось: ${e.message}")
+                _state.value = UpdateUi.Error(tr("Обновление не удалось: ", "Оновлення не вдалося: ") + e.message)
             }
         }
     }

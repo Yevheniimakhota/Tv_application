@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "qualities": [
     { "id": "2160p", "label": "4K", "patterns": ["2160p", "\\b4k\\b", "\\buhd\\b", "ultra ?hd"] },
     { "id": "1080p", "label": "1080p", "patterns": ["1080[pi]", "full ?hd", "\\bfhd\\b"] },
@@ -12,22 +12,22 @@
   "hdr": ["\\bhdr", "dolby ?vision", "(?-i)\\bDV\\b", "\\bhlg\\b"],
   "sources": [
     { "id": "remux", "label": "Remux", "patterns": ["remux"] },
-    { "id": "bluray", "label": "Диск Blu-ray", "patterns": ["blu-?ray dis[ck]", "\\bbdmv\\b", "\\bbd-?(25|50|66|100)\\b"] },
+    { "id": "bluray", "label": "Диск Blu-ray", "labelUk": "Диск Blu-ray", "patterns": ["blu-?ray dis[ck]", "\\bbdmv\\b", "\\bbd-?(25|50|66|100)\\b"] },
     { "id": "webdl", "label": "WEB-DL", "patterns": ["web-?dl(?!-?rip)"] },
     { "id": "webrip", "label": "WEBRip", "patterns": ["web-?dl-?rip", "web-?rip"] },
     { "id": "bdrip", "label": "BDRip", "patterns": ["bd-?rip", "br-?rip", "blu-?ray"] },
-    { "id": "hdtv", "label": "ТВ-запись", "patterns": ["hdtv", "satrip", "iptv", "tvrip"] },
+    { "id": "hdtv", "label": "ТВ-запись", "labelUk": "Запис з ТБ", "patterns": ["hdtv", "satrip", "iptv", "tvrip"] },
     { "id": "dvd", "label": "DVD", "patterns": ["dvd-?rip", "\\bdvd(5|9)\\b", "\\bdvd-?r\\b"] },
-    { "id": "cam", "label": "Экранка", "patterns": ["camrip", "\\bcam\\b", "telesync", "\\btelecine\\b", "\\bdvdscr\\b", "screener", "(?-i)\\bTS\\b"] }
+    { "id": "cam", "label": "Экранка", "labelUk": "Екранка", "patterns": ["camrip", "\\bcam\\b", "telesync", "\\btelecine\\b", "\\bdvdscr\\b", "screener", "(?-i)\\bTS\\b"] }
   ],
   "voices": [
     { "id": "dub", "label": "Дубляж", "patterns": ["\\bdub\\b", "дубляж", "дублирован", "(?-i)(?<![\\p{L}])ДБ(?![\\p{L}])"] },
-    { "id": "mvo", "label": "Многоголосый", "patterns": ["\\bmvo\\b", "многоголос", "(?-i)(?<![\\p{L}])ПМ(?![\\p{L}])"] },
-    { "id": "dvo", "label": "Двухголосый", "patterns": ["\\bdvo\\b", "двухголос", "(?-i)(?<![\\p{L}])ПД(?![\\p{L}])"] },
-    { "id": "avo", "label": "Авторский", "patterns": ["\\bavo\\b", "авторск", "(?-i)(?<![\\p{L}])АП(?![\\p{L}])"] },
-    { "id": "vo", "label": "Одноголосый", "patterns": ["(?-i)(?<![\\p{L}])VO(?![\\p{L}])", "одноголос", "(?-i)(?<![\\p{L}])ПО(?![\\p{L}])"] },
-    { "id": "amateur", "label": "Любительский", "patterns": ["любительск", "(?-i)(?<![\\p{L}])(ЛМ|ЛД|ЛО)(?![\\p{L}])"] },
-    { "id": "original", "label": "Оригинал", "patterns": ["\\boriginal\\b", "оригинал"] }
+    { "id": "mvo", "label": "Многоголосый", "labelUk": "Багатоголосий", "patterns": ["\\bmvo\\b", "многоголос", "(?-i)(?<![\\p{L}])ПМ(?![\\p{L}])"] },
+    { "id": "dvo", "label": "Двухголосый", "labelUk": "Двоголосий", "patterns": ["\\bdvo\\b", "двухголос", "(?-i)(?<![\\p{L}])ПД(?![\\p{L}])"] },
+    { "id": "avo", "label": "Авторский", "labelUk": "Авторський", "patterns": ["\\bavo\\b", "авторск", "(?-i)(?<![\\p{L}])АП(?![\\p{L}])"] },
+    { "id": "vo", "label": "Одноголосый", "labelUk": "Одноголосий", "patterns": ["(?-i)(?<![\\p{L}])VO(?![\\p{L}])", "одноголос", "(?-i)(?<![\\p{L}])ПО(?![\\p{L}])"] },
+    { "id": "amateur", "label": "Любительский", "labelUk": "Аматорський", "patterns": ["любительск", "(?-i)(?<![\\p{L}])(ЛМ|ЛД|ЛО)(?![\\p{L}])"] },
+    { "id": "original", "label": "Оригинал", "labelUk": "Оригінал", "patterns": ["\\boriginal\\b", "оригинал"] }
   ],
   "voiceFlags": {
     "D": "dub",

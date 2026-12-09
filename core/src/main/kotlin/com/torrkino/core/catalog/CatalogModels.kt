@@ -1,5 +1,6 @@
 package com.torrkino.core.catalog
 
+import com.torrkino.core.util.Lang
 import kotlinx.serialization.Serializable
 
 /** Карточка фильма или сериала на витрине: все его раздачи из списка, объединённые в одну. */
@@ -38,7 +39,12 @@ data class CatalogRow(
     val items: List<CatalogItem>,
     /** Вкладка: null — Главная (или только рекомендации), "new" — «Новые фильмы». */
     val tab: String? = null,
-)
+    /** Заголовок по-украински (из catalog.json). */
+    val titleUk: String? = null,
+) {
+    /** Заголовок на языке интерфейса. */
+    val displayTitle: String get() = if (Lang.isUk) titleUk ?: title else title
+}
 
 @Serializable
 data class Fact(val label: String, val value: String)

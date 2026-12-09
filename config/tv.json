@@ -1,10 +1,11 @@
 {
   "comment": "Каналы вкладки «ТВ». Порядок в файле = порядок на экране. Типы источников: hls/dash (поле url), tvp (поле product — номер эфира на vod.tvp.pl), youtube (поле channel — id канала UC…). Если первый источник не открылся, берётся следующий. epgId — id канала в телепрограмме epgshare01. После правки увеличьте version.",
-  "version": 1,
+  "version": 2,
   "groups": [
     {
       "id": "ua",
       "title": "Украина",
+      "titleUk": "Україна",
       "channels": [
         {
           "id": "ictv_fakty",
@@ -146,6 +147,7 @@
     {
       "id": "pl",
       "title": "Польша",
+      "titleUk": "Польща",
       "channels": [
         {
           "id": "tvp1",

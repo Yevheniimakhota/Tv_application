@@ -1,5 +1,7 @@
 package com.torrkino.core.catalog
 
+import com.torrkino.core.util.genreLabel
+import com.torrkino.core.util.tr
 import com.torrkino.core.util.normalizeTitle
 import kotlin.math.ln
 import kotlin.math.max
@@ -75,7 +77,7 @@ class Recommender(
         val rows = ArrayList<RecommendationRow>()
         val main = pool.map { it to score(it) }.filter { it.second > 0.15 }
             .sortedByDescending { it.second }.map { it.first }.distinctTitles().take(maxItems)
-        if (main.isNotEmpty()) rows += RecommendationRow("Рекомендуем вам", main)
+        if (main.isNotEmpty()) rows += RecommendationRow(tr("Рекомендуем вам", "Рекомендуємо вам"), main)
 
         // «Потому что вы смотрели…» — для трёх последних разных просмотров
         val recent = withGenres.sortedByDescending { it.watchedAt }.distinctBy { it.key }.take(3)
@@ -87,14 +89,14 @@ class Recommender(
                 if (overlap >= need && g.isNotEmpty()) Triple(c, overlap, popularity(c)) else null
             }.sortedWith(compareByDescending<Triple<CatalogItem, Int, Double>> { it.second }.thenByDescending { it.third })
                 .map { it.first }.distinctTitles().take(maxItems)
-            if (similar.size >= 3) rows += RecommendationRow("Потому что вы смотрели «${h.title}»", similar)
+            if (similar.size >= 3) rows += RecommendationRow(tr("Потому что вы смотрели «${h.title}»", "Бо ви дивилися «${h.title}»"), similar)
         }
 
         // Любимые жанры отдельными рядами
         val topGenres = weights.entries.sortedByDescending { it.value }.take(2).map { it.key }
         for (g in topGenres) {
             val items = pool.filter { g in genresOf[it.key].orEmpty() }.sortedByDescending { it.seeders }.distinctTitles().take(maxItems)
-            if (items.size >= 3) rows += RecommendationRow("Популярное: ${g.replaceFirstChar { it.uppercase() }}", items)
+            if (items.size >= 3) rows += RecommendationRow(tr("Популярное: ", "Популярне: ") + genreLabel(g).replaceFirstChar { it.uppercase() }, items)
         }
         return rows
     }

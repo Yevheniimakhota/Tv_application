@@ -1,5 +1,6 @@
 package com.torrkino.core.config
 
+import com.torrkino.core.util.Lang
 import kotlinx.serialization.Serializable
 
 /**
@@ -35,7 +36,12 @@ data class TagGroup(
     val id: String,
     val label: String,
     val patterns: List<String>,
-)
+    /** Надпись по-украински (если не задана — как label). */
+    val labelUk: String? = null,
+) {
+    /** Надпись на языке интерфейса. */
+    val displayLabel: String get() = if (Lang.isUk) labelUk ?: label else label
+}
 
 @Serializable
 data class StudioDef(

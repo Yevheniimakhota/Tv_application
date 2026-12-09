@@ -210,7 +210,7 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     adb shell input keyevent KEYCODE_MENU
     sleep 2
     shot 26-scale-zoom
-    log "Кнопка «⛶ Экран» на панели плеера: «вверх» с кнопок панели, ОК — «Растянуть», ОК — «Вписать»"
+    log "Кнопка «⛶ Экран» на панели плеера: «вверх» с кнопок панели, ОК — «Растянуть», «100%», «Вписать»"
     adb shell input keyevent KEYCODE_DPAD_UP
     sleep 1.5
     shot 27-scale-button-focus
@@ -222,11 +222,16 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
     sleep 0.5
     adb shell input keyevent KEYCODE_DPAD_CENTER
     sleep 2
-    shot 29-scale-fit
-    scales=$(adb logcat -d -s TorrKinoPlayer:I | grep -o "scale [a-z]*" | tail -n 3 | tr '\n' ' ')
+    shot 29-scale-original
+    adb shell input keyevent KEYCODE_DPAD_UP
+    sleep 0.5
+    adb shell input keyevent KEYCODE_DPAD_CENTER
+    sleep 2
+    shot 29b-scale-fit
+    scales=$(adb logcat -d -s TorrKinoPlayer:I | grep -o "scale [a-z]*" | tail -n 4 | tr '\n' ' ')
     log "Режимы экрана по порядку: $scales"
-    if [ "$scales" != "scale zoom scale stretch scale fit " ]; then
-      log "ОШИБКА: режим экрана переключился не так: ожидали zoom → stretch → fit"
+    if [ "$scales" != "scale zoom scale stretch scale original scale fit " ]; then
+      log "ОШИБКА: режим экрана переключился не так: ожидали zoom → stretch → original → fit"
       FAIL=1
     fi
   fi
@@ -412,6 +417,38 @@ if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | grep -q "Process: $PKG
   grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | head -n 60
   FAIL=1
 fi
+
+log "Українська: Головна, Нові фільми, Налаштування"
+adb shell am force-stop "$PKG"
+adb logcat -c || true
+adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_lang uk
+sleep 15
+wake
+shot 55-uk-home
+key KEYCODE_DPAD_RIGHT
+sleep 4
+shot 56-uk-new
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 3
+shot 57-uk-settings
+for k in $(seq 1 8); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
+sleep 1
+shot 58-uk-settings-down
+uk_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+log "Українська: вкладка в фокусі — «$uk_tab»"
+if [ "$uk_tab" != "Налаштування" ]; then
+  log "ОШИБКА: вкладки не по-украински (ожидали «Налаштування»)"
+  FAIL=1
+fi
+adb logcat -d > "$OUT/logcat-uk.txt" || true
+if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-uk.txt" | grep -q "Process: $PKG"; then
+  log "ОШИБКА: приложение упало на украинском"
+  grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-uk.txt" | head -n 60
+  FAIL=1
+fi
+adb shell am force-stop "$PKG"
+adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_lang ru >/dev/null 2>&1 || true
+sleep 5
 
 log "Телефон: вид «телефон» на экране телефона, вертикально"
 adb shell am force-stop "$PKG"

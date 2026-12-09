@@ -1,5 +1,6 @@
 package com.torrkino.core.release
 
+import com.torrkino.core.config.TagGroup
 import com.torrkino.core.config.ReleaseTagsConfig
 
 /** Что удалось понять из названия раздачи. */
@@ -25,14 +26,17 @@ data class ReleaseInfo(
  */
 class ReleaseParser(val config: ReleaseTagsConfig) {
 
-    private class CompiledGroup(val id: String, val label: String, val regexes: List<Regex>)
+    private class CompiledGroup(val id: String, private val group: TagGroup, val regexes: List<Regex>) {
+        /** Надпись на языке интерфейса (язык можно сменить, не перезапуская приложение). */
+        val label: String get() = group.displayLabel
+    }
 
     private fun compile(p: String): Regex? =
         runCatching { Regex(p, setOf(RegexOption.IGNORE_CASE)) }.getOrNull()
 
-    private val qualities = config.qualities.map { g -> CompiledGroup(g.id, g.label, g.patterns.mapNotNull(::compile)) }
-    private val sources = config.sources.map { g -> CompiledGroup(g.id, g.label, g.patterns.mapNotNull(::compile)) }
-    private val voices = config.voices.map { g -> CompiledGroup(g.id, g.label, g.patterns.mapNotNull(::compile)) }
+    private val qualities = config.qualities.map { g -> CompiledGroup(g.id, g, g.patterns.mapNotNull(::compile)) }
+    private val sources = config.sources.map { g -> CompiledGroup(g.id, g, g.patterns.mapNotNull(::compile)) }
+    private val voices = config.voices.map { g -> CompiledGroup(g.id, g, g.patterns.mapNotNull(::compile)) }
     private val hdr = config.hdr.mapNotNull(::compile)
     private val studios = config.studios.map { s ->
         val patterns = s.patterns.ifEmpty { listOf(Regex.escape(s.name)) }
@@ -47,8 +51,8 @@ class ReleaseParser(val config: ReleaseTagsConfig) {
     /** Сегмент между вертикальными чертами, состоящий только из коротких флагов: "| D, P |". */
     private val flagsSegment = Regex("""\|\s*([A-Za-z0-9]{1,3}(?:\s*,\s*[A-Za-z0-9]{1,3})*)\s*(?=\||$)""")
 
-    val voiceLabels: Map<String, String> = config.voices.associate { it.id to it.label }
-    val qualityLabels: Map<String, String> = config.qualities.associate { it.id to it.label }
+    val voiceLabels: Map<String, String> get() = config.voices.associate { it.id to it.displayLabel }
+    val qualityLabels: Map<String, String> get() = config.qualities.associate { it.id to it.displayLabel }
     /** Порядок качеств: чем меньше индекс, тем выше качество. */
     val qualityOrder: Map<String, Int> = config.qualities.mapIndexed { i, g -> g.id to i }.toMap()
 

@@ -63,7 +63,8 @@ class CatalogTest {
         assertEquals("movie:человек с мешком:2026", first.key)
         assertTrue(items.all { it.seeders > 0 })
 
-        val series = config.sections.first { it.id == "top_our_series" }
+        // Разбор раздела сериалов страницы /top (ряда на Главной нет, но раздел на странице есть)
+        val series = CatalogSection(id = "series", title = "Сериалы", path = "/top", header = "Наши сериалы", kind = "series")
         val sItems = parser.group(
             rutor.parseRows(parser.sectionRoot(page, series.header)!!, config.rows),
             series.kind, TestConfigs.parser.qualityOrder,
@@ -172,7 +173,7 @@ class CatalogTest {
         server.start()
         try {
             val foreign = config.sections.first { it.id == "top_foreign" }.header
-            val our = config.sections.first { it.id == "top_our" }.header
+            val our = "Наши фильмы"
             val cfg = config.copy(
                 sections = listOf(
                     CatalogSection(id = "a", title = "A", path = "/top", header = foreign),
@@ -218,7 +219,7 @@ class CatalogTest {
         server.start()
         try {
             val cfg = config.copy(sections = config.sections.filter { it.tab == "new" })
-            assertEquals(listOf("new_foreign", "new_our", "new_cartoons"), cfg.sections.map { it.id })
+            assertEquals(listOf("new_foreign", "new_cartoons"), cfg.sections.map { it.id })
             val jar = PersistentCookieJar()
             val client = TrackerClient(
                 TestConfigs.tracker(cfg.tracker).copy(mirrors = listOf(server.url("/").toString())),

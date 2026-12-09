@@ -1,5 +1,6 @@
 package com.torrkino.tv.data
 
+import com.torrkino.core.util.tr
 import android.content.Context
 import android.content.SharedPreferences
 import com.torrkino.core.net.CookiePersistence
@@ -13,10 +14,13 @@ import kotlinx.serialization.json.Json
 enum class CacheLocation { RAM, USB }
 
 /** Сколько данных набрать перед стартом воспроизведения. */
-enum class BufferLevel(val label: String, val megabytes: Int) {
-    SMALL("Малый — быстрый старт", 32),
-    MEDIUM("Средний", 64),
-    LARGE("Большой — меньше подвисаний", 128),
+enum class BufferLevel(private val ru: String, private val uk: String, val megabytes: Int) {
+    SMALL("Малый — быстрый старт", "Малий — швидкий старт", 32),
+    MEDIUM("Средний", "Середній", 64),
+    LARGE("Большой — меньше подвисаний", "Великий — менше зависань", 128),
+    ;
+
+    val label: String get() = tr(ru, uk)
 }
 
 /**
@@ -109,12 +113,18 @@ class AppPrefs(context: Context) {
         get() = p.getBoolean("hide_cam_new", true)
         set(v) = p.edit().putBoolean("hide_cam_new", v).apply()
 
+    /** Язык интерфейса: ru или uk. Пока не выбран — украинский, если телефон или ТВ настроен на украинский. */
+    var language: String
+        get() = p.getString("language", null)
+            ?: if (java.util.Locale.getDefault().language == "uk") "uk" else "ru"
+        set(v) = p.edit().putString("language", v).apply()
+
     /** Вид интерфейса: auto — по устройству, tv — телевизор, phone — телефон. */
     var uiMode: String
         get() = p.getString("ui_mode", null) ?: "auto"
         set(v) = p.edit().putString("ui_mode", v).apply()
 
-    /** Режим экрана в плеере: fit — вписать, zoom — заполнить (края обрезаются), stretch — растянуть. */
+    /** Режим экрана в плеере: fit — вписать, zoom — заполнить (края обрезаются), stretch — растянуть, original — 100%. */
     var videoScale: String
         get() = p.getString("video_scale", null) ?: "fit"
         set(v) = p.edit().putString("video_scale", v).apply()

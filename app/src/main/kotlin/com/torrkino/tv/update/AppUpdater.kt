@@ -1,5 +1,6 @@
 package com.torrkino.tv.update
 
+import com.torrkino.core.util.tr
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -52,8 +53,8 @@ class AppUpdater(private val context: Context, http: OkHttpClient) {
         dir.listFiles()?.forEach { it.delete() }
         val file = File(dir, "torrkino-${update.versionCode}.apk")
         http.newCall(Request.Builder().url(update.apkUrl).get().build()).await().use { r ->
-            if (!r.isSuccessful) throw UserFacingException("Не удалось скачать обновление (HTTP ${r.code})")
-            val body = r.body ?: throw UserFacingException("Пустой ответ при скачивании обновления")
+            if (!r.isSuccessful) throw UserFacingException(tr("Не удалось скачать обновление (HTTP ${r.code})", "Не вдалося завантажити оновлення (HTTP ${r.code})"))
+            val body = r.body ?: throw UserFacingException(tr("Пустой ответ при скачивании обновления", "Порожня відповідь під час завантаження оновлення"))
             val total = body.contentLength().takeIf { it > 0 } ?: update.apkSize
             body.byteStream().use { input ->
                 file.outputStream().use { out ->
@@ -71,8 +72,8 @@ class AppUpdater(private val context: Context, http: OkHttpClient) {
         }
         // Проверяем, что это действительно ТоррКино и версия новее
         val info = context.packageManager.getPackageArchiveInfo(file.absolutePath, 0)
-            ?: throw UserFacingException("Скачанный файл повреждён")
-        if (info.packageName != context.packageName) throw UserFacingException("Скачан чужой файл — установка отменена")
+            ?: throw UserFacingException(tr("Скачанный файл повреждён", "Завантажений файл пошкоджено"))
+        if (info.packageName != context.packageName) throw UserFacingException(tr("Скачан чужой файл — установка отменена", "Завантажено чужий файл — встановлення скасовано"))
         file
     }
 

@@ -1,5 +1,6 @@
 package com.torrkino.core.catalog
 
+import com.torrkino.core.util.tr
 import com.torrkino.core.search.TrackerClient
 import com.torrkino.core.util.guessKind
 import com.torrkino.core.util.normalizeTitle
@@ -83,7 +84,7 @@ class CatalogService(
         }
         try {
             val fresh = fetchRows()
-            if (fresh.rows.isEmpty()) error("на странице не нашлось списков")
+            if (fresh.rows.isEmpty()) error(tr("на странице не нашлось списков", "на сторінці не знайшлося списків"))
             snapshot = fresh
             withContext(Dispatchers.IO) { rowsFile?.let { writeAtomic(it, CacheJson.encodeToString(CatalogSnapshot.serializer(), fresh)) } }
             fresh
@@ -120,7 +121,7 @@ class CatalogService(
                 .take(s.maxItems ?: cfg.maxItemsPerRow)
             val home = s.home && s.tab == null
             if (home) items.forEach { shown += it.key }
-            if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, home, items, s.tab)
+            if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, home, items, s.tab, titleUk = s.titleUk)
         }
         if (rows.isEmpty() && firstError != null) throw firstError
         CatalogSnapshot(rows, now(), configVersion = cfg.version)

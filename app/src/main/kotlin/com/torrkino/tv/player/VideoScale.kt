@@ -5,23 +5,52 @@ package com.torrkino.tv.player
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Build
+import android.view.Gravity
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.FrameLayout
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
+import androidx.media3.ui.PlayerView
+import com.torrkino.core.util.tr
 import com.torrkino.tv.data.AppPrefs
+import kotlin.math.roundToInt
 
 /** Как видео заполняет экран. */
-enum class VideoScale(val id: String, val label: String, val hint: String, val resizeMode: Int) {
-    FIT("fit", "Вписать", "весь кадр, по краям могут быть чёрные полосы", AspectRatioFrameLayout.RESIZE_MODE_FIT),
-    ZOOM("zoom", "Заполнить", "без чёрных полос, края кадра обрезаются", AspectRatioFrameLayout.RESIZE_MODE_ZOOM),
-    STRETCH("stretch", "Растянуть", "на весь экран, пропорции искажаются", AspectRatioFrameLayout.RESIZE_MODE_FILL),
+enum class VideoScale(val id: String, val resizeMode: Int) {
+    FIT("fit", AspectRatioFrameLayout.RESIZE_MODE_FIT),
+    ZOOM("zoom", AspectRatioFrameLayout.RESIZE_MODE_ZOOM),
+    STRETCH("stretch", AspectRatioFrameLayout.RESIZE_MODE_FILL),
+
+    /** Исходный размер: пиксель видео — пиксель экрана, без увеличения. */
+    ORIGINAL("original", AspectRatioFrameLayout.RESIZE_MODE_FIT),
     ;
+
+    val label: String
+        get() = when (this) {
+            FIT -> tr("Вписать", "Вписати")
+            ZOOM -> tr("Заполнить", "Заповнити")
+            STRETCH -> tr("Растянуть", "Розтягнути")
+            ORIGINAL -> "100%"
+        }
+
+    val hint: String
+        get() = when (this) {
+            FIT -> tr("весь кадр, по краям могут быть чёрные полосы", "весь кадр, по краях можуть бути чорні смуги")
+            ZOOM -> tr("без чёрных полос, края кадра обрезаются", "без чорних смуг, краї кадру обрізаються")
+            STRETCH -> tr("на весь экран, пропорции искажаются", "на весь екран, пропорції спотворюються")
+            ORIGINAL -> tr(
+                "исходный размер видео, без увеличения: 720p — меньше экрана, 4K — середина кадра",
+                "початковий розмір відео, без збільшення: 720p — менше за екран, 4K — середина кадру",
+            )
+        }
 
     fun next(): VideoScale = entries[(ordinal + 1) % entries.size]
 
@@ -69,8 +98,10 @@ class VideoScaler(private val prefs: AppPrefs, private val onChange: (VideoScale
 
                 override fun onScaleEnd(detector: ScaleGestureDetector) {
                     when {
+                        factor > 1.15f && current == VideoScale.ORIGINAL -> set(VideoScale.FIT)
                         factor > 1.15f && current == VideoScale.FIT -> set(VideoScale.ZOOM)
-                        factor < 0.87f && current != VideoScale.FIT -> set(VideoScale.FIT)
+                        factor < 0.87f && current == VideoScale.FIT -> set(VideoScale.ORIGINAL)
+                        factor < 0.87f && current != VideoScale.ORIGINAL -> set(VideoScale.FIT)
                     }
                 }
             },
@@ -82,6 +113,32 @@ class VideoScaler(private val prefs: AppPrefs, private val onChange: (VideoScale
             if (e.actionMasked == MotionEvent.ACTION_UP || e.actionMasked == MotionEvent.ACTION_CANCEL) pinching = false
             consumed
         }
+    }
+}
+
+/**
+ * Режим экрана для плеера ExoPlayer. «100%» — область видео ровно в размер кадра (с учётом
+ * неквадратных пикселей) по центру: меньше экрана — вокруг чёрное, больше — видна середина.
+ * Остальные режимы — область на весь экран, а дальше решает resizeMode.
+ */
+fun PlayerView.applyVideoScale(v: VideoScale, size: VideoSize?) {
+    resizeMode = v.resizeMode
+    @Suppress("DiscouragedApi")
+    val frameId = resources.getIdentifier("exo_content_frame", "id", context.packageName)
+    val frame = (if (frameId != 0) findViewById<View>(frameId) else null) ?: return
+    val lp = frame.layoutParams as? FrameLayout.LayoutParams ?: return
+    var w = ViewGroup.LayoutParams.MATCH_PARENT
+    var h = ViewGroup.LayoutParams.MATCH_PARENT
+    if (v == VideoScale.ORIGINAL && size != null && size.width > 0 && size.height > 0) {
+        val ratio = if (size.pixelWidthHeightRatio > 0f) size.pixelWidthHeightRatio else 1f
+        w = (size.width * ratio).roundToInt()
+        h = size.height
+    }
+    if (lp.width != w || lp.height != h || lp.gravity != Gravity.CENTER) {
+        lp.width = w
+        lp.height = h
+        lp.gravity = Gravity.CENTER
+        frame.layoutParams = lp
     }
 }
 

@@ -1,5 +1,6 @@
 package com.torrkino.tv.engine
 
+import com.torrkino.core.util.tr
 import android.content.Context
 import android.util.Log
 import com.torrkino.core.search.UserFacingException
@@ -98,7 +99,7 @@ class EngineManager(
             startWatchdog()
         } catch (e: Exception) {
             Log.e(TAG, "engine start failed", e)
-            val msg = (e as? UserFacingException)?.message ?: "Движок не запустился: ${e.message}"
+            val msg = (e as? UserFacingException)?.message ?: tr("Движок не запустился: ", "Рушій не запустився: ") + e.message
             _state.value = EngineState.Failed(msg)
             throw (e as? UserFacingException ?: UserFacingException(msg, e))
         }
@@ -108,7 +109,7 @@ class EngineManager(
         process?.let { kill(it) }
         process = null
         val bin = binary
-        if (!bin.exists()) throw UserFacingException("Движок не найден в приложении. Переустановите ТоррКино.")
+        if (!bin.exists()) throw UserFacingException(tr("Движок не найден в приложении. Переустановите ТоррКино.", "Рушій не знайдено в застосунку. Перевстановіть ТоррКино."))
         dataDir.mkdirs()
         if (stdoutLog.length() > 512 * 1024) stdoutLog.delete()
         if (engineLog.length() > 1024 * 1024) engineLog.delete()
@@ -140,13 +141,13 @@ class EngineManager(
         val deadline = System.currentTimeMillis() + 25_000
         while (System.currentTimeMillis() < deadline) {
             if (!p.isAlive) {
-                throw UserFacingException("Движок завершился при запуске (код ${p.exitValue()}).\n${logTail()}")
+                throw UserFacingException(tr("Движок завершился при запуске (код ${p.exitValue()}).", "Рушій завершився під час запуску (код ${p.exitValue()}).") + "\n${logTail()}")
             }
             if (client.echo() != null) return
             delay(250)
         }
         kill(p)
-        throw UserFacingException("Движок не отвечает.\n${logTail()}")
+        throw UserFacingException(tr("Движок не отвечает.", "Рушій не відповідає.") + "\n${logTail()}")
     }
 
     /** Порт для движка. Если порт занят нашим же «зависшим» движком — выключаем его. */
@@ -186,7 +187,7 @@ class EngineManager(
         val lowRam = StorageInfo.isLowRam(context)
         val usb = if (prefs.cacheLocation == CacheLocation.USB) StorageInfo.usbStorages(context).firstOrNull() else null
         warning.value = if (prefs.cacheLocation == CacheLocation.USB && usb == null) {
-            "Флешка не найдена — кеш временно в памяти ТВ"
+            tr("Флешка не найдена — кеш временно в памяти ТВ", "Флешку не знайдено — кеш тимчасово в пам'яті ТБ")
         } else {
             null
         }

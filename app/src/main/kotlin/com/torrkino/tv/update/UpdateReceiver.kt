@@ -1,5 +1,6 @@
 package com.torrkino.tv.update
 
+import com.torrkino.core.util.tr
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -25,8 +26,8 @@ class UpdateReceiver : BroadcastReceiver() {
             }
             PackageInstaller.STATUS_SUCCESS -> Unit
             else -> {
-                val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "неизвестная ошибка"
-                Toast.makeText(context, "Обновление не установлено: $msg", Toast.LENGTH_LONG).show()
+                val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: tr("неизвестная ошибка", "невідома помилка")
+                Toast.makeText(context, tr("Обновление не установлено: $msg", "Оновлення не встановлено: $msg"), Toast.LENGTH_LONG).show()
             }
         }
     }

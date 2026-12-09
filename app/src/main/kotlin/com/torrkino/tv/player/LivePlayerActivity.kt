@@ -1,5 +1,7 @@
 package com.torrkino.tv.player
 
+import com.torrkino.core.util.tr
+import com.torrkino.tv.applyAppLanguage
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -30,6 +32,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.datasource.HttpDataSource
@@ -109,6 +112,11 @@ class LivePlayerActivity : ComponentActivity() {
     private lateinit var scaler: VideoScaler
     private var tv = true
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        applyAppLanguage()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -132,7 +140,7 @@ class LivePlayerActivity : ComponentActivity() {
     /** Режим экрана: обычный поток — средствами плеера; эфир YouTube — масштабом страницы (кадр 16:9). */
     private fun applyScale(v: VideoScale) {
         Log.i(TAG, "scale ${v.id}")
-        playerView.resizeMode = v.resizeMode
+        playerView.applyVideoScale(v, player?.videoSize)
         web?.let { scaleWeb(it) }
         scaleChip.text = scaleLabel(v)
         showInfo()
@@ -148,7 +156,7 @@ class LivePlayerActivity : ComponentActivity() {
         val screen = sw / sh
         val video = 16f / 9f
         val (sx, sy) = when (scaler.current) {
-            VideoScale.FIT -> 1f to 1f
+            VideoScale.FIT, VideoScale.ORIGINAL -> 1f to 1f
             VideoScale.ZOOM -> (if (screen > video) screen / video else video / screen).let { it to it }
             VideoScale.STRETCH -> if (screen > video) screen / video to 1f else 1f to video / screen
         }
@@ -197,11 +205,11 @@ class LivePlayerActivity : ComponentActivity() {
         }
         val source = sources.getOrNull(i)
         if (source == null) {
-            showError(lastError ?: "Канал сейчас недоступен")
+            showError(lastError ?: tr("Канал сейчас недоступен", "Канал зараз недоступний"))
             return
         }
         Log.i(TAG, "source ${i + 1}/${sources.size} ${source.type} ${channel.id}")
-        showStatus(if (i == 0) "Подключение к каналу…" else "Пробуем запасной источник…")
+        showStatus(if (i == 0) tr("Подключение к каналу…", "Підключення до каналу…") else tr("Пробуем запасной источник…", "Пробуємо запасне джерело…"))
         job = lifecycleScope.launch {
             val stream = try {
                 graph.tv.resolver.resolve(source)
@@ -211,11 +219,11 @@ class LivePlayerActivity : ComponentActivity() {
                 nextSource(e.message)
                 return@launch
             } catch (e: IOException) {
-                nextSource("Нет связи с сервером канала")
+                nextSource(tr("Нет связи с сервером канала", "Немає зв'язку з сервером каналу"))
                 return@launch
             } catch (e: Exception) {
                 Log.w(TAG, "resolve", e)
-                nextSource("Не удалось открыть канал")
+                nextSource(tr("Не удалось открыть канал", "Не вдалося відкрити канал"))
                 return@launch
             }
             if (stopped) return@launch
@@ -307,12 +315,16 @@ class LivePlayerActivity : ComponentActivity() {
                         retries = 0
                         hideStatus()
                     }
-                    Player.STATE_ENDED -> showError("Трансляция закончилась")
+                    Player.STATE_ENDED -> showError(tr("Трансляция закончилась", "Трансляція закінчилася"))
                     else -> Unit
                 }
             }
 
             override fun onPlayerError(error: PlaybackException) = handleMediaError(p, error)
+
+            override fun onVideoSizeChanged(videoSize: VideoSize) {
+                playerView.applyVideoScale(scaler.current, videoSize)
+            }
         })
         return p
     }
@@ -329,7 +341,7 @@ class LivePlayerActivity : ComponentActivity() {
         val source = sources.getOrNull(index)
         if (retries < RETRIES_PER_SOURCE && isRetryable(error)) {
             retries++
-            showStatus("Переподключение…")
+            showStatus(tr("Переподключение…", "Перепідключення…"))
             job = lifecycleScope.launch {
                 delay(1500L * retries)
                 if (source?.kind == TvSource.Kind.TVP) {
@@ -352,12 +364,12 @@ class LivePlayerActivity : ComponentActivity() {
     private fun mediaErrorText(error: PlaybackException): String {
         val code = (error.cause as? HttpDataSource.InvalidResponseCodeException)?.responseCode
         return when {
-            code == 403 || code == 451 -> "Трансляция недоступна из вашей страны или закрыта"
-            code == 404 || code == 410 -> "Трансляция не найдена — возможно, ссылка изменилась"
-            code != null -> "Сервер канала ответил ошибкой $code"
-            error.errorCode in 2000..2999 -> "Нет связи с сервером канала"
-            error.errorCode in 4000..4999 -> "Телевизор не может воспроизвести этот поток"
-            else -> "Ошибка воспроизведения (${error.errorCodeName})"
+            code == 403 || code == 451 -> tr("Трансляция недоступна из вашей страны или закрыта", "Трансляція недоступна з вашої країни або закрита")
+            code == 404 || code == 410 -> tr("Трансляция не найдена — возможно, ссылка изменилась", "Трансляцію не знайдено — можливо, посилання змінилося")
+            code != null -> tr("Сервер канала ответил ошибкой $code", "Сервер каналу відповів помилкою $code")
+            error.errorCode in 2000..2999 -> tr("Нет связи с сервером канала", "Немає зв'язку з сервером каналу")
+            error.errorCode in 4000..4999 -> tr("Телевизор не может воспроизвести этот поток", "Пристрій не може відтворити цей потік")
+            else -> tr("Ошибка воспроизведения", "Помилка відтворення") + " (${error.errorCodeName})"
         }
     }
 
@@ -389,7 +401,7 @@ class LivePlayerActivity : ComponentActivity() {
         } catch (e: Exception) {
             // Нет системного компонента WebView (или он обновляется)
             Log.w(TAG, "webview", e)
-            youtubeFailed(stream, "Встроенный плеер YouTube недоступен на этом устройстве", allowApp = true)
+            youtubeFailed(stream, tr("Встроенный плеер YouTube недоступен на этом устройстве", "Вбудований плеєр YouTube недоступний на цьому пристрої"), allowApp = true)
             return
         }
         web = w
@@ -409,7 +421,7 @@ class LivePlayerActivity : ComponentActivity() {
         w.loadDataWithBaseURL("$origin/", youtubeHtml(stream, origin), "text/html", "utf-8", null)
         timeoutJob = lifecycleScope.launch {
             delay(YOUTUBE_START_TIMEOUT_MS)
-            youtubeFailed(stream, "Трансляция YouTube не запустилась", allowApp = true)
+            youtubeFailed(stream, tr("Трансляция YouTube не запустилась", "Трансляція YouTube не запустилася"), allowApp = true)
         }
     }
 
@@ -457,8 +469,8 @@ class LivePlayerActivity : ComponentActivity() {
                     timeoutJob?.cancel()
                     hideStatus()
                 }
-                3 -> if (statusBox.visibility != View.VISIBLE) showStatus("Загрузка…")
-                0 -> showError("Трансляция закончилась")
+                3 -> if (statusBox.visibility != View.VISIBLE) showStatus(tr("Загрузка…", "Завантаження…"))
+                0 -> showError(tr("Трансляция закончилась", "Трансляція закінчилася"))
                 else -> Unit
             }
         }
@@ -469,11 +481,11 @@ class LivePlayerActivity : ComponentActivity() {
             Log.w(TAG, "youtube error $code ${channel.id}")
             when (code) {
                 // Видео не найдено: канал сейчас не ведёт трансляцию
-                100 -> youtubeFailed(stream, "Канал сейчас не ведёт трансляцию на YouTube", allowApp = false)
+                100 -> youtubeFailed(stream, tr("Канал сейчас не ведёт трансляцию на YouTube", "Канал зараз не веде трансляцію на YouTube"), allowApp = false)
                 // Встраивание запрещено владельцем, или YouTube не принял встроенный плеер
-                101, 150, 152, 153 -> youtubeFailed(stream, "YouTube не разрешил показ этого эфира во встроенном плеере", allowApp = true)
-                -1 -> youtubeFailed(stream, "Нет связи с YouTube", allowApp = false)
-                else -> youtubeFailed(stream, "Плеер YouTube сообщил об ошибке $code", allowApp = true)
+                101, 150, 152, 153 -> youtubeFailed(stream, tr("YouTube не разрешил показ этого эфира во встроенном плеере", "YouTube не дозволив показ цього ефіру у вбудованому плеєрі"), allowApp = true)
+                -1 -> youtubeFailed(stream, tr("Нет связи с YouTube", "Немає зв'язку з YouTube"), allowApp = false)
+                else -> youtubeFailed(stream, tr("Плеер YouTube сообщил об ошибке $code", "Плеєр YouTube повідомив про помилку $code"), allowApp = true)
             }
         }
     }
@@ -494,7 +506,7 @@ class LivePlayerActivity : ComponentActivity() {
             return
         }
         stopPlayback()
-        showStatus("Открываем эфир в приложении YouTube…")
+        showStatus(tr("Открываем эфир в приложении YouTube…", "Відкриваємо ефір у застосунку YouTube…"))
         job = lifecycleScope.launch {
             val video = stream.video ?: stream.channel?.let { runCatching { graph.tv.resolver.youtubeLiveVideo(it) }.getOrNull() }
             val url = if (video != null) "https://www.youtube.com/watch?v=$video" else "https://www.youtube.com/channel/${stream.channel}/live"
@@ -578,7 +590,8 @@ class LivePlayerActivity : ComponentActivity() {
         Log.i(TAG, "error shown: $text")
         statusSpinner.visibility = View.GONE
         statusText.text = text
-        statusHint.text = "OK — попробовать ещё раз  •  Назад — к списку каналов"
+        statusHint.text = if (tv) tr("OK — попробовать ещё раз  •  Назад — к списку каналов", "OK — спробувати ще раз  •  Назад — до списку каналів")
+        else tr("Коснитесь — попробовать ещё раз  •  Назад — к списку каналов", "Торкніться — спробувати ще раз  •  Назад — до списку каналів")
         statusHint.visibility = View.VISIBLE
         statusBox.visibility = View.VISIBLE
         showInfo()
@@ -591,15 +604,15 @@ class LivePlayerActivity : ComponentActivity() {
         infoTitle.text = channel.name
         val current = nn?.now
         if (current != null) {
-            infoNow.text = "Сейчас  ${formatTime(current.start)}–${formatTime(current.end)}  ${current.title}"
+            infoNow.text = tr("Сейчас", "Зараз") + "  ${formatTime(current.start)}–${formatTime(current.end)}  ${current.title}"
             infoProgress.progress = (current.progress(now) * 1000).toInt()
             infoProgress.visibility = View.VISIBLE
         } else {
-            infoNow.text = channel.note?.replaceFirstChar { it.uppercase() } ?: "Прямой эфир"
+            infoNow.text = channel.note?.replaceFirstChar { it.uppercase() } ?: tr("Прямой эфир", "Прямий ефір")
             infoProgress.visibility = View.GONE
         }
         val next = nn?.next
-        infoNext.text = next?.let { "Далее  ${formatTime(it.start)}  ${it.title}" }.orEmpty()
+        infoNext.text = next?.let { tr("Далее", "Далі") + "  ${formatTime(it.start)}  ${it.title}" }.orEmpty()
         infoNext.visibility = if (next != null) View.VISIBLE else View.GONE
         info.visibility = View.VISIBLE
         infoJob?.cancel()
@@ -627,7 +640,7 @@ class LivePlayerActivity : ComponentActivity() {
             setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
             isFocusable = false
         }
-        playerView.resizeMode = scaler.current.resizeMode
+        playerView.applyVideoScale(scaler.current, null)
         root.addView(playerView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
         // Касания (телефон): над видео и над страницей YouTube — она вставляется под этот слой

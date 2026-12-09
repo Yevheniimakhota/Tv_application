@@ -1,5 +1,6 @@
 package com.torrkino.tv.engine
 
+import com.torrkino.core.util.tr
 import com.torrkino.core.search.PlaySource
 import com.torrkino.core.search.TorrentResult
 import com.torrkino.core.search.UserFacingException
@@ -33,19 +34,19 @@ class PlaybackRepository(private val graph: AppGraph) {
         private set
 
     suspend fun open(result: TorrentResult, progress: (String) -> Unit): OpenedTorrent {
-        progress("Запуск движка…")
+        progress(tr("Запуск движка…", "Запуск рушія…"))
         val ts = graph.engine.ensureRunning()
 
-        progress("Получение торрента с ${result.trackerName}…")
+        progress(tr("Получение торрента с ${result.trackerName}…", "Отримання торента з ${result.trackerName}…"))
         val client = graph.trackerClients().firstOrNull { it.def.id == result.trackerId }
-            ?: throw UserFacingException("Трекер ${result.trackerName} отключён")
+            ?: throw UserFacingException(tr("Трекер ${result.trackerName} отключён", "Трекер ${result.trackerName} вимкнено"))
         val source = client.resolve(result)
         return openSource(ts, source, result.title, progress)
     }
 
     /** Открыть раздачу из истории просмотров: по сохранённому .torrent или magnet-ссылке, без трекера. */
     suspend fun reopen(entry: WatchEntry, progress: (String) -> Unit): OpenedTorrent {
-        progress("Запуск движка…")
+        progress(tr("Запуск движка…", "Запуск рушія…"))
         val ts = graph.engine.ensureRunning()
         val saved = entry.torrentFile?.let { File(it) }?.takeIf { it.exists() }?.let { f ->
             runCatching { PlaySource.TorrentFile(f.readBytes(), f.name) }.getOrNull()
@@ -60,7 +61,7 @@ class PlaybackRepository(private val graph: AppGraph) {
         title: String,
         progress: (String) -> Unit,
     ): OpenedTorrent {
-        progress("Добавление в движок…")
+        progress(tr("Добавление в движок…", "Додавання до рушія…"))
         val added = add(ts, source, title)
         // Закрыть ранее открытые раздачи: освобождает память и соединения (важно для ТВ с 1–1,5 ГБ)
         runCatching { ts.list().filter { it.hash != added.hash }.forEach { ts.remove(it.hash) } }
@@ -68,7 +69,7 @@ class PlaybackRepository(private val graph: AppGraph) {
 
         val videos = status.files.filter { isVideoFile(it.path) }.sortedWith { a, b -> NaturalOrder.compare(a.path, b.path) }
         if (videos.isEmpty()) {
-            throw UserFacingException("В этой раздаче нет видеофайлов, которые можно воспроизвести")
+            throw UserFacingException(tr("В этой раздаче нет видеофайлов, которые можно воспроизвести", "У цій роздачі немає відеофайлів, які можна відтворити"))
         }
         return OpenedTorrent(added.hash, title, videos, source).also { current = it }
     }
@@ -95,12 +96,17 @@ class PlaybackRepository(private val graph: AppGraph) {
             val st = ts.get(hash)
             if (st != null && st.hasInfo) return st
             val elapsed = (System.currentTimeMillis() - started) / 1000
-            val peers = st?.let { "пиров: ${it.activePeers}/${it.totalPeers}, сидов: ${it.connectedSeeders}" } ?: "поиск пиров"
-            progress("Подключение к раздаче… $peers ($elapsed с)")
+            val peers = st?.let { tr("пиров: ${it.activePeers}/${it.totalPeers}, сидов: ${it.connectedSeeders}", "пірів: ${it.activePeers}/${it.totalPeers}, сідів: ${it.connectedSeeders}") }
+                ?: tr("поиск пиров", "пошук пірів")
+            progress(tr("Подключение к раздаче… $peers ($elapsed с)", "Підключення до роздачі… $peers ($elapsed с)"))
             if (elapsed > 120) {
                 throw UserFacingException(
-                    "Не удалось получить данные торрента за 2 минуты: раздающих нет или они недоступны. " +
-                        "Выберите раздачу с большим числом сидов.",
+                    tr(
+                        "Не удалось получить данные торрента за 2 минуты: раздающих нет или они недоступны. " +
+                            "Выберите раздачу с большим числом сидов.",
+                        "Не вдалося отримати дані торента за 2 хвилини: тих, хто роздає, немає або вони недоступні. " +
+                            "Виберіть роздачу з більшою кількістю сідів.",
+                    ),
                 )
             }
             delay(700)

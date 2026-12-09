@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui.tv
 
+import com.torrkino.core.util.tr
 import android.app.Application
 import android.util.Log
 import androidx.compose.animation.core.animateFloatAsState
@@ -110,7 +111,7 @@ fun TvScreen(vm: TvViewModel, entry: FocusEntry, onOpen: (TvChannel) -> Unit) {
         if (groups.isEmpty()) {
             item(key = "empty") {
                 Text(
-                    "Список каналов пуст. Каналы задаются в файле config/tv.json на GitHub.",
+                    tr("Список каналов пуст. Каналы задаются в файле config/tv.json на GitHub.", "Список каналів порожній. Канали задаються у файлі config/tv.json на GitHub."),
                     style = MaterialTheme.typography.bodyLarge,
                     color = Palette.TextDim,
                     modifier = Modifier.padding(top = 24.dp, start = 8.dp),
@@ -118,7 +119,7 @@ fun TvScreen(vm: TvViewModel, entry: FocusEntry, onOpen: (TvChannel) -> Unit) {
             }
         }
         itemsIndexed(groups, key = { _, g -> "group:" + g.id }) { gi, group ->
-            PosterRow(group.title, vm.rowState(group.id)) {
+            PosterRow(group.displayTitle, vm.rowState(group.id)) {
                 items(group.channels, key = { it.id }) { ch ->
                     val first = gi == 0 && ch === group.channels.first()
                     ChannelCard(
@@ -134,8 +135,12 @@ fun TvScreen(vm: TvViewModel, entry: FocusEntry, onOpen: (TvChannel) -> Unit) {
         if (groups.isNotEmpty()) {
             item(key = "hint") {
                 Text(
-                    "Только официальные бесплатные трансляции. Каналы TVP в прямом эфире доступны в Польше; " +
-                        "часть украинских каналов идёт через официальные эфиры на YouTube.",
+                    tr(
+                        "Только официальные бесплатные трансляции. Каналы TVP в прямом эфире доступны в Польше; " +
+                            "часть украинских каналов идёт через официальные эфиры на YouTube.",
+                        "Лише офіційні безкоштовні трансляції. Канали TVP у прямому ефірі доступні в Польщі; " +
+                            "частина українських каналів іде через офіційні ефіри на YouTube.",
+                    ),
                     style = MaterialTheme.typography.labelMedium,
                     color = Palette.TextDim,
                     modifier = Modifier.padding(top = 14.dp, start = 8.dp),
@@ -202,7 +207,7 @@ private fun ChannelCard(channel: TvChannel, nowNext: NowNext?, now: Long, onClic
             }
         }
         Text(
-            current?.title ?: channel.note?.replaceFirstChar { it.uppercase() } ?: "Прямой эфир",
+            current?.title ?: channel.note?.replaceFirstChar { it.uppercase() } ?: tr("Прямой эфир", "Прямий ефір"),
             style = MaterialTheme.typography.labelLarge,
             color = if (focused) Palette.Text else Palette.TextDim,
             maxLines = 1,
@@ -216,7 +221,7 @@ private fun ChannelCard(channel: TvChannel, nowNext: NowNext?, now: Long, onClic
             }
         }
         Text(
-            next?.let { "Далее ${formatTime(it.start)} · ${it.title}" }.orEmpty(),
+            next?.let { tr("Далее", "Далі") + " ${formatTime(it.start)} · ${it.title}" }.orEmpty(),
             style = MaterialTheme.typography.labelSmall,
             color = Palette.TextDim,
             maxLines = 1,

@@ -1,5 +1,6 @@
 package com.torrkino.core.search
 
+import com.torrkino.core.util.tr
 import com.torrkino.core.util.deriveOriginalTitle
 import com.torrkino.core.util.hasCyrillic
 import kotlinx.coroutines.CancellationException
@@ -65,7 +66,7 @@ class SearchService(
                 if (q == null) {
                     emptyList<TorrentResult>() to TrackerSearchStatus(
                         client.def.id, client.def.name, 0, null,
-                        note = "нет английского названия",
+                        note = tr("нет английского названия", "немає англійської назви"),
                     )
                 } else {
                     searchOne(client, q)
@@ -83,7 +84,7 @@ class SearchService(
             res to TrackerSearchStatus(client.def.id, client.def.name, res.size, null)
         } catch (e: TimeoutCancellationException) {
             emptyList<TorrentResult>() to
-                TrackerSearchStatus(client.def.id, client.def.name, 0, "${client.def.name}: нет ответа")
+                TrackerSearchStatus(client.def.id, client.def.name, 0, "${client.def.name}: " + tr("нет ответа", "немає відповіді"))
         } catch (e: CancellationException) {
             throw e
         } catch (e: LoginRequiredException) {
@@ -94,7 +95,7 @@ class SearchService(
         } catch (e: Exception) {
             emptyList<TorrentResult>() to TrackerSearchStatus(
                 client.def.id, client.def.name, 0,
-                "${client.def.name}: ошибка (${e.javaClass.simpleName}: ${e.message})",
+                "${client.def.name}: " + tr("ошибка", "помилка") + " (${e.javaClass.simpleName}: ${e.message})",
             )
         }
 
