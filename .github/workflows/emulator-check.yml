@@ -56,9 +56,11 @@ jobs:
         with:
           api-level: 34
           arch: x86_64
-          target: google_apis
+          # Образ без сервисов Google: они грузят эмулятор в CI до зависаний системы, а приложению не нужны
+          target: default
           profile: tv_1080p
-          ram-size: 2048M
+          cores: 4
+          ram-size: 3072M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash .github/scripts/emulator-smoke.sh

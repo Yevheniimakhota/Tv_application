@@ -19,6 +19,11 @@ adb root >/dev/null 2>&1 || true
 adb wait-for-device
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
+# Окна «Приложение не отвечает» от системных служб перехватывают нажатия пульта — не показывать их.
+# Падение нашего приложения всё равно видно в журнале (FATAL EXCEPTION).
+adb shell settings put global hide_error_dialogs 1
+# Дать системе закончить фоновую работу после загрузки
+sleep 45
 
 log "Установка"
 adb install -r "$APK" || { echo "install failed"; exit 1; }
