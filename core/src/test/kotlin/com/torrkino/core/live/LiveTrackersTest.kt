@@ -60,9 +60,11 @@ class LiveTrackersTest {
                 res.take(5).forEach { r ->
                     report.appendLine(
                         "     • ${r.title.take(110)} | ${formatSize(r.sizeBytes)} | S:${r.seeders} L:${r.leechers} | " +
-                            "${r.info.qualityLabel} ${r.info.voiceIds} ${r.info.studios} | cat=${r.category}",
+                            "${r.info.qualityLabel} ${r.info.voiceIds} ${r.info.studios} язык=${r.info.languages} | cat=${r.category}",
                     )
                 }
+                val byLanguage = res.flatMap { it.info.languages }.groupingBy { it }.eachCount()
+                report.appendLine("     язык озвучки: $byLanguage, не определён — ${res.count { it.info.languages.isEmpty() }}")
                 if (!ok) failures++
                 // Получение торрента для самой живой раздачи (у трекеров, где для этого нужен вход, — только с логином)
                 val first = res.maxByOrNull { it.seeders ?: 0 }
