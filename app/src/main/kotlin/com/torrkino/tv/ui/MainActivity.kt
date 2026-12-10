@@ -67,6 +67,7 @@ import com.torrkino.tv.ui.components.TvFocusable
 import com.torrkino.tv.ui.components.UiLayout
 import com.torrkino.tv.ui.details.DetailsScreen
 import com.torrkino.tv.ui.home.CatalogViewModel
+import com.torrkino.tv.ui.home.CategoriesScreen
 import com.torrkino.tv.ui.home.ForYouScreen
 import com.torrkino.tv.ui.home.HomeScreen
 import com.torrkino.tv.ui.home.NewScreen
@@ -89,6 +90,7 @@ import kotlinx.coroutines.launch
 private enum class Tab(private val ru: String, private val uk: String) {
     HOME("Главная", "Головна"),
     NEW("Новые фильмы", "Нові фільми"),
+    CATEGORIES("Категории", "Категорії"),
     FOR_YOU("Для вас", "Для вас"),
     TV("ТВ", "ТБ"),
     SEARCH("Поиск", "Пошук"),
@@ -227,6 +229,13 @@ private fun AppRoot() {
                     )
 
                     Tab.NEW -> NewScreen(
+                        vm = catalogVm,
+                        takeFocus = restoreFocus,
+                        entry = contentEntry,
+                        onOpen = { push(Screen.Details(it)) },
+                    )
+
+                    Tab.CATEGORIES -> CategoriesScreen(
                         vm = catalogVm,
                         takeFocus = restoreFocus,
                         entry = contentEntry,

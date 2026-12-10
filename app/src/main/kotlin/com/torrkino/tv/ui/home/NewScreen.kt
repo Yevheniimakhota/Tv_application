@@ -79,9 +79,9 @@ fun NewScreen(
             Text(
                 tr(
                     "Фильмы этого и прошлого года, которые недавно появились на трекере, — даже если их ещё мало кто смотрит. " +
-                        "Сначала самые свежие; на карточке — когда появилась раздача.",
+                        "Сначала самые свежие раздачи; на карточке — когда фильм вышел (премьера).",
                     "Фільми цього й минулого року, які нещодавно з'явилися на трекері, — навіть якщо їх ще мало хто дивиться. " +
-                        "Спершу найсвіжіші; на картці — коли з'явилася роздача.",
+                        "Спершу найсвіжіші роздачі; на картці — коли фільм вийшов (прем'єра).",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Palette.TextDim,
@@ -111,7 +111,7 @@ fun NewScreen(
         }
         itemsIndexed(rows, key = { _, r -> r.id }) { i, row ->
             PosterRow(row.displayTitle, vm.rowState(row.id)) {
-                catalogCards(vm, TAB, row.id, row.items, returnFocus, if (i == 0) entry else null, onOpen, showAdded = true)
+                catalogCards(vm, TAB, row.id, row.items, returnFocus, if (i == 0) entry else null, onOpen, showRelease = true)
             }
         }
         if (rows.isNotEmpty()) {

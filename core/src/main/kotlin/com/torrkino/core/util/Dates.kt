@@ -32,3 +32,35 @@ fun addedLabel(raw: String?, today: LocalDate = LocalDate.now()): String? {
         else -> "${d.dayOfMonth} ${(if (Lang.isUk) MONTH_SHORT_UK else MONTH_SHORT)[d.monthValue - 1]}"
     }
 }
+
+private val MONTH_NOMINATIVE_SHORT = listOf("янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек")
+private val MONTH_GENITIVE = listOf(
+    "января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря",
+)
+private val MONTH_GENITIVE_UK = listOf(
+    "січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня",
+)
+private val MONTH_NOMINATIVE = listOf(
+    "январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь",
+)
+private val MONTH_NOMINATIVE_UK = listOf(
+    "січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень",
+)
+
+/**
+ * Когда вышел фильм, коротко — для карточки: «фев 2026». Если известен только год — «2026».
+ * month — 1..12 или null.
+ */
+fun releaseShortLabel(year: Int?, month: Int?): String? {
+    if (year == null) return null
+    if (month == null || month !in 1..12) return year.toString()
+    return (if (Lang.isUk) MONTH_SHORT_UK else MONTH_NOMINATIVE_SHORT)[month - 1] + " " + year
+}
+
+/** Когда вышел фильм, полностью: «12 февраля 2026», «февраль 2026» или «2026». */
+fun releaseFullLabel(year: Int?, month: Int?, day: Int?): String? {
+    if (year == null) return null
+    if (month == null || month !in 1..12) return year.toString()
+    if (day == null) return (if (Lang.isUk) MONTH_NOMINATIVE_UK else MONTH_NOMINATIVE)[month - 1] + " " + year
+    return "$day " + (if (Lang.isUk) MONTH_GENITIVE_UK else MONTH_GENITIVE)[month - 1] + " " + year
+}

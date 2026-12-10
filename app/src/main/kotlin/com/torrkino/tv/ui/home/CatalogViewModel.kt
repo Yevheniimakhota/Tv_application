@@ -7,14 +7,18 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.core.catalog.CatalogRow
+import com.torrkino.core.catalog.CategoryDef
 import com.torrkino.core.catalog.MovieDetails
 import com.torrkino.core.catalog.RecommendationRow
+import com.torrkino.core.catalog.ReleaseDate
+import com.torrkino.core.catalog.releaseKey
 import com.torrkino.tv.data.CardInfo
 import com.torrkino.tv.data.WatchEntry
 import com.torrkino.tv.graph
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +30,18 @@ import java.util.concurrent.ConcurrentHashMap
 data class CatalogUiState(
     val loading: Boolean = true,
     val rows: List<CatalogRow> = emptyList(),
+    val error: String? = null,
+    val fetchedAt: Long = 0,
+)
+
+/** Открытая категория на вкладке «Категории». */
+data class CategoryUiState(
+    val id: String? = null,
+    /** Подборка лучших (карточки появляются сразу, постеры — когда фильм найден на трекере). */
+    val best: List<CatalogItem> = emptyList(),
+    /** Ряды популярного с трекера. */
+    val rows: List<CatalogRow> = emptyList(),
+    val loading: Boolean = false,
     val error: String? = null,
     val fetchedAt: Long = 0,
 )
@@ -43,6 +59,12 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     /** Описания фильмов по адресу страницы раздачи. Карточки перерисовываются по мере загрузки. */
     val details = mutableStateMapOf<String, MovieDetails>()
 
+    /** Даты выхода фильмов по IMDb ID / ID Кинопоиска (для «Новых фильмов» и карточки фильма). */
+    val releaseDates = mutableStateMapOf<String, ReleaseDate>()
+
+    private val _category = MutableStateFlow(CategoryUiState())
+    val category: StateFlow<CategoryUiState> = _category
+
     val history: StateFlow<List<WatchEntry>> = graph.history.entries
 
     private val _recommendations = MutableStateFlow<List<RecommendationRow>>(emptyList())
@@ -52,6 +74,8 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     val homeList = LazyListState()
     val forYouList = LazyListState()
     val newList = LazyListState()
+    val categoryList = LazyListState()
+    val categoryChips = LazyListState()
 
     /** «Новые фильмы»: скрывать фильмы, у которых есть только экранки. */
     private val _hideCam = MutableStateFlow(graph.prefs.hideCamNew)
@@ -73,6 +97,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     private var extraJob: Job? = null
     private var recoJob: Job? = null
     private var tabJob: Job? = null
+    private var categoryJob: Job? = null
 
     /** Открытая вкладка со своими рядами ("new") — её описания грузятся в первую очередь. */
     private var activeTab: String? = null
@@ -87,6 +112,10 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
                     cached.rows.flatMap { it.items }.mapNotNull { i -> i.detailsUrl?.let { u -> graph.catalog.cachedDetails(u)?.let { u to it } } }
                 }
                 details.putAll(known)
+                val dates = withContext(Dispatchers.IO) {
+                    known.mapNotNull { (_, d) -> d.releaseKey()?.let { k -> graph.releaseDates.cached(k)?.let { k to it } } }
+                }
+                releaseDates.putAll(dates)
                 recompute()
             }
             load(force = false)
@@ -166,10 +195,12 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
         tabJob?.cancel()
         val rows = _state.value.rows.filter { it.tab == tab }
         if (rows.isEmpty()) return
+        // «Новые фильмы»: на карточках — дата выхода фильма
+        val dates = tab == "new"
         tabJob = viewModelScope.launch {
-            loadWave(rows.flatMap { it.items.take(8) }, parallel = 3)
+            loadWave(rows.flatMap { it.items.take(8) }, parallel = 3, dates = dates)
             delay(5_000)
-            loadWave(rows.flatMap { it.items.drop(8) }, parallel = 2)
+            loadWave(rows.flatMap { it.items.drop(8) }, parallel = 2, dates = dates)
         }
     }
 
@@ -184,7 +215,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private suspend fun loadWave(items: List<CatalogItem>, parallel: Int) {
+    private suspend fun loadWave(items: List<CatalogItem>, parallel: Int, dates: Boolean = false) {
         val pending = ConcurrentHashMap<String, MovieDetails>()
         fun flush() {
             if (pending.isEmpty()) return
@@ -209,7 +240,19 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
             flusher.cancel()
             flush()
         }
+        if (dates) loadDates(items)
     }
+
+    /** Даты выхода для карточек с загруженным описанием (одним запросом на десятки фильмов). */
+    private suspend fun loadDates(items: List<CatalogItem>) {
+        val keys = items.mapNotNull { detailsOf(it)?.releaseKey() }.filter { it !in releaseDates }
+        if (keys.isEmpty()) return
+        val found = withContext(Dispatchers.Default) { graph.releaseDates.load(keys) }
+        if (found.isNotEmpty()) releaseDates.putAll(found)
+    }
+
+    /** Дата выхода фильма, если известна. */
+    fun releaseOf(item: CatalogItem): ReleaseDate? = detailsOf(item)?.releaseKey()?.let { releaseDates[it] }
 
     /** Все фильмы витрины — кандидаты для рекомендаций и «похожих». */
     fun candidates(): List<CatalogItem> = _state.value.rows.flatMap { it.items }.distinctBy { it.key }
@@ -239,7 +282,10 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun ensureDetails(item: CatalogItem) {
         val k = detailsKey(item)
-        if (details[k] != null) return
+        if (details[k] != null) {
+            if (releaseOf(item) == null) viewModelScope.launch { loadDates(listOf(item)) }
+            return
+        }
         viewModelScope.launch {
             val d = withContext(Dispatchers.Default) {
                 if (item.detailsUrl != null) {
@@ -252,6 +298,92 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
             } ?: return@launch
             details[k] = d
             if (item.detailsUrl == null) graph.history.enrich(item.key, d.genres, d.posterUrl)
+            loadDates(listOf(item))
+        }
+    }
+
+    // ------------------------------------------------------------------ «Категории»
+
+    /** Категории из catalog.json. */
+    val categories: List<CategoryDef> get() = graph.configs.configs.value.catalog.categories
+
+    /** Категория, открытая в прошлый раз (или первая). */
+    fun initialCategory(): String? {
+        val all = categories
+        val last = graph.prefs.lastCategory
+        return (all.firstOrNull { it.id == last } ?: all.firstOrNull())?.id
+    }
+
+    /**
+     * Открыть категорию: подборка лучших видна сразу (фильмы ищутся на трекере, постеры появляются по мере загрузки),
+     * ряды популярного грузятся с трекера (или из кэша, если свежий).
+     */
+    fun openCategory(id: String, force: Boolean = false) {
+        val def = categories.firstOrNull { it.id == id } ?: return
+        val cur = _category.value
+        if (!force && cur.id == id && (cur.loading || cur.rows.isNotEmpty() || cur.best.isNotEmpty() && def.rows.isEmpty())) return
+        graph.prefs.lastCategory = id
+        categoryJob?.cancel()
+        if (cur.id != id) viewModelScope.launch { runCatching { categoryList.scrollToItem(0) } }
+        categoryJob = viewModelScope.launch {
+            val (best, cached) = withContext(Dispatchers.IO) { graph.catalog.bestItems(def) to graph.catalog.cachedCategory(id) }
+            _category.value = CategoryUiState(
+                id = id,
+                best = best,
+                rows = cached?.rows.orEmpty(),
+                loading = def.rows.isNotEmpty(),
+                fetchedAt = cached?.fetchedAt ?: 0,
+            )
+            // Уже известные описания — сразу (без сети)
+            val known = withContext(Dispatchers.IO) {
+                (best + cached?.rows.orEmpty().flatMap { it.items }).mapNotNull { i ->
+                    i.detailsUrl?.let { u -> graph.catalog.cachedDetails(u)?.let { u to it } }
+                }
+            }
+            details.putAll(known.filter { (u, d) -> details[u] != d })
+            coroutineScope {
+                launch { loadCategoryRows(id, force) }
+                launch { loadBest(id, best) }
+            }
+        }
+    }
+
+    private suspend fun loadCategoryRows(id: String, force: Boolean) {
+        val def = categories.firstOrNull { it.id == id } ?: return
+        if (def.rows.isEmpty()) return
+        val snap = withContext(Dispatchers.Default) { graph.catalog.category(id, force) }
+        _category.update {
+            if (it.id != id) {
+                it
+            } else {
+                it.copy(
+                    rows = snap.rows.ifEmpty { it.rows },
+                    loading = false,
+                    error = snap.error,
+                    fetchedAt = if (snap.rows.isEmpty()) it.fetchedAt else snap.fetchedAt,
+                )
+            }
+        }
+        val rows = _category.value.rows
+        loadWave(rows.flatMap { it.items.take(8) }, parallel = 3)
+        delay(3_000)
+        loadWave(rows.flatMap { it.items.drop(8) }, parallel = 2)
+    }
+
+    /** Подборка: сначала первые 8 фильмов (их видно), потом остальные. */
+    private suspend fun loadBest(id: String, best: List<CatalogItem>) {
+        for (part in listOf(best.take(8), best.drop(8))) {
+            if (part.isEmpty()) continue
+            val found = ConcurrentHashMap<String, CatalogItem>()
+            withContext(Dispatchers.Default) {
+                graph.catalog.resolveBest(part, parallel = 3) { found[it.key] = it }
+            }
+            if (found.isNotEmpty()) {
+                _category.update { s ->
+                    if (s.id != id) s else s.copy(best = s.best.map { found[it.key] ?: it })
+                }
+            }
+            loadWave(_category.value.best.filter { b -> part.any { it.key == b.key } && b.detailsUrl != null }, parallel = 3)
         }
     }
 
