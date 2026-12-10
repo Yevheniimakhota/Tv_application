@@ -1,6 +1,7 @@
 package com.torrkino.core.catalog
 
 import com.torrkino.core.config.ConfigJson
+import com.torrkino.core.util.Lang
 import kotlinx.serialization.Serializable
 
 /**
@@ -22,6 +23,10 @@ data class CatalogConfig(
     val excludeWords: List<String> = emptyList(),
     val sections: List<CatalogSection>,
     val details: DetailsRules = DetailsRules(),
+    /** Вкладка «Категории»: жанры и разделы. */
+    val categories: List<CategoryDef> = emptyList(),
+    /** Даты выхода фильмов (премьера) для карточек. */
+    val releaseDates: ReleaseDatesConfig = ReleaseDatesConfig(),
 )
 
 @Serializable
@@ -52,6 +57,58 @@ data class CatalogSection(
     val skipSeries: Boolean = false,
     /** Сколько фильмов в ряду, если нужно не maxItemsPerRow. */
     val maxItems: Int? = null,
+    /** Упорядочить фильмы по сидам (для страниц, где раздачи идут по дате). */
+    val sortBySeeders: Boolean = false,
+) {
+    /** Заголовок на языке интерфейса. */
+    val displayTitle: String get() = if (Lang.isUk) titleUk ?: title else title
+}
+
+/**
+ * Категория на вкладке «Категории» (жанр или раздел): подборка лучших фильмов из этого файла
+ * и ряды популярного с трекера. Ряды грузятся, когда категорию открыли.
+ */
+@Serializable
+data class CategoryDef(
+    /** Постоянный идентификатор (запоминается выбранная категория). */
+    val id: String,
+    /** Название на кнопке: «Комедии». */
+    val title: String,
+    val titleUk: String? = null,
+    /** "movie" — фильмы, "series" — сериалы. */
+    val kind: String = "movie",
+    /** Заголовок ряда лучших: «Лучшие комедии». */
+    val bestTitle: String? = null,
+    val bestTitleUk: String? = null,
+    /** Лучшие фильмы жанра, по порядку. Постер и раздачи находятся поиском на трекере по названию и году. */
+    val best: List<BestFilm> = emptyList(),
+    /** Ряды с трекера (как sections): популярное в этом жанре. */
+    val rows: List<CatalogSection> = emptyList(),
+) {
+    val displayTitle: String get() = if (Lang.isUk) titleUk ?: title else title
+    val displayBestTitle: String
+        get() = (if (Lang.isUk) bestTitleUk ?: bestTitle else bestTitle)
+            ?: ((if (Lang.isUk) "Найкращі: " else "Лучшие: ") + displayTitle.lowercase())
+}
+
+/** Фильм из подборки: русское название (как на трекерах), оригинальное и год. */
+@Serializable
+data class BestFilm(
+    val title: String,
+    val original: String? = null,
+    val year: Int? = null,
+)
+
+/**
+ * Где брать даты выхода фильмов: Wikidata (SPARQL) по IMDb ID или ID Кинопоиска со страницы раздачи.
+ * enabled = false — на карточках только год из названия.
+ */
+@Serializable
+data class ReleaseDatesConfig(
+    val enabled: Boolean = true,
+    val sparqlUrl: String = "https://query.wikidata.org/sparql",
+    /** Сколько фильмов спрашивать одним запросом. */
+    val batchSize: Int = 40,
 )
 
 /** Как достать описание фильма со страницы раздачи. */

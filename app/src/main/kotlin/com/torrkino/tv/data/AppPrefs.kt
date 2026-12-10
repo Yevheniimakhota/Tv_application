@@ -118,6 +118,11 @@ class AppPrefs(context: Context) {
         get() = p.getBoolean("hide_cam_new", true)
         set(v) = p.edit().putBoolean("hide_cam_new", v).apply()
 
+    /** Вкладка «Категории»: какая категория открыта (id из catalog.json). */
+    var lastCategory: String?
+        get() = p.getString("last_category", null)
+        set(v) = p.edit().putString("last_category", v).apply()
+
     /** Язык интерфейса: ru или uk. Пока не выбран — украинский, если телефон или ТВ настроен на украинский. */
     var language: String
         get() = p.getString("language", null)

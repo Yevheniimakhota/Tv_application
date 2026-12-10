@@ -1,21 +1,471 @@
 {
-  "version": 4,
+  "version": 5,
   "tracker": "rutor",
   "rows": "tr:has(a[href^='magnet:'])",
   "maxItemsPerRow": 20,
   "excludeWords": ["трейлер", "trailer", "саундтрек", "soundtrack", "OST", "сборник", "коллекция", "collection", "антология", "дилогия", "трилогия", "квадрология", "пенталогия", "гексалогия"],
   "sections": [
-    { "id": "top_foreign", "title": "Сейчас смотрят: зарубежные фильмы", "titleUk": "Зараз дивляться: зарубіжні фільми", "path": "/top", "header": "Зарубежные фильмы", "kind": "movie" },
-    { "id": "top_series", "title": "Сейчас смотрят: зарубежные сериалы", "titleUk": "Зараз дивляться: зарубіжні серіали", "path": "/top", "header": "Зарубежные сериалы", "kind": "series" },
-    { "id": "top_cartoons", "title": "Мультфильмы", "titleUk": "Мультфільми", "path": "/top", "header": "Мультипликация", "kind": "movie" },
-    { "id": "seeded_foreign", "title": "Популярное: зарубежные фильмы", "titleUk": "Популярне: зарубіжні фільми", "path": "/browse/0/1/0/2", "kind": "movie", "skipShown": true },
-    { "id": "seeded_series", "title": "Популярное: зарубежные сериалы", "titleUk": "Популярне: зарубіжні серіали", "path": "/browse/0/4/0/2", "kind": "series", "skipShown": true },
-    { "id": "seeded_cartoons", "title": "Популярное: мультфильмы", "titleUk": "Популярне: мультфільми", "path": "/browse/0/7/0/2", "kind": "movie", "home": false },
-    { "id": "top_science", "title": "Научно-популярные", "titleUk": "Науково-популярні", "path": "/top", "header": "Научно-популярные фильмы", "kind": "movie", "home": false },
-    { "id": "top_anime", "title": "Аниме", "titleUk": "Аніме", "path": "/top", "header": "Аниме", "kind": "series", "home": false },
-    { "id": "new_foreign", "title": "Новые зарубежные фильмы", "titleUk": "Нові зарубіжні фільми", "path": "/browse/0/1/0/0", "morePaths": ["/browse/1/1/0/0"], "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "maxItems": 40 },
-    { "id": "new_cartoons", "title": "Новые мультфильмы", "titleUk": "Нові мультфільми", "path": "/browse/0/7/0/0", "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "skipSeries": true, "maxItems": 30 }
+    {"id": "top_foreign", "title": "Сейчас смотрят: зарубежные фильмы", "titleUk": "Зараз дивляться: зарубіжні фільми", "path": "/top", "header": "Зарубежные фильмы", "kind": "movie"},
+    {"id": "top_series", "title": "Сейчас смотрят: зарубежные сериалы", "titleUk": "Зараз дивляться: зарубіжні серіали", "path": "/top", "header": "Зарубежные сериалы", "kind": "series"},
+    {"id": "top_cartoons", "title": "Мультфильмы", "titleUk": "Мультфільми", "path": "/top", "header": "Мультипликация", "kind": "movie"},
+    {"id": "seeded_foreign", "title": "Популярное: зарубежные фильмы", "titleUk": "Популярне: зарубіжні фільми", "path": "/browse/0/1/0/2", "kind": "movie", "skipShown": true},
+    {"id": "seeded_series", "title": "Популярное: зарубежные сериалы", "titleUk": "Популярне: зарубіжні серіали", "path": "/browse/0/4/0/2", "kind": "series", "skipShown": true},
+    {"id": "seeded_cartoons", "title": "Популярное: мультфильмы", "titleUk": "Популярне: мультфільми", "path": "/browse/0/7/0/2", "kind": "movie", "home": false},
+    {"id": "top_science", "title": "Научно-популярные", "titleUk": "Науково-популярні", "path": "/top", "header": "Научно-популярные фильмы", "kind": "movie", "home": false},
+    {"id": "top_anime", "title": "Аниме", "titleUk": "Аніме", "path": "/top", "header": "Аниме", "kind": "series", "home": false},
+    {"id": "new_foreign", "title": "Новые зарубежные фильмы", "titleUk": "Нові зарубіжні фільми", "path": "/browse/0/1/0/0", "morePaths": ["/browse/1/1/0/0"], "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "maxItems": 40},
+    {"id": "new_cartoons", "title": "Новые мультфильмы", "titleUk": "Нові мультфільми", "path": "/browse/0/7/0/0", "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "skipSeries": true, "maxItems": 30}
   ],
+  "categories": [
+    {
+      "id": "comedy",
+      "title": "Комедии",
+      "titleUk": "Комедії",
+      "bestTitle": "Лучшие комедии",
+      "bestTitleUk": "Найкращі комедії",
+      "best": [
+        {"title": "1+1", "original": "Intouchables", "year": 2011},
+        {"title": "Жизнь прекрасна", "original": "La vita è bella", "year": 1997},
+        {"title": "Шоу Трумана", "original": "The Truman Show", "year": 1998},
+        {"title": "Большой Лебовски", "original": "The Big Lebowski", "year": 1998},
+        {"title": "Отель «Гранд Будапешт»", "original": "The Grand Budapest Hotel", "year": 2014},
+        {"title": "День сурка", "original": "Groundhog Day", "year": 1993},
+        {"title": "Большой куш", "original": "Snatch", "year": 2000},
+        {"title": "Карты, деньги, два ствола", "original": "Lock, Stock and Two Smoking Barrels", "year": 1998},
+        {"title": "Амели", "original": "Le fabuleux destin d'Amélie Poulain", "year": 2001},
+        {"title": "Зелёная книга", "original": "Green Book", "year": 2018},
+        {"title": "Мальчишник в Вегасе", "original": "The Hangover", "year": 2009},
+        {"title": "Один дома", "original": "Home Alone", "year": 1990},
+        {"title": "Маска", "original": "The Mask", "year": 1994},
+        {"title": "Тупой и ещё тупее", "original": "Dumb and Dumber", "year": 1994},
+        {"title": "Мы — Миллеры", "original": "We're the Millers", "year": 2013},
+        {"title": "В джазе только девушки", "original": "Some Like It Hot", "year": 1959}
+      ],
+      "rows": [
+        {"id": "cat_comedy_popular", "title": "Комедии: популярное сейчас", "titleUk": "Комедії: популярне зараз", "path": "/tag/1/комедия", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "action",
+      "title": "Боевики",
+      "titleUk": "Бойовики",
+      "bestTitle": "Лучшие боевики",
+      "bestTitleUk": "Найкращі бойовики",
+      "best": [
+        {"title": "Тёмный рыцарь", "original": "The Dark Knight", "year": 2008},
+        {"title": "Гладиатор", "original": "Gladiator", "year": 2000},
+        {"title": "Терминатор 2: Судный день", "original": "Terminator 2: Judgment Day", "year": 1991},
+        {"title": "Безумный Макс: Дорога ярости", "original": "Mad Max: Fury Road", "year": 2015},
+        {"title": "Крепкий орешек", "original": "Die Hard", "year": 1988},
+        {"title": "Леон", "original": "Léon", "year": 1994},
+        {"title": "Матрица", "original": "The Matrix", "year": 1999},
+        {"title": "Джон Уик", "original": "John Wick", "year": 2014},
+        {"title": "Топ Ган: Мэверик", "original": "Top Gun: Maverick", "year": 2022},
+        {"title": "Миссия невыполнима: Последствия", "original": "Mission: Impossible - Fallout", "year": 2018},
+        {"title": "Скала", "original": "The Rock", "year": 1996},
+        {"title": "Хищник", "original": "Predator", "year": 1987},
+        {"title": "Убить Билла", "original": "Kill Bill: Vol. 1", "year": 2003},
+        {"title": "Мстители: Финал", "original": "Avengers: Endgame", "year": 2019},
+        {"title": "Бэтмен: Начало", "original": "Batman Begins", "year": 2005},
+        {"title": "Схватка", "original": "Heat", "year": 1995}
+      ],
+      "rows": [
+        {"id": "cat_action_popular", "title": "Боевики: популярное сейчас", "titleUk": "Бойовики: популярне зараз", "path": "/tag/1/боевик", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "scifi",
+      "title": "Фантастика",
+      "titleUk": "Фантастика",
+      "bestTitle": "Лучшая фантастика",
+      "bestTitleUk": "Найкраща фантастика",
+      "best": [
+        {"title": "Интерстеллар", "original": "Interstellar", "year": 2014},
+        {"title": "Начало", "original": "Inception", "year": 2010},
+        {"title": "Назад в будущее", "original": "Back to the Future", "year": 1985},
+        {"title": "Чужой", "original": "Alien", "year": 1979},
+        {"title": "Бегущий по лезвию 2049", "original": "Blade Runner 2049", "year": 2017},
+        {"title": "Бегущий по лезвию", "original": "Blade Runner", "year": 1982},
+        {"title": "Дюна: Часть вторая", "original": "Dune: Part Two", "year": 2024},
+        {"title": "Дюна", "original": "Dune", "year": 2021},
+        {"title": "Терминатор", "original": "The Terminator", "year": 1984},
+        {"title": "Чужие", "original": "Aliens", "year": 1986},
+        {"title": "Прибытие", "original": "Arrival", "year": 2016},
+        {"title": "Марсианин", "original": "The Martian", "year": 2015},
+        {"title": "Район № 9", "original": "District 9", "year": 2009},
+        {"title": "Аватар", "original": "Avatar", "year": 2009},
+        {"title": "Грань будущего", "original": "Edge of Tomorrow", "year": 2014},
+        {"title": "Вспомнить всё", "original": "Total Recall", "year": 1990}
+      ],
+      "rows": [
+        {"id": "cat_scifi_popular", "title": "Фантастика: популярное сейчас", "titleUk": "Фантастика: популярне зараз", "path": "/tag/1/фантастика", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "fantasy",
+      "title": "Фэнтези",
+      "titleUk": "Фентезі",
+      "bestTitle": "Лучшее фэнтези",
+      "bestTitleUk": "Найкраще фентезі",
+      "best": [
+        {"title": "Властелин колец: Братство кольца", "original": "The Lord of the Rings: The Fellowship of the Ring", "year": 2001},
+        {"title": "Властелин колец: Две крепости", "original": "The Lord of the Rings: The Two Towers", "year": 2002},
+        {"title": "Властелин колец: Возвращение короля", "original": "The Lord of the Rings: The Return of the King", "year": 2003},
+        {"title": "Гарри Поттер и философский камень", "original": "Harry Potter and the Sorcerer's Stone", "year": 2001},
+        {"title": "Гарри Поттер и узник Азкабана", "original": "Harry Potter and the Prisoner of Azkaban", "year": 2004},
+        {"title": "Гарри Поттер и Дары Смерти: Часть II", "original": "Harry Potter and the Deathly Hallows: Part 2", "year": 2011},
+        {"title": "Лабиринт Фавна", "original": "El laberinto del fauno", "year": 2006},
+        {"title": "Хоббит: Нежданное путешествие", "original": "The Hobbit: An Unexpected Journey", "year": 2012},
+        {"title": "Пираты Карибского моря: Проклятие Чёрной жемчужины", "original": "Pirates of the Caribbean: The Curse of the Black Pearl", "year": 2003},
+        {"title": "Принцесса-невеста", "original": "The Princess Bride", "year": 1987},
+        {"title": "Хроники Нарнии: Лев, колдунья и волшебный шкаф", "original": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe", "year": 2005},
+        {"title": "Фантастические твари и где они обитают", "original": "Fantastic Beasts and Where to Find Them", "year": 2016},
+        {"title": "Звёздная пыль", "original": "Stardust", "year": 2007},
+        {"title": "Большая рыба", "original": "Big Fish", "year": 2003},
+        {"title": "Малефисента", "original": "Maleficent", "year": 2014}
+      ],
+      "rows": [
+        {"id": "cat_fantasy_popular", "title": "Фэнтези: популярное сейчас", "titleUk": "Фентезі: популярне зараз", "path": "/tag/1/фэнтези", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "horror",
+      "title": "Ужасы",
+      "titleUk": "Жахи",
+      "bestTitle": "Лучшие ужасы",
+      "bestTitleUk": "Найкращі жахи",
+      "best": [
+        {"title": "Сияние", "original": "The Shining", "year": 1980},
+        {"title": "Нечто", "original": "The Thing", "year": 1982},
+        {"title": "Изгоняющий дьявола", "original": "The Exorcist", "year": 1973},
+        {"title": "Психо", "original": "Psycho", "year": 1960},
+        {"title": "Заклятие", "original": "The Conjuring", "year": 2013},
+        {"title": "Реинкарнация", "original": "Hereditary", "year": 2018},
+        {"title": "Прочь", "original": "Get Out", "year": 2017},
+        {"title": "Оно", "original": "It", "year": 2017},
+        {"title": "Тихое место", "original": "A Quiet Place", "year": 2018},
+        {"title": "Ребёнок Розмари", "original": "Rosemary's Baby", "year": 1968},
+        {"title": "Хэллоуин", "original": "Halloween", "year": 1978},
+        {"title": "Звонок", "original": "The Ring", "year": 2002},
+        {"title": "Пила: Игра на выживание", "original": "Saw", "year": 2004},
+        {"title": "Астрал", "original": "Insidious", "year": 2010},
+        {"title": "Субстанция", "original": "The Substance", "year": 2024},
+        {"title": "Кошмар на улице Вязов", "original": "A Nightmare on Elm Street", "year": 1984}
+      ],
+      "rows": [
+        {"id": "cat_horror_popular", "title": "Ужасы: популярное сейчас", "titleUk": "Жахи: популярне зараз", "path": "/tag/1/ужасы", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "thriller",
+      "title": "Триллеры",
+      "titleUk": "Трилери",
+      "bestTitle": "Лучшие триллеры",
+      "bestTitleUk": "Найкращі трилери",
+      "best": [
+        {"title": "Молчание ягнят", "original": "The Silence of the Lambs", "year": 1991},
+        {"title": "Семь", "original": "Se7en", "year": 1995},
+        {"title": "Остров проклятых", "original": "Shutter Island", "year": 2010},
+        {"title": "Престиж", "original": "The Prestige", "year": 2006},
+        {"title": "Бойцовский клуб", "original": "Fight Club", "year": 1999},
+        {"title": "Помни", "original": "Memento", "year": 2000},
+        {"title": "Паразиты", "original": "Parasite", "year": 2019},
+        {"title": "Исчезнувшая", "original": "Gone Girl", "year": 2014},
+        {"title": "Олдбой", "original": "Oldboy", "year": 2003},
+        {"title": "Пленницы", "original": "Prisoners", "year": 2013},
+        {"title": "Окно во двор", "original": "Rear Window", "year": 1954},
+        {"title": "Головокружение", "original": "Vertigo", "year": 1958},
+        {"title": "Джокер", "original": "Joker", "year": 2019},
+        {"title": "Стрингер", "original": "Nightcrawler", "year": 2014},
+        {"title": "Таинственная река", "original": "Mystic River", "year": 2003}
+      ],
+      "rows": [
+        {"id": "cat_thriller_popular", "title": "Триллеры: популярное сейчас", "titleUk": "Трилери: популярне зараз", "path": "/tag/1/триллер", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "detective",
+      "title": "Детективы",
+      "titleUk": "Детективи",
+      "bestTitle": "Лучшие детективы",
+      "bestTitleUk": "Найкращі детективи",
+      "best": [
+        {"title": "Зодиак", "original": "Zodiac", "year": 2007},
+        {"title": "Достать ножи", "original": "Knives Out", "year": 2019},
+        {"title": "Секреты Лос-Анджелеса", "original": "L.A. Confidential", "year": 1997},
+        {"title": "Подозрительные лица", "original": "The Usual Suspects", "year": 1995},
+        {"title": "Китайский квартал", "original": "Chinatown", "year": 1974},
+        {"title": "Шерлок Холмс", "original": "Sherlock Holmes", "year": 2009},
+        {"title": "Убийство в Восточном экспрессе", "original": "Murder on the Orient Express", "year": 2017},
+        {"title": "Девушка с татуировкой дракона", "original": "The Girl with the Dragon Tattoo", "year": 2011},
+        {"title": "Воспоминания об убийстве", "original": "Memories of Murder", "year": 2003},
+        {"title": "Тайна в его глазах", "original": "El secreto de sus ojos", "year": 2009},
+        {"title": "Бэтмен", "original": "The Batman", "year": 2022},
+        {"title": "Мальтийский сокол", "original": "The Maltese Falcon", "year": 1941},
+        {"title": "Смерть на Ниле", "original": "Death on the Nile", "year": 2022}
+      ],
+      "rows": [
+        {"id": "cat_detective_popular", "title": "Детективы: популярное сейчас", "titleUk": "Детективи: популярне зараз", "path": "/tag/1/детектив", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "drama",
+      "title": "Драмы",
+      "titleUk": "Драми",
+      "bestTitle": "Лучшие драмы",
+      "bestTitleUk": "Найкращі драми",
+      "best": [
+        {"title": "Побег из Шоушенка", "original": "The Shawshank Redemption", "year": 1994},
+        {"title": "Зелёная миля", "original": "The Green Mile", "year": 1999},
+        {"title": "Форрест Гамп", "original": "Forrest Gump", "year": 1994},
+        {"title": "Список Шиндлера", "original": "Schindler's List", "year": 1993},
+        {"title": "Пролетая над гнездом кукушки", "original": "One Flew Over the Cuckoo's Nest", "year": 1975},
+        {"title": "Одержимость", "original": "Whiplash", "year": 2014},
+        {"title": "Игры разума", "original": "A Beautiful Mind", "year": 2001},
+        {"title": "Пианист", "original": "The Pianist", "year": 2002},
+        {"title": "Хатико: Самый верный друг", "original": "Hachi: A Dog's Tale", "year": 2009},
+        {"title": "Умница Уилл Хантинг", "original": "Good Will Hunting", "year": 1997},
+        {"title": "Общество мёртвых поэтов", "original": "Dead Poets Society", "year": 1989},
+        {"title": "В погоне за счастьем", "original": "The Pursuit of Happyness", "year": 2006},
+        {"title": "Оппенгеймер", "original": "Oppenheimer", "year": 2023},
+        {"title": "Человек дождя", "original": "Rain Man", "year": 1988},
+        {"title": "12 разгневанных мужчин", "original": "12 Angry Men", "year": 1957},
+        {"title": "Американская история X", "original": "American History X", "year": 1998}
+      ],
+      "rows": [
+        {"id": "cat_drama_popular", "title": "Драмы: популярное сейчас", "titleUk": "Драми: популярне зараз", "path": "/tag/1/драма", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "romance",
+      "title": "Мелодрамы",
+      "titleUk": "Мелодрами",
+      "bestTitle": "Лучшие мелодрамы",
+      "bestTitleUk": "Найкращі мелодрами",
+      "best": [
+        {"title": "Титаник", "original": "Titanic", "year": 1997},
+        {"title": "Дневник памяти", "original": "The Notebook", "year": 2004},
+        {"title": "Ла-Ла Ленд", "original": "La La Land", "year": 2016},
+        {"title": "Красотка", "original": "Pretty Woman", "year": 1990},
+        {"title": "Вечное сияние чистого разума", "original": "Eternal Sunshine of the Spotless Mind", "year": 2004},
+        {"title": "Гордость и предубеждение", "original": "Pride & Prejudice", "year": 2005},
+        {"title": "Привидение", "original": "Ghost", "year": 1990},
+        {"title": "Перед рассветом", "original": "Before Sunrise", "year": 1995},
+        {"title": "Она", "original": "Her", "year": 2013},
+        {"title": "Ноттинг Хилл", "original": "Notting Hill", "year": 1999},
+        {"title": "Реальная любовь", "original": "Love Actually", "year": 2003},
+        {"title": "Виноваты звёзды", "original": "The Fault in Our Stars", "year": 2014},
+        {"title": "До встречи с тобой", "original": "Me Before You", "year": 2016},
+        {"title": "Римские каникулы", "original": "Roman Holiday", "year": 1953},
+        {"title": "Касабланка", "original": "Casablanca", "year": 1942},
+        {"title": "Унесённые ветром", "original": "Gone with the Wind", "year": 1939}
+      ],
+      "rows": [
+        {"id": "cat_romance_popular", "title": "Мелодрамы: популярное сейчас", "titleUk": "Мелодрами: популярне зараз", "path": "/tag/1/мелодрама", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "adventure",
+      "title": "Приключения",
+      "titleUk": "Пригоди",
+      "bestTitle": "Лучшие приключения",
+      "bestTitleUk": "Найкращі пригоди",
+      "best": [
+        {"title": "Индиана Джонс: В поисках утраченного ковчега", "original": "Raiders of the Lost Ark", "year": 1981},
+        {"title": "Парк Юрского периода", "original": "Jurassic Park", "year": 1993},
+        {"title": "Выживший", "original": "The Revenant", "year": 2015},
+        {"title": "Изгой", "original": "Cast Away", "year": 2000},
+        {"title": "Жизнь Пи", "original": "Life of Pi", "year": 2012},
+        {"title": "Невероятная жизнь Уолтера Митти", "original": "The Secret Life of Walter Mitty", "year": 2013},
+        {"title": "Мумия", "original": "The Mummy", "year": 1999},
+        {"title": "Джуманджи", "original": "Jumanji", "year": 1995},
+        {"title": "Челюсти", "original": "Jaws", "year": 1975},
+        {"title": "Аполлон 13", "original": "Apollo 13", "year": 1995},
+        {"title": "В диких условиях", "original": "Into the Wild", "year": 2007},
+        {"title": "Аватар: Путь воды", "original": "Avatar: The Way of Water", "year": 2022},
+        {"title": "127 часов", "original": "127 Hours", "year": 2010}
+      ],
+      "rows": [
+        {"id": "cat_adventure_popular", "title": "Приключения: популярное сейчас", "titleUk": "Пригоди: популярне зараз", "path": "/tag/1/приключения", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "crime",
+      "title": "Криминал",
+      "titleUk": "Кримінал",
+      "bestTitle": "Лучшие криминальные фильмы",
+      "bestTitleUk": "Найкращі кримінальні фільми",
+      "best": [
+        {"title": "Крёстный отец", "original": "The Godfather", "year": 1972},
+        {"title": "Крёстный отец 2", "original": "The Godfather: Part II", "year": 1974},
+        {"title": "Криминальное чтиво", "original": "Pulp Fiction", "year": 1994},
+        {"title": "Славные парни", "original": "Goodfellas", "year": 1990},
+        {"title": "Отступники", "original": "The Departed", "year": 2006},
+        {"title": "Лицо со шрамом", "original": "Scarface", "year": 1983},
+        {"title": "Однажды в Америке", "original": "Once Upon a Time in America", "year": 1984},
+        {"title": "Казино", "original": "Casino", "year": 1995},
+        {"title": "Город Бога", "original": "Cidade de Deus", "year": 2002},
+        {"title": "Бешеные псы", "original": "Reservoir Dogs", "year": 1992},
+        {"title": "Поймай меня, если сможешь", "original": "Catch Me If You Can", "year": 2002},
+        {"title": "Волк с Уолл-стрит", "original": "The Wolf of Wall Street", "year": 2013},
+        {"title": "Старикам тут не место", "original": "No Country for Old Men", "year": 2007},
+        {"title": "Джентльмены", "original": "The Gentlemen", "year": 2019},
+        {"title": "Ирландец", "original": "The Irishman", "year": 2019}
+      ],
+      "rows": [
+        {"id": "cat_crime_popular", "title": "Криминал: популярное сейчас", "titleUk": "Кримінал: популярне зараз", "path": "/tag/1/криминал", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "war",
+      "title": "Военные",
+      "titleUk": "Воєнні",
+      "bestTitle": "Лучшие военные фильмы",
+      "bestTitleUk": "Найкращі воєнні фільми",
+      "best": [
+        {"title": "Спасти рядового Райана", "original": "Saving Private Ryan", "year": 1998},
+        {"title": "Апокалипсис сегодня", "original": "Apocalypse Now", "year": 1979},
+        {"title": "Цельнометаллическая оболочка", "original": "Full Metal Jacket", "year": 1987},
+        {"title": "1917", "original": "1917", "year": 2019},
+        {"title": "Бесславные ублюдки", "original": "Inglourious Basterds", "year": 2009},
+        {"title": "По соображениям совести", "original": "Hacksaw Ridge", "year": 2016},
+        {"title": "Дюнкерк", "original": "Dunkirk", "year": 2017},
+        {"title": "На Западном фронте без перемен", "original": "All Quiet on the Western Front", "year": 2022},
+        {"title": "Взвод", "original": "Platoon", "year": 1986},
+        {"title": "Падение «Чёрного ястреба»", "original": "Black Hawk Down", "year": 2001},
+        {"title": "Ярость", "original": "Fury", "year": 2014},
+        {"title": "Охотник на оленей", "original": "The Deer Hunter", "year": 1978},
+        {"title": "Повелитель бури", "original": "The Hurt Locker", "year": 2008},
+        {"title": "Мост через реку Квай", "original": "The Bridge on the River Kwai", "year": 1957},
+        {"title": "Враг у ворот", "original": "Enemy at the Gates", "year": 2001}
+      ],
+      "rows": [
+        {"id": "cat_war_popular", "title": "Военные: популярное сейчас", "titleUk": "Воєнні: популярне зараз", "path": "/tag/1/военный", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Семейные",
+      "titleUk": "Сімейні",
+      "bestTitle": "Лучшие семейные фильмы",
+      "bestTitleUk": "Найкращі сімейні фільми",
+      "best": [
+        {"title": "Чарли и шоколадная фабрика", "original": "Charlie and the Chocolate Factory", "year": 2005},
+        {"title": "Паддингтон 2", "original": "Paddington 2", "year": 2017},
+        {"title": "Миссис Даутфайр", "original": "Mrs. Doubtfire", "year": 1993},
+        {"title": "Бетховен", "original": "Beethoven", "year": 1992},
+        {"title": "Инопланетянин", "original": "E.T. the Extra-Terrestrial", "year": 1982},
+        {"title": "Вонка", "original": "Wonka", "year": 2023},
+        {"title": "Ночь в музее", "original": "Night at the Museum", "year": 2006},
+        {"title": "Чудо", "original": "Wonder", "year": 2017},
+        {"title": "Матильда", "original": "Matilda", "year": 1996},
+        {"title": "Один дома 2: Затерянный в Нью-Йорке", "original": "Home Alone 2: Lost in New York", "year": 1992},
+        {"title": "Красавица и чудовище", "original": "Beauty and the Beast", "year": 2017},
+        {"title": "Книга джунглей", "original": "The Jungle Book", "year": 2016},
+        {"title": "Гринч — похититель Рождества", "original": "How the Grinch Stole Christmas", "year": 2000},
+        {"title": "Аладдин", "original": "Aladdin", "year": 2019},
+        {"title": "Бэйб: Четвероногий малыш", "original": "Babe", "year": 1995}
+      ],
+      "rows": [
+        {"id": "cat_family_popular", "title": "Семейные: популярное сейчас", "titleUk": "Сімейні: популярне зараз", "path": "/tag/1/семейный", "kind": "movie", "sortBySeeders": true, "maxItems": 20}
+      ]
+    },
+    {
+      "id": "cartoons",
+      "title": "Мультфильмы",
+      "titleUk": "Мультфільми",
+      "bestTitle": "Лучшие мультфильмы",
+      "bestTitleUk": "Найкращі мультфільми",
+      "best": [
+        {"title": "Король Лев", "original": "The Lion King", "year": 1994},
+        {"title": "ВАЛЛ·И", "original": "WALL·E", "year": 2008},
+        {"title": "Тайна Коко", "original": "Coco", "year": 2017},
+        {"title": "Вверх", "original": "Up", "year": 2009},
+        {"title": "История игрушек", "original": "Toy Story", "year": 1995},
+        {"title": "Головоломка", "original": "Inside Out", "year": 2015},
+        {"title": "Человек-паук: Через вселенные", "original": "Spider-Man: Into the Spider-Verse", "year": 2018},
+        {"title": "Как приручить дракона", "original": "How to Train Your Dragon", "year": 2010},
+        {"title": "Шрек", "original": "Shrek", "year": 2001},
+        {"title": "Корпорация монстров", "original": "Monsters, Inc.", "year": 2001},
+        {"title": "В поисках Немо", "original": "Finding Nemo", "year": 2003},
+        {"title": "Рататуй", "original": "Ratatouille", "year": 2007},
+        {"title": "Зверополис", "original": "Zootopia", "year": 2016},
+        {"title": "Кунг-фу Панда", "original": "Kung Fu Panda", "year": 2008},
+        {"title": "Суперсемейка", "original": "The Incredibles", "year": 2004},
+        {"title": "Холодное сердце", "original": "Frozen", "year": 2013}
+      ],
+      "rows": [
+        {"id": "cat_cartoons_top", "title": "Мультфильмы: сейчас смотрят", "titleUk": "Мультфільми: зараз дивляться", "path": "/top", "header": "Мультипликация", "kind": "movie"},
+        {"id": "cat_cartoons_popular", "title": "Мультфильмы: популярное", "titleUk": "Мультфільми: популярне", "path": "/browse/0/7/0/2", "kind": "movie", "skipSeries": true}
+      ]
+    },
+    {
+      "id": "series",
+      "title": "Сериалы",
+      "titleUk": "Серіали",
+      "kind": "series",
+      "bestTitle": "Лучшие сериалы",
+      "bestTitleUk": "Найкращі серіали",
+      "best": [
+        {"title": "Во все тяжкие", "original": "Breaking Bad", "year": 2008},
+        {"title": "Игра престолов", "original": "Game of Thrones", "year": 2011},
+        {"title": "Чернобыль", "original": "Chernobyl", "year": 2019},
+        {"title": "Шерлок", "original": "Sherlock", "year": 2010},
+        {"title": "Настоящий детектив", "original": "True Detective", "year": 2014},
+        {"title": "Друзья", "original": "Friends", "year": 1994},
+        {"title": "Клан Сопрано", "original": "The Sopranos", "year": 1999},
+        {"title": "Прослушка", "original": "The Wire", "year": 2002},
+        {"title": "Очень странные дела", "original": "Stranger Things", "year": 2016},
+        {"title": "Лучше звоните Солу", "original": "Better Call Saul", "year": 2015},
+        {"title": "Тьма", "original": "Dark", "year": 2017},
+        {"title": "Острые козырьки", "original": "Peaky Blinders", "year": 2013},
+        {"title": "Дом Дракона", "original": "House of the Dragon", "year": 2022},
+        {"title": "Офис", "original": "The Office", "year": 2005},
+        {"title": "Наследники", "original": "Succession", "year": 2018},
+        {"title": "Одни из нас", "original": "The Last of Us", "year": 2023}
+      ],
+      "rows": [
+        {"id": "cat_series_top", "title": "Сериалы: сейчас смотрят", "titleUk": "Серіали: зараз дивляться", "path": "/top", "header": "Зарубежные сериалы", "kind": "series"},
+        {"id": "cat_series_popular", "title": "Сериалы: популярное", "titleUk": "Серіали: популярне", "path": "/browse/0/4/0/2", "kind": "series"}
+      ]
+    },
+    {
+      "id": "anime",
+      "title": "Аниме",
+      "titleUk": "Аніме",
+      "bestTitle": "Лучшие аниме-фильмы",
+      "bestTitleUk": "Найкращі аніме-фільми",
+      "best": [
+        {"title": "Унесённые призраками", "original": "Sen to Chihiro no kamikakushi", "year": 2001},
+        {"title": "Твоё имя", "original": "Kimi no na wa.", "year": 2016},
+        {"title": "Ходячий замок", "original": "Hauru no ugoku shiro", "year": 2004},
+        {"title": "Принцесса Мононоке", "original": "Mononoke-hime", "year": 1997},
+        {"title": "Мой сосед Тоторо", "original": "Tonari no Totoro", "year": 1988},
+        {"title": "Акира", "original": "Akira", "year": 1988},
+        {"title": "Форма голоса", "original": "Koe no katachi", "year": 2016},
+        {"title": "Могила светлячков", "original": "Hotaru no haka", "year": 1988},
+        {"title": "Призрак в доспехах", "original": "Kôkaku kidôtai", "year": 1995},
+        {"title": "Ведьмина служба доставки", "original": "Majo no takkyûbin", "year": 1989},
+        {"title": "Паприка", "original": "Paprika", "year": 2006},
+        {"title": "Девочка, покорившая время", "original": "Toki o kakeru shôjo", "year": 2006},
+        {"title": "Судзумэ, закрывающая двери", "original": "Suzume no tojimari", "year": 2022},
+        {"title": "Мальчик и птица", "original": "Kimitachi wa dô ikiru ka", "year": 2023}
+      ],
+      "rows": [
+        {"id": "cat_anime_top", "title": "Аниме: сейчас смотрят", "titleUk": "Аніме: зараз дивляться", "path": "/top", "header": "Аниме", "kind": "series"}
+      ]
+    },
+    {
+      "id": "docs",
+      "title": "Документальные",
+      "titleUk": "Документальні",
+      "best": [],
+      "rows": [
+        {"id": "cat_docs_top", "title": "Научно-популярное: сейчас смотрят", "titleUk": "Науково-популярне: зараз дивляться", "path": "/top", "header": "Научно-популярные фильмы", "kind": "movie"}
+      ]
+    }
+  ],
+  "releaseDates": {"enabled": true, "sparqlUrl": "https://query.wikidata.org/sparql", "batchSize": 40},
   "details": {
     "container": "#details tr:first-child > td:nth-child(2)",
     "poster": "img",
@@ -26,10 +476,10 @@
     "imdb": "a[href*='imdb.com/title/']",
     "kinopoisk": "a[href*='kinopoisk.ru/film/']",
     "facts": [
-      { "label": "Страна", "regex": "Страна[^:\\n]{0,12}:\\s*([^\\n]+)" },
-      { "label": "Режиссёр", "regex": "Режисс[её]р[^:\\n]{0,6}:\\s*([^\\n]+)" },
-      { "label": "В ролях", "regex": "В ролях\\s*:\\s*([^\\n]+)" },
-      { "label": "Продолжительность", "regex": "Продолжительность\\s*:\\s*([^\\n]+)" }
+      {"label": "Страна", "regex": "Страна[^:\\n]{0,12}:\\s*([^\\n]+)"},
+      {"label": "Режиссёр", "regex": "Режисс[её]р[^:\\n]{0,6}:\\s*([^\\n]+)"},
+      {"label": "В ролях", "regex": "В ролях\\s*:\\s*([^\\n]+)"},
+      {"label": "Продолжительность", "regex": "Продолжительность\\s*:\\s*([^\\n]+)"}
     ]
   }
 }

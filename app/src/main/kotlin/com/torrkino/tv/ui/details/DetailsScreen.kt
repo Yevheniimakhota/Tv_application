@@ -2,6 +2,7 @@ package com.torrkino.tv.ui.details
 
 import com.torrkino.core.util.factLabel
 import com.torrkino.core.util.genreLabel
+import com.torrkino.core.util.releaseFullLabel
 import com.torrkino.core.util.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -137,6 +138,10 @@ fun DetailsScreen(
                         d?.takeIf { (it.votes ?: 0) >= 3 }?.rating?.let { tr("★ $it на Rutor", "★ $it на Rutor") },
                     ).joinToString("  ·  ")
                     Text(line, style = MaterialTheme.typography.titleMedium, color = Palette.TextDim)
+                    // Дата выхода (премьера) — из Wikidata по IMDb / Кинопоиску со страницы раздачи
+                    vm.releaseOf(item)?.let { r -> releaseFullLabel(r.year, r.month, r.day) }?.let {
+                        Text(tr("Премьера: ", "Прем'єра: ") + it, style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
+                    }
                     if (genres.isNotEmpty()) {
                         HRow(spacing = 8.dp) { genres.take(5).forEach { Tag(genreLabel(it).replaceFirstChar { c -> c.uppercase() }) } }
                     }

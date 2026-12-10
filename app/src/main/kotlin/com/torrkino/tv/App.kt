@@ -15,6 +15,7 @@ import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.torrkino.core.catalog.CatalogService
+import com.torrkino.core.catalog.ReleaseDateService
 import com.torrkino.core.catalog.Recommender
 import com.torrkino.core.net.CLOUDFLARE_COOKIE
 import com.torrkino.core.net.PersistentCookieJar
@@ -120,6 +121,11 @@ class AppGraph(val app: Application) {
         qualityOrder = { configs.configs.value.parser.qualityOrder },
         cacheDir = File(app.filesDir, "catalog"),
     )
+
+    /** Даты выхода фильмов (Wikidata): отдельный клиент без cookie трекеров. */
+    val releaseDates: ReleaseDateService by lazy {
+        ReleaseDateService(defaultHttpClient(), { configs.configs.value.catalog.releaseDates }, File(app.filesDir, "catalog"))
+    }
 
     /** Клиент трекера, с которого берётся витрина (без учёта того, включён ли он для поиска). */
     private fun catalogClient(): TrackerClient? {

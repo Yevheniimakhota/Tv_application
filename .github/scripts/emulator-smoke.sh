@@ -105,7 +105,7 @@ key KEYCODE_BACK
 sleep 3
 shot 09-back-to-home
 
-log "Вкладки: Новые фильмы, Для вас, ТВ, Поиск"
+log "Вкладки: Новые фильмы, Категории, Для вас, ТВ, Поиск"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
 key KEYCODE_DPAD_RIGHT
 # Постеры новинок грузятся при открытии вкладки
@@ -121,6 +121,30 @@ key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
 last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
 if [ "$last_tab" != "Новые фильмы" ]; then
   log "ОШИБКА: вверх со вкладки «Новые фильмы» — фокус на «$last_tab»"
+  FAIL=1
+fi
+log "Категории: кнопки жанров, лучшие и популярное"
+key KEYCODE_DPAD_RIGHT
+# Подборка ищется на трекере, популярное жанра грузится при открытии
+sleep 25
+shot 09d-categories
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 09e-categories-chip-focus
+log "Категории: вправо на «Боевики», открыть"
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_CENTER
+sleep 25
+shot 09f-categories-action
+key KEYCODE_DPAD_DOWN
+sleep 1
+shot 09g-categories-best-focus
+key KEYCODE_DPAD_DOWN
+sleep 2
+shot 09h-categories-popular
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+if [ "$last_tab" != "Категории" ]; then
+  log "ОШИБКА: вверх со вкладки «Категории» — фокус на «$last_tab»"
   FAIL=1
 fi
 key KEYCODE_DPAD_RIGHT
@@ -278,7 +302,7 @@ shot 33-after-resume
 
 log "Для вас и настройки"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
-key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 8
 shot 34-foryou
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
@@ -440,7 +464,7 @@ if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | grep -q "Process: $PKG
   FAIL=1
 fi
 
-log "Українська: Головна, Нові фільми, Налаштування"
+log "Українська: Головна, Нові фільми, Категорії, Налаштування"
 adb shell am force-stop "$PKG"
 adb logcat -c || true
 adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_lang uk
@@ -450,6 +474,9 @@ shot 55-uk-home
 key KEYCODE_DPAD_RIGHT
 sleep 4
 shot 56-uk-new
+key KEYCODE_DPAD_RIGHT
+sleep 6
+shot 56a-uk-categories
 key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 3
 shot 57-uk-settings
@@ -497,9 +524,12 @@ sleep 2
 shot 62a-phone-details-scrolled
 key KEYCODE_BACK
 sleep 2
-log "Телефон: вкладка «Поиск» и «Настройки» (вкладки прокручиваются)"
+log "Телефон: вкладки «Категории», «Поиск» и «Настройки» (вкладки прокручиваются)"
 wake
-key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 8
+shot 62b-phone-categories
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 2
 shot 63-phone-search
 key KEYCODE_DPAD_RIGHT

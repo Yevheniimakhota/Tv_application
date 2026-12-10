@@ -39,6 +39,27 @@ data class CatalogSnapshot(
     val configVersion: Int = 0,
 )
 
+/** Ряды одной категории вкладки «Категории». */
+@Serializable
+data class CategorySnapshot(
+    val rows: List<CatalogRow>,
+    val fetchedAt: Long,
+    val error: String? = null,
+    val configVersion: Int = 0,
+)
+
+/** Фильм из подборки, найденный на трекере. detailsUrl = null — раздач не нашлось. */
+@Serializable
+data class ResolvedFilm(
+    val detailsUrl: String? = null,
+    val originalTitle: String? = null,
+    val bestQuality: String? = null,
+    val seeders: Int = 0,
+    val releases: Int = 0,
+    val camOnly: Boolean = false,
+    val fetchedAt: Long = 0,
+)
+
 /**
  * Списки популярного с трекера и описания фильмов. Всё кэшируется на диске:
  * списки — на несколько часов, описания — на неделю. Если сайт недоступен, показывается сохранённое.
@@ -52,12 +73,26 @@ class CatalogService(
     private val now: () -> Long = System::currentTimeMillis,
     private val listTtlMs: Long = 6 * 3600_000L,
     private val detailsTtlMs: Long = 7 * 24 * 3600_000L,
-    private val maxDetailsCached: Int = 600,
+    private val maxDetailsCached: Int = 900,
+    /** Фильм подборки найден на трекере — месяц не ищем снова; не найден — 3 дня. */
+    private val resolvedTtlMs: Long = 30L * 24 * 3600_000L,
+    private val missingTtlMs: Long = 3L * 24 * 3600_000L,
 ) {
     private val rowsFile get() = cacheDir?.let { File(it, "catalog_rows.json") }
     private val detailsFile get() = cacheDir?.let { File(it, "catalog_details.json") }
+    private val categoriesFile get() = cacheDir?.let { File(it, "catalog_categories.json") }
+    private val resolvedFile get() = cacheDir?.let { File(it, "catalog_best.json") }
     private val rowsMutex = Mutex()
     private val fileMutex = Mutex()
+    private val categoryMutex = Mutex()
+    private val resolvedMutex = Mutex()
+
+    private val categories = ConcurrentHashMap<String, CategorySnapshot>()
+    @Volatile
+    private var categoriesLoaded = false
+    private val resolved = ConcurrentHashMap<String, ResolvedFilm>()
+    @Volatile
+    private var resolvedLoaded = false
 
     @Volatile
     private var snapshot: CatalogSnapshot? = null
@@ -96,35 +131,223 @@ class CatalogService(
         }
     }
 
-    private suspend fun fetchRows(): CatalogSnapshot = coroutineScope {
+    private suspend fun fetchRows(): CatalogSnapshot {
         val cfg = config()
+        val (rows, firstError) = fetchSections(cfg, cfg.sections, tab = null, trackShown = true)
+        if (rows.isEmpty() && firstError != null) throw firstError
+        return CatalogSnapshot(rows, now(), configVersion = cfg.version)
+    }
+
+    /**
+     * Ряды по описаниям разделов: страницы скачиваются (не больше 4 одновременно, чтобы трекер не счёл это нагрузкой),
+     * раздачи объединяются в фильмы. trackShown — для skipShown: не повторять фильмы рядов Главной выше.
+     */
+    private suspend fun fetchSections(
+        cfg: CatalogConfig,
+        sections: List<CatalogSection>,
+        tab: String?,
+        trackShown: Boolean,
+    ): Pair<List<CatalogRow>, Throwable?> = coroutineScope {
         val c = client() ?: error("трекер ${cfg.tracker} не найден в trackers.json")
         val parser = CatalogParser(cfg)
-        // Не больше 4 страниц сайта одновременно — чтобы трекер не счёл это нагрузкой
         val gate = Semaphore(4)
-        val pages = cfg.sections.flatMap { listOf(it.path) + it.morePaths }.distinct().associateWith { path ->
+        val pages = sections.flatMap { listOf(it.path) + it.morePaths }.distinct().associateWith { path ->
             async { gate.withPermit { runCatching { c.fetchDocument(path) } } }
         }.mapValues { it.value.await() }
         val firstError = pages.values.firstNotNullOfOrNull { it.exceptionOrNull() }
         val thisYear = Calendar.getInstance().apply { timeInMillis = now() }.get(Calendar.YEAR)
         val shown = HashSet<String>()
-        val rows = cfg.sections.mapNotNull { s ->
+        val rows = sections.mapNotNull { s ->
             val results = (listOf(s.path) + s.morePaths).flatMap { path ->
                 val doc = pages[path]?.getOrNull() ?: return@flatMap emptyList()
                 val root = parser.sectionRoot(doc, s.header) ?: return@flatMap emptyList()
                 c.parseRows(root, cfg.rows)
             }.filter { !s.skipSeries || guessKind(it.title) != "series" }
             if (results.isEmpty()) return@mapNotNull null
-            val items = parser.group(results, s.kind, qualityOrder())
+            val grouped = parser.group(results, s.kind, qualityOrder())
+            val items = (if (s.sortBySeeders) grouped.sortedByDescending { it.seeders } else grouped)
                 .filter { !s.skipShown || it.key !in shown }
                 .filter { s.recentYears == null || (it.year != null && it.year >= thisYear - s.recentYears) }
                 .take(s.maxItems ?: cfg.maxItemsPerRow)
-            val home = s.home && s.tab == null
+            val home = trackShown && s.home && s.tab == null
             if (home) items.forEach { shown += it.key }
-            if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, home, items, s.tab, titleUk = s.titleUk)
+            if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, home, items, tab ?: s.tab, titleUk = s.titleUk)
         }
-        if (rows.isEmpty() && firstError != null) throw firstError
-        CatalogSnapshot(rows, now(), configVersion = cfg.version)
+        rows to firstError
+    }
+
+    // ------------------------------------------------------------------ категории
+
+    private fun loadCategories() {
+        if (categoriesLoaded) return
+        categoriesLoaded = true
+        val f = categoriesFile ?: return
+        runCatching {
+            categories.putAll(CacheJson.decodeFromString(MapSerializer(String.serializer(), CategorySnapshot.serializer()), f.readText()))
+        }
+    }
+
+    /** Сохранённые ряды категории без обращения к сети. */
+    fun cachedCategory(id: String): CategorySnapshot? {
+        loadCategories()
+        return categories[id]
+    }
+
+    /** Ряды популярного категории: из кэша, если он свежий, иначе с сайта. */
+    suspend fun category(id: String, force: Boolean = false): CategorySnapshot = categoryMutex.withLock {
+        val cfg = config()
+        val def = cfg.categories.firstOrNull { it.id == id } ?: return CategorySnapshot(emptyList(), 0)
+        if (def.rows.isEmpty()) return CategorySnapshot(emptyList(), now(), configVersion = cfg.version)
+        val cached = withContext(Dispatchers.IO) { cachedCategory(id) }
+        if (!force && cached != null && cached.rows.isNotEmpty() && now() - cached.fetchedAt < listTtlMs &&
+            cached.configVersion == cfg.version
+        ) {
+            return cached
+        }
+        try {
+            val (rows, firstError) = fetchSections(cfg, def.rows, tab = "category:$id", trackShown = false)
+            if (rows.isEmpty()) throw firstError ?: IllegalStateException(tr("на странице не нашлось раздач", "на сторінці не знайшлося роздач"))
+            val fresh = CategorySnapshot(rows, now(), configVersion = cfg.version)
+            categories[id] = fresh
+            saveCategories()
+            fresh
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            val msg = e.message ?: e.javaClass.simpleName
+            cached?.copy(error = msg) ?: CategorySnapshot(emptyList(), 0, msg)
+        }
+    }
+
+    private suspend fun saveCategories() = fileMutex.withLock {
+        val f = categoriesFile ?: return@withLock
+        withContext(Dispatchers.IO) {
+            val ids = config().categories.map { it.id }.toSet()
+            categories.keys.retainAll(ids)
+            writeAtomic(f, CacheJson.encodeToString(MapSerializer(String.serializer(), CategorySnapshot.serializer()), HashMap(categories)))
+        }
+    }
+
+    private fun loadResolved() {
+        if (resolvedLoaded) return
+        resolvedLoaded = true
+        val f = resolvedFile ?: return
+        runCatching {
+            resolved.putAll(CacheJson.decodeFromString(MapSerializer(String.serializer(), ResolvedFilm.serializer()), f.readText()))
+        }
+    }
+
+    /** Подборка лучших фильмов категории; у уже найденных на трекере — страница раздачи и качество. */
+    fun bestItems(def: CategoryDef): List<CatalogItem> {
+        loadResolved()
+        return def.best.map { b ->
+            val key = CatalogParser.itemKey(def.kind, b.title, b.year)
+            val r = resolved[key]
+            CatalogItem(
+                key = key,
+                title = b.title,
+                originalTitle = b.original ?: r?.originalTitle,
+                year = b.year,
+                kind = def.kind,
+                seeders = r?.seeders ?: 0,
+                releases = r?.releases ?: 0,
+                detailsUrl = r?.detailsUrl,
+                bestQuality = r?.bestQuality,
+                camOnly = r?.camOnly ?: false,
+            )
+        }
+    }
+
+    private fun freshResolved(r: ResolvedFilm?): Boolean =
+        r != null && now() - r.fetchedAt < if (r.detailsUrl != null) resolvedTtlMs else missingTtlMs
+
+    /**
+     * Найти фильмы подборки на трекере (по [parallel] за раз). Найденное запоминается на месяц,
+     * «не нашлось» — на 3 дня. onEach — для каждого найденного фильма (карточка с адресом раздачи).
+     */
+    suspend fun resolveBest(
+        items: List<CatalogItem>,
+        parallel: Int = 3,
+        onEach: (CatalogItem) -> Unit = {},
+    ) = coroutineScope {
+        withContext(Dispatchers.IO) { loadResolved() }
+        val c = client() ?: return@coroutineScope
+        val sem = Semaphore(parallel)
+        var added = 0
+        items.distinctBy { it.key }.map { item ->
+            async {
+                if (freshResolved(resolved[item.key])) return@async
+                val found = sem.withPermit {
+                    try {
+                        Result.success(findOnTracker(c, item.title, item.originalTitle, item.year, item.kind))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Result.failure(e)
+                    }
+                }.getOrElse { return@async } // сеть: попробуем в другой раз
+                val r = if (found == null) {
+                    ResolvedFilm(fetchedAt = now())
+                } else {
+                    ResolvedFilm(found.detailsUrl, found.originalTitle, found.bestQuality, found.seeders, found.releases, found.camOnly, now())
+                }
+                resolved[item.key] = r
+                synchronized(this@CatalogService) { added++ }
+                if (found != null) {
+                    onEach(
+                        item.copy(
+                            originalTitle = item.originalTitle ?: found.originalTitle,
+                            detailsUrl = found.detailsUrl,
+                            bestQuality = found.bestQuality,
+                            seeders = found.seeders,
+                            releases = found.releases,
+                            camOnly = found.camOnly,
+                        ),
+                    )
+                }
+            }
+        }.awaitAll()
+        if (added > 0) saveResolved()
+    }
+
+    private suspend fun saveResolved() = resolvedMutex.withLock {
+        val f = resolvedFile ?: return@withLock
+        withContext(Dispatchers.IO) {
+            // Фильмы, которых больше нет в подборках, не храним
+            val keys = config().categories.flatMap { d -> d.best.map { CatalogParser.itemKey(d.kind, it.title, it.year) } }.toSet()
+            resolved.keys.retainAll(keys)
+            writeAtomic(f, CacheJson.encodeToString(MapSerializer(String.serializer(), ResolvedFilm.serializer()), HashMap(resolved)))
+        }
+    }
+
+    /**
+     * Фильм на трекере по названию и году: раздачи с тем же русским или оригинальным названием,
+     * объединённые в карточку (самая популярная). null — не нашлось. Ошибка сети — исключение.
+     * Сериалы ищутся без года: у раздач сезонов год свой.
+     */
+    private suspend fun findOnTracker(
+        c: TrackerClient,
+        title: String,
+        original: String?,
+        year: Int?,
+        kind: String,
+        withYear: Int? = if (kind == "series") null else year,
+    ): CatalogItem? {
+        val queries = listOfNotNull(title, original).map { listOfNotNull(it, withYear?.toString()).joinToString(" ") }.distinct()
+        val norm = normalizeTitle(title)
+        val normOrig = original?.let(::normalizeTitle)?.takeIf { it.isNotEmpty() }
+        val parser = CatalogParser(config())
+        for (q in queries) {
+            val same = c.search(q).filter {
+                val p = splitReleaseTitle(it.title)
+                val titleOk = normalizeTitle(p.main) == norm || (normOrig != null && p.original?.let(::normalizeTitle) == normOrig)
+                val yearOk = withYear == null || p.year == null || kotlin.math.abs(p.year - withYear) <= 1
+                titleOk && yearOk
+            }
+            val item = parser.group(same, kind, qualityOrder()).maxByOrNull { it.seeders }
+            if (item != null && item.detailsUrl != null) return item
+        }
+        return null
     }
 
     // ------------------------------------------------------------------ описания
@@ -198,22 +421,14 @@ class CatalogService(
     suspend fun detailsForTitle(releaseTitle: String): Pair<CatalogItem, MovieDetails>? {
         val c = client() ?: return null
         val parts = splitReleaseTitle(releaseTitle)
-        val norm = normalizeTitle(parts.main)
-        if (norm.isEmpty()) return null
-        val query = listOfNotNull(parts.main, parts.year?.toString()).joinToString(" ")
-        val found = try {
-            c.search(query)
+        if (normalizeTitle(parts.main).isEmpty()) return null
+        val item = try {
+            findOnTracker(c, parts.main, parts.original, parts.year, guessKind(releaseTitle), withYear = parts.year)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            return null
-        }
-        val same = found.filter {
-            val p = splitReleaseTitle(it.title)
-            normalizeTitle(p.main) == norm && (parts.year == null || p.year == null || kotlin.math.abs(p.year - parts.year) <= 1)
-        }
-        val kind = guessKind(releaseTitle)
-        val item = CatalogParser(config()).group(same, kind, qualityOrder()).firstOrNull() ?: return null
+            null
+        } ?: return null
         val d = details(item) ?: return null
         return item to d
     }

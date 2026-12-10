@@ -24,7 +24,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.catalog.CatalogItem
-import com.torrkino.core.util.addedLabel
+import com.torrkino.core.util.releaseShortLabel
 import com.torrkino.tv.data.WatchEntry
 import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.FocusEntry
@@ -126,13 +126,17 @@ fun LazyListScope.catalogCards(
     returnFocus: FocusRequester,
     entry: FocusEntry?,
     onOpen: (CatalogItem) -> Unit,
-    /** «Новые фильмы»: вместо года — когда раздача появилась («сегодня», «вчера», «6 дек»). */
-    showAdded: Boolean = false,
+    /**
+     * «Новые фильмы»: вместо года — когда фильм вышел («фев 2026»), чтобы старый фильм в новой раздаче
+     * было видно сразу. Пока дата не найдена — год из названия.
+     */
+    showRelease: Boolean = false,
 ) {
     itemsIndexed(items, key = { _, it -> it.key }) { i, item ->
-        val d = item.detailsUrl?.let { vm.details[it] }
+        val d = vm.detailsOf(item)
+        val released = if (showRelease) vm.releaseOf(item) else null
         val sub = listOfNotNull(
-            if (showAdded) addedLabel(item.addedAt) ?: item.year?.toString() else item.year?.toString(),
+            if (released != null) releaseShortLabel(released.year, released.month) else item.year?.toString(),
             d?.genres?.firstOrNull()?.let(::genreLabel),
             item.bestQuality?.let { if (it == "2160p") "4K" else it },
             if (item.camOnly) tr("экранка", "екранка") else null,
