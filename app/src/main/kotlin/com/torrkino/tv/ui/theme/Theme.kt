@@ -23,6 +23,11 @@ object Palette {
     val Bad = Color(0xFFE53935)
     val Chip = Color(0xFF262B35)
     val ChipSelected = Color(0xFF8E2B28)
+    /** Контур невыбранного фильтра: видно, что кнопка есть, но она выключена. */
+    val Outline = Color(0xFF4A5263)
+    /** Метка украинской озвучки: цвета флага. */
+    val UkBlue = Color(0xFF1F5FBF)
+    val UkYellow = Color(0xFFFFD54F)
 }
 
 private val colors = darkColorScheme(

@@ -230,9 +230,16 @@ class TrackerClient(
         val f = def.search.fields
         val title = get(f.title)?.replace(Regex("\\s+"), " ") ?: return null
         val category = get(f.category)
-        val source = get(f.source)?.substringBefore(',')?.trim()?.takeIf { it.isNotEmpty() }
+        val sources = get(f.source)
+        val source = sources?.substringBefore(',')?.trim()?.takeIf { it.isNotEmpty() }
         val extra = get(f.extra)
-        var info = parser().parse(if (extra != null) "$title $extra" else title, category)
+        var info = parser().parse(
+            if (extra != null) "$title $extra" else title,
+            category,
+            tracker = sources,
+            // На русскоязычных трекерах озвучка без пометки языка — русская
+            unmarkedVoiceLanguage = if (def.language == "ru") "ru" else null,
+        )
         // Зарубежные трекеры: если озвучка не указана, это оригинальная дорожка
         if (def.language != "ru" && info.voiceIds.isEmpty()) info = info.copy(voiceIds = setOf("original"))
         val r = TorrentResult(

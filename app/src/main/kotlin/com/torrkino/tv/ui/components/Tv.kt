@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.torrkino.tv.ui.theme.Palette
@@ -47,6 +48,8 @@ fun TvFocusable(
     focusedColor: Color = Palette.SurfaceFocused,
     focusScale: Float = 1.04f,
     padding: PaddingValues = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
+    /** Тонкий контур без фокуса (у выключенных фильтров). */
+    outline: Color? = null,
     content: @Composable (focused: Boolean) -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -59,7 +62,14 @@ fun TvFocusable(
             .scale(scale)
             .clip(shape)
             .background(if (focused || pressed) focusedColor else color, shape)
-            .border(BorderStroke(if (focused) 3.dp else 0.dp, if (focused) Color.White else Color.Transparent), shape)
+            .border(
+                when {
+                    focused -> BorderStroke(3.dp, Color.White)
+                    outline != null -> BorderStroke(1.5.dp, outline)
+                    else -> BorderStroke(0.dp, Color.Transparent)
+                },
+                shape,
+            )
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, onClick = onClick)
             .padding(padding),
     ) {
@@ -88,27 +98,86 @@ fun TvButton(
     }
 }
 
-/** Переключаемый фильтр-«чип». */
+/**
+ * Переключаемый фильтр-«чип». Включённый — залит красным, с галочкой и жирным текстом;
+ * выключенный — без заливки, только контур. count — сколько раздач даст этот вариант
+ * (0 — вариант бледный, но выбрать его можно).
+ */
 @Composable
 fun TvChip(
     text: String,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    count: Int? = null,
+) {
+    val empty = count == 0 && !selected
+    TvFocusable(
+        onClick = onClick,
+        modifier = modifier,
+        shape = RoundedCornerShape(50),
+        color = if (selected) Palette.Accent else Color.Transparent,
+        focusedColor = if (selected) Palette.Accent else Palette.SurfaceFocused,
+        padding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+        outline = if (selected) null else Palette.Outline,
+    ) { _ ->
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                (if (selected) "✓ " else "") + text,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                color = when {
+                    selected -> Color.White
+                    empty -> Palette.TextDim.copy(alpha = 0.55f)
+                    else -> LocalContentColor.current
+                },
+            )
+            if (count != null) {
+                Text(
+                    count.toString(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (selected) Color.White.copy(alpha = 0.85f) else Palette.TextDim.copy(alpha = if (empty) 0.55f else 1f),
+                )
+            }
+        }
+    }
+}
+
+/** Переключатель «вкл/выкл»: надпись и справа плашка ВКЛ (зелёная) или ВЫКЛ (серая). */
+@Composable
+fun TvSwitch(
+    text: String,
+    checked: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onLabel: String = "ВКЛ",
+    offLabel: String = "ВЫКЛ",
 ) {
     TvFocusable(
         onClick = onClick,
         modifier = modifier,
         shape = RoundedCornerShape(50),
-        color = if (selected) Palette.ChipSelected else Palette.Chip,
-        focusedColor = if (selected) Palette.Accent else Palette.SurfaceFocused,
-        padding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-    ) {
-        Text(
-            (if (selected) "✓ " else "") + text,
-            style = MaterialTheme.typography.labelLarge,
-            color = LocalContentColor.current,
-        )
+        color = Color.Transparent,
+        focusedColor = Palette.SurfaceFocused,
+        padding = PaddingValues(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+        outline = Palette.Outline,
+    ) { _ ->
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(text, style = MaterialTheme.typography.labelLarge, color = LocalContentColor.current)
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(if (checked) Palette.Good else Palette.Chip)
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    if (checked) onLabel else offLabel,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (checked) Color.White else Palette.TextDim,
+                )
+            }
+        }
     }
 }
 

@@ -9,8 +9,9 @@ import com.torrkino.core.search.ResultFilter
 import com.torrkino.core.search.SearchOutcome
 import com.torrkino.core.search.SortOrder
 import com.torrkino.core.search.TorrentResult
+import com.torrkino.core.search.FacetCounts
 import com.torrkino.core.search.applyFilter
-import com.torrkino.core.search.studiosIn
+import com.torrkino.core.search.facetCounts
 import com.torrkino.tv.graph
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -34,7 +35,10 @@ data class SearchUiState(
     val outcome: SearchOutcome? = null,
     val filter: ResultFilter = ResultFilter(),
     val visible: List<TorrentResult> = emptyList(),
-    val studios: List<String> = emptyList(),
+    /** Сколько раздач даст каждый вариант фильтра. */
+    val counts: FacetCounts = FacetCounts.EMPTY,
+    /** Сколько раздач всего (по фильму с карточки, если поиск с карточки) — до фильтров. */
+    val total: Int = 0,
     val error: String? = null,
     /** Счётчик выполненных поисков — чтобы перевести фокус на результаты после нового поиска. */
     val searchSerial: Int = 0,
@@ -52,6 +56,7 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
             filter = ResultFilter(
                 qualityIds = prefs.filterQualities,
                 voiceIds = prefs.filterVoices,
+                languageIds = prefs.filterLanguages,
                 sort = prefs.sortOrder,
             ),
         ),
@@ -84,6 +89,9 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
 
     val voiceLabels: List<Pair<String, String>>
         get() = graph.configs.configs.value.tags.voices.map { it.id to it.displayLabel }
+
+    val languageLabels: List<Pair<String, String>>
+        get() = graph.configs.configs.value.tags.languages.map { it.id to it.displayLabel }
 
     fun setQuery(q: String) = _state.update { it.copy(query = q) }
 
@@ -132,7 +140,10 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
         prefs.lastQuery = ""
         lastOpenedKey = null
         _state.update {
-            it.copy(query = "", loading = false, outcome = null, error = null, visible = emptyList(), studios = emptyList(), card = null)
+            it.copy(
+                query = "", loading = false, outcome = null, error = null, visible = emptyList(),
+                counts = FacetCounts.EMPTY, total = 0, card = null,
+            )
         }
     }
 
@@ -174,7 +185,13 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
                     null
                 }
                 lastOpenedKey = null
-                _state.update { it.copy(loading = false, outcome = out, error = err, searchSerial = it.searchSerial + 1) }
+                // Студии — из прошлых результатов, в новых их может не быть
+                _state.update {
+                    it.copy(
+                        loading = false, outcome = out, error = err, searchSerial = it.searchSerial + 1,
+                        filter = it.filter.copy(studios = emptySet()),
+                    )
+                }
                 recompute()
                 runCatching { listState.scrollToItem(0) }
             } catch (e: CancellationException) {
@@ -197,7 +214,24 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
         f.copy(voiceIds = set)
     }
 
-    fun setStudio(studio: String?) = updateFilter { it.copy(studio = studio) }
+    fun toggleLanguage(id: String?) = updateFilter { f ->
+        val set = if (id == null) emptySet() else f.languageIds.toggle(id)
+        prefs.filterLanguages = set
+        f.copy(languageIds = set)
+    }
+
+    /** Студии не запоминаются: в следующем поиске их может не быть. */
+    fun toggleStudio(name: String?) = updateFilter { f ->
+        f.copy(studios = if (name == null) emptySet() else f.studios.toggle(name))
+    }
+
+    /** «Сбросить»: снять качество, озвучку, язык и студии (сортировка и «без сидов» остаются). */
+    fun resetFilters() = updateFilter { f ->
+        prefs.filterQualities = emptySet()
+        prefs.filterVoices = emptySet()
+        prefs.filterLanguages = emptySet()
+        f.copy(qualityIds = emptySet(), voiceIds = emptySet(), languageIds = emptySet(), studios = emptySet())
+    }
 
     fun nextSort() = updateFilter { f ->
         val all = SortOrder.entries
@@ -221,7 +255,11 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
         val results = s.card?.let { c -> all.filter { matchesCard(it, c) } } ?: all
         val order = graph.configs.configs.value.parser.qualityOrder
         _state.update {
-            it.copy(visible = applyFilter(results, it.filter, order), studios = studiosIn(results))
+            it.copy(
+                visible = applyFilter(results, it.filter, order),
+                counts = facetCounts(results, it.filter),
+                total = results.size,
+            )
         }
     }
 

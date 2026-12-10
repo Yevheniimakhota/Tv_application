@@ -18,6 +18,8 @@ data class ReleaseInfo(
     val year: Int?,
     /** null — раздел неизвестен; true/false — по разделу трекера или по признакам в названии. */
     val isVideo: Boolean?,
+    /** Языки озвучки (uk, ru), которые удалось определить. Пусто — неизвестно. */
+    val languages: Set<String> = emptySet(),
 )
 
 /**
@@ -43,6 +45,14 @@ class ReleaseParser(val config: ReleaseTagsConfig) {
         s.name to patterns.mapNotNull { compile("(?<![\\p{L}\\d])(?:$it)(?![\\p{L}\\d])") }
     }
     private val flagTokens = config.voiceFlags.mapKeys { it.key.uppercase() }
+    private val languages = config.languages.map { g -> CompiledGroup(g.id, g, g.patterns.mapNotNull(::compile)) }
+    private val subtitles = config.subtitlePatterns.mapNotNull(::compile)
+    private val qualifiedVoices = config.qualifiedVoicePatterns.map { (lang, ps) -> lang to ps.mapNotNull(::compile) }
+    private val trackerLanguages = config.trackerLanguages.mapKeys { it.key.lowercase() }
+    private val studioLanguages = config.studios.mapNotNull { s -> s.language?.let { s.name to it } }.toMap()
+
+    /** «Озвучка (студия)»: язык студии переходит на эту озвучку — «MVO (Le Doyen)» украинская. */
+    private val voiceInParens = Regex("""([\p{L}]{2,})\.?\s*\(([^)]*)\)""")
     private val videoWords = config.videoCategoryKeywords.map { it.lowercase() }
     private val nonVideoWords = config.nonVideoCategoryKeywords.map { it.lowercase() }
 
@@ -53,10 +63,20 @@ class ReleaseParser(val config: ReleaseTagsConfig) {
 
     val voiceLabels: Map<String, String> get() = config.voices.associate { it.id to it.displayLabel }
     val qualityLabels: Map<String, String> get() = config.qualities.associate { it.id to it.displayLabel }
+    val languageLabels: Map<String, String> get() = config.languages.associate { it.id to it.displayLabel }
     /** Порядок качеств: чем меньше индекс, тем выше качество. */
     val qualityOrder: Map<String, Int> = config.qualities.mapIndexed { i, g -> g.id to i }.toMap()
 
-    fun parse(title: String, category: String? = null): ReleaseInfo {
+    /**
+     * tracker — трекер раздачи в сборнике (Jacred: «rutracker», «toloka»): по нему язык бывает известен сразу.
+     * unmarkedVoiceLanguage — язык озвучки без пометки языка: на русскоязычных трекерах «Dub» — русский дубляж.
+     */
+    fun parse(
+        title: String,
+        category: String? = null,
+        tracker: String? = null,
+        unmarkedVoiceLanguage: String? = null,
+    ): ReleaseInfo {
         val quality = qualities.firstOrNull { g -> g.regexes.any { it.containsMatchIn(title) } }
         val source = sources.firstOrNull { g -> g.regexes.any { it.containsMatchIn(title) } }
 
@@ -86,6 +106,7 @@ class ReleaseParser(val config: ReleaseTagsConfig) {
         }
 
         return ReleaseInfo(
+            languages = detectLanguages(title, foundStudios, tracker, unmarkedVoiceLanguage),
             qualityId = quality?.id,
             qualityLabel = quality?.label,
             hdr = hdr.any { it.containsMatchIn(title) },
@@ -96,5 +117,56 @@ class ReleaseParser(val config: ReleaseTagsConfig) {
             year = year,
             isVideo = isVideo,
         )
+    }
+
+    private fun detectLanguages(
+        title: String,
+        foundStudios: List<String>,
+        tracker: String?,
+        unmarkedVoiceLanguage: String?,
+    ): Set<String> {
+        // Субтитры не в счёт: «Sub (Rus, Ukr, Eng)» — это не украинская дорожка
+        val audio = subtitles.fold(title) { t, rx -> rx.replace(t, " ") }
+        val langs = LinkedHashSet<String>()
+        languages.forEach { g -> if (g.regexes.any { it.containsMatchIn(audio) }) langs += g.id }
+        foundStudios.forEach { name -> studioLanguages[name]?.let { langs += it } }
+
+        // Озвучка с пометкой языка («MVO (Ukr)», «Ukr Dub», «MVO (Le Doyen)») убирается,
+        // чтобы по остатку понять, есть ли ещё озвучка без пометки
+        var unmarked = audio
+        qualifiedVoices.forEach { (lang, rxs) ->
+            rxs.forEach { rx ->
+                if (rx.containsMatchIn(unmarked)) {
+                    langs += lang
+                    unmarked = rx.replace(unmarked, " ")
+                }
+            }
+        }
+        unmarked = voiceInParens.replace(unmarked) { m ->
+            val inner = m.groupValues[2]
+            val lang = studios.firstOrNull { (name, rx) -> name in studioLanguages && rx.any { it.containsMatchIn(inner) } }
+                ?.let { studioLanguages[it.first] }
+            if (lang != null && voices.any { g -> g.regexes.any { it.containsMatchIn(m.groupValues[1]) } }) " " else m.value
+        }
+
+        val trackerLanguage = tracker?.lowercase()?.let { s -> trackerLanguages.entries.firstOrNull { s.contains(it.key) }?.value }
+        if (trackerLanguage != null) {
+            langs += trackerLanguage
+        } else if (unmarkedVoiceLanguage != null && hasTranslation(unmarked)) {
+            langs += unmarkedVoiceLanguage
+        }
+        return langs
+    }
+
+    /** В тексте есть перевод (не оригинальная дорожка): слово или флаг Rutor. */
+    private fun hasTranslation(text: String): Boolean {
+        if (voices.any { g -> g.id != ORIGINAL && g.regexes.any { it.containsMatchIn(text) } }) return true
+        return flagsSegment.findAll(text).any { m ->
+            m.groupValues[1].split(',').any { token -> flagTokens[token.trim().uppercase()]?.let { it != ORIGINAL } == true }
+        }
+    }
+
+    private companion object {
+        const val ORIGINAL = "original"
     }
 }

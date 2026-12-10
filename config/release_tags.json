@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "qualities": [
     { "id": "2160p", "label": "4K", "patterns": ["2160p", "\\b4k\\b", "\\buhd\\b", "ultra ?hd"] },
     { "id": "1080p", "label": "1080p", "patterns": ["1080[pi]", "full ?hd", "\\bfhd\\b"] },
@@ -40,6 +40,31 @@
     "A": "avo",
     "O": "original"
   },
+  "languages": [
+    { "id": "uk", "label": "Украинская", "labelUk": "Українська", "patterns": [
+      "(?<![\\p{L}])ukr(?!aine)", "(?<![\\p{L}])укр(?![\\p{L}])", "украинск", "українськ", "(?-i)[іїєґІЇЄҐ]"
+    ] },
+    { "id": "ru", "label": "Русская", "labelUk": "Російська", "patterns": [
+      "(?<![\\p{L}])rus(?![\\p{L}])", "(?<![\\p{L}])рус(?![\\p{L}])"
+    ] }
+  ],
+  "subtitlePatterns": [
+    "(?<![\\p{L}])(?:sub|subs|subtitles?|субтитры|субт)\\.?\\s*\\([^)]*\\)",
+    "(?<![\\p{L}])(?:sub|subs|subtitles?)\\s*[:\\-]?\\s*(?:[a-z]{3}(?![a-z])\\s*[,/+]?\\s*)+",
+    "(?<![\\p{L}])(?:ukr|eng|rus|укр|англ|рус)\\.?\\s*(?:sub|subs|subtitles?|субт\\S*)(?![\\p{L}])",
+    "(?:украинск|українськ|русск|англ)\\S*\\s+субтитр\\S*",
+    "субтитр\\S*\\s*[:(]?\\s*(?:украинск|українськ)\\S*"
+  ],
+  "qualifiedVoicePatterns": {
+    "uk": [
+      "(?<![\\p{L}])(?:dub|mvo|dvo|avo|vo|дубляж\\S*|многоголос\\S*|двухголос\\S*|авторск\\S*|одноголос\\S*|ДБ|ПМ|ПД|АП|ПО)\\s*\\(\\s*(?:ukr|укр)[^)]*\\)",
+      "(?<![\\p{L}])(?:ukr|укр)\\.?\\s*(?:dub|mvo|dvo|avo|vo)(?![\\p{L}])",
+      "(?<![\\p{L}])(?:dub|mvo|dvo|avo|vo)\\s+(?:ukr|укр)(?![\\p{L}])",
+      "(?:дубляж|многоголос|двухголос|авторск|одноголос|озвуч|перевод)\\S*\\s*\\(?\\s*(?:украинск|українськ)\\S*",
+      "(?:украинск|українськ)\\S*\\s+(?:дубляж|многоголос|двухголос|авторск|одноголос|озвуч|перевод|переклад)\\S*"
+    ]
+  },
+  "trackerLanguages": { "toloka": "uk" },
   "studios": [
     { "name": "LostFilm", "patterns": ["lost ?film"] },
     { "name": "HDRezka", "patterns": ["hd ?rezka", "rezka ?studio"] },
@@ -82,7 +107,22 @@
     { "name": "Яроцкий", "patterns": ["яроцк"] },
     { "name": "Визгунов", "patterns": ["визгунов"] },
     { "name": "Дохалов", "patterns": ["дохалов"] },
-    { "name": "Кравец", "patterns": ["кравец"] }
+    { "name": "Кравец", "patterns": ["кравец"] },
+    { "name": "Le Doyen", "patterns": ["le ?doyen"], "language": "uk" },
+    { "name": "Postmodern", "patterns": ["postmodern", "постмодерн"], "language": "uk" },
+    { "name": "Гуртом", "patterns": ["hurtom", "гуртом"], "language": "uk" },
+    { "name": "Так Треба Продакшн", "patterns": ["tak ?treba", "так ?треба"], "language": "uk" },
+    { "name": "DniproFilm", "patterns": ["dniprofilm", "дніпрофільм", "днепрофильм"], "language": "uk" },
+    { "name": "UATeam", "patterns": ["ua ?team"], "language": "uk" },
+    { "name": "Struggle Squad", "patterns": ["struggle ?squad"], "language": "uk" },
+    { "name": "Amanogawa", "patterns": ["amanogawa"], "language": "uk" },
+    { "name": "FanVoxUA", "patterns": ["fan ?vox ?ua", "fanvox"], "language": "uk" },
+    { "name": "Цікава ідея", "patterns": ["цікава ідея"], "language": "uk" },
+    { "name": "ICTV", "patterns": ["ictv"], "language": "uk" },
+    { "name": "СТБ", "patterns": ["(?-i)СТБ"], "language": "uk" },
+    { "name": "Новий канал", "patterns": ["новий канал"], "language": "uk" },
+    { "name": "НЛО TV", "patterns": ["нло ?tv"], "language": "uk" },
+    { "name": "QTV", "patterns": ["qtv"], "language": "uk" }
   ],
   "videoCategoryKeywords": [
     "кино", "фильм", "сериал", "мульт", "аниме", "видео", "video", "uhd", "документал", "шоу", "передач", "телевиз",
