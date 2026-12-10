@@ -201,6 +201,8 @@ class CategoriesTest {
         val q = ReleaseDateService.buildQuery(listOf("tt15239678", "1234567"))
         assertTrue(q.contains("VALUES ?key { \"tt15239678\" } ?film wdt:P345 ?key"), q)
         assertTrue(q.contains("VALUES ?key { \"1234567\" } ?film wdt:P2603 ?key"), q)
+        // Сериалы: начало показа
+        assertTrue(q.contains("p:P577|p:P580") && q.contains("psv:P577|psv:P580"), q)
         assertTrue(ReleaseDateService.isValidKey("tt0816692"))
         assertTrue(!ReleaseDateService.isValidKey("tt\" } DROP"))
     }

@@ -144,7 +144,7 @@ class ReleaseDateService(
 
         /**
          * Запрос SPARQL: даты публикации (P577) фильмов с этими IMDb ID (P345) или ID Кинопоиска (P2603),
-         * без устаревших (deprecated) записей.
+         * у сериалов — ещё и начало показа (P580); без устаревших (deprecated) записей.
          */
         fun buildQuery(keys: List<String>): String {
             val imdb = keys.filter { IMDB.matches(it) }.joinToString(" ") { "\"$it\"" }
@@ -154,8 +154,8 @@ class ReleaseDateService(
                 if (kp.isNotEmpty()) add("{ VALUES ?key { $kp } ?film wdt:P2603 ?key . }")
             }
             return "SELECT ?key ?date ?prec WHERE { " + parts.joinToString(" UNION ") +
-                " ?film p:P577 ?st . ?st wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank) " +
-                "?st psv:P577 ?v . ?v wikibase:timeValue ?date ; wikibase:timePrecision ?prec . }"
+                " ?film p:P577|p:P580 ?st . ?st wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank) " +
+                "?st psv:P577|psv:P580 ?v . ?v wikibase:timeValue ?date ; wikibase:timePrecision ?prec . }"
         }
 
         /**
