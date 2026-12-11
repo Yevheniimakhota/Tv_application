@@ -68,6 +68,13 @@ class LiveExtrasTest {
             if (!list.isNullOrEmpty()) found++
             report.appendLine("${c[0]} ${c[2]} ${if (c[4] as Boolean) "uk" else "ru"}: " +
                 (list?.joinToString("; ") { "${it.title} [${it.seconds} c] https://youtu.be/${it.videoId}" } ?: "YouTube не ответил"))
+            if (list != null && list.isEmpty()) {
+                // Что вообще нашёл YouTube — чтобы понять, почему ничего не подошло
+                val q = TrailerFinder.buildQueries(cfg.trailers, c[0] as String, c[1] as String, c[2] as Int, c[3] as Boolean, c[4] as Boolean).first()
+                val raw = finder.searchVideos(q)
+                report.appendLine("    ничего не подошло; по запросу «$q» роликов ${raw?.size}: " +
+                    raw?.take(8)?.joinToString("; ") { "${it.title} [${it.seconds} c]" })
+            }
         }
         println("\n===== Трейлеры =====\n$report")
         System.getenv("GITHUB_STEP_SUMMARY")?.let { File(it).appendText("### Трейлеры с YouTube\n```\n$report```\n") }

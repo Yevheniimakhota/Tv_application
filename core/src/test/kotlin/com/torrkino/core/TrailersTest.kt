@@ -60,6 +60,7 @@ class TrailersTest {
             Trailer("v0000000007", "Дюна 2: Частина друга — трейлер українською", 150),
             Trailer("v0000000008", "Дюна: Часть вторая — тизер", 60),
             Trailer("v0000000009", "Дюна: часть вторая (fan made trailer)", 120),
+            Trailer("v0000000010", "Чесний трейлер - Дюна: Частина друга [Українська мова]", 260),
         )
         val names = listOf("Дюна: Часть вторая", "Dune: Part Two")
         val ru = TrailerFinder.rank(videos, names, 2024, uk = false)
@@ -67,18 +68,26 @@ class TrailersTest {
         assertTrue(ru.map { it.videoId }.containsAll(listOf("v0000000004", "v0000000008")), ru.toString())
         // Обзоры, реакции, фильм целиком, другой фильм, фанатские — нет
         assertTrue(ru.none { it.videoId in setOf("v0000000001", "v0000000002", "v0000000005", "v0000000006", "v0000000009") }, ru.toString())
-        // По-украински — украинский трейлер первым (название «Дюна 2: Частина друга» совпало по оригиналу? нет — по словам «дюна»)
-        val uk = TrailerFinder.rank(videos, names + "Дюна 2", 2024, uk = true)
+        // По-украински — украинский трейлер первым, пародийный «чесний трейлер» отброшен
+        val uk = TrailerFinder.rank(videos, names, 2024, uk = true)
         assertEquals("v0000000007", uk.first().videoId, uk.toString())
+        assertTrue(uk.none { it.videoId == "v0000000010" }, uk.toString())
+        // «Часть вторая» = «2»: ролик «Дюна 2 — трейлер» подходит
+        val short = TrailerFinder.rank(listOf(Trailer("v0000000011", "Дюна 2 — Русский трейлер", 150), Trailer("v0000000012", "Dune 2 Trailer", 150)), names, 2024, uk = false)
+        assertEquals(listOf("v0000000011", "v0000000012"), short.map { it.videoId })
+        assertEquals("дюна 2", TrailerFinder.sequel("дюна часть вторая"))
+        assertEquals("dune 2", TrailerFinder.sequel("dune part two"))
+        assertEquals("гарри поттер и дары смерти 1", TrailerFinder.sequel("гарри поттер и дары смерти часть 1"))
+        assertEquals("часть", TrailerFinder.sequel("часть"))
     }
 
     @Test
     fun queries() {
         val cfg = TrailersConfig()
-        assertEquals(listOf("Дюна 2024 трейлер"), TrailerFinder.buildQueries(cfg, "Дюна", "Dune", 2024, series = false, uk = false))
+        assertEquals(listOf("Дюна 2024 трейлер", "Dune 2024 trailer"), TrailerFinder.buildQueries(cfg, "Дюна", "Dune", 2024, series = false, uk = false))
         assertEquals(listOf("Во все тяжкие 2008 сериал трейлер"), TrailerFinder.buildQueries(cfg, "Во все тяжкие", null, 2008, series = true, uk = false))
         assertEquals(
-            listOf("Дюна 2024 трейлер українською", "Dune 2024 трейлер українською", "Дюна 2024 трейлер"),
+            listOf("Дюна 2024 трейлер українською", "Dune 2024 трейлер українською", "Дюна 2024 трейлер", "Dune 2024 trailer"),
             TrailerFinder.buildQueries(cfg, "Дюна", "Dune", 2024, series = false, uk = true),
         )
     }

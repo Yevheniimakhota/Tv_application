@@ -95,6 +95,9 @@ class TrailerFinder(
         found
     }
 
+    /** Ролики по запросу без отбора (для проверки разбора); null — YouTube не ответил. */
+    suspend fun searchVideos(query: String): List<Trailer>? = fetch(config(), query)?.let(::parseSearchResults)
+
     private suspend fun fetch(cfg: TrailersConfig, query: String): String? = withContext(Dispatchers.IO) {
         val url = cfg.searchUrl.replace("{q}", java.net.URLEncoder.encode(query, "UTF-8")).toHttpUrlOrNull() ?: return@withContext null
         val req = Request.Builder().url(url)
@@ -143,7 +146,8 @@ class TrailerFinder(
             "пародия", "parody", "краткий пересказ", "пересказ", "смешные моменты", "прохождение", "gameplay", "game trailer",
             "#shorts", "shorts", "все о фильме", "всё о фильме", "что показали", "теории", "explained", "breakdown", "огляд",
             "реакція", "фанатськ", "интервью", "інтерв", "interview", "behind the scenes", "за кадром", "фильм целиком",
-            "весь фильм", "full movie", "фільм повністю",
+            "весь фильм", "full movie", "фільм повністю", "честный трейлер", "чесний трейлер", "honest trailer",
+            "пародія", "переозвуч", "смешная озвучка", "смішна озвучка",
         )
         private val TRAILER_WORDS = listOf("трейлер", "trailer", "тизер", "teaser", "тізер")
 
@@ -151,14 +155,17 @@ class TrailerFinder(
         fun buildQueries(cfg: TrailersConfig, title: String, originalTitle: String?, year: Int?, series: Boolean, uk: Boolean): List<String> {
             val y = year?.let { " $it" }.orEmpty()
             val ru = "$title$y${if (series) " сериал" else ""} ${cfg.wordRu}"
+            // Если по-русски/по-украински ничего — трейлер на языке оригинала
+            val en = originalTitle?.takeIf { it.isNotBlank() && !it.equals(title, true) }?.let { "$it$y trailer" }
             return if (uk) {
                 listOfNotNull(
                     "$title$y${if (series) " серіал" else ""} ${cfg.wordUk}",
                     originalTitle?.takeIf { it.isNotBlank() && !it.equals(title, true) }?.let { "$it$y ${cfg.wordUk}" },
                     ru,
+                    en,
                 ).distinct()
             } else {
-                listOf(ru)
+                listOfNotNull(ru, en)
             }
         }
 
@@ -214,14 +221,42 @@ class TrailerFinder(
         private fun norm(s: String): String =
             s.lowercase(Locale.ROOT).replace('ё', 'е').replace(Regex("""[^\p{L}\p{N}]+"""), " ").trim()
 
+        private val PART_WORDS = setOf("часть", "частина", "part", "chapter", "глава", "розділ")
+        private val ORDINALS = mapOf(
+            "1" to listOf("первая", "первый", "перша", "перший", "one", "first", "i"),
+            "2" to listOf("вторая", "второй", "друга", "другий", "two", "second", "ii"),
+            "3" to listOf("третья", "третий", "третя", "третій", "three", "third", "iii"),
+            "4" to listOf("четвертая", "четвертый", "четверта", "четвертий", "four", "fourth", "iv"),
+            "5" to listOf("пятая", "пятый", "пʼята", "пята", "five", "fifth", "v"),
+        ).flatMap { (n, words) -> words.map { it to n } }.toMap()
+
+        /** «дюна часть вторая» и «dune part two» → «дюна 2» и «dune 2», как в названиях роликов «Дюна 2». */
+        internal fun sequel(s: String): String {
+            val w = s.split(' ')
+            val out = ArrayList<String>(w.size)
+            var i = 0
+            while (i < w.size) {
+                val next = w.getOrNull(i + 1)
+                val n = next?.let { ORDINALS[it] ?: it.takeIf { x -> x.isNotEmpty() && x.all(Char::isDigit) } }
+                if (w[i] in PART_WORDS && n != null) {
+                    out += n
+                    i += 2
+                } else {
+                    out += w[i]
+                    i++
+                }
+            }
+            return out.joinToString(" ")
+        }
+
         /**
          * Отбор и порядок: в названии ролика — название фильма и слово «трейлер»/«тизер», ролик короткий;
          * по-украински — выше украинский трейлер, по-русски — русский.
          */
         fun rank(videos: List<Trailer>, names: List<String>, year: Int?, uk: Boolean): List<Trailer> {
-            val wanted = names.map(::norm).filter { it.length >= 2 }
+            val wanted = names.map { sequel(norm(it)) }.filter { it.length >= 2 }
             return videos.mapNotNull { v ->
-                val t = norm(v.title)
+                val t = sequel(norm(v.title))
                 val raw = v.title.lowercase(Locale.ROOT)
                 if (BAD_WORDS.any { it in raw }) return@mapNotNull null
                 val secs = v.seconds ?: return@mapNotNull null
