@@ -15,7 +15,9 @@ import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.torrkino.core.catalog.CatalogService
+import com.torrkino.core.catalog.RatingService
 import com.torrkino.core.catalog.ReleaseDateService
+import com.torrkino.core.catalog.TrailerFinder
 import com.torrkino.core.catalog.Recommender
 import com.torrkino.core.net.CLOUDFLARE_COOKIE
 import com.torrkino.core.net.ConnectionChecker
@@ -159,6 +161,21 @@ class AppGraph(val app: Application) {
     /** Даты выхода фильмов (Wikidata): отдельный клиент без cookie трекеров. */
     val releaseDates: ReleaseDateService by lazy {
         ReleaseDateService(plainHttp, { configs.configs.value.catalog.releaseDates }, File(app.filesDir, "catalog"))
+    }
+
+    /** Оценки фильмов: Кинопоиск, IMDb, Rotten Tomatoes. */
+    val ratings: RatingService by lazy {
+        RatingService(
+            plainHttp,
+            { configs.configs.value.catalog.ratings },
+            { configs.configs.value.catalog.releaseDates.sparqlUrl },
+            File(app.filesDir, "catalog"),
+        )
+    }
+
+    /** Трейлеры с YouTube. */
+    val trailers: TrailerFinder by lazy {
+        TrailerFinder(plainHttp, { configs.configs.value.catalog.trailers }, File(app.filesDir, "catalog"))
     }
 
     /** Клиент трекера, с которого берётся витрина (без учёта того, включён ли он для поиска). */

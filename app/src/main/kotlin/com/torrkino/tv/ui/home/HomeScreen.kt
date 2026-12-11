@@ -198,6 +198,8 @@ fun LazyListScope.catalogCards(
             title = item.title,
             subtitle = sub,
             posterUrl = d?.posterUrl,
+            // Оценка: по-русски — Кинопоиск, по-украински — IMDb
+            rating = vm.ratingOf(item)?.main(preferImdb = Lang.isUk),
             onClick = {
                 vm.lastOpened[screen] = "$rowId|${item.key}"
                 onOpen(item)

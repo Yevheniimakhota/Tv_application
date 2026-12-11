@@ -38,15 +38,23 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.torrkino.core.catalog.ratingLabel
 import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.ui.theme.Palette
 
 val PosterWidth = 124.dp
 val PosterHeight = 186.dp
 
+/** Цвет оценки (из 10), как принято на сайтах с оценками: хорошая — зелёная, плохая — красная. */
+fun ratingColor(v: Double): Color = when {
+    v >= 7.0 -> Color(0xFF2E9E44)
+    v >= 5.0 -> Color(0xFF6E6E6E)
+    else -> Color(0xFFC62828)
+}
+
 /**
  * Карточка фильма: постер, название, подпись. При фокусе увеличивается и получает белую рамку.
- * progress — полоска «сколько просмотрено» (0..1) для «Продолжить просмотр».
+ * progress — полоска «сколько просмотрено» (0..1) для «Продолжить просмотр»; rating — оценка в углу постера.
  */
 @Composable
 fun PosterCard(
@@ -57,6 +65,7 @@ fun PosterCard(
     modifier: Modifier = Modifier,
     progress: Float? = null,
     badge: String? = null,
+    rating: Double? = null,
     width: Dp = PosterWidth,
     height: Dp = PosterHeight,
 ) {
@@ -99,6 +108,18 @@ fun PosterCard(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
+            }
+            if (rating != null) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopStart)
+                        .padding(6.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(ratingColor(rating))
+                        .padding(horizontal = 6.dp, vertical = 1.dp),
+                ) {
+                    Text(ratingLabel(rating), style = MaterialTheme.typography.labelMedium, color = Color.White)
+                }
             }
             if (badge != null) {
                 Box(

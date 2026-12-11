@@ -465,6 +465,8 @@
     }
   ],
   "releaseDates": {"enabled": true, "sparqlUrl": "https://query.wikidata.org/sparql", "batchSize": 40},
+  "ratings": {"enabled": true, "kinopoiskUrl": "https://rating.kinopoisk.ru/{id}.xml", "imdbUrl": "https://v3-cinemeta.strem.io/meta/{type}/{id}.json", "wikidata": true, "rottenTomatoesItem": "Q105584", "parallel": 4},
+  "trailers": {"enabled": true, "searchUrl": "https://www.youtube.com/results?search_query={q}&sp=EgIQAQ%253D%253D", "wordRu": "трейлер", "wordUk": "трейлер українською"},
   "details": {
     "container": "#details tr:first-child > td:nth-child(2)",
     "poster": "img",

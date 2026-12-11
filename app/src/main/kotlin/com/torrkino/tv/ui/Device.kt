@@ -18,6 +18,18 @@ object Device {
     const val MODE_TV = "tv"
     const val MODE_PHONE = "phone"
 
+    /** Положение экрана в плеере на телефоне (кнопка «⟳ Поворот»). */
+    const val ORIENT_LANDSCAPE = "landscape"
+    const val ORIENT_PORTRAIT = "portrait"
+    const val ORIENT_AUTO = "auto"
+
+    /** Следующее положение по кнопке: горизонтально → вертикально → авто. */
+    fun nextOrientation(mode: String): String = when (mode) {
+        ORIENT_LANDSCAPE -> ORIENT_PORTRAIT
+        ORIENT_PORTRAIT -> ORIENT_AUTO
+        else -> ORIENT_LANDSCAPE
+    }
+
     /** Устройство похоже на телевизор: режим ТВ, Android TV (leanback) или нет сенсорного экрана. */
     fun looksLikeTv(context: Context): Boolean {
         val ui = context.getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
@@ -36,12 +48,17 @@ object Device {
 
     /**
      * Ориентация экрана: на телевизоре — горизонтально; на телефоне интерфейс поворачивается вслед за телефоном
-     * (если поворот не заблокирован), а видео — всегда горизонтально, любой стороной.
+     * (если поворот не заблокирован), а видео — как выбрано кнопкой «⟳ Поворот» в плеере:
+     * горизонтально (любой стороной, по умолчанию), вертикально или как держите телефон.
      */
     fun applyOrientation(activity: Activity, video: Boolean) {
         activity.requestedOrientation = when {
             isTv(activity) -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-            video -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            video -> when (activity.graph.prefs.playerOrientation) {
+                ORIENT_PORTRAIT -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+                ORIENT_AUTO -> ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
+                else -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            }
             else -> ActivityInfo.SCREEN_ORIENTATION_FULL_USER
         }
     }

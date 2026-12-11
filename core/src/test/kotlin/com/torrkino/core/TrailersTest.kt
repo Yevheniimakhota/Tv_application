@@ -1,0 +1,130 @@
+package com.torrkino.core
+
+import com.torrkino.core.catalog.Trailer
+import com.torrkino.core.catalog.TrailerFinder
+import com.torrkino.core.catalog.TrailersConfig
+import com.torrkino.core.catalog.parseCatalogConfig
+import com.torrkino.core.net.defaultHttpClient
+import kotlinx.coroutines.runBlocking
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
+import java.io.File
+import java.nio.file.Files
+import java.util.concurrent.ConcurrentLinkedQueue
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** Трейлеры с YouTube: разбор страницы поиска и отбор настоящих трейлеров. */
+class TrailersTest {
+    private fun video(id: String, title: String, length: String?, channel: String = "Кинокомпания") =
+        """{"videoRenderer":{"videoId":"$id","title":{"runs":[{"text":${jsonStr(title)}}]},""" +
+            (length?.let { """"lengthText":{"accessibility":{"accessibilityData":{"label":"x"}},"simpleText":"$it"},""" } ?: "") +
+            """"ownerText":{"runs":[{"text":${jsonStr(channel)}}]}}}"""
+
+    private fun jsonStr(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
+    private fun page(vararg videos: String) =
+        """<html><script>var ytInitialData = {"contents":{"twoColumnSearchResultsRenderer":{"primaryContents":{"sectionListRenderer":{"contents":[""" +
+            """{"itemSectionRenderer":{"contents":[${videos.joinToString(",")}]}}]}}}}};</script><script>var other = 1;</script></html>"""
+
+    @Test
+    fun parsePage() {
+        val html = page(
+            video("aaaaaaaaaa1", "Дюна 2 — Русский трейлер (2024)", "2:31"),
+            """{"shelfRenderer":{"content":{"verticalListRenderer":{"items":[${video("bbbbbbbbbb2", "Дюна: Часть вторая — тизер", "1:05")}]}}}}""",
+            video("cccccccccc3", "Live", null),
+        )
+        val list = TrailerFinder.parseSearchResults(html)
+        assertEquals(listOf("aaaaaaaaaa1", "bbbbbbbbbb2", "cccccccccc3"), list.map { it.videoId })
+        assertEquals(151, list[0].seconds)
+        assertEquals("Кинокомпания", list[0].channel)
+        assertNull(list[2].seconds)
+        assertTrue(TrailerFinder.parseSearchResults("<html>нет данных</html>").isEmpty())
+        assertEquals(3723, TrailerFinder.parseDuration("1:02:03"))
+        assertNull(TrailerFinder.parseDuration("LIVE"))
+    }
+
+    @Test
+    fun rankRealTrailers() {
+        val videos = listOf(
+            Trailer("v0000000001", "Дюна: Часть вторая — Обзор фильма", 900),
+            Trailer("v0000000002", "Дюна 2 | Реакция на трейлер", 420),
+            Trailer("v0000000003", "Дюна: Часть вторая (2024) — Русский трейлер #2", 160),
+            Trailer("v0000000004", "Dune: Part Two | Official Trailer 3", 190),
+            Trailer("v0000000005", "Дюна: Часть вторая — фильм целиком", 9000),
+            Trailer("v0000000006", "Оппенгеймер — трейлер", 150),
+            Trailer("v0000000007", "Дюна 2: Частина друга — трейлер українською", 150),
+            Trailer("v0000000008", "Дюна: Часть вторая — тизер", 60),
+            Trailer("v0000000009", "Дюна: часть вторая (fan made trailer)", 120),
+        )
+        val names = listOf("Дюна: Часть вторая", "Dune: Part Two")
+        val ru = TrailerFinder.rank(videos, names, 2024, uk = false)
+        assertEquals("v0000000003", ru.first().videoId)
+        assertTrue(ru.map { it.videoId }.containsAll(listOf("v0000000004", "v0000000008")), ru.toString())
+        // Обзоры, реакции, фильм целиком, другой фильм, фанатские — нет
+        assertTrue(ru.none { it.videoId in setOf("v0000000001", "v0000000002", "v0000000005", "v0000000006", "v0000000009") }, ru.toString())
+        // По-украински — украинский трейлер первым (название «Дюна 2: Частина друга» совпало по оригиналу? нет — по словам «дюна»)
+        val uk = TrailerFinder.rank(videos, names + "Дюна 2", 2024, uk = true)
+        assertEquals("v0000000007", uk.first().videoId, uk.toString())
+    }
+
+    @Test
+    fun queries() {
+        val cfg = TrailersConfig()
+        assertEquals(listOf("Дюна 2024 трейлер"), TrailerFinder.buildQueries(cfg, "Дюна", "Dune", 2024, series = false, uk = false))
+        assertEquals(listOf("Во все тяжкие 2008 сериал трейлер"), TrailerFinder.buildQueries(cfg, "Во все тяжкие", null, 2008, series = true, uk = false))
+        assertEquals(
+            listOf("Дюна 2024 трейлер українською", "Dune 2024 трейлер українською", "Дюна 2024 трейлер"),
+            TrailerFinder.buildQueries(cfg, "Дюна", "Dune", 2024, series = false, uk = true),
+        )
+    }
+
+    @Test
+    fun findAndCache() {
+        val asked = ConcurrentLinkedQueue<String>()
+        val server = MockWebServer()
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                val q = request.requestUrl?.queryParameter("search_query") ?: ""
+                asked += q
+                assertTrue(request.getHeader("Cookie")?.contains("CONSENT") == true)
+                return when {
+                    // Украинского трейлера нет — находится русский
+                    "українською" in q -> MockResponse().setBody(page(video("x0000000001", "Обзор: Дюна", "15:00")))
+                    "Дюна 2024 трейлер" == q -> MockResponse().setBody(page(video("t0000000001", "Дюна (2024) — трейлер", "2:10")))
+                    else -> MockResponse().setResponseCode(404)
+                }
+            }
+        }
+        server.start()
+        val dir = Files.createTempDirectory("trailers").toFile()
+        try {
+            val cfg = TrailersConfig(searchUrl = server.url("/results").toString() + "?search_query={q}")
+            val finder = TrailerFinder(defaultHttpClient(), { cfg }, dir)
+            val found = runBlocking { finder.find("Дюна", "Dune", 2024, series = false, uk = true) }
+            assertEquals(listOf("t0000000001"), found?.map { it.videoId })
+            assertEquals(3, asked.size, asked.toString())
+            // Второй раз — из кэша, и после перезапуска тоже
+            asked.clear()
+            val again = TrailerFinder(defaultHttpClient(), { cfg }, dir)
+            assertEquals(listOf("t0000000001"), runBlocking { again.find("Дюна", "Dune", 2024, series = false, uk = true) }?.map { it.videoId })
+            assertTrue(asked.isEmpty())
+            // YouTube не отвечает — null (не «не найдено»)
+            server.shutdown()
+            assertNull(runBlocking { again.find("Другой", null, 2020, series = false, uk = false) })
+        } finally {
+            runCatching { server.shutdown() }
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun configHasTrailers() {
+        val cfg = parseCatalogConfig(File(System.getProperty("torrkino.configDir") ?: "../config", "catalog.json").readText())
+        assertTrue(cfg.trailers.enabled && "{q}" in cfg.trailers.searchUrl)
+    }
+}

@@ -7,10 +7,12 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.core.catalog.CatalogRow
+import com.torrkino.core.catalog.FilmRatings
 import com.torrkino.core.catalog.CategoryDef
 import com.torrkino.core.catalog.MovieDetails
 import com.torrkino.core.catalog.RecommendationRow
 import com.torrkino.core.catalog.ReleaseDate
+import com.torrkino.core.catalog.filmRef
 import com.torrkino.core.catalog.releaseKey
 import com.torrkino.tv.data.CardInfo
 import com.torrkino.tv.data.WatchEntry
@@ -62,6 +64,9 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     /** Даты выхода фильмов по IMDb ID / ID Кинопоиска (для ряда новинок и карточки фильма). */
     val releaseDates = mutableStateMapOf<String, ReleaseDate>()
 
+    /** Оценки (Кинопоиск, IMDb, Rotten Tomatoes) по IMDb ID / ID Кинопоиска. */
+    val ratings = mutableStateMapOf<String, FilmRatings>()
+
     private val _category = MutableStateFlow(CategoryUiState())
     val category: StateFlow<CategoryUiState> = _category
 
@@ -111,6 +116,10 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
                     known.mapNotNull { (_, d) -> d.releaseKey()?.let { k -> graph.releaseDates.cached(k)?.let { k to it } } }
                 }
                 releaseDates.putAll(dates)
+                val known2 = withContext(Dispatchers.IO) {
+                    known.mapNotNull { (_, d) -> d.releaseKey()?.let { k -> graph.ratings.cached(k)?.let { k to it } } }
+                }
+                ratings.putAll(known2)
                 recompute()
             }
             load(force = false)
@@ -207,7 +216,22 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
             flusher.cancel()
             flush()
         }
+        // Оценки — в фоне, не задерживая следующие шаги
+        viewModelScope.launch { loadRatings(items) }
     }
+
+    /** Оценки для карточек с загруженным описанием. */
+    private suspend fun loadRatings(items: List<CatalogItem>) {
+        val refs = items.mapNotNull { i -> detailsOf(i)?.filmRef(series = i.kind == "series") }
+            .filter { r -> r.key != null && r.key !in ratings }
+        if (refs.isEmpty()) return
+        val found = withContext(Dispatchers.Default) { graph.ratings.load(refs) }
+        val changed = found.filter { (k, v) -> ratings[k] != v }
+        if (changed.isNotEmpty()) ratings.putAll(changed)
+    }
+
+    /** Оценки фильма, если известны. */
+    fun ratingOf(item: CatalogItem): FilmRatings? = detailsOf(item)?.releaseKey()?.let { ratings[it] }
 
     /** Даты выхода для карточек с загруженным описанием (одним запросом на десятки фильмов). */
     private suspend fun loadDates(items: List<CatalogItem>) {
@@ -250,6 +274,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
         val k = detailsKey(item)
         if (details[k] != null) {
             if (releaseOf(item) == null) viewModelScope.launch { loadDates(listOf(item)) }
+            if (ratingOf(item) == null) viewModelScope.launch { loadRatings(listOf(item)) }
             return
         }
         viewModelScope.launch {
@@ -264,6 +289,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
             } ?: return@launch
             details[k] = d
             if (item.detailsUrl == null) graph.history.enrich(item.key, d.genres, d.posterUrl)
+            launch { loadRatings(listOf(item)) }
             loadDates(listOf(item))
         }
     }

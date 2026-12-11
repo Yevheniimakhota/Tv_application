@@ -566,6 +566,31 @@ class PlayerActivity : ComponentActivity() {
 
     private fun scaleLabel(v: VideoScale) = tr("⛶ Экран: ", "⛶ Екран: ") + v.label
 
+    /** Коротко, чтобы на узком экране не наезжать на «⛶ Экран»; что выбрано — во всплывающей подсказке. */
+    private fun orientationLabel() = tr("⟳ Поворот", "⟳ Поворот")
+
+    /** Телефон: кнопка «⟳ Поворот» — горизонтально → вертикально → как держите телефон. */
+    private fun rotateButton(): Button = tvButton().apply {
+        id = View.generateViewId()
+        textSize = 15f
+        setPadding(dp(16), dp(8), dp(16), dp(8))
+        text = orientationLabel()
+        setOnClickListener {
+            val next = Device.nextOrientation(graph.prefs.playerOrientation)
+            graph.prefs.playerOrientation = next
+            Device.applyOrientation(this@PlayerActivity, video = true)
+            Log.i("TorrKinoPlayer", "orientation $next")
+            showInfo(
+                when (next) {
+                    Device.ORIENT_PORTRAIT -> tr("Экран: вертикально", "Екран: вертикально")
+                    Device.ORIENT_AUTO -> tr("Экран поворачивается вслед за телефоном", "Екран повертається слідом за телефоном")
+                    else -> tr("Экран: горизонтально (любой стороной)", "Екран: горизонтально (будь-яким боком)")
+                },
+            )
+            playerView.showController()
+        }
+    }
+
     /**
      * Кнопка режима экрана — в правом верхнем углу панели управления: появляется и прячется вместе с ней.
      * С пульта: «вверх» с кнопок панели.
@@ -584,6 +609,17 @@ class PlayerActivity : ComponentActivity() {
         val params = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
             .apply { setMargins(dp(24), dp(20), dp(24), dp(20)) }
         val controller = mediaId("exo_controller")?.let { playerView.findViewById<View>(it) } as? FrameLayout
+        // Телефон: рядом — кнопка поворота экрана (телевизор не поворачивается)
+        if (!Device.isTv(this)) {
+            val rotate = rotateButton()
+            val rotateParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.START)
+                .apply { setMargins(dp(24), dp(20), dp(24), dp(20)) }
+            if (controller != null) {
+                controller.addView(rotate, rotateParams)
+            } else {
+                (playerView.parent as? FrameLayout ?: playerView.rootView as? FrameLayout)?.addView(rotate, rotateParams)
+            }
+        }
         if (controller != null) {
             controller.addView(scaleButton, params)
             val playPause = mediaId("exo_play_pause")
@@ -694,8 +730,9 @@ class PlayerActivity : ComponentActivity() {
         }
         root.addView(
             info,
+            // Телефон: ниже кнопки «⟳ Поворот» в левом верхнем углу
             FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.START)
-                .apply { setMargins(dp(24), dp(24), dp(24), dp(24)) },
+                .apply { setMargins(dp(24), if (Device.isTv(this@PlayerActivity)) dp(24) else dp(80), dp(24), dp(24)) },
         )
 
         overlay = LinearLayout(this).apply {

@@ -27,6 +27,10 @@ data class CatalogConfig(
     val categories: List<CategoryDef> = emptyList(),
     /** Даты выхода фильмов (премьера) для карточек. */
     val releaseDates: ReleaseDatesConfig = ReleaseDatesConfig(),
+    /** Оценки фильмов: Кинопоиск, IMDb, Rotten Tomatoes. */
+    val ratings: RatingsConfig = RatingsConfig(),
+    /** Трейлеры с YouTube. */
+    val trailers: TrailersConfig = TrailersConfig(),
 )
 
 @Serializable
@@ -113,6 +117,24 @@ data class ReleaseDatesConfig(
     val sparqlUrl: String = "https://query.wikidata.org/sparql",
     /** Сколько фильмов спрашивать одним запросом. */
     val batchSize: Int = 40,
+)
+
+/**
+ * Откуда брать оценки фильмов (без ключей и регистрации). {id} — ID фильма, {type} — movie или series.
+ * Rotten Tomatoes и недостающие ID (IMDb ↔ Кинопоиск) — из Wikidata (адрес — releaseDates.sparqlUrl).
+ */
+@Serializable
+data class RatingsConfig(
+    val enabled: Boolean = true,
+    /** Оценки Кинопоиска и IMDb по ID Кинопоиска (XML). */
+    val kinopoiskUrl: String = "https://rating.kinopoisk.ru/{id}.xml",
+    /** Оценка IMDb по IMDb ID (JSON, поле meta.imdbRating), если Кинопоиск её не дал или недоступен. */
+    val imdbUrl: String = "https://v3-cinemeta.strem.io/meta/{type}/{id}.json",
+    /** Rotten Tomatoes из Wikidata (элемент Wikidata «Rotten Tomatoes» — для квалификатора «чья оценка»). */
+    val wikidata: Boolean = true,
+    val rottenTomatoesItem: String = "Q105584",
+    /** Сколько фильмов спрашивать одновременно. */
+    val parallel: Int = 4,
 )
 
 /** Как достать описание фильма со страницы раздачи. */

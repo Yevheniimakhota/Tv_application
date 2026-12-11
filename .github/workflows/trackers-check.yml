@@ -52,3 +52,6 @@ jobs:
       - name: Защищённый DNS и проверка связи
         if: always()
         run: ./gradlew :core:liveTest --tests '*LiveNetworkTest*'
+      - name: Оценки фильмов и трейлеры
+        if: always()
+        run: ./gradlew :core:liveTest --tests '*LiveExtrasTest*'

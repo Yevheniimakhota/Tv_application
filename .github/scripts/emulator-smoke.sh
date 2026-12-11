@@ -80,6 +80,26 @@ log "Карточка фильма"
 key KEYCODE_DPAD_CENTER
 sleep 8
 shot 05-details
+log "Трейлер с YouTube: кнопка «▶ Трейлер» справа от главной"
+key KEYCODE_DPAD_RIGHT
+sleep 1
+shot 05a-trailer-button
+key KEYCODE_DPAD_CENTER
+sleep 25
+shot 05b-trailer
+adb logcat -d -s TorrKinoTrailer:* > "$OUT/trailer.txt" || true
+cat "$OUT/trailer.txt" | tail -n 8 | tee -a "$OUT/steps.txt"
+if grep -q "found [1-9]" "$OUT/trailer.txt"; then
+  log "Трейлер найден"
+else
+  # С серверов GitHub YouTube иногда просит «подтвердить, что вы не робот» — дома такого нет
+  log "⚠ Трейлер не найден с сервера проверки (см. trailer.txt)"
+fi
+key KEYCODE_BACK
+sleep 3
+key KEYCODE_DPAD_LEFT
+sleep 1
+shot 05c-back-from-trailer
 log "Выбрать раздачу: поиск по фильму"
 key KEYCODE_DPAD_CENTER
 sleep 35
@@ -599,6 +619,18 @@ if [ -n "${FILE_ID:-}" ]; then
   adb shell input tap 1170 540
   sleep 1.5
   shot 67-phone-player
+  log "Телефон: кнопка «⟳ Поворот» в левом верхнем углу панели плеера"
+  adb shell input tap 190 100
+  sleep 4
+  shot 68-phone-player-rotated
+  if adb logcat -d -s TorrKinoPlayer:I | grep -q "orientation portrait"; then
+    log "Поворот: вертикально"
+  else
+    log "⚠ Нажатие не попало на кнопку поворота (см. снимки 67, 68)"
+  fi
+  adb shell input tap 540 300
+  sleep 1.5
+  shot 68a-phone-player-portrait-controls
   adb shell input keyevent KEYCODE_BACK
   sleep 1
   adb shell input keyevent KEYCODE_BACK
