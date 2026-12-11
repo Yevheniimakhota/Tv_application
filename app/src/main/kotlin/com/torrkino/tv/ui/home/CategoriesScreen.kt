@@ -23,6 +23,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.core.util.Lang
 import com.torrkino.core.util.tr
+import com.torrkino.tv.ui.components.PlatformScroll
+import com.torrkino.tv.ui.components.RowsScroll
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.LocalUi
@@ -66,96 +68,98 @@ fun CategoriesScreen(
         }
     }
 
-    LazyColumn(
-        state = vm.categoryList,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
-    ) {
-        item(key = "chips") {
-            if (cats.isEmpty()) {
-                Text(
-                    tr("Категории не заданы в правилах витрины", "Категорії не задані в правилах вітрини"),
-                    color = Palette.TextDim,
-                    modifier = Modifier.padding(start = 8.dp, top = 30.dp),
-                )
-            } else {
-                // Кнопка открытой категории залита (✓); «вниз» с вкладок попадает на неё
-                LazyRow(
-                    state = vm.categoryChips,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    items(cats, key = { it.id }) { c ->
-                        val selected = c.id == state.id
-                        TvChip(
-                            c.displayTitle,
-                            selected = selected,
-                            onClick = { vm.openCategory(c.id) },
-                            modifier = focusEntryModifier(entry.takeIf { selected }),
-                        )
-                    }
-                }
-            }
-        }
-        if (def != null && state.best.isNotEmpty()) {
-            item(key = "best:${def.id}") {
-                PosterRow(def.displayBestTitle, vm.rowState("best:${def.id}")) {
-                    catalogCards(vm, SCREEN, "best:${def.id}", state.best, returnFocus, entry = null, onOpen = onOpen)
-                }
-            }
-        }
-        state.rows.forEach { row ->
-            item(key = "row:${row.id}") {
-                PosterRow(row.displayTitle, vm.rowState(row.id)) {
-                    catalogCards(vm, SCREEN, row.id, row.items, returnFocus, entry = null, onOpen = onOpen)
-                }
-            }
-        }
-        if (def != null && def.rows.isNotEmpty() && state.rows.isEmpty()) {
-            item(key = "status") {
-                when {
-                    state.loading -> HRow(modifier = Modifier.padding(top = 24.dp, start = 8.dp)) {
-                        CircularProgressIndicator(color = Palette.Accent)
-                        Text(tr("Загружаем популярное…", "Завантажуємо популярне…"), style = MaterialTheme.typography.titleMedium)
-                    }
-                    else -> Column(Modifier.padding(top = 24.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(tr("Не удалось загрузить популярное", "Не вдалося завантажити популярне"), style = MaterialTheme.typography.titleMedium)
-                        state.error?.let { Text(it, color = Palette.TextDim) }
-                        HRow { TvButton(tr("Повторить", "Повторити"), onClick = { vm.openCategory(def.id, force = true) }, primary = true) }
-                    }
-                }
-            }
-        }
-        if (def != null) {
-            item(key = "footer") {
-                Column(Modifier.padding(top = 20.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    RowsScroll {
+        LazyColumn(
+            state = vm.categoryList,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
+        ) {
+            item(key = "chips") {
+                if (cats.isEmpty()) {
                     Text(
-                        tr(
-                            "«Лучшие» — известные фильмы жанра с высокими оценками зрителей и критиков: раздачи найдутся при выборе фильма. " +
-                                "Ниже — что сейчас популярно на Rutor (по числу раздающих).",
-                            "«Найкращі» — відомі фільми жанру з високими оцінками глядачів і критиків: роздачі знайдуться під час вибору фільму. " +
-                                "Нижче — що зараз популярне на Rutor (за кількістю тих, хто роздає).",
-                        ),
-                        style = MaterialTheme.typography.labelMedium,
+                        tr("Категории не заданы в правилах витрины", "Категорії не задані в правилах вітрини"),
                         color = Palette.TextDim,
+                        modifier = Modifier.padding(start = 8.dp, top = 30.dp),
                     )
-                    if (def.rows.isNotEmpty()) {
-                        HRow(spacing = 16.dp) {
-                            val time = remember(state.fetchedAt) {
-                                if (state.fetchedAt > 0) SimpleDateFormat("d MMM, HH:mm", Locale(Lang.code)).format(Date(state.fetchedAt)) else null
-                            }
-                            Text(
-                                when {
-                                    state.loading -> tr("Обновляем списки…", "Оновлюємо списки…")
-                                    time != null -> tr("Популярное обновлено $time", "Популярне оновлено $time") +
-                                        (state.error?.let { tr(" (не удалось обновить: $it)", " (не вдалося оновити: $it)") } ?: "")
-                                    else -> ""
-                                },
-                                style = MaterialTheme.typography.labelMedium,
-                                color = Palette.TextDim,
+                } else {
+                    // Кнопка открытой категории залита (✓); «вниз» с вкладок попадает на неё
+                    PlatformScroll { LazyRow(
+                        state = vm.categoryChips,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        items(cats, key = { it.id }) { c ->
+                            val selected = c.id == state.id
+                            TvChip(
+                                c.displayTitle,
+                                selected = selected,
+                                onClick = { vm.openCategory(c.id) },
+                                modifier = focusEntryModifier(entry.takeIf { selected }),
                             )
-                            TvButton(tr("Обновить", "Оновити"), onClick = { vm.openCategory(def.id, force = true) })
+                        }
+                    } }
+                }
+            }
+            if (def != null && state.best.isNotEmpty()) {
+                item(key = "best:${def.id}") {
+                    PosterRow(def.displayBestTitle, vm.rowState("best:${def.id}")) {
+                        catalogCards(vm, SCREEN, "best:${def.id}", state.best, returnFocus, entry = null, onOpen = onOpen)
+                    }
+                }
+            }
+            state.rows.forEach { row ->
+                item(key = "row:${row.id}") {
+                    PosterRow(row.displayTitle, vm.rowState(row.id)) {
+                        catalogCards(vm, SCREEN, row.id, row.items, returnFocus, entry = null, onOpen = onOpen)
+                    }
+                }
+            }
+            if (def != null && def.rows.isNotEmpty() && state.rows.isEmpty()) {
+                item(key = "status") {
+                    when {
+                        state.loading -> HRow(modifier = Modifier.padding(top = 24.dp, start = 8.dp)) {
+                            CircularProgressIndicator(color = Palette.Accent)
+                            Text(tr("Загружаем популярное…", "Завантажуємо популярне…"), style = MaterialTheme.typography.titleMedium)
+                        }
+                        else -> Column(Modifier.padding(top = 24.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(tr("Не удалось загрузить популярное", "Не вдалося завантажити популярне"), style = MaterialTheme.typography.titleMedium)
+                            state.error?.let { Text(it, color = Palette.TextDim) }
+                            HRow { TvButton(tr("Повторить", "Повторити"), onClick = { vm.openCategory(def.id, force = true) }, primary = true) }
+                        }
+                    }
+                }
+            }
+            if (def != null) {
+                item(key = "footer") {
+                    Column(Modifier.padding(top = 20.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            tr(
+                                "«Лучшие» — известные фильмы жанра с высокими оценками зрителей и критиков: раздачи найдутся при выборе фильма. " +
+                                    "Ниже — что сейчас популярно на Rutor (по числу раздающих).",
+                                "«Найкращі» — відомі фільми жанру з високими оцінками глядачів і критиків: роздачі знайдуться під час вибору фільму. " +
+                                    "Нижче — що зараз популярне на Rutor (за кількістю тих, хто роздає).",
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Palette.TextDim,
+                        )
+                        if (def.rows.isNotEmpty()) {
+                            HRow(spacing = 16.dp) {
+                                val time = remember(state.fetchedAt) {
+                                    if (state.fetchedAt > 0) SimpleDateFormat("d MMM, HH:mm", Locale(Lang.code)).format(Date(state.fetchedAt)) else null
+                                }
+                                Text(
+                                    when {
+                                        state.loading -> tr("Обновляем списки…", "Оновлюємо списки…")
+                                        time != null -> tr("Популярное обновлено $time", "Популярне оновлено $time") +
+                                            (state.error?.let { tr(" (не удалось обновить: $it)", " (не вдалося оновити: $it)") } ?: "")
+                                        else -> ""
+                                    },
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = Palette.TextDim,
+                                )
+                                TvButton(tr("Обновить", "Оновити"), onClick = { vm.openCategory(def.id, force = true) })
+                            }
                         }
                     }
                 }

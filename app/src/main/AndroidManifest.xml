@@ -63,6 +63,12 @@
             android:exported="false"
             android:theme="@style/Theme.TorrKino.Player" />
 
+        <activity
+            android:name=".player.TrailerActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
+            android:exported="false"
+            android:theme="@style/Theme.TorrKino.Player" />
+
         <receiver
             android:name=".update.UpdateReceiver"
             android:exported="false" />

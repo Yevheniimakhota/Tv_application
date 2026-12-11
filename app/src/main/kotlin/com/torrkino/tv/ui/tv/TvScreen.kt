@@ -50,6 +50,7 @@ import com.torrkino.core.tv.TvGroup
 import com.torrkino.core.tv.visibleGroups
 import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.graph
+import com.torrkino.tv.ui.components.RowsScroll
 import com.torrkino.tv.ui.components.collectFocusVisibleAsState
 import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.FocusEntry
@@ -103,48 +104,50 @@ fun TvScreen(vm: TvViewModel, entry: FocusEntry, onOpen: (TvChannel) -> Unit) {
     }
     LaunchedEffect(Unit) { vm.refresh() }
 
-    LazyColumn(
-        state = vm.list,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
-    ) {
-        if (groups.isEmpty()) {
-            item(key = "empty") {
-                Text(
-                    tr("Список каналов пуст. Каналы задаются в файле config/tv.json на GitHub.", "Список каналів порожній. Канали задаються у файлі config/tv.json на GitHub."),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = Palette.TextDim,
-                    modifier = Modifier.padding(top = 24.dp, start = 8.dp),
-                )
-            }
-        }
-        itemsIndexed(groups, key = { _, g -> "group:" + g.id }) { gi, group ->
-            PosterRow(group.displayTitle, vm.rowState(group.id)) {
-                items(group.channels, key = { it.id }) { ch ->
-                    val first = gi == 0 && ch === group.channels.first()
-                    ChannelCard(
-                        channel = ch,
-                        nowNext = epg.nowNext(ch.id, now),
-                        now = now,
-                        onClick = { onOpen(ch) },
-                        modifier = focusEntryModifier(entry.takeIf { first }),
+    RowsScroll {
+        LazyColumn(
+            state = vm.list,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
+        ) {
+            if (groups.isEmpty()) {
+                item(key = "empty") {
+                    Text(
+                        tr("Список каналов пуст. Каналы задаются в файле config/tv.json на GitHub.", "Список каналів порожній. Канали задаються у файлі config/tv.json на GitHub."),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Palette.TextDim,
+                        modifier = Modifier.padding(top = 24.dp, start = 8.dp),
                     )
                 }
             }
-        }
-        if (groups.isNotEmpty()) {
-            item(key = "hint") {
-                Text(
-                    tr(
-                        "Только официальные бесплатные трансляции. Каналы TVP в прямом эфире доступны в Польше; " +
-                            "часть украинских каналов идёт через официальные эфиры на YouTube.",
-                        "Лише офіційні безкоштовні трансляції. Канали TVP у прямому ефірі доступні в Польщі; " +
-                            "частина українських каналів іде через офіційні ефіри на YouTube.",
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Palette.TextDim,
-                    modifier = Modifier.padding(top = 14.dp, start = 8.dp),
-                )
+            itemsIndexed(groups, key = { _, g -> "group:" + g.id }) { gi, group ->
+                PosterRow(group.displayTitle, vm.rowState(group.id)) {
+                    items(group.channels, key = { it.id }) { ch ->
+                        val first = gi == 0 && ch === group.channels.first()
+                        ChannelCard(
+                            channel = ch,
+                            nowNext = epg.nowNext(ch.id, now),
+                            now = now,
+                            onClick = { onOpen(ch) },
+                            modifier = focusEntryModifier(entry.takeIf { first }),
+                        )
+                    }
+                }
+            }
+            if (groups.isNotEmpty()) {
+                item(key = "hint") {
+                    Text(
+                        tr(
+                            "Только официальные бесплатные трансляции. Каналы TVP в прямом эфире доступны в Польше; " +
+                                "часть украинских каналов идёт через официальные эфиры на YouTube.",
+                            "Лише офіційні безкоштовні трансляції. Канали TVP у прямому ефірі доступні в Польщі; " +
+                                "частина українських каналів іде через офіційні ефіри на YouTube.",
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Palette.TextDim,
+                        modifier = Modifier.padding(top = 14.dp, start = 8.dp),
+                    )
+                }
             }
         }
     }

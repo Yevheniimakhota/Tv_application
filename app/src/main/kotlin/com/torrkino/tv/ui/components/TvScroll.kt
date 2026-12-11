@@ -1,0 +1,65 @@
+package com.torrkino.tv.ui.components
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+
+/**
+ * Интерфейс на телевизоре рассчитан на экран 960×540 dp с обычным размером шрифта.
+ * У многих ТВ и проекторов в настройках стоит крупный шрифт или другой масштаб экрана — тогда вкладки
+ * не помещаются в строку, а ряды карточек обрезаются снизу. Поэтому на ТВ масштаб приводится к 960×540,
+ * а системное увеличение шрифта не применяется (текст и так рассчитан на просмотр с дивана).
+ */
+fun tvDensity(base: Density, widthDp: Int, heightDp: Int): Density {
+    val widthPx = widthDp * base.density
+    val heightPx = heightDp * base.density
+    // Экран «стоит» вертикально (так на ТВ не бывает) — масштаб не трогаем
+    if (widthPx <= 0f || heightPx <= 0f || widthPx < heightPx) return Density(base.density, 1f)
+    val d = minOf(widthPx / TV_WIDTH_DP, heightPx / TV_HEIGHT_DP)
+    return Density(d, fontScale = 1f)
+}
+
+private const val TV_WIDTH_DP = 960f
+private const val TV_HEIGHT_DP = 540f
+
+/** Как прокручивать ряды карточек внутри списка рядов (обычное поведение платформы). */
+@OptIn(ExperimentalFoundationApi::class)
+private val LocalRowScrollSpec = staticCompositionLocalOf<BringIntoViewSpec?> { null }
+
+/**
+ * Список рядов карточек на ТВ: когда фокус переходит в другой ряд, этот ряд прокручивается к верху экрана
+ * (его заголовок и карточки видны целиком, ниже выглядывает следующий ряд), а не останавливается
+ * «впритык» у нижнего края с обрезанными подписями. На телефоне список листается пальцем — как обычно.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun RowsScroll(content: @Composable () -> Unit) {
+    if (LocalUi.current.phone) {
+        content()
+        return
+    }
+    val platform = LocalBringIntoViewSpec.current
+    // Карточка — ниже заголовка ряда (≈ 36 dp) и запаса под увеличение в фокусе (10 dp)
+    val pivot = with(LocalDensity.current) { 46.dp.toPx() }
+    val spec = remember(pivot) {
+        object : BringIntoViewSpec {
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = offset - pivot
+        }
+    }
+    CompositionLocalProvider(LocalBringIntoViewSpec provides spec, LocalRowScrollSpec provides platform, content = content)
+}
+
+/** Горизонтальный ряд внутри [RowsScroll]: прокручивается, как обычно. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun PlatformScroll(content: @Composable () -> Unit) {
+    val platform = LocalRowScrollSpec.current
+    if (platform == null) content() else CompositionLocalProvider(LocalBringIntoViewSpec provides platform, content = content)
+}

@@ -44,6 +44,7 @@ import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -63,6 +64,7 @@ import com.torrkino.tv.player.PlayerActivity
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.LocalUi
+import com.torrkino.tv.ui.components.tvDensity
 import com.torrkino.tv.ui.components.TvFocusable
 import com.torrkino.tv.ui.components.UiLayout
 import com.torrkino.tv.ui.details.DetailsScreen
@@ -70,7 +72,6 @@ import com.torrkino.tv.ui.home.CatalogViewModel
 import com.torrkino.tv.ui.home.CategoriesScreen
 import com.torrkino.tv.ui.home.ForYouScreen
 import com.torrkino.tv.ui.home.HomeScreen
-import com.torrkino.tv.ui.home.NewScreen
 import com.torrkino.tv.ui.home.toCardInfo
 import com.torrkino.tv.ui.search.SearchScreen
 import com.torrkino.tv.ui.search.SearchViewModel
@@ -89,7 +90,6 @@ import kotlinx.coroutines.launch
 
 private enum class Tab(private val ru: String, private val uk: String) {
     HOME("Главная", "Головна"),
-    NEW("Новые фильмы", "Нові фільми"),
     CATEGORIES("Категории", "Категорії"),
     FOR_YOU("Для вас", "Для вас"),
     TV("ТВ", "ТБ"),
@@ -133,10 +133,16 @@ class MainActivity : ComponentActivity() {
         // Телефон: экранная клавиатура сдвигает интерфейс, а не закрывает результаты поиска
         if (!tv) window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         setContent {
-            val width = LocalConfiguration.current.screenWidthDp
+            val conf = LocalConfiguration.current
+            val width = conf.screenWidthDp
             val ui = remember(tv, width) { UiLayout(phone = !tv, compact = !tv && width < 600) }
+            // Телевизор: масштаб 960×540 dp и обычный шрифт, что бы ни стояло в настройках экрана ТВ
+            val base = LocalDensity.current
+            val density = remember(tv, base, width, conf.screenHeightDp) {
+                if (tv) tvDensity(base, width, conf.screenHeightDp) else base
+            }
             TorrKinoTheme(phone = !tv) {
-                CompositionLocalProvider(LocalUi provides ui) {
+                CompositionLocalProvider(LocalUi provides ui, LocalDensity provides density) {
                     Box(Modifier.fillMaxSize().background(Palette.Background)) {
                         AppRoot()
                     }
@@ -226,13 +232,6 @@ private fun AppRoot() {
                         entry = contentEntry,
                         onOpen = { push(Screen.Details(it)) },
                         onResume = { push(Screen.Resume(it)) },
-                    )
-
-                    Tab.NEW -> NewScreen(
-                        vm = catalogVm,
-                        takeFocus = restoreFocus,
-                        entry = contentEntry,
-                        onOpen = { push(Screen.Details(it)) },
                     )
 
                     Tab.CATEGORIES -> CategoriesScreen(
@@ -342,8 +341,9 @@ private fun TabBar(
     var pending by remember { mutableStateOf<Job?>(null) }
     val ui = LocalUi.current
     val edge = ui.edge(36.dp)
-    // На телефоне вкладки не помещаются в ширину экрана — их ряд прокручивается пальцем
-    val scroll = if (ui.phone) Modifier.horizontalScroll(rememberScrollState()) else Modifier
+    // Вкладки — всегда в одну строку. Если не помещаются (телефон, крупный шрифт), ряд прокручивается:
+    // пальцем или сам, когда фокус уходит на вкладку за краем экрана
+    val scroll = Modifier.horizontalScroll(rememberScrollState())
     HRow(
         spacing = if (ui.compact) 6.dp else 10.dp,
         wrap = false,
@@ -356,6 +356,8 @@ private fun TabBar(
             "ТоррКино",
             style = MaterialTheme.typography.headlineSmall,
             color = Palette.Accent,
+            maxLines = 1,
+            softWrap = false,
             modifier = Modifier.padding(end = if (ui.compact) 6.dp else 18.dp),
         )
         // Сверху из списка фокус попадает на текущую вкладку, а не на ближайшую к карточке.
@@ -394,7 +396,7 @@ private fun TabBar(
                             }
                         },
                 ) {
-                    Text(t.title, style = MaterialTheme.typography.titleMedium)
+                    Text(t.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, softWrap = false)
                 }
             }
         }

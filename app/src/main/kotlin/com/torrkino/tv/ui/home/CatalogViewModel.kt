@@ -7,10 +7,12 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.core.catalog.CatalogRow
+import com.torrkino.core.catalog.FilmRatings
 import com.torrkino.core.catalog.CategoryDef
 import com.torrkino.core.catalog.MovieDetails
 import com.torrkino.core.catalog.RecommendationRow
 import com.torrkino.core.catalog.ReleaseDate
+import com.torrkino.core.catalog.filmRef
 import com.torrkino.core.catalog.releaseKey
 import com.torrkino.tv.data.CardInfo
 import com.torrkino.tv.data.WatchEntry
@@ -59,8 +61,11 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     /** Описания фильмов по адресу страницы раздачи. Карточки перерисовываются по мере загрузки. */
     val details = mutableStateMapOf<String, MovieDetails>()
 
-    /** Даты выхода фильмов по IMDb ID / ID Кинопоиска (для «Новых фильмов» и карточки фильма). */
+    /** Даты выхода фильмов по IMDb ID / ID Кинопоиска (для ряда новинок и карточки фильма). */
     val releaseDates = mutableStateMapOf<String, ReleaseDate>()
+
+    /** Оценки (Кинопоиск, IMDb, Rotten Tomatoes) по IMDb ID / ID Кинопоиска. */
+    val ratings = mutableStateMapOf<String, FilmRatings>()
 
     private val _category = MutableStateFlow(CategoryUiState())
     val category: StateFlow<CategoryUiState> = _category
@@ -73,11 +78,10 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     /** Позиции прокрутки сохраняются, пока открыты другие экраны. */
     val homeList = LazyListState()
     val forYouList = LazyListState()
-    val newList = LazyListState()
     val categoryList = LazyListState()
     val categoryChips = LazyListState()
 
-    /** «Новые фильмы»: скрывать фильмы, у которых есть только экранки. */
+    /** Ряд новинок: скрывать фильмы, у которых есть только экранки. */
     private val _hideCam = MutableStateFlow(graph.prefs.hideCamNew)
     val hideCam: StateFlow<Boolean> = _hideCam
 
@@ -96,11 +100,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
     private var detailsJob: Job? = null
     private var extraJob: Job? = null
     private var recoJob: Job? = null
-    private var tabJob: Job? = null
     private var categoryJob: Job? = null
-
-    /** Открытая вкладка со своими рядами ("new") — её описания грузятся в первую очередь. */
-    private var activeTab: String? = null
 
     init {
         viewModelScope.launch {
@@ -116,6 +116,10 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
                     known.mapNotNull { (_, d) -> d.releaseKey()?.let { k -> graph.releaseDates.cached(k)?.let { k to it } } }
                 }
                 releaseDates.putAll(dates)
+                val known2 = withContext(Dispatchers.IO) {
+                    known.mapNotNull { (_, d) -> d.releaseKey()?.let { k -> graph.ratings.cached(k)?.let { k to it } } }
+                }
+                ratings.putAll(known2)
                 recompute()
             }
             load(force = false)
@@ -144,7 +148,6 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
                     )
                 }
                 loadDetails(_state.value.rows)
-                activeTab?.let { loadTabDetails(it) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -163,44 +166,17 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
         extraJob = null
         detailsJob = viewModelScope.launch {
             val home = rows.filter { it.home }
+            // У новинок на карточках — дата выхода фильма
+            val fresh = home.filter { it.newReleases }.flatMap { it.items }
             loadWave(home.flatMap { it.items.take(7) }, parallel = 3)
+            loadDates(fresh.take(7))
             recompute()
             // Остальное — когда первые минуты навигации позади
             delay(15_000)
             loadWave(home.flatMap { it.items.drop(7) }, parallel = 2)
+            loadDates(fresh)
             recompute()
             loadExtraDetails()
-        }
-    }
-
-    /**
-     * Открыли вкладку со своими рядами («Новые фильмы»): списки старше часа обновляются,
-     * постеры видимых карточек грузятся сразу.
-     */
-    fun openTab(tab: String) {
-        activeTab = tab
-        val s = _state.value
-        if (!s.loading && s.fetchedAt > 0 && System.currentTimeMillis() - s.fetchedAt > TAB_REFRESH_MS) {
-            load(force = true)
-        } else {
-            loadTabDetails(tab)
-        }
-    }
-
-    fun closeTab(tab: String) {
-        if (activeTab == tab) activeTab = null
-    }
-
-    private fun loadTabDetails(tab: String) {
-        tabJob?.cancel()
-        val rows = _state.value.rows.filter { it.tab == tab }
-        if (rows.isEmpty()) return
-        // «Новые фильмы»: на карточках — дата выхода фильма
-        val dates = tab == "new"
-        tabJob = viewModelScope.launch {
-            loadWave(rows.flatMap { it.items.take(8) }, parallel = 3, dates = dates)
-            delay(5_000)
-            loadWave(rows.flatMap { it.items.drop(8) }, parallel = 2, dates = dates)
         }
     }
 
@@ -215,7 +191,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private suspend fun loadWave(items: List<CatalogItem>, parallel: Int, dates: Boolean = false) {
+    private suspend fun loadWave(items: List<CatalogItem>, parallel: Int) {
         val pending = ConcurrentHashMap<String, MovieDetails>()
         fun flush() {
             if (pending.isEmpty()) return
@@ -240,8 +216,22 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
             flusher.cancel()
             flush()
         }
-        if (dates) loadDates(items)
+        // Оценки — в фоне, не задерживая следующие шаги
+        viewModelScope.launch { loadRatings(items) }
     }
+
+    /** Оценки для карточек с загруженным описанием. */
+    private suspend fun loadRatings(items: List<CatalogItem>) {
+        val refs = items.mapNotNull { i -> detailsOf(i)?.filmRef(series = i.kind == "series") }
+            .filter { r -> r.key != null && r.key !in ratings }
+        if (refs.isEmpty()) return
+        val found = withContext(Dispatchers.Default) { graph.ratings.load(refs) }
+        val changed = found.filter { (k, v) -> ratings[k] != v }
+        if (changed.isNotEmpty()) ratings.putAll(changed)
+    }
+
+    /** Оценки фильма, если известны. */
+    fun ratingOf(item: CatalogItem): FilmRatings? = detailsOf(item)?.releaseKey()?.let { ratings[it] }
 
     /** Даты выхода для карточек с загруженным описанием (одним запросом на десятки фильмов). */
     private suspend fun loadDates(items: List<CatalogItem>) {
@@ -284,6 +274,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
         val k = detailsKey(item)
         if (details[k] != null) {
             if (releaseOf(item) == null) viewModelScope.launch { loadDates(listOf(item)) }
+            if (ratingOf(item) == null) viewModelScope.launch { loadRatings(listOf(item)) }
             return
         }
         viewModelScope.launch {
@@ -298,6 +289,7 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
             } ?: return@launch
             details[k] = d
             if (item.detailsUrl == null) graph.history.enrich(item.key, d.genres, d.posterUrl)
+            launch { loadRatings(listOf(item)) }
             loadDates(listOf(item))
         }
     }
@@ -394,9 +386,14 @@ class CatalogViewModel(app: Application) : AndroidViewModel(app) {
 
     fun removeFromHistory(key: String) = graph.history.remove(key)
 
+    /** Новинки появляются каждый час: при открытии Главной списки старше часа обновляются. */
+    fun refreshIfStale() {
+        val s = _state.value
+        if (!s.loading && s.fetchedAt > 0 && System.currentTimeMillis() - s.fetchedAt > REFRESH_MS) load(force = true)
+    }
+
     companion object {
-        /** Новинки появляются каждый час: при открытии вкладки списки старше часа обновляются. */
-        private const val TAB_REFRESH_MS = 60 * 60_000L
+        private const val REFRESH_MS = 60 * 60_000L
     }
 }
 

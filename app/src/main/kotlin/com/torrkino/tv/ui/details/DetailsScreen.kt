@@ -29,18 +29,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.torrkino.core.catalog.CatalogItem
+import com.torrkino.core.catalog.FilmRatings
+import com.torrkino.core.catalog.ratingLabel
 import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.player.TrailerActivity
 import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.PosterRow
 import com.torrkino.tv.ui.components.Tag
+import com.torrkino.tv.ui.components.ratingColor
 import com.torrkino.tv.ui.components.TvButton
 import com.torrkino.tv.ui.home.CatalogViewModel
 import com.torrkino.tv.ui.home.catalogCards
@@ -60,6 +66,7 @@ fun DetailsScreen(
     onResume: (WatchEntry) -> Unit,
     onOpen: (CatalogItem) -> Unit,
 ) {
+    val context = LocalContext.current
     val history by vm.history.collectAsStateWithLifecycle()
     val entry = remember(history, item.key) { history.firstOrNull { it.key == item.key } }
     val d = vm.detailsOf(item)
@@ -124,6 +131,13 @@ fun DetailsScreen(
                         modifier = Modifier.focusRequester(mainFocus),
                     )
                 }
+                // Трейлер с YouTube (ищется по названию и году)
+                TvButton(
+                    tr("▶ Трейлер", "▶ Трейлер"),
+                    onClick = {
+                        context.startActivity(TrailerActivity.intent(context, item.title, item.originalTitle, item.year, item.kind == "series"))
+                    },
+                )
                 if (entry != null) {
                     TvButton(tr("Убрать из истории", "Прибрати з історії"), onClick = { vm.removeFromHistory(item.key) })
                 }
@@ -131,13 +145,16 @@ fun DetailsScreen(
             val info: @Composable (Modifier) -> Unit = { m ->
                 Column(m, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(item.title, style = MaterialTheme.typography.headlineMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    val ratings = vm.ratingOf(item)?.takeIf { !it.isEmpty }
                     val line = listOfNotNull(
                         item.originalTitle,
                         item.year?.toString(),
                         if (item.kind == "series") tr("сериал", "серіал") else tr("фильм", "фільм"),
-                        d?.takeIf { (it.votes ?: 0) >= 3 }?.rating?.let { tr("★ $it на Rutor", "★ $it на Rutor") },
+                        // Оценка зрителей Rutor — только если других оценок нет
+                        d?.takeIf { ratings == null && (it.votes ?: 0) >= 3 }?.rating?.let { tr("★ $it на Rutor", "★ $it на Rutor") },
                     ).joinToString("  ·  ")
                     Text(line, style = MaterialTheme.typography.titleMedium, color = Palette.TextDim)
+                    ratings?.let { RatingsLine(it) }
                     // Дата выхода (премьера) — из Wikidata по IMDb / Кинопоиску со страницы раздачи
                     vm.releaseOf(item)?.let { r -> releaseFullLabel(r.year, r.month, r.day) }?.let {
                         Text(tr("Премьера: ", "Прем'єра: ") + it, style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
@@ -196,4 +213,40 @@ fun DetailsScreen(
             }
         }
     }
+}
+
+/** Оценки фильма: Кинопоиск, IMDb, Rotten Tomatoes (доля положительных рецензий критиков). */
+@Composable
+private fun RatingsLine(r: FilmRatings) {
+    HRow(spacing = 18.dp, wrap = true) {
+        r.kp?.let { RatingPill(tr("Кинопоиск", "Кінопошук"), ratingLabel(it), ratingColor(it), r.kpVotes) }
+        r.imdb?.let { RatingPill("IMDb", ratingLabel(it), ratingColor(it), r.imdbVotes) }
+        r.rt?.let { RatingPill("Rotten Tomatoes", "$it%", ratingColor(it / 10.0), null) }
+    }
+}
+
+@Composable
+private fun RatingPill(name: String, value: String, color: Color, votes: Int?) {
+    HRow(spacing = 6.dp) {
+        Box(
+            Modifier
+                .clip(RoundedCornerShape(6.dp))
+                .background(color)
+                .padding(horizontal = 7.dp, vertical = 2.dp),
+        ) {
+            Text(value, style = MaterialTheme.typography.titleSmall, color = Color.White)
+        }
+        Text(
+            name + (votes?.let { " · " + votesLabel(it) } ?: ""),
+            style = MaterialTheme.typography.bodyMedium,
+            color = Palette.TextDim,
+        )
+    }
+}
+
+/** «1,2 млн», «85 тыс.», «640» голосов. */
+private fun votesLabel(n: Int): String = when {
+    n >= 1_000_000 -> String.format(java.util.Locale.US, "%.1f", n / 1_000_000.0).replace('.', ',') + tr(" млн", " млн")
+    n >= 1_000 -> "${n / 1_000}" + tr(" тыс.", " тис.")
+    else -> "$n"
 }

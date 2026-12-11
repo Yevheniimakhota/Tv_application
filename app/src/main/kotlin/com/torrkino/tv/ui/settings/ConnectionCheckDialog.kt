@@ -84,7 +84,7 @@ fun AppGraph.connectionTargets(): List<CheckTarget> {
         val enabled = prefs.isTrackerEnabled(def.id, def.enabled)
         val purpose = buildString {
             append(
-                if (def.id == cfg.catalog.tracker) tr("Главная, Новые фильмы, Категории и поиск", "Головна, Нові фільми, Категорії та пошук")
+                if (def.id == cfg.catalog.tracker) tr("Главная, Категории и поиск", "Головна, Категорії та пошук")
                 else tr("поиск", "пошук"),
             )
             if (!enabled) append(tr(" · выключен", " · вимкнено"))

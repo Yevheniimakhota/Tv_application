@@ -1,5 +1,6 @@
 package com.torrkino.tv.data
 
+import com.torrkino.tv.ui.Device
 import com.torrkino.core.util.tr
 import android.content.Context
 import android.content.SharedPreferences
@@ -113,7 +114,7 @@ class AppPrefs(context: Context) {
 
     // ----- служебное
 
-    /** «Новые фильмы»: скрывать фильмы, у которых есть только экранки (CAM, TS). */
+    /** Ряд новинок на Главной: скрывать фильмы, у которых есть только экранки (CAM, TS). */
     var hideCamNew: Boolean
         get() = p.getBoolean("hide_cam_new", true)
         set(v) = p.edit().putBoolean("hide_cam_new", v).apply()
@@ -128,6 +129,11 @@ class AppPrefs(context: Context) {
         get() = p.getString("language", null)
             ?: if (java.util.Locale.getDefault().language == "uk") "uk" else "ru"
         set(v) = p.edit().putString("language", v).apply()
+
+    /** Телефон: как держать экран в плеере — landscape (горизонтально), portrait (вертикально), auto (как держите телефон). */
+    var playerOrientation: String
+        get() = p.getString("player_orientation", null) ?: Device.ORIENT_LANDSCAPE
+        set(v) = p.edit().putString("player_orientation", v).apply()
 
     /** Вид интерфейса: auto — по устройству, tv — телевизор, phone — телефон. */
     var uiMode: String
