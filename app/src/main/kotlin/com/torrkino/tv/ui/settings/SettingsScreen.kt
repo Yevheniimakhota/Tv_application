@@ -55,6 +55,7 @@ import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.SectionTitle
 import com.torrkino.tv.ui.components.TvButton
 import com.torrkino.tv.ui.components.TvChip
+import com.torrkino.tv.ui.components.TvSwitch
 import com.torrkino.tv.ui.theme.Palette
 import com.torrkino.tv.web.BrowserActivity
 import kotlinx.coroutines.delay
@@ -72,6 +73,7 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
     val engineWarning by graph.engine.warning.collectAsStateWithLifecycle()
     val configs by graph.configs.configs.collectAsStateWithLifecycle()
     var loginFor by remember { mutableStateOf<TrackerDefinition?>(null) }
+    var showCheck by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     val firstFocus = remember { FocusRequester() }
     // Вход через встроенный браузер (сайт включил проверку Cloudflare)
@@ -137,6 +139,50 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
                     tr(
                         "Названия фильмов и описания показываются так, как они написаны на трекерах (по-русски).",
                         "Назви фільмів та описи показуються так, як вони написані на трекерах (російською).",
+                    ),
+                    color = Palette.TextDim,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+
+        // ---------------- сеть
+        item(key = "network") {
+            val t = tick
+            val secure = remember(t) { prefs.secureDns }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionTitle(tr("Сеть", "Мережа"))
+                HRow {
+                    TvSwitch(
+                        tr("Защищённый DNS", "Захищений DNS"),
+                        checked = secure,
+                        onClick = {
+                            graph.setSecureDns(!secure)
+                            tick++
+                            message = if (!secure) {
+                                tr(
+                                    "Защищённый DNS включён. Если Главная не загрузилась — нажмите на ней «Повторить».",
+                                    "Захищений DNS увімкнено. Якщо Головна не завантажилася — натисніть на ній «Повторити».",
+                                )
+                            } else {
+                                tr("Защищённый DNS выключен", "Захищений DNS вимкнено")
+                            }
+                        },
+                        onLabel = tr("ВКЛ", "УВІМК"),
+                        offLabel = tr("ВЫКЛ", "ВИМК"),
+                    )
+                    TvButton(tr("Проверка связи", "Перевірка зв'язку"), onClick = { showCheck = true })
+                }
+                Text(
+                    tr(
+                        "Если сайты не открываются (например, в Украине мобильные операторы блокируют российские сайты), " +
+                            "включите «Защищённый DNS»: адреса сайтов будут узнаваться у Cloudflare или Google по шифрованному " +
+                            "каналу, а не у оператора. «Проверка связи» покажет, какие сайты открываются, почему не открываются " +
+                            "остальные и поможет ли защищённый DNS. Если сайт заблокирован по адресу, поможет только VPN.",
+                        "Якщо сайти не відкриваються (наприклад, в Україні мобільні оператори блокують російські сайти), " +
+                            "увімкніть «Захищений DNS»: адреси сайтів визначатимуться через Cloudflare або Google шифрованим " +
+                            "каналом, а не через оператора. «Перевірка зв'язку» покаже, які сайти відкриваються, чому не відкриваються " +
+                            "інші та чи допоможе захищений DNS. Якщо сайт заблоковано за адресою, допоможе лише VPN.",
                     ),
                     color = Palette.TextDim,
                     style = MaterialTheme.typography.bodyMedium,
@@ -370,6 +416,8 @@ fun SettingsScreen(updateVm: UpdateViewModel, takeFocus: Boolean = false) {
             )
         }
     }
+
+    if (showCheck) ConnectionCheckDialog(onDismiss = { showCheck = false; tick++ })
 
     loginFor?.let { def ->
         LoginDialog(

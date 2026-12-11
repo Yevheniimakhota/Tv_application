@@ -17,7 +17,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -33,6 +35,7 @@ import com.torrkino.tv.ui.components.PosterCard
 import com.torrkino.tv.ui.components.PosterRow
 import com.torrkino.tv.ui.components.TvButton
 import com.torrkino.tv.ui.components.focusEntryModifier
+import com.torrkino.tv.ui.settings.ConnectionCheckDialog
 import com.torrkino.tv.ui.theme.Palette
 import com.torrkino.tv.ui.torrent.formatTime
 import kotlinx.coroutines.delay
@@ -55,6 +58,8 @@ fun HomeScreen(
     val history by vm.history.collectAsStateWithLifecycle()
     val resume = remember(history) { history.filter { it.canResume }.take(15) }
     val returnFocus = remember { FocusRequester() }
+    var showCheck by remember { mutableStateOf(false) }
+    if (showCheck) ConnectionCheckDialog(onDismiss = { showCheck = false })
 
     // Вернулись с карточки фильма — фокус на ту же карточку
     LaunchedEffect(Unit) {
@@ -85,7 +90,11 @@ fun HomeScreen(
                     else -> Column(Modifier.padding(top = 30.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(tr("Не удалось загрузить популярное", "Не вдалося завантажити популярне"), style = MaterialTheme.typography.titleMedium)
                         state.error?.let { Text(it, color = Palette.TextDim) }
-                        HRow { TvButton(tr("Повторить", "Повторити"), onClick = { vm.load(force = true) }, primary = true) }
+                        HRow {
+                            TvButton(tr("Повторить", "Повторити"), onClick = { vm.load(force = true) }, primary = true)
+                            // Сайт не открывается — проверить, не блокирует ли его оператор
+                            TvButton(tr("Проверка связи", "Перевірка зв'язку"), onClick = { showCheck = true })
+                        }
                     }
                 }
             }

@@ -19,6 +19,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.io.File
 import java.util.Calendar
 import java.util.concurrent.ConcurrentHashMap
@@ -367,6 +368,19 @@ class CatalogService(
         if (url == null) return null
         loadDetails()
         return details[url]
+    }
+
+    /**
+     * Сайты, с которых берутся постеры (по описаниям из кэша): самые частые первыми,
+     * по одному адресу картинки на сайт. Для «Проверки связи».
+     */
+    fun posterSamples(max: Int): List<Pair<String, String>> {
+        loadDetails()
+        return details.values.mapNotNull { d -> d.posterUrl?.let { u -> u.toHttpUrlOrNull()?.host?.let { it to u } } }
+            .groupBy({ it.first }, { it.second })
+            .entries.sortedByDescending { it.value.size }
+            .take(max)
+            .map { it.key to it.value.first() }
     }
 
     /**

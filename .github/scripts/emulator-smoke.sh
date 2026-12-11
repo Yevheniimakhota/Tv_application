@@ -395,6 +395,37 @@ adb logcat -d -s TorrKinoLive:I > "$OUT/live.txt" || true
 key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 2
 shot 36-settings
+log "Сеть: «Проверка связи» и «Защищённый DNS»"
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+sleep 1
+shot 36a-settings-network
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_CENTER
+sleep 30
+shot 36b-connection-check
+for k in $(seq 1 6); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.5; done
+sleep 1
+shot 36c-connection-check-down
+adb logcat -d -s TorrKinoNet:I > "$OUT/net.txt" || true
+net_lines=$(grep -c "TorrKinoNet" "$OUT/net.txt" || true)
+log "Проверка связи: строк результата — $net_lines"
+if [ "${net_lines:-0}" -lt 3 ]; then
+  log "ОШИБКА: «Проверка связи» не показала результаты"
+  FAIL=1
+fi
+# Наверх к кнопкам окна, вправо до переключателя «Защищённый DNS» и включить (проверка запустится заново)
+for k in $(seq 1 8); do adb shell input keyevent KEYCODE_DPAD_UP; sleep 0.4; done
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_CENTER
+sleep 30
+shot 36d-secure-dns-on
+key KEYCODE_BACK
+sleep 2
+shot 36e-settings-after-check
+adb logcat -d -s TorrKinoNet:I > "$OUT/net.txt" || true
+if ! grep -q "secure dns = true" "$OUT/net.txt"; then
+  log "ОШИБКА: «Защищённый DNS» не включился"
+  FAIL=1
+fi
+# Дальше приложение работает через защищённый DNS: Главная, Категории и постеры ниже проверяют и его
 for k in $(seq 1 8); do adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4; done
 sleep 1
 shot 37-settings-down

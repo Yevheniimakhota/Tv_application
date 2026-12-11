@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "trackers": [
     {
       "id": "jacred",
@@ -165,6 +165,51 @@
         }
       },
       "resolve": { "magnetSelector": "a[href^='magnet:']", "allowTorrentDownload": true }
+    },
+    {
+      "id": "toloka",
+      "name": "Toloka",
+      "note": "Украинский трекер: фильмы и сериалы с украинской озвучкой. Нужна бесплатная регистрация на toloka.to", "noteUk": "Український трекер: фільми й серіали з українським озвученням. Потрібна безкоштовна реєстрація на toloka.to",
+      "enabled": true,
+      "requiresLogin": true,
+      "language": "uk",
+      "mirrors": [
+        "https://toloka.to"
+      ],
+      "encoding": "UTF-8",
+      "login": {
+        "path": "/login.php",
+        "fields": {
+          "username": "{username}",
+          "password": "{password}",
+          "autologin": "on",
+          "ssl": "on",
+          "redirect": "",
+          "login": "Вхід"
+        },
+        "successSelector": "a[href*='logout=true']",
+        "errorSelector": "table.forumline table span.gen"
+      },
+      "search": {
+        "path": "/tracker.php?o=1&s=2&nm={query}",
+        "queryStyle": "query",
+        "rows": "table.forumline > tbody > tr[class*=prow]",
+        "loginRequiredSelector": "form[action*='login.php'] input[name='password']",
+        "fields": {
+          "title": { "selector": "td:nth-child(3) > a" },
+          "details": { "selector": "td:nth-child(3) > a", "attr": "href" },
+          "torrentUrl": { "selector": "td:nth-child(6) > a", "attr": "href" },
+          "size": { "selector": "td:nth-child(7)" },
+          "seeders": { "selector": "td:nth-child(10) > b" },
+          "leechers": { "selector": "td:nth-child(11) > b" },
+          "category": { "selector": "td:nth-child(2) > a" }
+        }
+      },
+      "resolve": {
+        "magnetSelector": "a[href^='magnet:']",
+        "allowTorrentDownload": true
+      },
+      "testQuery": "Дюна"
     },
     {
       "id": "megapeer",

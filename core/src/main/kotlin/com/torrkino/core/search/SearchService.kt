@@ -18,7 +18,8 @@ import java.util.concurrent.atomic.AtomicInteger
 /**
  * Поиск сразу по всем включённым трекерам. Медленный или упавший трекер не мешает остальным.
  *
- * Зарубежным трекерам (language = "en") русский запрос не подходит. Для них берётся altQuery
+ * Зарубежным трекерам (language = "en") русский запрос не подходит.
+ * Украинские (language = "uk") ищутся по украинскому запросу, а если запрос русский — по оригинальному названию. Для них берётся altQuery
  * (оригинальное название, если оно известно — например, из карточки фильма) или название,
  * которое находят русские трекеры: «Интерстеллар / Interstellar» → «Interstellar».
  */
@@ -62,7 +63,12 @@ class SearchService(
         }
         val foreignJobs = foreign.map { client ->
             async {
-                val q = foreignQuery!!.await()
+                val q = when {
+                    // Украинский трекер: украинский запрос — как есть, иначе — оригинальное название или сам запрос
+                    client.def.language == "uk" && hasUkrainianLetters(query) -> query
+                    client.def.language == "uk" -> foreignQuery!!.await() ?: query
+                    else -> foreignQuery!!.await()
+                }
                 if (q == null) {
                     emptyList<TorrentResult>() to TrackerSearchStatus(
                         client.def.id, client.def.name, 0, null,
@@ -77,6 +83,9 @@ class SearchService(
         val usedAlt = foreignQuery?.await()?.takeIf { it != query }
         SearchOutcome(query, dedupe(done.flatMap { it.first }), done.map { it.second }, foreignQuery = usedAlt)
     }
+
+    /** В запросе есть буквы, которых нет в русском: і, ї, є, ґ. */
+    private fun hasUkrainianLetters(s: String): Boolean = s.any { it in "іїєґІЇЄҐ" }
 
     private suspend fun searchOne(client: TrackerClient, query: String): Pair<List<TorrentResult>, TrackerSearchStatus> =
         try {
