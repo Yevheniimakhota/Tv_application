@@ -150,6 +150,12 @@ class TrailerFinder(
             "пародія", "переозвуч", "смешная озвучка", "смішна озвучка",
         )
         private val TRAILER_WORDS = listOf("трейлер", "trailer", "тизер", "teaser", "тізер")
+        /** Трейлеры на других языках (немецкий, испанский и т. п.) — ниже английского оригинала. */
+        private val FOREIGN_WORDS = listOf(
+            "german", "deutsch", "español", "espanol", "castellano", "latino", "subtitulado", "doblado", "français", "francais",
+            "vf ", "vostfr", "italiano", "dublado", "legendado", "türkçe", "turkce", "hindi", "tamil", "telugu", "polski", "lektor",
+            "napisy", "dubbing pl", "nederlands", "magyar", "český", "česky", "日本", "한국", "中文",
+        )
 
         /** Запросы по порядку: по-украински — сначала украинский трейлер, затем русский; у сериала — слово «сериал». */
         fun buildQueries(cfg: TrailersConfig, title: String, originalTitle: String?, year: Int?, series: Boolean, uk: Boolean): List<String> {
@@ -274,6 +280,8 @@ class TrailerFinder(
                 if (!uk && ukText) score -= 2
                 if (!uk && ruText) score += 2
                 if (!uk && Regex("[а-я]").containsMatchIn(raw) && !ukText) score += 1
+                if (FOREIGN_WORDS.any { it in raw }) score -= 3
+                if ("official" in raw || "официальный" in raw || "офіційний" in raw) score += 1
                 if (score <= 0) null else v to score
             }.sortedByDescending { it.second }.map { it.first }.take(5)
         }

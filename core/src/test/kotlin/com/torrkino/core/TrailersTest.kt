@@ -75,6 +75,9 @@ class TrailersTest {
         // «Часть вторая» = «2»: ролик «Дюна 2 — трейлер» подходит
         val short = TrailerFinder.rank(listOf(Trailer("v0000000011", "Дюна 2 — Русский трейлер", 150), Trailer("v0000000012", "Dune 2 Trailer", 150)), names, 2024, uk = false)
         assertEquals(listOf("v0000000011", "v0000000012"), short.map { it.videoId })
+        // Немецкий трейлер — ниже английского официального
+        val en = TrailerFinder.rank(listOf(Trailer("v0000000013", "DUNE 2 Neuer Trailer German Deutsch (2024)", 172), Trailer("v0000000014", "Dune: Part Two | Official Trailer 3", 160)), names, 2024, uk = false)
+        assertEquals(listOf("v0000000014", "v0000000013"), en.map { it.videoId })
         assertEquals("дюна 2", TrailerFinder.sequel("дюна часть вторая"))
         assertEquals("dune 2", TrailerFinder.sequel("dune part two"))
         assertEquals("гарри поттер и дары смерти 1", TrailerFinder.sequel("гарри поттер и дары смерти часть 1"))
