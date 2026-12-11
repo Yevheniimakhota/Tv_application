@@ -38,12 +38,15 @@ import kotlinx.coroutines.launch
  * Трейлер фильма с YouTube во встроенном плеере. Трейлер ищется по названию и году
  * (в украинском интерфейсе — сначала украинский). Пульт: OK — пауза, ◀ ▶ — на 10 секунд,
  * ▼ — другой найденный трейлер, «Назад» — к фильму. Если YouTube не разрешил встроенный показ —
- * следующий трейлер, а если их нет — приложение YouTube (если установлено).
+ * ещё один трейлер, а если и он не пошёл — приложение YouTube (если установлено).
  */
 class TrailerActivity : ComponentActivity() {
     companion object {
         private const val TAG = "TorrKinoTrailer"
-        private const val START_TIMEOUT_MS = 25_000L
+        /** Плеер не начал играть и не грузит видео — значит, YouTube показал свою страницу вместо ролика. */
+        private const val START_TIMEOUT_MS = 15_000L
+        /** Видео грузится (медленная связь) — ждём дольше. */
+        private const val BUFFER_TIMEOUT_MS = 40_000L
         private const val SEEK_SECONDS = 10
         private val YOUTUBE_APPS = listOf("com.google.android.youtube.tv", "com.google.android.youtube.googletv", "com.google.android.youtube")
         private const val EXTRA_TITLE = "title"
@@ -68,6 +71,8 @@ class TrailerActivity : ComponentActivity() {
     private var timeoutJob: Job? = null
     private var infoJob: Job? = null
     private var tv = true
+    /** Сколько трейлеров подряд не открылось во встроенном плеере. */
+    private var failures = 0
 
     private lateinit var root: FrameLayout
     private lateinit var statusBox: LinearLayout
@@ -109,6 +114,7 @@ class TrailerActivity : ComponentActivity() {
                 found.isEmpty() -> showError(tr("Трейлер на YouTube не найден", "Трейлер на YouTube не знайдено"), retry = false)
                 else -> {
                     trailers = found
+                    failures = 0
                     play(0)
                 }
             }
@@ -147,11 +153,22 @@ class TrailerActivity : ComponentActivity() {
         // Плееру YouTube нужен адрес страницы-«владельца»: без него встроенный плеер отказывается играть
         val origin = "https://" + packageName
         w.loadDataWithBaseURL("$origin/", html(t, origin), "text/html", "utf-8", null)
+        startTimeout(START_TIMEOUT_MS)
+    }
+
+    private fun startTimeout(ms: Long) {
         timeoutJob?.cancel()
         timeoutJob = lifecycleScope.launch {
-            delay(START_TIMEOUT_MS)
+            delay(ms)
+            Log.w(TAG, "not started in ${ms / 1000} s: ${trailers.getOrNull(index)?.videoId}")
             failed(tr("Трейлер не запустился", "Трейлер не запустився"), allowApp = true)
         }
+    }
+
+    /** Ещё раз с первого трейлера (кнопка на экране ошибки). */
+    private fun retryTrailers() {
+        failures = 0
+        if (trailers.isEmpty()) search() else play(0)
     }
 
     private fun html(t: Trailer, origin: String): String {
@@ -193,7 +210,10 @@ class TrailerActivity : ComponentActivity() {
                     timeoutJob?.cancel()
                     hideStatus()
                 }
-                3 -> if (!playing) showStatus(tr("Загрузка трейлера…", "Завантаження трейлера…"))
+                3 -> if (!playing) {
+                    showStatus(tr("Загрузка трейлера…", "Завантаження трейлера…"))
+                    startTimeout(BUFFER_TIMEOUT_MS)
+                }
                 // Трейлер закончился — обратно к фильму
                 0 -> finish()
                 else -> Unit
@@ -212,11 +232,16 @@ class TrailerActivity : ComponentActivity() {
         }
     }
 
-    /** Трейлер не открылся: следующий найденный, а если их нет — приложение YouTube. */
+    /**
+     * Трейлер не открылся. Встраивание мог запретить владелец одного ролика — тогда пробуем следующий.
+     * Если и он не играет, дело не в ролике (YouTube не пускает встроенный плеер), и остальные тоже не пойдут:
+     * сразу открываем лучший трейлер в приложении YouTube, если оно есть.
+     */
     private fun failed(message: String, allowApp: Boolean) {
         timeoutJob?.cancel()
         if (playing) return
-        if (index + 1 < trailers.size) {
+        failures++
+        if (allowApp && failures < 2 && index + 1 < trailers.size) {
             play(index + 1)
             return
         }
@@ -296,7 +321,7 @@ class TrailerActivity : ComponentActivity() {
         // Ошибка на экране: OK — попробовать ещё раз
         if (statusBox.visibility == View.VISIBLE && statusSpinner.visibility != View.VISIBLE) {
             if (event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || event.keyCode == KeyEvent.KEYCODE_ENTER) {
-                if (trailers.isEmpty()) search() else play(0)
+                retryTrailers()
             }
             return true
         }
@@ -338,7 +363,7 @@ class TrailerActivity : ComponentActivity() {
         }
         statusHint.visibility = View.VISIBLE
         statusBox.visibility = View.VISIBLE
-        if (!tv && retry) statusBox.setOnClickListener { if (trailers.isEmpty()) search() else play(0) } else statusBox.setOnClickListener(null)
+        if (!tv && retry) statusBox.setOnClickListener { retryTrailers() } else statusBox.setOnClickListener(null)
     }
 
     /** Название трейлера и подсказки — на 5 секунд. */
