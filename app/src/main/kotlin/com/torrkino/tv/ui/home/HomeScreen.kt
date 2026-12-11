@@ -30,6 +30,7 @@ import com.torrkino.core.catalog.CatalogItem
 import com.torrkino.core.catalog.CatalogRow
 import com.torrkino.core.util.releaseShortLabel
 import com.torrkino.tv.data.WatchEntry
+import com.torrkino.tv.ui.components.RowsScroll
 import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
@@ -89,59 +90,64 @@ fun HomeScreen(
     // Вход сверху — на первую карточку самого верхнего ряда
     val entryRow = topRows.firstOrNull()?.id ?: if (resume.isNotEmpty()) "resume" else restRows.firstOrNull()?.id
 
-    LazyColumn(
-        state = vm.homeList,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
-    ) {
-        homeRowItems(vm, topRows, entryRow, entry, returnFocus, onOpen)
-        if (resume.isNotEmpty()) {
-            item(key = "resume") {
-                ResumeRow(vm, "home", resume, returnFocus, entry.takeIf { entryRow == "resume" }, onResume)
+    RowsScroll {
+        LazyColumn(
+            state = vm.homeList,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
+        ) {
+            homeRowItems(vm, topRows, entryRow, entry, returnFocus, onOpen)
+            if (resume.isNotEmpty()) {
+                item(key = "resume") {
+                    ResumeRow(vm, "home", resume, returnFocus, entry.takeIf { entryRow == "resume" }, onResume)
+                }
             }
-        }
-        if (!hasRows) {
-            item(key = "status") {
-                when {
-                    state.loading -> HRow(modifier = Modifier.padding(top = 40.dp, start = 8.dp)) {
-                        CircularProgressIndicator(color = Palette.Accent)
-                        Text(tr("Загружаем популярное…", "Завантажуємо популярне…"), style = MaterialTheme.typography.titleMedium)
-                    }
-                    else -> Column(Modifier.padding(top = 30.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(tr("Не удалось загрузить популярное", "Не вдалося завантажити популярне"), style = MaterialTheme.typography.titleMedium)
-                        state.error?.let { Text(it, color = Palette.TextDim) }
-                        HRow {
-                            TvButton(tr("Повторить", "Повторити"), onClick = { vm.load(force = true) }, primary = true)
-                            // Сайт не открывается — проверить, не блокирует ли его оператор
-                            TvButton(tr("Проверка связи", "Перевірка зв'язку"), onClick = { showCheck = true })
+            if (!hasRows) {
+                item(key = "status") {
+                    when {
+                        state.loading -> HRow(modifier = Modifier.padding(top = 40.dp, start = 8.dp)) {
+                            CircularProgressIndicator(color = Palette.Accent)
+                            Text(tr("Загружаем популярное…", "Завантажуємо популярне…"), style = MaterialTheme.typography.titleMedium)
+                        }
+                        else -> Column(Modifier.padding(top = 30.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(tr("Не удалось загрузить популярное", "Не вдалося завантажити популярне"), style = MaterialTheme.typography.titleMedium)
+                            state.error?.let { Text(it, color = Palette.TextDim) }
+                            HRow {
+                                TvButton(tr("Повторить", "Повторити"), onClick = { vm.load(force = true) }, primary = true)
+                                // Сайт не открывается — проверить, не блокирует ли его оператор
+                                TvButton(tr("Проверка связи", "Перевірка зв'язку"), onClick = { showCheck = true })
+                            }
                         }
                     }
                 }
             }
-        }
-        homeRowItems(vm, restRows, entryRow, entry, returnFocus, onOpen)
-        if (hasRows) {
-            item(key = "footer") {
-                HRow(spacing = 16.dp, modifier = Modifier.padding(top = 20.dp, start = 8.dp)) {
-                    val time = remember(state.fetchedAt) {
-                        SimpleDateFormat("d MMM, HH:mm", Locale(Lang.code)).format(Date(state.fetchedAt))
-                    }
-                    Text(
-                        if (state.loading) tr("Обновляем списки…", "Оновлюємо списки…")
-                        else tr("Списки с Rutor, обновлены $time", "Списки з Rutor, оновлено $time") +
-                            (state.error?.let { tr(" (не удалось обновить: $it)", " (не вдалося оновити: $it)") } ?: ""),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = Palette.TextDim,
-                    )
-                    if (camCount > 0 || !hideCam) {
-                        TvChip(
-                            if (hideCam) tr("Экранки в новинках скрыты ($camCount)", "Екранки в новинках приховано ($camCount)")
-                            else tr("Экранки в новинках показаны", "Екранки в новинках показано"),
-                            selected = hideCam,
-                            onClick = { vm.toggleHideCam() },
+            homeRowItems(vm, restRows, entryRow, entry, returnFocus, onOpen)
+            if (hasRows) {
+                item(key = "footer") {
+                    // Подпись — отдельной строкой: длинный текст ошибки не должен сжимать кнопки
+                    Column(Modifier.padding(top = 20.dp, start = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        val time = remember(state.fetchedAt) {
+                            SimpleDateFormat("d MMM, HH:mm", Locale(Lang.code)).format(Date(state.fetchedAt))
+                        }
+                        Text(
+                            if (state.loading) tr("Обновляем списки…", "Оновлюємо списки…")
+                            else tr("Списки с Rutor, обновлены $time", "Списки з Rutor, оновлено $time") +
+                                (state.error?.let { tr(" (не удалось обновить: $it)", " (не вдалося оновити: $it)") } ?: ""),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Palette.TextDim,
                         )
+                        HRow(spacing = 16.dp) {
+                            TvButton(tr("Обновить", "Оновити"), onClick = { vm.load(force = true) })
+                            if (camCount > 0 || !hideCam) {
+                                TvChip(
+                                    if (hideCam) tr("Экранки в новинках скрыты ($camCount)", "Екранки в новинках приховано ($camCount)")
+                                    else tr("Экранки в новинках показаны", "Екранки в новинках показано"),
+                                    selected = hideCam,
+                                    onClick = { vm.toggleHideCam() },
+                                )
+                            }
+                        }
                     }
-                    TvButton(tr("Обновить", "Оновити"), onClick = { vm.load(force = true) })
                 }
             }
         }

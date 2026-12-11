@@ -160,12 +160,14 @@ fun PosterRow(
             color = Palette.Text,
             modifier = Modifier.padding(start = 8.dp, top = 10.dp, bottom = 4.dp),
         )
-        LazyRow(
-            state = state,
-            horizontalArrangement = Arrangement.spacedBy(18.dp),
-            // Запас по краям, чтобы увеличенная карточка в фокусе не обрезалась
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-            content = content,
-        )
+        PlatformScroll {
+            LazyRow(
+                state = state,
+                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                // Запас по краям, чтобы увеличенная карточка в фокусе не обрезалась
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                content = content,
+            )
+        }
     }
 }

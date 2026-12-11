@@ -105,24 +105,8 @@ key KEYCODE_BACK
 sleep 3
 shot 09-back-to-home
 
-log "Вкладки: Новые фильмы, Категории, Для вас, ТВ, Поиск"
+log "Вкладки: Категории, Для вас, ТВ, Поиск"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
-key KEYCODE_DPAD_RIGHT
-# Постеры новинок грузятся при открытии вкладки
-sleep 15
-shot 09a-new-films
-key KEYCODE_DPAD_DOWN
-sleep 1
-shot 09b-new-films-focus
-key KEYCODE_DPAD_DOWN
-sleep 2
-shot 09c-new-films-row2
-key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
-last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
-if [ "$last_tab" != "Новые фильмы" ]; then
-  log "ОШИБКА: вверх со вкладки «Новые фильмы» — фокус на «$last_tab»"
-  FAIL=1
-fi
 log "Категории: кнопки жанров, лучшие и популярное"
 key KEYCODE_DPAD_RIGHT
 # Подборка ищется на трекере, популярное жанра грузится при открытии
@@ -290,7 +274,8 @@ adb shell am start -W -n "$PKG/.ui.MainActivity"
 sleep 12
 shot 30-home-resume-row
 wake
-key KEYCODE_DPAD_DOWN
+# Первый ряд — новинки, второй — «Продолжить просмотр»
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
 sleep 1
 shot 31-resume-focus
 key KEYCODE_DPAD_CENTER
@@ -301,8 +286,8 @@ sleep 3
 shot 33-after-resume
 
 log "Для вас и настройки"
-key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
-key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
 sleep 8
 shot 34-foryou
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
@@ -495,16 +480,13 @@ if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-browser.txt" | grep -q "Process: $PKG
   FAIL=1
 fi
 
-log "Українська: Головна, Нові фільми, Категорії, Налаштування"
+log "Українська: Головна, Категорії, Налаштування"
 adb shell am force-stop "$PKG"
 adb logcat -c || true
 adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_lang uk
 sleep 15
 wake
 shot 55-uk-home
-key KEYCODE_DPAD_RIGHT
-sleep 4
-shot 56-uk-new
 key KEYCODE_DPAD_RIGHT
 sleep 6
 shot 56a-uk-categories
@@ -530,6 +512,43 @@ adb shell am force-stop "$PKG"
 adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_lang ru >/dev/null 2>&1 || true
 sleep 5
 
+log "ТВ с крупным шрифтом и другим масштабом экрана (как бывает в настройках телевизоров)"
+adb shell am force-stop "$PKG"
+adb shell settings put system font_scale 1.3
+adb shell wm density 360
+sleep 3
+adb logcat -c || true
+adb shell am start -W -n "$PKG/.ui.MainActivity"
+sleep 15
+wake
+shot 59-bigfont-home
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+sleep 2
+shot 59a-bigfont-row2
+key KEYCODE_DPAD_DOWN
+sleep 2
+shot 59b-bigfont-row3
+key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 3
+shot 59c-bigfont-settings
+big_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
+log "Крупный шрифт: вкладка в фокусе — «$big_tab»"
+if [ "$big_tab" != "Настройки" ]; then
+  log "ОШИБКА: с крупным шрифтом не дошли до вкладки «Настройки»"
+  FAIL=1
+fi
+adb logcat -d > "$OUT/logcat-bigfont.txt" || true
+if grep -A1 "FATAL EXCEPTION" "$OUT/logcat-bigfont.txt" | grep -q "Process: $PKG"; then
+  log "ОШИБКА: приложение упало с крупным шрифтом"
+  grep -A 30 "FATAL EXCEPTION" "$OUT/logcat-bigfont.txt" | head -n 60
+  FAIL=1
+fi
+adb shell am force-stop "$PKG"
+adb shell settings put system font_scale 1.0
+adb shell wm density reset
+sleep 3
+
 log "Телефон: вид «телефон» на экране телефона, вертикально"
 adb shell am force-stop "$PKG"
 adb shell wm size 1080x2340
@@ -545,8 +564,8 @@ shot 61-phone-home-scrolled
 adb shell input swipe 540 900 540 1900 500
 sleep 2
 wake
-# Первый ряд — «Продолжить просмотр» (если Big Buck Bunny смотрели), фильм — в следующем
-if [ -n "${FILE_ID:-}" ]; then key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; else key KEYCODE_DPAD_DOWN; fi
+# Первый ряд — новинки
+key KEYCODE_DPAD_DOWN
 key KEYCODE_DPAD_CENTER
 sleep 6
 shot 62-phone-details
@@ -557,7 +576,7 @@ key KEYCODE_BACK
 sleep 2
 log "Телефон: вкладки «Категории», «Поиск» и «Настройки» (вкладки прокручиваются)"
 wake
-key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+key KEYCODE_DPAD_RIGHT
 sleep 8
 shot 62b-phone-categories
 key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
