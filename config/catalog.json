@@ -1,20 +1,19 @@
 {
-  "version": 5,
+  "version": 6,
   "tracker": "rutor",
   "rows": "tr:has(a[href^='magnet:'])",
   "maxItemsPerRow": 20,
   "excludeWords": ["трейлер", "trailer", "саундтрек", "soundtrack", "OST", "сборник", "коллекция", "collection", "антология", "дилогия", "трилогия", "квадрология", "пенталогия", "гексалогия"],
   "sections": [
-    {"id": "top_foreign", "title": "Сейчас смотрят: зарубежные фильмы", "titleUk": "Зараз дивляться: зарубіжні фільми", "path": "/top", "header": "Зарубежные фильмы", "kind": "movie"},
-    {"id": "top_series", "title": "Сейчас смотрят: зарубежные сериалы", "titleUk": "Зараз дивляться: зарубіжні серіали", "path": "/top", "header": "Зарубежные сериалы", "kind": "series"},
+    {"id": "new_films", "title": "Новые фильмы и мультфильмы", "titleUk": "Нові фільми та мультфільми", "path": "/browse/0/1/0/0", "morePaths": ["/browse/1/1/0/0", "/browse/0/7/0/0"], "kind": "movie", "recentYears": 1, "skipSeries": true, "sortByDate": true, "newReleases": true, "maxItems": 50},
+    {"id": "top_foreign", "title": "Сейчас смотрят: фильмы", "titleUk": "Зараз дивляться: фільми", "path": "/top", "header": "Зарубежные фильмы", "kind": "movie"},
+    {"id": "top_series", "title": "Сейчас смотрят: сериалы", "titleUk": "Зараз дивляться: серіали", "path": "/top", "header": "Зарубежные сериалы", "kind": "series"},
     {"id": "top_cartoons", "title": "Мультфильмы", "titleUk": "Мультфільми", "path": "/top", "header": "Мультипликация", "kind": "movie"},
-    {"id": "seeded_foreign", "title": "Популярное: зарубежные фильмы", "titleUk": "Популярне: зарубіжні фільми", "path": "/browse/0/1/0/2", "kind": "movie", "skipShown": true},
-    {"id": "seeded_series", "title": "Популярное: зарубежные сериалы", "titleUk": "Популярне: зарубіжні серіали", "path": "/browse/0/4/0/2", "kind": "series", "skipShown": true},
+    {"id": "seeded_foreign", "title": "Популярное: фильмы", "titleUk": "Популярне: фільми", "path": "/browse/0/1/0/2", "kind": "movie", "skipShown": true},
+    {"id": "seeded_series", "title": "Популярное: сериалы", "titleUk": "Популярне: серіали", "path": "/browse/0/4/0/2", "kind": "series", "skipShown": true},
     {"id": "seeded_cartoons", "title": "Популярное: мультфильмы", "titleUk": "Популярне: мультфільми", "path": "/browse/0/7/0/2", "kind": "movie", "home": false},
     {"id": "top_science", "title": "Научно-популярные", "titleUk": "Науково-популярні", "path": "/top", "header": "Научно-популярные фильмы", "kind": "movie", "home": false},
-    {"id": "top_anime", "title": "Аниме", "titleUk": "Аніме", "path": "/top", "header": "Аниме", "kind": "series", "home": false},
-    {"id": "new_foreign", "title": "Новые зарубежные фильмы", "titleUk": "Нові зарубіжні фільми", "path": "/browse/0/1/0/0", "morePaths": ["/browse/1/1/0/0"], "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "maxItems": 40},
-    {"id": "new_cartoons", "title": "Новые мультфильмы", "titleUk": "Нові мультфільми", "path": "/browse/0/7/0/0", "kind": "movie", "home": false, "tab": "new", "recentYears": 1, "skipSeries": true, "maxItems": 30}
+    {"id": "top_anime", "title": "Аниме", "titleUk": "Аніме", "path": "/top", "header": "Аниме", "kind": "series", "home": false}
   ],
   "categories": [
     {

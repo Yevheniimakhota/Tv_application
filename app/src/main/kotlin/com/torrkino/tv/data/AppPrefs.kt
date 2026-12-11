@@ -113,7 +113,7 @@ class AppPrefs(context: Context) {
 
     // ----- служебное
 
-    /** «Новые фильмы»: скрывать фильмы, у которых есть только экранки (CAM, TS). */
+    /** Ряд новинок на Главной: скрывать фильмы, у которых есть только экранки (CAM, TS). */
     var hideCamNew: Boolean
         get() = p.getBoolean("hide_cam_new", true)
         set(v) = p.edit().putBoolean("hide_cam_new", v).apply()

@@ -202,7 +202,7 @@ class CatalogTest {
     }
 
     @Test
-    fun newFilmsTab() {
+    fun newFilmsRow() {
         val pages = mapOf(
             "/browse/0/1/0/0" to "rutor_new_foreign.html",
             "/browse/0/7/0/0" to "rutor_new_cartoons.html",
@@ -218,8 +218,11 @@ class CatalogTest {
         }
         server.start()
         try {
-            val cfg = config.copy(sections = config.sections.filter { it.tab == "new" })
-            assertEquals(listOf("new_foreign", "new_cartoons"), cfg.sections.map { it.id })
+            // Новые фильмы и мультфильмы — один ряд, первый на Главной
+            assertEquals("new_films", config.sections.first().id)
+            assertTrue(config.sections.none { it.tab == "new" })
+            assertTrue(config.sections.none { "зарубежн" in it.title.lowercase() || "зарубіжн" in (it.titleUk ?: "").lowercase() })
+            val cfg = config.copy(sections = config.sections.filter { it.id == "new_films" })
             val jar = PersistentCookieJar()
             val client = TrackerClient(
                 TestConfigs.tracker(cfg.tracker).copy(mirrors = listOf(server.url("/").toString())),
@@ -231,23 +234,27 @@ class CatalogTest {
             val snapshot = runBlocking {
                 CatalogService({ cfg }, { client }, { TestConfigs.parser.qualityOrder }, cacheDir = null, now = { now }).rows(force = true)
             }
-            // Вторая страница зарубежных запрошена (здесь её нет — ряд собран из первой)
+            // Вторая страница фильмов запрошена (здесь её нет — ряд собран из остальных)
             assertTrue("/browse/1/1/0/0" in asked)
-            assertEquals(listOf("new_foreign", "new_cartoons"), snapshot.rows.map { it.id })
-            assertTrue(snapshot.rows.all { it.tab == "new" && !it.home })
+            assertTrue("/browse/0/7/0/0" in asked)
+            assertNull(snapshot.error)
+            val row = snapshot.rows.single()
+            assertEquals("new_films", row.id)
+            assertTrue(row.home && row.tab == null && row.newReleases)
 
-            val foreign = snapshot.rows.first { it.id == "new_foreign" }.items
+            val items = row.items
             // Старые фильмы в новых раздачах (1992, 1984...) — не новинки
-            assertTrue(foreign.all { (it.year ?: 0) >= 2025 }, foreign.map { "${it.title} ${it.year}" }.toString())
-            assertTrue(foreign.size >= 15, "${foreign.size}")
-            // Порядок — от самых свежих: первый фильм 2026 года на странице
-            assertEquals("Али Джи: Кто я?", foreign.first().title)
-            assertEquals("сегодня", addedLabel(foreign.first().addedAt, today))
-            assertTrue(foreign.none { it.title == "Стукач" })
-
-            val cartoons = snapshot.rows.first { it.id == "new_cartoons" }.items
-            assertTrue(cartoons.none { it.title.startsWith("Маша и медведь") }, cartoons.map { it.title }.toString())
-            assertTrue(cartoons.any { it.title == "Ведьмин лес" })
+            assertTrue(items.all { (it.year ?: 0) >= 2025 }, items.map { "${it.title} ${it.year}" }.toString())
+            assertTrue(items.size in 25..50, "${items.size}")
+            // Порядок — по дате раздачи, от самых свежих; при равной дате — как на сайте
+            val days = items.map { parseTrackerDate(it.addedAt)?.toEpochDay() ?: Long.MIN_VALUE }
+            assertEquals(days.sortedDescending(), days)
+            assertEquals("Али Джи: Кто я?", items.first().title)
+            assertEquals("сегодня", addedLabel(items.first().addedAt, today))
+            assertTrue(items.none { it.title == "Стукач" })
+            // И фильмы, и мультфильмы; мультсериалы — нет
+            assertTrue(items.none { it.title.startsWith("Маша и медведь") }, items.map { it.title }.toString())
+            assertTrue(items.any { it.title == "Ведьмин лес" })
         } finally {
             server.shutdown()
         }

@@ -4,6 +4,7 @@ import com.torrkino.core.util.tr
 import com.torrkino.core.search.TrackerClient
 import com.torrkino.core.util.guessKind
 import com.torrkino.core.util.normalizeTitle
+import com.torrkino.core.util.parseTrackerDate
 import com.torrkino.core.util.splitReleaseTitle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -166,13 +167,19 @@ class CatalogService(
             }.filter { !s.skipSeries || guessKind(it.title) != "series" }
             if (results.isEmpty()) return@mapNotNull null
             val grouped = parser.group(results, s.kind, qualityOrder())
-            val items = (if (s.sortBySeeders) grouped.sortedByDescending { it.seeders } else grouped)
+            val ordered = when {
+                s.sortBySeeders -> grouped.sortedByDescending { it.seeders }
+                // Свежие раздачи из разных разделов — вперемешку по дате (в пределах дня — как на сайте)
+                s.sortByDate -> grouped.sortedByDescending { parseTrackerDate(it.addedAt)?.toEpochDay() ?: Long.MIN_VALUE }
+                else -> grouped
+            }
+            val items = ordered
                 .filter { !s.skipShown || it.key !in shown }
                 .filter { s.recentYears == null || (it.year != null && it.year >= thisYear - s.recentYears) }
                 .take(s.maxItems ?: cfg.maxItemsPerRow)
             val home = trackShown && s.home && s.tab == null
             if (home) items.forEach { shown += it.key }
-            if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, home, items, tab ?: s.tab, titleUk = s.titleUk)
+            if (items.isEmpty()) null else CatalogRow(s.id, s.title, s.kind, home, items, tab ?: s.tab, titleUk = s.titleUk, newReleases = s.newReleases)
         }
         rows to firstError
     }

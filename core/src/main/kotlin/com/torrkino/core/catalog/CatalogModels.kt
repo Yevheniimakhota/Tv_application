@@ -37,10 +37,12 @@ data class CatalogRow(
     val kind: String,
     val home: Boolean,
     val items: List<CatalogItem>,
-    /** Вкладка: null — Главная (или только рекомендации), "new" — «Новые фильмы». */
+    /** Вкладка: null — Главная (или только рекомендации). */
     val tab: String? = null,
     /** Заголовок по-украински (из catalog.json). */
     val titleUk: String? = null,
+    /** Ряд новинок: на карточках — дата выхода фильма, экранки можно скрыть. */
+    val newReleases: Boolean = false,
 ) {
     /** Заголовок на языке интерфейса. */
     val displayTitle: String get() = if (Lang.isUk) titleUk ?: title else title

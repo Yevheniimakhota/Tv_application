@@ -47,7 +47,7 @@ data class CatalogSection(
     val home: Boolean = true,
     /** Не повторять фильмы, которые уже есть в рядах выше (чтобы ряды не дублировали друг друга). */
     val skipShown: Boolean = false,
-    /** Вкладка ряда: не задано — Главная, "new" — «Новые фильмы». */
+    /** Вкладка ряда: не задано — Главная; иначе ряд не показывается на Главной (только в рекомендациях). */
     val tab: String? = null,
     /** Продолжение списка на следующих страницах сайта (раздачи идут подряд после path). */
     val morePaths: List<String> = emptyList(),
@@ -59,6 +59,10 @@ data class CatalogSection(
     val maxItems: Int? = null,
     /** Упорядочить фильмы по сидам (для страниц, где раздачи идут по дате). */
     val sortBySeeders: Boolean = false,
+    /** Упорядочить по дате появления раздачи, от свежих (когда ряд собран из нескольких разделов сайта). */
+    val sortByDate: Boolean = false,
+    /** Ряд новинок: на карточках — дата выхода фильма, экранки (CAM) можно скрыть. */
+    val newReleases: Boolean = false,
 ) {
     /** Заголовок на языке интерфейса. */
     val displayTitle: String get() = if (Lang.isUk) titleUk ?: title else title
