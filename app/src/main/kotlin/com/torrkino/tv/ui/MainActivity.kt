@@ -231,7 +231,6 @@ private fun AppRoot() {
                         takeFocus = restoreFocus,
                         entry = contentEntry,
                         onOpen = { push(Screen.Details(it)) },
-                        onResume = { push(Screen.Resume(it)) },
                     )
 
                     Tab.CATEGORIES -> CategoriesScreen(

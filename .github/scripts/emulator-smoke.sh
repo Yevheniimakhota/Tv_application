@@ -289,15 +289,21 @@ print('stat=%s speed=%.0f KB/s peers=%s/%s preloaded=%s/%s loaded=%s' % (d.get('
   fi
 fi
 
-log "Продолжить просмотр с Главной"
+# Текущая вкладка — по журналу фокуса
+focused_tab() { adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r'; }
+
+log "Продолжить просмотр — во вкладке «Для вас» (на Главной его нет)"
 adb shell am force-stop "$PKG"
 sleep 1
 adb shell am start -W -n "$PKG/.ui.MainActivity"
 sleep 12
-shot 30-home-resume-row
 wake
-# Первый ряд — новинки, второй — «Продолжить просмотр»
-key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
+shot 30-home-no-resume
+# Главная → Категории → Для вас; первый ряд «Для вас» — «Продолжить просмотр»
+key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+sleep 6
+shot 30a-foryou-resume-row
+key KEYCODE_DPAD_DOWN
 sleep 1
 shot 31-resume-focus
 key KEYCODE_DPAD_CENTER
@@ -309,12 +315,23 @@ shot 33-after-resume
 
 log "Для вас и настройки"
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
-key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+# «Назад» на вкладке «Для вас» возвращает на Главную — тогда снова на «Для вас»
+if [ "$(focused_tab)" = "Главная" ]; then
+  key KEYCODE_DPAD_RIGHT KEYCODE_DPAD_RIGHT
+fi
 sleep 8
 shot 34-foryou
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
 sleep 1
 shot 35-foryou-down
+# «Вверх» — на ряд выше (сверху видна его нижняя строка), а не через ряд; приложение не падает
+key KEYCODE_DPAD_UP
+sleep 1
+shot 35-foryou-up
+if ! adb shell pidof "$PKG" >/dev/null 2>&1; then
+  log "ОШИБКА: приложение упало при переходе вверх по рядам «Для вас»"
+  FAIL=1
+fi
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
 # Сверху из списка фокус должен вернуться на текущую вкладку «Для вас», а не на «Главную»
 last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
