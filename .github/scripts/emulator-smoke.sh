@@ -30,7 +30,9 @@ adb install -r "$APK" || { echo "install failed"; exit 1; }
 
 log "Запуск"
 adb logcat -c
-adb shell am start -W -n "$PKG/.ui.MainActivity"
+# Образ эмулятора — телефонный (есть сенсорный экран), а проверяем интерфейс телевизора,
+# как на настоящем ТВ: масштаб 960×540, прокрутка рядов к верху экрана, плеер без кнопок для пальцев.
+adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_ui_mode tv
 sleep 12
 shot 01-start
 
@@ -538,7 +540,7 @@ adb shell settings put system font_scale 1.3
 adb shell wm density 360
 sleep 3
 adb logcat -c || true
-adb shell am start -W -n "$PKG/.ui.MainActivity"
+adb shell am start -W -n "$PKG/.ui.MainActivity" --es debug_ui_mode tv
 sleep 15
 wake
 shot 59-bigfont-home
