@@ -27,6 +27,7 @@ fun tvDensity(base: Density, widthDp: Int, heightDp: Int): Density {
 }
 
 private const val TV_WIDTH_DP = 960f
+private const val PREVIOUS_ROW_PEEK_DP = 28
 private const val TV_HEIGHT_DP = 540f
 
 /** Как прокручивать ряды карточек внутри списка рядов (обычное поведение платформы). */
@@ -37,6 +38,11 @@ private val LocalRowScrollSpec = staticCompositionLocalOf<BringIntoViewSpec?> { 
  * Список рядов карточек на ТВ: когда фокус переходит в другой ряд, этот ряд прокручивается к верху экрана
  * (его заголовок и карточки видны целиком, ниже выглядывает следующий ряд), а не останавливается
  * «впритык» у нижнего края с обрезанными подписями. На телефоне список листается пальцем — как обычно.
+ *
+ * Сверху остаётся видна нижняя строка предыдущего ряда. Это не только подсказка, что выше есть ещё ряды:
+ * пока предыдущий ряд хоть немного на экране, «вверх» переходит на его карточку обычным путём. Если же он
+ * целиком за краем, Compose достраивает его на лету, и в этом месте библиотеки бывает падение
+ * («Place was called on a node which was placed already») и прыжок фокуса через ряд.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -46,8 +52,9 @@ fun RowsScroll(content: @Composable () -> Unit) {
         return
     }
     val platform = LocalBringIntoViewSpec.current
-    // Карточка — ниже заголовка ряда (≈ 36 dp) и запаса под увеличение в фокусе (10 dp)
-    val pivot = with(LocalDensity.current) { 46.dp.toPx() }
+    // Карточка — ниже заголовка ряда (≈ 36 dp) и запаса под увеличение в фокусе (10 dp),
+    // а над заголовком — нижняя строка предыдущего ряда (≈ 28 dp)
+    val pivot = with(LocalDensity.current) { (46 + PREVIOUS_ROW_PEEK_DP).dp.toPx() }
     val spec = remember(pivot) {
         object : BringIntoViewSpec {
             override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = offset - pivot

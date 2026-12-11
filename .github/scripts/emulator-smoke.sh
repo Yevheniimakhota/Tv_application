@@ -324,6 +324,14 @@ shot 34-foryou
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN
 sleep 1
 shot 35-foryou-down
+# «Вверх» — на ряд выше (сверху видна его нижняя строка), а не через ряд; приложение не падает
+key KEYCODE_DPAD_UP
+sleep 1
+shot 35-foryou-up
+if ! adb shell pidof "$PKG" >/dev/null 2>&1; then
+  log "ОШИБКА: приложение упало при переходе вверх по рядам «Для вас»"
+  FAIL=1
+fi
 key KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP
 # Сверху из списка фокус должен вернуться на текущую вкладку «Для вас», а не на «Главную»
 last_tab=$(adb logcat -d -s TorrKinoFocus:D | grep " tab " | tail -n 1 | sed 's/.* tab //' | tr -d '\r')
