@@ -68,10 +68,10 @@ class LiveExtrasTest {
             if (!list.isNullOrEmpty()) found++
             report.appendLine("${c[0]} ${c[2]} ${if (c[4] as Boolean) "uk" else "ru"}: " +
                 (list?.joinToString("; ") { "${it.title} [${it.seconds} c] https://youtu.be/${it.videoId}" } ?: "YouTube не ответил"))
-            // Первый запрос (на языке интерфейса) ничего не дал — что вообще нашёл YouTube и почему не подошло
-            val q = TrailerFinder.buildQueries(cfg.trailers, c[0] as String, c[1] as String, c[2] as Int, c[3] as Boolean, c[4] as Boolean).first()
-            val raw = finder.searchVideos(q)
-            if (raw != null && TrailerFinder.rank(raw, listOf(c[0] as String, c[1] as String), c[2] as Int, c[4] as Boolean).isEmpty()) {
+            // Ничего не подошло — что вообще нашёл YouTube (лишние запросы только в этом случае: YouTube ограничивает частоту)
+            if (list != null && list.isEmpty()) {
+                val q = TrailerFinder.buildQueries(cfg.trailers, c[0] as String, c[1] as String, c[2] as Int, c[3] as Boolean, c[4] as Boolean).first()
+                val raw = finder.searchVideos(q).orEmpty()
                 report.appendLine("    по запросу «$q» ничего не подошло, роликов ${raw.size}: " +
                     raw.take(10).joinToString("; ") { "${it.title} [${it.seconds} c]" })
             }
