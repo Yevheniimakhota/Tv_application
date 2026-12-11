@@ -78,6 +78,21 @@ class TrailersTest {
         // Немецкий трейлер — ниже английского официального
         val en = TrailerFinder.rank(listOf(Trailer("v0000000013", "DUNE 2 Neuer Trailer German Deutsch (2024)", 172), Trailer("v0000000014", "Dune: Part Two | Official Trailer 3", 160)), names, 2024, uk = false)
         assertEquals(listOf("v0000000014", "v0000000013"), en.map { it.videoId })
+        // Трейлер продолжения («Часть третья», 2026) к «Части второй» не подходит, трейлер 2023 года — подходит
+        val other = TrailerFinder.rank(
+            listOf(
+                Trailer("v0000000015", "Дюна: Часть третья — Русский трейлер #2 (Дубляж, 2026)", 178),
+                Trailer("v0000000016", "Дюна 2 | Русский трейлер (Дубляж) | 2023 | Dune: Part Two", 164),
+            ),
+            names, 2024, uk = false,
+        )
+        assertEquals(listOf("v0000000016"), other.map { it.videoId })
+        // У сериала трейлер позднего сезона с другим годом остаётся
+        val seasons = TrailerFinder.rank(listOf(Trailer("v0000000017", "Во все тяжкие — 5 сезон, трейлер (2012)", 120)), listOf("Во все тяжкие", "Breaking Bad"), 2008, uk = false, series = true)
+        assertEquals(listOf("v0000000017"), seasons.map { it.videoId })
+        // Год в названии фильма — не повод отбросить ролик
+        val br = TrailerFinder.rank(listOf(Trailer("v0000000018", "Бегущий по лезвию 2049 — Русский трейлер", 150)), listOf("Бегущий по лезвию 2049", "Blade Runner 2049"), 2017, uk = false)
+        assertEquals(listOf("v0000000018"), br.map { it.videoId })
         assertEquals("дюна 2", TrailerFinder.sequel("дюна часть вторая"))
         assertEquals("dune 2", TrailerFinder.sequel("dune part two"))
         assertEquals("гарри поттер и дары смерти 1", TrailerFinder.sequel("гарри поттер и дары смерти часть 1"))

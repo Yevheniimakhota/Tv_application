@@ -21,6 +21,7 @@ import okhttp3.Request
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.abs
 
 /** Видео YouTube: id, название, длительность в секундах, канал. */
 @Serializable
@@ -86,7 +87,7 @@ class TrailerFinder(
         for (q in queries) {
             val page = fetch(cfg, q) ?: continue
             answered = true
-            found = rank(parseSearchResults(page), names, year, uk)
+            found = rank(parseSearchResults(page), names, year, uk, series)
             if (found.isNotEmpty()) break
         }
         if (!answered) return@withLock null
@@ -227,6 +228,7 @@ class TrailerFinder(
         private fun norm(s: String): String =
             s.lowercase(Locale.ROOT).replace('ё', 'е').replace(Regex("""[^\p{L}\p{N}]+"""), " ").trim()
 
+        private val YEAR = Regex("""(?<!\d)(19|20)\d{2}(?!\d)""")
         private val PART_WORDS = setOf("часть", "частина", "part", "chapter", "глава", "розділ")
         private val ORDINALS = mapOf(
             "1" to listOf("первая", "первый", "перша", "перший", "one", "first", "i"),
@@ -259,8 +261,10 @@ class TrailerFinder(
          * Отбор и порядок: в названии ролика — название фильма и слово «трейлер»/«тизер», ролик короткий;
          * по-украински — выше украинский трейлер, по-русски — русский.
          */
-        fun rank(videos: List<Trailer>, names: List<String>, year: Int?, uk: Boolean): List<Trailer> {
+        fun rank(videos: List<Trailer>, names: List<String>, year: Int?, uk: Boolean, series: Boolean = false): List<Trailer> {
             val wanted = names.map { sequel(norm(it)) }.filter { it.length >= 2 }
+            // Числа из самого названия («Бегущий по лезвию 2049», «1917») — не год ролика
+            val nameNumbers = names.flatMap { n -> YEAR.findAll(n).map { it.value.toInt() } }.toSet()
             return videos.mapNotNull { v ->
                 val t = sequel(norm(v.title))
                 val raw = v.title.lowercase(Locale.ROOT)
@@ -268,8 +272,17 @@ class TrailerFinder(
                 val secs = v.seconds ?: return@mapNotNull null
                 if (secs < 20 || secs > 8 * 60) return@mapNotNull null
                 // Название фильма — целиком, или его значимые слова
-                val nameHit = wanted.any { n -> n in t || n.split(' ').filter { it.length >= 3 }.let { w -> w.isNotEmpty() && w.all { it in t } } }
+                val tokens = t.split(' ').toSet()
+                val nameHit = wanted.any { n ->
+                    n in t || n.split(' ').filter { it.length >= 3 || it.all(Char::isDigit) }
+                        .let { w -> w.isNotEmpty() && w.all { x -> if (x.all(Char::isDigit)) x in tokens else x in t } }
+                }
                 if (!nameHit) return@mapNotNull null
+                // В названии ролика только другие годы — это другой фильм или продолжение («Дюна: Часть третья 2026»).
+                // У сериала год — начало показа, а трейлеры поздних сезонов с более поздним годом подходят.
+                val years = YEAR.findAll(raw).map { it.value.toInt() }.filter { it !in nameNumbers }.toList()
+                val otherYear = year != null && years.isNotEmpty() && years.none { abs(it - year) <= 1 }
+                if (otherYear && !series) return@mapNotNull null
                 var score = 0
                 if (TRAILER_WORDS.any { it in raw }) score += 6 else score -= 4
                 if (year != null && year.toString() in raw) score += 1
@@ -281,6 +294,7 @@ class TrailerFinder(
                 if (!uk && ruText) score += 2
                 if (!uk && Regex("[а-я]").containsMatchIn(raw) && !ukText) score += 1
                 if (FOREIGN_WORDS.any { it in raw }) score -= 3
+                if (otherYear) score -= 3
                 if ("official" in raw || "официальный" in raw || "офіційний" in raw) score += 1
                 if (score <= 0) null else v to score
             }.sortedByDescending { it.second }.map { it.first }.take(5)
