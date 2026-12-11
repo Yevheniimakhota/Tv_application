@@ -4,8 +4,10 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.Serializable
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.ConnectionPool
 import okhttp3.Cookie
 import okhttp3.CookieJar
+import okhttp3.Dns
 import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -33,13 +35,19 @@ const val USER_AGENT =
 /**
  * userAgentFor — свой User-Agent для отдельных адресов. Нужен сайтам, где пройдена проверка браузера:
  * cookie cf_clearance действует только с User-Agent того браузера, в котором её получили.
+ * dns — откуда узнавать адреса сайтов (обычный DNS или «Защищённый DNS», см. [SwitchableDns]).
+ * connectionPool — общий для клиентов приложения: при смене DNS старые соединения закрываются разом.
  */
 fun defaultHttpClient(
     cookieJar: CookieJar = CookieJar.NO_COOKIES,
+    dns: Dns = Dns.SYSTEM,
+    connectionPool: ConnectionPool? = null,
     userAgentFor: ((HttpUrl) -> String?)? = null,
 ): OkHttpClient =
     OkHttpClient.Builder()
         .cookieJar(cookieJar)
+        .dns(dns)
+        .apply { if (connectionPool != null) connectionPool(connectionPool) }
         .connectTimeout(12, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
         .callTimeout(30, TimeUnit.SECONDS)

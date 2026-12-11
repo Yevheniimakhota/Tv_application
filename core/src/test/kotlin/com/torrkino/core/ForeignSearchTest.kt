@@ -27,6 +27,7 @@ import kotlin.test.assertTrue
 class ForeignSearchTest {
     private lateinit var server: MockWebServer
     private val foreignBodies = CopyOnWriteArrayList<String>()
+    private val ukQueries = CopyOnWriteArrayList<String>()
     private var ruTitles = listOf(
         "Интерстеллар / Interstellar (2014) BDRip 1080p | D, P",
         "Интерстеллар / Interstellar (Кристофер Нолан / Christopher Nolan) [2014, США, фантастика, BDRip 720p] Dub",
@@ -45,6 +46,12 @@ class ForeignSearchTest {
                             """{"name":"$t","hash":"${"%040x".format(i + 1)}","s":${10 + i}}"""
                         }
                         MockResponse().setBody("""{"list":[${rows.joinToString(",")}]}""")
+                    }
+                    path.startsWith("/uk") -> {
+                        ukQueries += request.requestUrl!!.queryParameter("q")!!
+                        MockResponse().setBody(
+                            """{"list":[{"name":"Інтерстеллар / Interstellar (2014) 2160p Ukr/Eng","hash":"${"%040x".format(77)}","s":40}]}""",
+                        )
                     }
                     path.startsWith("/en") && request.method == "POST" -> {
                         foreignBodies += request.body.readUtf8()
@@ -72,6 +79,35 @@ class ForeignSearchTest {
         magnet = FieldRule("hash", format = "magnet:?xt=urn:btih:{value}"),
         seeders = FieldRule("s"),
     )
+
+    private fun service(withUk: Boolean): SearchService {
+        if (!withUk) return service()
+        val jar = PersistentCookieJar()
+        val http = defaultHttpClient(jar)
+        val ru = def("ru", "ru", SearchDefinition(type = "json", path = "/ru?q={query}", rows = "list", fields = fields))
+        val uk = def("toloka", "uk", SearchDefinition(type = "json", path = "/uk?q={query}", rows = "list", fields = fields))
+        val clients = listOf(ru, uk).map { TrackerClient(it, http, jar, { TestConfigs.parser }, { null }) }
+        return SearchService({ clients })
+    }
+
+    @Test
+    fun ukrainianTrackerGetsUkrainianOrOriginalTitle() = runBlocking {
+        // Украинский запрос — как есть
+        val out = service(withUk = true).search("Інтерстеллар", null)
+        assertEquals("Інтерстеллар", ukQueries.single())
+        val r = out.results.first { it.trackerId == "toloka" }
+        assertTrue("uk" in r.info.languages, "${r.info.languages}")
+        assertTrue("original" !in r.info.voiceIds)
+        // Русский запрос — по оригинальному названию из русских результатов
+        ukQueries.clear()
+        service(withUk = true).search("Интерстеллар", null)
+        assertEquals("Interstellar", ukQueries.single())
+        // Оригинального названия нет — ищем как есть, а не пропускаем
+        ukQueries.clear()
+        ruTitles = listOf("Мастер и Маргарита (2024) WEB-DL 1080p")
+        service(withUk = true).search("Мастер и Маргарита", null)
+        assertEquals("Мастер и Маргарита", ukQueries.single())
+    }
 
     private fun service(): SearchService {
         val jar = PersistentCookieJar()

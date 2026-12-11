@@ -139,6 +139,11 @@ class AppPrefs(context: Context) {
         get() = p.getString("video_scale", null) ?: "fit"
         set(v) = p.edit().putString("video_scale", v).apply()
 
+    /** «Защищённый DNS» (DNS-over-HTTPS): обходит блокировку сайтов через DNS оператора. По умолчанию выключен. */
+    var secureDns: Boolean
+        get() = p.getBoolean("secure_dns", false)
+        set(v) = p.edit().putBoolean("secure_dns", v).apply()
+
     /** User-Agent встроенного браузера: с ним сайт принимает cookie проверки Cloudflare. */
     var browserUserAgent: String?
         get() = p.getString("browser_ua", null)

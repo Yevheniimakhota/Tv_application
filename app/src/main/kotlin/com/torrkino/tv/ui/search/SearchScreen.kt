@@ -1,5 +1,6 @@
 package com.torrkino.tv.ui.search
 
+import com.torrkino.core.net.NetConfig
 import com.torrkino.core.util.tr
 import android.content.Context
 import android.content.Intent
@@ -241,6 +242,27 @@ fun SearchScreen(
             )
         }
 
+        // Оператор блокирует трекеры: подсказать, что делать
+        val blockedCount = state.outcome?.statuses?.count { it.error?.contains("заблок") == true } ?: 0
+        if (blockedCount > 0) {
+            Text(
+                if (NetConfig.secureDns) {
+                    tr(
+                        "⚠ Похоже, ваш оператор блокирует часть трекеров ($blockedCount) — защищённый DNS не помог. Они откроются через VPN; остальные работают.",
+                        "⚠ Схоже, ваш оператор блокує частину трекерів ($blockedCount) — захищений DNS не допоміг. Вони відкриються через VPN; решта працює.",
+                    )
+                } else {
+                    tr(
+                        "⚠ Похоже, ваш оператор блокирует часть трекеров ($blockedCount). Включите «Защищённый DNS» в Настройках (раздел «Сеть»); там же — «Проверка связи».",
+                        "⚠ Схоже, ваш оператор блокує частину трекерів ($blockedCount). Увімкніть «Захищений DNS» у Налаштуваннях (розділ «Мережа»); там же — «Перевірка зв'язку».",
+                    )
+                },
+                style = MaterialTheme.typography.labelMedium,
+                color = Palette.Warn,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+
         when {
             state.loading -> HRow(modifier = Modifier.padding(top = 40.dp)) {
                 CircularProgressIndicator(color = Palette.Accent)
@@ -252,7 +274,7 @@ fun SearchScreen(
                 Text(
                     tr(
                         "Поиск идёт сразу по всем включённым трекерам. Фильтры качества и озвучки запоминаются.",
-                        "Пошук іде одразу по всіх увімкнених трекерах. Трекери російськомовні — шукайте назву російською або англійською. " +
+                        "Пошук іде одразу по всіх увімкнених трекерах. Більшість трекерів російськомовні — шукайте назву російською або англійською; Toloka шукає українською. " +
                             "Фільтри якості та озвучення запам'ятовуються.",
                     ),
                     style = MaterialTheme.typography.bodyMedium,
@@ -494,6 +516,7 @@ private fun shortError(message: String): String {
         // Сообщения бывают на обоих языках интерфейса
         "через браузер" in m -> tr("нужен вход через браузер (Настройки)", "потрібен вхід через браузер (Налаштування)")
         "cloudflare" in m || "проверку браузера" in m || "перевірку браузера" in m -> tr("проверка Cloudflare", "перевірка Cloudflare")
+        "заблок" in m -> tr("заблокирован оператором", "заблоковано оператором")
         "недоступ" in m || "timeout" in m || "timed out" in m || "connect" in m -> tr("сайт недоступен", "сайт недоступний")
         "логин" in m || "логін" in m || "вход" in m || "вхід" in m || "парол" in m -> tr("ошибка входа", "помилка входу")
         else -> tr("ошибка", "помилка")

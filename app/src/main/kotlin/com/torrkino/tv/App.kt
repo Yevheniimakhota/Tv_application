@@ -18,7 +18,11 @@ import com.torrkino.core.catalog.CatalogService
 import com.torrkino.core.catalog.ReleaseDateService
 import com.torrkino.core.catalog.Recommender
 import com.torrkino.core.net.CLOUDFLARE_COOKIE
+import com.torrkino.core.net.ConnectionChecker
+import com.torrkino.core.net.DohDns
+import com.torrkino.core.net.NetConfig
 import com.torrkino.core.net.PersistentCookieJar
+import com.torrkino.core.net.SwitchableDns
 import com.torrkino.core.net.defaultHttpClient
 import com.torrkino.core.search.SearchService
 import com.torrkino.core.search.TrackerClient
@@ -38,6 +42,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import okhttp3.ConnectionPool
 import okhttp3.OkHttpClient
 import okio.Path.Companion.toOkioPath
 import java.io.File
@@ -50,7 +55,10 @@ class App : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
-        Lang.code = AppPrefs(this).language
+        AppPrefs(this).let {
+            Lang.code = it.language
+            NetConfig.secureDns = it.secureDns
+        }
         graph = AppGraph(this)
         graph.onAppStart()
     }
@@ -84,10 +92,36 @@ class AppGraph(val app: Application) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val prefs = AppPrefs(app)
     val cookieJar = PersistentCookieJar(prefs.cookiePersistence)
+
+    /** «Защищённый DNS» (DNS-over-HTTPS): адреса сайтов — у Cloudflare или Google, а не у оператора. */
+    val secureDns = DohDns()
+
+    /** DNS всех клиентов приложения: обычный или защищённый — по настройке. */
+    private val dns = SwitchableDns(secureDns)
+
+    /** Соединения общие для всех клиентов: при смене DNS закрываются разом. */
+    private val connectionPool = ConnectionPool()
+
     // Сайтам, где пройдена проверка браузера, представляемся тем же браузером: иначе cookie проверки не действует
-    val http = defaultHttpClient(cookieJar) { url ->
+    val http = defaultHttpClient(cookieJar, dns, connectionPool) { url ->
         if (cookieJar.has(url, CLOUDFLARE_COOKIE)) prefs.browserUserAgent else null
     }
+
+    /** Клиент без cookie трекеров: телеканалы, подсказки, постеры, даты выхода. */
+    private val plainHttp = defaultHttpClient(dns = dns, connectionPool = connectionPool)
+
+    /** Включить или выключить «Защищённый DNS». Открытые соединения закрываются, чтобы адреса узнались заново. */
+    fun setSecureDns(enabled: Boolean) {
+        prefs.secureDns = enabled
+        NetConfig.secureDns = enabled
+        secureDns.clear()
+        // Закрытие соединений — работа с сетью: не в главном потоке (иначе Android завершит приложение)
+        scope.launch(Dispatchers.IO) { runCatching { connectionPool.evictAll() } }
+        Log.i("TorrKinoNet", "secure dns = $enabled")
+    }
+
+    /** «Проверка связи»: открывает нужные сайты через обычный и через защищённый DNS. */
+    val connectionChecker: ConnectionChecker by lazy { ConnectionChecker(plainHttp, secureDns) }
 
     /** Невидимый встроенный браузер для проверки Cloudflare. */
     val solver = WebViewSolver(app, cookieJar, prefs)
@@ -100,15 +134,15 @@ class AppGraph(val app: Application) {
 
     /** Телеканалы: свой HTTP-клиент, без cookie трекеров. */
     val tv: TvRepository by lazy {
-        TvRepository(app, defaultHttpClient(), BuildConfig.UPDATE_REPO) { configs.configs.value.tv }
+        TvRepository(app, plainHttp, BuildConfig.UPDATE_REPO) { configs.configs.value.tv }
     }
 
     /** Подсказки названий при вводе (Wikidata): отдельный клиент без cookie трекеров. */
-    val suggester: TitleSuggester by lazy { TitleSuggester(defaultHttpClient()) }
+    val suggester: TitleSuggester by lazy { TitleSuggester(plainHttp) }
 
     /** Для постеров: отдельный клиент без cookie трекеров. */
     val imageHttp: OkHttpClient by lazy {
-        defaultHttpClient().newBuilder()
+        plainHttp.newBuilder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .build()
@@ -124,7 +158,7 @@ class AppGraph(val app: Application) {
 
     /** Даты выхода фильмов (Wikidata): отдельный клиент без cookie трекеров. */
     val releaseDates: ReleaseDateService by lazy {
-        ReleaseDateService(defaultHttpClient(), { configs.configs.value.catalog.releaseDates }, File(app.filesDir, "catalog"))
+        ReleaseDateService(plainHttp, { configs.configs.value.catalog.releaseDates }, File(app.filesDir, "catalog"))
     }
 
     /** Клиент трекера, с которого берётся витрина (без учёта того, включён ли он для поиска). */

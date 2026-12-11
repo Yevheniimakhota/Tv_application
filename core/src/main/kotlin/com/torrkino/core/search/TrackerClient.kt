@@ -5,6 +5,9 @@ import com.torrkino.core.config.FieldRule
 import com.torrkino.core.config.TrackerDefinition
 import com.torrkino.core.net.ChallengeSolver
 import com.torrkino.core.net.PersistentCookieJar
+import com.torrkino.core.net.BlockPageException
+import com.torrkino.core.net.NetErrors
+import com.torrkino.core.net.stubPageHost
 import com.torrkino.core.net.await
 import com.torrkino.core.release.ReleaseParser
 import com.torrkino.core.util.parseIntLoose
@@ -31,6 +34,9 @@ import org.jsoup.nodes.Element
 import java.io.IOException
 import java.net.URLEncoder
 import java.nio.charset.Charset
+
+/** Языки трекеров, на которых озвучка без пометки — на языке трекера (а не оригинальная). */
+private val NATIVE_LANGUAGES = setOf("ru", "uk")
 
 /**
  * Работа с одним трекером по его описанию из trackers.json: поиск, вход, получение торрента.
@@ -76,10 +82,17 @@ class TrackerClient(
     private suspend fun fetchWithMirrors(build: (base: String) -> Request): Page {
         var lastError: Exception? = null
         var challenged: Pair<String, Request>? = null
-        for (base in mirrorsInOrder()) {
+        val mirrors = mirrorsInOrder()
+        // Ошибки сети (а не ответы сайта): по ним видно, не заблокирован ли сайт оператором
+        val networkErrors = ArrayList<IOException>()
+        for (base in mirrors) {
             try {
                 val request = build(base)
                 val page = fetch(request)
+                // Адрес без шифрования: оператор мог отдать свою заглушку вместо сайта
+                if (!request.url.isHttps) {
+                    stubPageHost(page.url, page.finalUrl, String(page.bytes, charset), def.mirrors)?.let { throw BlockPageException(it) }
+                }
                 if (isCloudflareChallenge(page)) {
                     if (challenged == null) challenged = base to request
                     lastError = IOException(tr("проверка браузера Cloudflare", "перевірка браузера Cloudflare"))
@@ -93,6 +106,7 @@ class TrackerClient(
                 return page
             } catch (e: IOException) {
                 lastError = e
+                networkErrors += e
             }
         }
         challenged?.let { (base, request) ->
@@ -100,7 +114,13 @@ class TrackerClient(
             activeMirror = base
             return page
         }
-        throw UserFacingException("${def.name}: " + tr("сайт недоступен", "сайт недоступний") + " (${lastError?.message ?: tr("нет ответа", "немає відповіді")})", lastError)
+        val prefix = "${def.name}: " + tr("сайт недоступен", "сайт недоступний")
+        if (networkErrors.size == mirrors.size && networkErrors.isNotEmpty()) {
+            // Ни одно зеркало не открылось: объясняем причину (например, блокировку оператором)
+            val main = networkErrors.firstOrNull { NetErrors.classify(it).looksBlocked } ?: networkErrors.first()
+            throw UserFacingException("$prefix — ${NetErrors.explain(main)}", main)
+        }
+        throw UserFacingException("$prefix (${lastError?.message ?: tr("нет ответа", "немає відповіді")})", lastError)
     }
 
     /**
@@ -236,12 +256,13 @@ class TrackerClient(
         var info = parser().parse(
             if (extra != null) "$title $extra" else title,
             category,
-            tracker = sources,
-            // На русскоязычных трекерах озвучка без пометки языка — русская
-            unmarkedVoiceLanguage = if (def.language == "ru") "ru" else null,
+            // У сборника — трекер раздачи, у самого трекера — его id (toloka → украинская озвучка)
+            tracker = sources ?: def.id,
+            // На русскоязычных трекерах озвучка без пометки языка — русская, на украинских — украинская
+            unmarkedVoiceLanguage = def.language.takeIf { it == "ru" || it == "uk" },
         )
         // Зарубежные трекеры: если озвучка не указана, это оригинальная дорожка
-        if (def.language != "ru" && info.voiceIds.isEmpty()) info = info.copy(voiceIds = setOf("original"))
+        if (def.language !in NATIVE_LANGUAGES && info.voiceIds.isEmpty()) info = info.copy(voiceIds = setOf("original"))
         val r = TorrentResult(
             trackerId = def.id,
             trackerName = if (source != null) "${def.name}: $source" else def.name,
