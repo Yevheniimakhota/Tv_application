@@ -48,8 +48,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Главная: новинки (недавно появившиеся на трекере фильмы и мультфильмы), «Продолжить просмотр»
- * и ряды популярного (что сейчас качают на трекере).
+ * Главная: новинки (недавно появившиеся на трекере фильмы и мультфильмы) и ряды популярного
+ * (что сейчас качают на трекере). «Продолжить просмотр» — во вкладке «Для вас».
  */
 @Composable
 fun HomeScreen(
@@ -57,12 +57,9 @@ fun HomeScreen(
     takeFocus: Boolean,
     entry: FocusEntry,
     onOpen: (CatalogItem) -> Unit,
-    onResume: (WatchEntry) -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val history by vm.history.collectAsStateWithLifecycle()
     val hideCam by vm.hideCam.collectAsStateWithLifecycle()
-    val resume = remember(history) { history.filter { it.canResume }.take(15) }
     val returnFocus = remember { FocusRequester() }
     var showCheck by remember { mutableStateOf(false) }
     if (showCheck) ConnectionCheckDialog(onDismiss = { showCheck = false })
@@ -88,7 +85,7 @@ fun HomeScreen(
     val topRows = homeRows.filter { it.newReleases }
     val restRows = homeRows.filter { !it.newReleases }
     // Вход сверху — на первую карточку самого верхнего ряда
-    val entryRow = topRows.firstOrNull()?.id ?: if (resume.isNotEmpty()) "resume" else restRows.firstOrNull()?.id
+    val entryRow = topRows.firstOrNull()?.id ?: restRows.firstOrNull()?.id
 
     RowsScroll {
         LazyColumn(
@@ -97,11 +94,6 @@ fun HomeScreen(
             contentPadding = PaddingValues(start = LocalUi.current.edge(28.dp), end = LocalUi.current.edge(28.dp), bottom = 40.dp),
         ) {
             homeRowItems(vm, topRows, entryRow, entry, returnFocus, onOpen)
-            if (resume.isNotEmpty()) {
-                item(key = "resume") {
-                    ResumeRow(vm, "home", resume, returnFocus, entry.takeIf { entryRow == "resume" }, onResume)
-                }
-            }
             if (!hasRows) {
                 item(key = "status") {
                     when {
