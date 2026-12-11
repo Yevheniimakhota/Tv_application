@@ -278,7 +278,7 @@ private fun ResultRow(r: TargetCheck) {
             // Подробности по адресам: что ответил сайт через обычный DNS и через защищённый
             for (u in r.urls) {
                 Text(
-                    "${u.host}: " + tr("обычный DNS — ", "звичайний DNS — ") + probeText(u.system) +
+                    "${u.label}: " + tr("обычный DNS — ", "звичайний DNS — ") + probeText(u.system) +
                         (u.secure?.let { tr(" · защищённый — ", " · захищений — ") + probeText(it) } ?: ""),
                     color = Palette.TextDim,
                     style = MaterialTheme.typography.bodySmall,

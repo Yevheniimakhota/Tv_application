@@ -115,7 +115,8 @@ class AppGraph(val app: Application) {
         prefs.secureDns = enabled
         NetConfig.secureDns = enabled
         secureDns.clear()
-        connectionPool.evictAll()
+        // Закрытие соединений — работа с сетью: не в главном потоке (иначе Android завершит приложение)
+        scope.launch(Dispatchers.IO) { runCatching { connectionPool.evictAll() } }
         Log.i("TorrKinoNet", "secure dns = $enabled")
     }
 

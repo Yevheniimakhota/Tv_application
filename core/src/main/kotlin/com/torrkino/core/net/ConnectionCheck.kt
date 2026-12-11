@@ -177,6 +177,9 @@ data class Probe(
 /** Результат по одному адресу: через обычный DNS и через защищённый. */
 data class UrlCheck(val url: String, val system: Probe, val secure: Probe?) {
     val host: String get() = url.toHttpUrlOrNull()?.host ?: url
+
+    /** Для людей: адрес без шифрования помечен «http://» (у сайта бывают оба). */
+    val label: String get() = if (url.startsWith("http://")) "http://$host" else host
     val ok: Boolean get() = system.ok || secure?.ok == true
 
     /** Через обычный DNS не открывается, а через защищённый — да: поможет «Защищённый DNS». */

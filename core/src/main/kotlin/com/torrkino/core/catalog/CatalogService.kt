@@ -376,7 +376,9 @@ class CatalogService(
      */
     fun posterSamples(max: Int): List<Pair<String, String>> {
         loadDetails()
-        return details.values.mapNotNull { d -> d.posterUrl?.let { u -> u.toHttpUrlOrNull()?.host?.let { it to u } } }
+        // Сайт — без поддомена картинок: i127.fastpic.org и i128.fastpic.org — один fastpic.org
+        fun site(host: String) = host.split('.').takeLast(2).joinToString(".")
+        return details.values.mapNotNull { d -> d.posterUrl?.let { u -> u.toHttpUrlOrNull()?.host?.let { site(it) to u } } }
             .groupBy({ it.first }, { it.second })
             .entries.sortedByDescending { it.value.size }
             .take(max)
