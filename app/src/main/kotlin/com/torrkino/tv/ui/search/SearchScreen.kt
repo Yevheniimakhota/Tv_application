@@ -92,7 +92,9 @@ fun SearchScreen(
     var searchFocused by remember { mutableStateOf(false) }
     // Значение поля с позицией курсора: нужно, чтобы «вправо» в конце текста переходило к кнопкам
     var field by remember { mutableStateOf(TextFieldValue(state.query, TextRange(state.query.length))) }
-    LaunchedEffect(state.query) {
+    // Текст из модели — только когда его поменяло само приложение. По state.query нельзя:
+    // при быстром наборе оно приходит с опозданием и откатывало поле, теряя буквы («Big Buk Bunny»).
+    LaunchedEffect(state.queryEdit) {
         if (state.query != field.text) field = TextFieldValue(state.query, TextRange(state.query.length))
     }
     val scope = rememberCoroutineScope()
