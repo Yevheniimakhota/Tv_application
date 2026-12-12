@@ -2,6 +2,7 @@ package com.torrkino.tv.ui.search
 
 import com.torrkino.core.util.tr
 import android.app.Application
+import android.util.Log
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -176,6 +177,7 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
         hideSuggestions()
         val q = _state.value.query.trim()
         if (q.isEmpty()) return
+        Log.i("TorrKinoSearch", "search \"$q\"")
         prefs.lastQuery = q
         job?.cancel()
         _state.update { it.copy(loading = true, error = null) }
