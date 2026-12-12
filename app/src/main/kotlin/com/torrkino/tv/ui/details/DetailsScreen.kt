@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,6 +45,7 @@ import com.torrkino.tv.data.WatchEntry
 import com.torrkino.tv.player.TrailerActivity
 import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.HRow
+import com.torrkino.tv.ui.components.PageScroll
 import com.torrkino.tv.ui.components.PosterRow
 import com.torrkino.tv.ui.components.Tag
 import com.torrkino.tv.ui.components.ratingColor
@@ -85,7 +87,11 @@ fun DetailsScreen(
         runCatching { if (back) similarFocus.requestFocus() else mainFocus.requestFocus() }
     }
 
+    val listState = rememberLazyListState()
+    // Фокус на кнопке — название и постер остаются на экране (см. PageScroll)
+    PageScroll(listState) {
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = LocalUi.current.edge(40.dp), end = LocalUi.current.edge(40.dp), top = 20.dp, bottom = 40.dp),
     ) {
@@ -212,6 +218,7 @@ fun DetailsScreen(
                 }
             }
         }
+    }
     }
 }
 
