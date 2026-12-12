@@ -2,6 +2,7 @@ package com.torrkino.tv.ui.search
 
 import com.torrkino.core.util.tr
 import android.app.Application
+import android.util.Log
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -31,6 +32,11 @@ import kotlin.math.abs
 
 data class SearchUiState(
     val query: String = "",
+    /**
+     * Растёт, когда строку поиска меняет само приложение (карточка фильма, подсказка, голос, «Очистить»).
+     * Набранное вручную его не меняет: иначе запоздалое эхо прошлого значения стирало бы только что набранные буквы.
+     */
+    val queryEdit: Int = 0,
     val loading: Boolean = false,
     val outcome: SearchOutcome? = null,
     val filter: ResultFilter = ResultFilter(),
@@ -93,12 +99,12 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
     val languageLabels: List<Pair<String, String>>
         get() = graph.configs.configs.value.tags.languages.map { it.id to it.displayLabel }
 
-    fun setQuery(q: String) = _state.update { it.copy(query = q) }
+    private fun setQuery(q: String) = _state.update { it.copy(query = q, queryEdit = it.queryEdit + 1) }
 
     /** Текст набирают вручную: обновить подсказки (с паузой, чтобы не спрашивать на каждую букву). */
     fun onType(q: String) {
         if (q == _state.value.query) return
-        setQuery(q)
+        _state.update { it.copy(query = q) }
         suggestJob?.cancel()
         val text = q.trim()
         if (text.length < 2) {
@@ -141,7 +147,7 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
         lastOpenedKey = null
         _state.update {
             it.copy(
-                query = "", loading = false, outcome = null, error = null, visible = emptyList(),
+                query = "", queryEdit = it.queryEdit + 1, loading = false, outcome = null, error = null, visible = emptyList(),
                 counts = FacetCounts.EMPTY, total = 0, card = null,
             )
         }
@@ -171,6 +177,7 @@ class SearchViewModel(app: Application) : AndroidViewModel(app) {
         hideSuggestions()
         val q = _state.value.query.trim()
         if (q.isEmpty()) return
+        Log.i("TorrKinoSearch", "search \"$q\"")
         prefs.lastQuery = q
         job?.cancel()
         _state.update { it.copy(loading = true, error = null) }

@@ -3,6 +3,7 @@ package com.torrkino.tv.ui
 import com.torrkino.core.util.Lang
 import com.torrkino.core.util.tr
 import android.content.Context
+import android.content.pm.PackageManager
 import com.torrkino.tv.applyAppLanguage
 import android.app.Activity
 import android.os.Bundle
@@ -12,7 +13,9 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.PaddingValues
@@ -65,6 +68,7 @@ import com.torrkino.tv.ui.components.FocusEntry
 import com.torrkino.tv.ui.components.HRow
 import com.torrkino.tv.ui.components.LocalUi
 import com.torrkino.tv.ui.components.tvDensity
+import com.torrkino.tv.ui.components.TvPivotSpec
 import com.torrkino.tv.ui.components.TvFocusable
 import com.torrkino.tv.ui.components.UiLayout
 import com.torrkino.tv.ui.details.DetailsScreen
@@ -122,6 +126,7 @@ class MainActivity : ComponentActivity() {
         applyAppLanguage()
     }
 
+    @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Отладочная сборка: вид интерфейса задаётся при запуске (проверка вида «телефон» на эмуляторе)
@@ -141,8 +146,11 @@ class MainActivity : ComponentActivity() {
             val density = remember(tv, base, width, conf.screenHeightDp) {
                 if (tv) tvDensity(base, width, conf.screenHeightDp) else base
             }
+            // Отладочная сборка на эмуляторе в виде ТВ: прокрутка, как на настоящем Android TV
+            val platformScroll = LocalBringIntoViewSpec.current
+            val scrollSpec = remember(tv) { if (tv && emulateTvScroll()) TvPivotSpec else platformScroll }
             TorrKinoTheme(phone = !tv) {
-                CompositionLocalProvider(LocalUi provides ui, LocalDensity provides density) {
+                CompositionLocalProvider(LocalUi provides ui, LocalDensity provides density, LocalBringIntoViewSpec provides scrollSpec) {
                     Box(Modifier.fillMaxSize().background(Palette.Background)) {
                         AppRoot()
                     }
@@ -151,6 +159,10 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+/** Отладочная сборка без Leanback (эмулятор с телефонным образом) — показать прокрутку Android TV. */
+private fun Context.emulateTvScroll(): Boolean =
+    BuildConfig.DEBUG && !packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
 
 @Composable
 private fun AppRoot() {

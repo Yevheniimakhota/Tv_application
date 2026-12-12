@@ -3,6 +3,7 @@ package com.torrkino.tv.ui.components
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -61,6 +62,50 @@ fun RowsScroll(content: @Composable () -> Unit) {
         }
     }
     CompositionLocalProvider(LocalBringIntoViewSpec provides spec, LocalRowScrollSpec provides platform, content = content)
+}
+
+/**
+ * Страница с шапкой (карточка фильма): элемент в фокусе прокручивается ровно настолько, чтобы его было видно
+ * целиком, а страница держится как можно ближе к началу. На Android TV система по умолчанию ставит элемент
+ * в фокусе на треть высоты экрана — в карточке фильма это уводило вверх название и постер, как только фокус
+ * вставал на кнопку «Выбрать раздачу и смотреть». Ряды карточек внутри страницы листаются, как обычно.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun PageScroll(state: LazyListState, content: @Composable () -> Unit) {
+    if (LocalUi.current.phone) {
+        content()
+        return
+    }
+    val platform = LocalBringIntoViewSpec.current
+    val spec = remember(state) {
+        object : BringIntoViewSpec {
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+                // Насколько страница уже прокручена от начала (известно, пока виден первый элемент — шапка)
+                if (state.firstVisibleItemIndex != 0 || size > containerSize) {
+                    return super.calculateScrollDistance(offset, size, containerSize)
+                }
+                val scrolled = state.firstVisibleItemScrollOffset.toFloat()
+                // Наименьшая прокрутка, при которой элемент виден целиком
+                return maxOf(-scrolled, offset + size - containerSize)
+            }
+        }
+    }
+    CompositionLocalProvider(LocalBringIntoViewSpec provides spec, LocalRowScrollSpec provides platform, content = content)
+}
+
+/**
+ * Как прокручивает Android TV (Leanback): элемент в фокусе — на 30 % высоты (ширины) от начала.
+ * Нужен только отладочной сборке на эмуляторе: образ эмулятора — телефонный, и без этого проверка
+ * не увидела бы, как экраны прокручиваются на настоящем телевизоре.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+val TvPivotSpec: BringIntoViewSpec = object : BringIntoViewSpec {
+    override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+        val target = 0.3f * containerSize
+        val leading = if (size <= containerSize && containerSize - target < size) containerSize - size else target
+        return offset - leading
+    }
 }
 
 /** Горизонтальный ряд внутри [RowsScroll]: прокручивается, как обычно. */

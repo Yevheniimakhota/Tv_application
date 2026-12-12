@@ -184,6 +184,12 @@ adb shell input text "Big%sBuck%sBunny"
 key KEYCODE_ENTER
 sleep 30
 shot 11-bbb-results
+# Быстрый набор не теряет буквы (раньше поле откатывалось: «Big Buk Bunny»)
+searched=$(adb logcat -d -s TorrKinoSearch:I | grep -o 'search ".*"' | tail -n 1)
+if [ "$searched" != 'search "Big Buck Bunny"' ]; then
+  log "ОШИБКА: строка поиска потеряла буквы при быстром наборе: ${searched:-поиск не начался}"
+  FAIL=1
+fi
 key KEYCODE_DPAD_CENTER
 sleep 20
 shot 12-bbb-open-20s
