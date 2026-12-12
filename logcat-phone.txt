@@ -1,0 +1,1268 @@
+--------- beginning of system
+12-12 14:43:32.932   526   780 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10141; state: DISABLED
+12-12 14:43:32.932   526   780 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10141; state: DISABLED
+12-12 14:43:32.932   526   780 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10141; state: DISABLED
+12-12 14:43:32.933   526   780 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10141; state: DISABLED
+12-12 14:43:32.934   526   780 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10141; state: ENABLED
+12-12 14:43:32.937   526   780 V SplashScreenExceptionList: SplashScreen checking exception for package com.torrkino.tv (target sdk:34) -> false
+12-12 14:43:32.937   526   780 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10141; state: ENABLED
+12-12 14:43:32.939   526   780 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.torrkino.tv/.ui.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-12 14:43:32.940   863   909 V WindowManagerShell: Transition requested: android.os.BinderProxy@18ccd01 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.torrkino.tv/.ui.MainActivity } baseActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} topActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} numActivities=1 lastActiveTime=1200693 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f2fc7a6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{690c5e7 com.torrkino.tv.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:43:32.940   526   552 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10141; state: DISABLED
+12-12 14:43:32.941   526   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+--------- beginning of main
+12-12 14:43:32.943   863   933 D SplashScreenView: Build android.window.SplashScreenView{d99d983 V.E...... ......ID 0,0-0,0}
+12-12 14:43:32.943   863   933 D SplashScreenView: Icon: view: android.widget.ImageView{919b700 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@fb51b39 size: 420
+12-12 14:43:32.943   863   933 D SplashScreenView: Branding: view: android.view.View{57e257e G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 14:43:32.943   526   608 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10141; state: ENABLED
+12-12 14:43:32.945   345   345 D Zygote  : Forked child process 6463
+12-12 14:43:32.946   526   561 I ActivityManager: Start proc 6463:com.torrkino.tv/u0a141 for next-top-activity {com.torrkino.tv/com.torrkino.tv.ui.MainActivity}
+12-12 14:43:32.950   526  1527 D CoreBackPreview: Window{93f230c u0 Splash Screen com.torrkino.tv}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b40bf5b, mPriority=0, mIsAnimationCallback=false}
+12-12 14:43:32.966   408   408 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:43:32.971  6463  6463 I com.torrkino.tv: Late-enabling -Xcheck:jni
+12-12 14:43:32.992  6463  6463 I com.torrkino.tv: Using CollectorTypeCC GC.
+12-12 14:43:32.993  6463  6463 W com.torrkino.tv: Unexpected CPU variant for x86: x86_64.
+12-12 14:43:32.993  6463  6463 W com.torrkino.tv: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 14:43:32.994  1139  1727 D EGL_emulation: app_time_stats: avg=858.00ms min=28.14ms max=2498.50ms count=3
+12-12 14:43:33.000   526   549 V WindowManager: Sent Transition #35 createdAt=12-12 14:43:32.934 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.torrkino.tv/.ui.MainActivity } baseActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} topActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} numActivities=1 lastActiveTime=1200693 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7c14736 Task{3ad58e0 #14 type=standard A=10141:com.torrkino.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{ac1f637 com.torrkino.tv.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:43:33.000   526   549 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-12 14:43:33.000   526   549 V WindowManager:     info={id=35 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7c14736 Task{3ad58e0 #14 type=standard A=10141:com.torrkino.tv}}} m=OPEN f=NONE leash=Surface(name=Task=14)/@0x4163f8 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{3b211ac Task{98ef6dd #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xb0bf12d sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-12 14:43:33.003   863   909 V WindowManagerShell: onTransitionReady android.os.BinderProxy@18ccd01: {id=35 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a00f6d7} m=OPEN f=NONE leash=Surface(name=Task=14)/@0xad76618 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ee8cbc4} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xd61f871 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-12 14:43:33.004   863   909 V WindowManagerShell: Playing animation for (#35)android.os.BinderProxy@18ccd01@0
+12-12 14:43:33.004   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@881ddc3
+12-12 14:43:33.004   863   909 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8af0640
+12-12 14:43:33.004   863   909 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@bed5979
+12-12 14:43:33.004   863   909 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@1e826be
+12-12 14:43:33.004   863   909 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-12 14:43:33.004   863   909 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a931f
+12-12 14:43:33.004   863   909 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@39e466c
+12-12 14:43:33.004   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@7611435
+12-12 14:43:33.004   863   909 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=35 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a00f6d7} m=OPEN f=NONE leash=Surface(name=Task=14)/@0xad76618 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ee8cbc4} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xd61f871 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-12 14:43:33.004   863   909 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@4ccaaad, appThread = android.app.IApplicationThread$Stub$Proxy@5f391e2, debugName = QuickstepLaunchHome }}
+12-12 14:43:33.004   863   909 V WindowManagerShell:  Delegate animation for #35 to null
+12-12 14:43:33.004   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:43:33.004   863   909 V WindowManagerShell: start default transition animation, info = {id=35 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a00f6d7} m=OPEN f=NONE leash=Surface(name=Task=14)/@0xad76618 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@ee8cbc4} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xd61f871 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-12 14:43:33.004   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@f88e030 animAttr=0x13 type=OPEN isEntrance=false
+12-12 14:43:33.004   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@6d3cf5c animAttr=0x12 type=OPEN isEntrance=true
+12-12 14:43:33.008   863   909 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:43:33.012   863   925 W Looper  : Drained
+12-12 14:43:33.012  2240  2247 I adbd    : jdwp connection from 6463
+12-12 14:43:33.017   863   909 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#35)android.os.BinderProxy@18ccd01@0
+12-12 14:43:33.019   526   549 V WindowManager: Finish Transition #35: created at 12-12 14:43:32.934 collect-started=0.036ms request-sent=3.657ms started=7.465ms ready=60.83ms sent=65.021ms finished=84.254ms
+12-12 14:43:33.021   863   909 V WindowManagerShell: Track 0 became idle
+12-12 14:43:33.021   863   909 V WindowManagerShell: All active transition animations finished
+12-12 14:43:33.057  6463  6463 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10141; state: ENABLED
+12-12 14:43:33.057  6463  6463 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10141; state: ENABLED
+12-12 14:43:33.059   526  1038 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10141; state: ENABLED
+12-12 14:43:33.062  6463  6463 W ziparchive: Unable to open '/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.dm': No such file or directory
+12-12 14:43:33.062  6463  6463 W ziparchive: Unable to open '/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.dm': No such file or directory
+12-12 14:43:33.289  6463  6463 D nativeloader: Configuring clns-6 for other apk /data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/lib/x86_64:/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.torrkino.tv
+12-12 14:43:33.295  6463  6463 V GraphicsEnvironment: Currently set values for:
+12-12 14:43:33.295  6463  6463 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 14:43:33.295  6463  6463 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 14:43:33.295  6463  6463 V GraphicsEnvironment: ANGLE GameManagerService for com.torrkino.tv: false
+12-12 14:43:33.295  6463  6463 V GraphicsEnvironment: com.torrkino.tv is not listed in per-application setting
+12-12 14:43:33.295  6463  6463 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 14:43:33.595   526  1527 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 6463
+12-12 14:43:33.600  6463  6486 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-12 14:43:33.601  6463  6486 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-12 14:43:33.602  6463  6486 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-12 14:43:33.633  6463  6488 D TrafficStats: tagSocket(76) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:33.637  6463  6463 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10141; state: DISABLED
+12-12 14:43:33.638  6463  6463 W OpenGLRenderer: Unknown dataspace 0
+12-12 14:43:33.650  6463  6493 D TrafficStats: tagSocket(76) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:33.635  6491  6491 W libtorrserver.s: type=1400 audit(0.0:38): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.torrkino.tv
+12-12 14:43:33.635  6491  6491 W libtorrserver.s: type=1400 audit(0.0:39): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.torrkino.tv
+12-12 14:43:33.670   344  6503 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:33.671   344  6505 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:33.672   344  6504 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:33.635  6491  6491 W libtorrserver.s: type=1400 audit(0.0:40): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.torrkino.tv
+12-12 14:43:33.635  6491  6491 W libtorrserver.s: type=1400 audit(0.0:41): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.torrkino.tv
+12-12 14:43:33.643  6491  6491 W libtorrserver.s: type=1400 audit(0.0:42): avc:  denied  { read } for  name="pipe-max-size" dev="proc" ino=33555 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:proc_pipe_conf:s0 tclass=file permissive=0 app=com.torrkino.tv
+12-12 14:43:33.713   344  6505 I resolv  : res_nsend: used send_dg 96 terrno: 0
+12-12 14:43:33.713   344  6505 I resolv  : doQuery: rcode=0, ancount=4, return value=96
+12-12 14:43:33.715   344  6504 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-12 14:43:33.715   344  6504 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+--------- beginning of kernel
+12-12 14:43:33.902     0     0 W audit   : audit_lost=2 audit_rate_limit=5 audit_backlog_limit=64
+12-12 14:43:33.904     0     0 E audit   : rate limit exceeded
+12-12 14:43:33.723   344  6509 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:33.723   344  6507 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:33.723   344  6511 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:33.723   344  6511 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec11fb0
+12-12 14:43:33.723   344  6511 I resolv  : doQuery: rcode=0, ancount=4, return value=155
+12-12 14:43:33.724   344  6508 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:33.724   344  6510 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:33.724   344  6510 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0c390
+12-12 14:43:33.724   344  6510 I resolv  : doQuery: rcode=0, ancount=1, return value=55
+12-12 14:43:33.724   344  6513 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:33.725   344  6513 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0b550
+12-12 14:43:33.725   344  6513 I resolv  : doQuery: rcode=0, ancount=2, return value=63
+12-12 14:43:33.726   344  6512 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:33.726   344  6512 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec10010
+12-12 14:43:33.726   344  6512 I resolv  : doQuery: rcode=0, ancount=4, return value=107
+12-12 14:43:33.745   344  6514 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:33.745   344  6515 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:33.746   344  6515 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec11c30
+12-12 14:43:33.747   344  6515 I resolv  : doQuery: rcode=0, ancount=0, return value=119
+12-12 14:43:33.747   344  6516 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:33.747   344  6516 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0bcd0
+12-12 14:43:33.747   344  6516 I resolv  : doQuery: rcode=0, ancount=1, return value=53
+12-12 14:43:33.748   344  6517 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:33.748   344  6518 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:33.748   344  6519 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:33.748   344  6519 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0b850
+12-12 14:43:33.748   344  6519 I resolv  : doQuery: rcode=0, ancount=1, return value=55
+12-12 14:43:33.749   344  6518 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec12d10
+12-12 14:43:33.749   344  6518 I resolv  : doQuery: rcode=0, ancount=0, return value=121
+12-12 14:43:33.750   344  6520 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:33.750   344  6521 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:33.750   344  6521 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec13150
+12-12 14:43:33.750   344  6521 I resolv  : doQuery: rcode=0, ancount=1, return value=68
+12-12 14:43:33.753   344  6522 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:33.753   344  6522 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec11d30
+12-12 14:43:33.753   344  6522 I resolv  : doQuery: rcode=0, ancount=2, return value=72
+12-12 14:43:33.754   344  6523 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:33.754   344  6524 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:33.754   344  6525 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:33.815  6463  6488 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10141; state: ENABLED
+12-12 14:43:33.867  6463  6463 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 14:43:33.867  6463  6463 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 14:43:33.869   526  1038 D CoreBackPreview: Window{1c7e9e6 u0 com.torrkino.tv/com.torrkino.tv.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@118be72, mPriority=0, mIsAnimationCallback=false}
+12-12 14:43:33.912  6463  6493 D TrafficStats: tagSocket(84) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:33.912  6463  6484 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 14:43:33.922  6463  6463 D TorrKinoFocus: tab Главная
+12-12 14:43:33.931   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:43:33.931  6463  6484 I Gralloc4: mapper 4.x is not supported
+12-12 14:43:34.113     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:43:33.951   344  6524 I resolv  : res_nsend: used send_dg 227 terrno: 0
+12-12 14:43:33.952   344  6524 I resolv  : doQuery: rcode=0, ancount=2, return value=227
+12-12 14:43:34.017   344  6525 I resolv  : res_nsend: used send_dg 159 terrno: 0
+12-12 14:43:34.017   344  6525 I resolv  : doQuery: rcode=0, ancount=3, return value=159
+12-12 14:43:34.019   344  6532 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:34.019   344  6534 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:34.019   344  6533 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:34.019   344  6533 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec11010
+12-12 14:43:34.019   344  6533 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-12 14:43:34.019   344  6534 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec10d90
+12-12 14:43:34.019   344  6534 I resolv  : doQuery: rcode=0, ancount=0, return value=97
+12-12 14:43:34.020   344  6535 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:34.020   344  6536 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:34.020   344  6536 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec111d0
+12-12 14:43:34.020   344  6536 I resolv  : doQuery: rcode=0, ancount=1, return value=64
+12-12 14:43:34.021   344  6537 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:34.021   344  6537 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0c090
+12-12 14:43:34.021   344  6537 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-12 14:43:34.021   344  6538 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:34.022   344  6539 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:34.022   344  6540 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:34.022   344  6539 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec12ed0
+12-12 14:43:34.022   344  6539 I resolv  : doQuery: rcode=3, ancount=2, return value=205
+12-12 14:43:34.022   344  6540 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec11a30
+12-12 14:43:34.022   344  6540 I resolv  : doQuery: rcode=3, ancount=2, return value=205
+12-12 14:43:34.023   344  6541 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:34.023   344  6542 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:43:34.023   344  6543 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:34.024   344  6543 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec12ab0
+12-12 14:43:34.024   344  6543 I resolv  : doQuery: rcode=3, ancount=1, return value=173
+12-12 14:43:34.024   344  6542 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec11610
+12-12 14:43:34.024   344  6542 I resolv  : doQuery: rcode=3, ancount=1, return value=173
+12-12 14:43:34.271   526   549 W ziparchive: Unable to open '/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.dm': No such file or directory
+12-12 14:43:34.273   526   549 I ActivityTaskManager: Displayed com.torrkino.tv/.ui.MainActivity for user 0: +1s338ms
+12-12 14:43:34.289  6463  6479 I OpenGLRenderer: Davey! duration=966ms; Flags=1, FrameTimelineVsyncId=52047, IntendedVsync=1201072037282, Vsync=1201388703936, InputEventId=0, HandleInputStart=1201407610236, AnimationStart=1201407615604, PerformTraversalsStart=1201407723515, DrawStart=1201704740938, FrameDeadline=1201088703948, FrameInterval=1201405056005, FrameStartTime=16666666, SyncQueued=1201719797245, SyncStart=1201720042801, IssueDrawCommandsStart=1201720354406, SwapBuffers=1201927396437, FrameCompleted=1202038929461, DequeueBufferDuration=4707, QueueBufferDuration=434438, GpuCompleted=1202038929461, SwapBuffersCompleted=1202021151823, DisplayPresentTime=16496969387776, CommandSubmissionCompleted=1201927396437, 
+12-12 14:43:34.290   863   931 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@3968adf
+12-12 14:43:34.291  6463  6463 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-12 14:43:34.291   526  1527 W InputManager-JNI: Input channel object '93f230c Splash Screen com.torrkino.tv (client)' was disposed without first being removed with the input manager!
+12-12 14:43:34.294   526   780 D CoreBackPreview: Window{93f230c u0 Splash Screen com.torrkino.tv EXITING}: Setting back callback null
+12-12 14:43:34.296  1139  1174 I ImeTracker: com.android.launcher3:7f526cee: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 14:43:34.296   526  1038 I ImeTracker: com.android.launcher3:7f526cee: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:43:34.391   526   780 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10141; state: ENABLED
+12-12 14:43:34.391   526   780 I ImeTracker: com.torrkino.tv:f50844df: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 14:43:34.392   526   780 I ImeTracker: com.torrkino.tv:f50844df: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:43:34.433  6463  6478 I OpenGLRenderer: Davey! duration=714ms; Flags=0, FrameTimelineVsyncId=52077, IntendedVsync=1201455370600, Vsync=1202038703910, InputEventId=0, HandleInputStart=1202047791858, AnimationStart=1202047795613, PerformTraversalsStart=1202053653929, DrawStart=1202053861188, FrameDeadline=1202072037242, FrameInterval=1202046976477, FrameStartTime=16666666, SyncQueued=1202054947158, SyncStart=1202054987293, IssueDrawCommandsStart=1202055031819, SwapBuffers=1202068377710, FrameCompleted=1202169771302, DequeueBufferDuration=4537, QueueBufferDuration=177875, GpuCompleted=1202169771302, SwapBuffersCompleted=1202162599382, DisplayPresentTime=20401094660746, CommandSubmissionCompleted=1202068377710, 
+12-12 14:43:34.866  6463  6549 W com.torrkino.tv: Long monitor contention with owner DefaultDispatcher-worker-3 (6490) at void coil3.disk.DiskLruCache.initialize()(DiskLruCache.kt:189) waiters=5 in coil3.disk.DiskLruCache$Snapshot coil3.disk.DiskLruCache.get(java.lang.String) for 123ms
+12-12 14:43:34.985  6463  6472 I com.torrkino.tv: Compiler allocated 4152KB to compile void com.torrkino.tv.ui.components.PosterKt.PosterCard-bnqHvKU(java.lang.String, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, java.lang.Float, java.lang.String, java.lang.Double, float, float, androidx.compose.runtime.Composer, int, int)
+12-12 14:43:35.043  6463  6557 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 14:43:35.344   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:43:35.693   344  6558 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:35.693   344  6559 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:43:35.693   344  6561 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:35.693   344  6560 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:43:35.693   344  6561 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0c390
+12-12 14:43:35.693   344  6561 I resolv  : doQuery: rcode=0, ancount=1, return value=55
+12-12 14:43:35.693   344  6560 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0b550
+12-12 14:43:35.693   344  6560 I resolv  : doQuery: rcode=0, ancount=2, return value=63
+12-12 14:43:36.440   526  1994 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-12 14:43:39.212  6463  6563 D ProfileInstaller: Installing profile for com.torrkino.tv
+12-12 14:43:40.317   526   616 D ActivityManager: freezing 6401 com.android.quicksearchbox
+12-12 14:43:40.513   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:43:41.899     0     0 W healthd : battery none chg=a
+12-12 14:43:46.522   526   559 I UsageStatsService: User[0] Flushing usage stats to disk
+12-12 14:43:49.330  6566  6566 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:43:49.330  6566  6566 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:43:49.342   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:43:49.342  6566  6567 I Gralloc4: mapper 4.x is not supported
+12-12 14:43:49.524     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:43:49.947  6463  6484 D EGL_emulation: app_time_stats: avg=1423.15ms min=28.24ms max=14611.90ms count=11
+12-12 14:43:50.372   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:43:50.461  6463  6574 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:50.471  6463  6575 D TrafficStats: tagSocket(142) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:50.487  6463  6576 D TrafficStats: tagSocket(150) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:50.518   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:43:50.788  6463  6575 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:50.788  6463  6576 D TrafficStats: tagSocket(101) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:50.788  6463  6574 D TrafficStats: tagSocket(144) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:51.436  6463  6484 D EGL_emulation: app_time_stats: avg=103.19ms min=22.08ms max=848.27ms count=14
+12-12 14:43:52.827   863   949 I QuickAccessWalletTile: QAW service is unavailable, recreating the wallet client.
+12-12 14:43:53.374   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:43:53.584  6586  6586 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:43:53.584  6586  6586 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:43:53.603   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:43:53.603  6586  6587 I Gralloc4: mapper 4.x is not supported
+12-12 14:43:53.783     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:43:54.243  6463  6484 D EGL_emulation: app_time_stats: avg=2806.11ms min=2806.11ms max=2806.11ms count=1
+12-12 14:43:54.706  6463  6463 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10141; state: ENABLED
+12-12 14:43:56.777  6463  6463 D TorrKinoFocus: tab Главная
+12-12 14:43:56.799  6463  6484 D EGL_emulation: app_time_stats: avg=146.73ms min=18.94ms max=2020.45ms count=17
+12-12 14:43:58.003  6463  6463 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:43:59.226  6463  6463 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:44:00.037   863   950 D EGL_emulation: app_time_stats: avg=5978.48ms min=25.64ms max=29718.56ms count=5
+12-12 14:44:00.448  6463  6463 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:44:00.514   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:44:02.676  6463  6463 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:44:02.692  6463  6463 D TorrKinoFocus: card Как ограбить банк
+12-12 14:44:02.708  6463  6484 D EGL_emulation: app_time_stats: avg=1964.38ms min=16.05ms max=5855.02ms count=3
+12-12 14:44:03.901  6463  6463 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-12 14:44:03.998  6463  6484 D EGL_emulation: app_time_stats: avg=426.35ms min=23.48ms max=1166.36ms count=3
+12-12 14:44:04.057  6463  6575 D TrafficStats: tagSocket(101) with statsTag=0xffffffff, statsUid=-1
+12-12 14:44:04.354  6463  6576 D TrafficStats: tagSocket(134) with statsTag=0xffffffff, statsUid=-1
+12-12 14:44:04.354  6463  6574 D TrafficStats: tagSocket(147) with statsTag=0xffffffff, statsUid=-1
+12-12 14:44:05.058  6463  6484 D EGL_emulation: app_time_stats: avg=129.38ms min=10.60ms max=528.20ms count=8
+12-12 14:44:10.513   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:44:11.160  6625  6625 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:44:11.160  6625  6625 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:44:11.175   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:44:11.175  6625  6626 I Gralloc4: mapper 4.x is not supported
+12-12 14:44:11.356     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:44:11.405   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:44:11.452  6463  6484 D EGL_emulation: app_time_stats: avg=6394.12ms min=6394.12ms max=6394.12ms count=1
+12-12 14:44:14.018  6634  6634 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:44:14.018  6634  6634 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:44:14.029   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:44:14.029  6634  6635 I Gralloc4: mapper 4.x is not supported
+12-12 14:44:14.210     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:44:14.341  6463  6463 D TorrKinoKey: KEYCODE_BACK handled=true
+12-12 14:44:14.342   526   550 D AutofillManagerService: onBackKeyPressed()
+12-12 14:44:14.377  6463  6463 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 14:44:14.377  6463  6463 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 14:44:14.521  6463  6484 D EGL_emulation: app_time_stats: avg=122.47ms min=10.96ms max=2553.71ms count=24
+12-12 14:44:17.409   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:44:17.574  6463  6463 D TorrKinoFocus: tab Главная
+12-12 14:44:17.600  6463  6484 D EGL_emulation: app_time_stats: avg=3077.99ms min=3077.99ms max=3077.99ms count=1
+12-12 14:44:18.799  6463  6463 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:44:20.021  6463  6463 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:44:20.514   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:44:20.518   863   950 D EGL_emulation: app_time_stats: avg=20480.26ms min=20480.26ms max=20480.26ms count=1
+12-12 14:44:21.243  6463  6463 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:44:23.470  6463  6463 D TorrKinoFocus: tab Категории
+12-12 14:44:23.470  6463  6463 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:44:23.505  6463  6484 D EGL_emulation: app_time_stats: avg=1965.19ms min=20.89ms max=5848.90ms count=3
+12-12 14:44:30.513   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:44:32.731  6668  6668 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:44:32.732  6668  6668 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:44:32.744   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:44:32.744  6668  6669 I Gralloc4: mapper 4.x is not supported
+12-12 14:44:32.922     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:44:33.210  6463  6463 D TorrKinoFocus: tab Для вас
+12-12 14:44:33.210  6463  6463 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:44:33.233  6463  6484 D EGL_emulation: app_time_stats: avg=1079.53ms min=14.78ms max=9057.96ms count=9
+12-12 14:44:34.437  6463  6463 D TorrKinoFocus: tab ТВ
+12-12 14:44:34.438  6463  6463 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:44:34.469  6463  6484 D EGL_emulation: app_time_stats: avg=244.14ms min=18.93ms max=743.32ms count=5
+12-12 14:44:35.665  6463  6463 D TorrKinoFocus: tab Поиск
+12-12 14:44:35.665  6463  6463 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:44:35.679  6463  6484 D EGL_emulation: app_time_stats: avg=198.87ms min=15.32ms max=689.88ms count=6
+12-12 14:44:36.072  6463  6463 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10141; state: ENABLED
+12-12 14:44:38.942  6687  6687 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:44:38.942  6687  6687 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:44:38.955   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:44:39.137     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:44:38.956  6687  6688 I Gralloc4: mapper 4.x is not supported
+12-12 14:44:39.113  6463  6463 D TorrKinoFocus: tab Настройки
+12-12 14:44:39.113  6463  6463 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:44:39.128  6463  6484 D EGL_emulation: app_time_stats: avg=686.07ms min=11.19ms max=2955.86ms count=5
+12-12 14:44:40.513   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:44:41.899     0     0 W healthd : battery none chg=a
+12-12 14:44:43.377  6696  6696 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:44:43.377  6696  6696 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:44:43.387   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:44:43.387  6696  6697 I Gralloc4: mapper 4.x is not supported
+12-12 14:44:43.568     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:44:43.566  6463  6463 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:44:43.582  6463  6484 D EGL_emulation: app_time_stats: avg=886.10ms min=11.70ms max=3988.61ms count=5
+12-12 14:44:44.449   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:44:44.805  6463  6463 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:44:44.828  6463  6484 D EGL_emulation: app_time_stats: avg=408.55ms min=8.06ms max=1198.18ms count=3
+12-12 14:44:46.032  6463  6463 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:44:46.051  6463  6484 D EGL_emulation: app_time_stats: avg=404.14ms min=11.03ms max=1172.33ms count=3
+12-12 14:44:47.273  6463  6463 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:44:47.297  6463  6484 D EGL_emulation: app_time_stats: avg=411.26ms min=15.01ms max=1203.76ms count=3
+12-12 14:44:47.454   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:44:48.502  6463  6463 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:44:48.530  6463  6484 D EGL_emulation: app_time_stats: avg=405.50ms min=7.60ms max=1188.52ms count=3
+12-12 14:44:49.729  6463  6463 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:44:49.745  6463  6484 D EGL_emulation: app_time_stats: avg=403.80ms min=19.89ms max=1160.89ms count=3
+12-12 14:44:50.458   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:44:50.513   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:44:50.518   863   950 D EGL_emulation: app_time_stats: avg=29999.69ms min=29999.69ms max=29999.69ms count=1
+12-12 14:44:52.993  6730  6730 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:44:52.994  6730  6730 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:44:53.187     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:44:53.008   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:44:53.008  6730  6731 I Gralloc4: mapper 4.x is not supported
+12-12 14:44:53.178   526  1527 I WindowManager: Using new display size: 2340x1080
+12-12 14:44:53.181   863   909 V WindowManagerShell: Transition requested: android.os.BinderProxy@79c95bb TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = Rect(0, 0 - 1080, 2340), endAbsBounds = Rect(0, 0 - 2340, 1080), startRotation = -1, endRotation = -1, physicalDisplayChanged = false } }
+12-12 14:44:53.182   526  1527 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w891dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(0, 0 - 2340, 1080) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.311 fontWeightAdjustment=0}
+12-12 14:44:53.183   526  1527 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h867dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.311 fontWeightAdjustment=0} unchanged for IME proc com.android.inputmethod.latin
+12-12 14:44:53.184   863   863 I NoBackGesture: NavbarController: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w891dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(0, 0 - 2340, 1080) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.337 fontWeightAdjustment=0} mTaskbarDelegate initialized=false willApplyConfigToNavbars=false navBarCount=0
+12-12 14:44:53.185   863   863 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+12-12 14:44:53.186   526  1527 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w891dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(0, 0 - 2340, 1080) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.311 fontWeightAdjustment=0} for displayId=0
+12-12 14:44:53.198   526  1527 V ActivityTaskManager: Sending to IME proc com.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw411dp w891dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(0, 0 - 2340, 1080) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.339 fontWeightAdjustment=0}
+12-12 14:44:53.199   526  1527 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10141; state: ENABLED
+12-12 14:44:53.199  1139  1139 D b/254119092: TaskbarManager#mComponentCallbacks.onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw411dp w891dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(0, 0 - 2340, 1080) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.311 fontWeightAdjustment=0}
+12-12 14:44:53.199  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:44:53.199  1139  1139 D b/254119092: ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+12-12 14:44:53.199  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:44:53.199  1139  1139 D b/254119092: destroyExistingTaskbar: null
+12-12 14:44:53.199  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:44:53.199  1139  1139 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=true FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=false
+12-12 14:44:53.199  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:44:53.199   526  1527 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10141; state: DISABLED
+12-12 14:44:53.199  1139  1139 D b/254119092: DisplayController#onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw411dp w891dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(0, 0 - 2340, 1080) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.311 fontWeightAdjustment=0}
+12-12 14:44:53.199   526  1527 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10141; state: DISABLED
+12-12 14:44:53.212   526   552 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-12 14:44:53.212   863   909 W Looper  : Slow dispatch took 31ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@9def350 m=0
+12-12 14:44:53.212   526   630 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1920x1080, orientation 0, mode 1, display id 0
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   526   630 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:44:53.213   863   909 V WindowManagerShell: Display changed: 0
+12-12 14:44:53.214  1139  1139 E DisplayController: Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(2340, 1080), cutout=Rect(0, 0 - 0, 0), rotation=0}
+12-12 14:44:53.214  1139  1139 E DisplayController: (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2340), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2340), insets=Rect(0, 63 - 0, 126), availableSize=Point(1080, 2151), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2340, 1080), insets=Rect(0, 63 - 126, 0), availableSize=Point(2214, 1017), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2340), insets=Rect(0, 63 - 0, 126), availableSize=Point(1080, 2151), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2340, 1080), insets=Rect(126, 63 - 0, 0), availableSize=Point(2214, 1017), rotationHint=3}]
+12-12 14:44:53.215  1139  1139 D b/283944974: possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 2340, 1080), windowInsets=WindowInsets{
+12-12 14:44:53.215  1139  1139 D b/283944974:     statusBars=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 14:44:53.215  1139  1139 D b/283944974:     navigationBars=null max=null vis=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     captionBar=null max=null vis=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     systemGestures=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 14:44:53.215  1139  1139 D b/283944974:     mandatorySystemGestures=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 14:44:53.215  1139  1139 D b/283944974:     tappableElement=Insets{left=0, top=63, right=0, bottom=0} max=Insets{left=0, top=63, right=0, bottom=0} vis=true
+12-12 14:44:53.215  1139  1139 D b/283944974:     displayCutout=null max=null vis=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     windowDecor=null max=null vis=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     systemOverlays=null max=null vis=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     
+12-12 14:44:53.215  1139  1139 D b/283944974:     roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+12-12 14:44:53.215  1139  1139 D b/283944974:     privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+12-12 14:44:53.215  1139  1139 D b/283944974:     displayShape=DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+12-12 14:44:53.215  1139  1139 D b/283944974:     suppressScrimTypes=
+12-12 14:44:53.215  1139  1139 D b/283944974:     compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+12-12 14:44:53.215  1139  1139 D b/283944974:     compatIgnoreVisibility=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     systemWindowInsetsConsumed=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     stableInsetsConsumed=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     displayCutoutConsumed=false
+12-12 14:44:53.215  1139  1139 D b/283944974:     }, density=2.625}]
+12-12 14:44:53.216  1139  1139 W DisplayController: (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(2340, 1080), cutout=Rect(0, 0 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 2340, 1080), insets=Rect(0, 63 - 0, 0), availableSize=Point(2340, 1017), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1080, 2340), insets=Rect(0, 63 - 0, 126), availableSize=Point(1080, 2151), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 2340, 1080), insets=Rect(126, 63 - 0, 0), availableSize=Point(2214, 1017), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1080, 2340), insets=Rect(0, 63 - 0, 126), availableSize=Point(1080, 2151), rotationHint=3}]
+12-12 14:44:53.216   408   408 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:44:53.228  1139  1727 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 14:44:53.235   863   949 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-12 14:44:53.236  1139  1727 E FrameEvents: updateAcquireFence: Did not find frame.
+12-12 14:44:53.241  1139  1139 D b/254119092: mActivity onDeviceProfileChanged
+12-12 14:44:53.241  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:44:53.242  1139  1139 D b/254119092: QuickstepLauncher#onDeviceProfileChanged
+12-12 14:44:53.242  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:44:53.244  1139  1174 I ImeTracker: com.android.launcher3:bf6f217a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 14:44:53.244  1139  1174 I ImeTracker: com.android.launcher3:bf6f217a: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: No service published for: ethernet
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:294)
+12-12 14:44:53.245  1041  1111 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-12 14:44:53.250  1139  1139 D b/254119092: DisplayInfoChangeListener#CHANGE_ACTIVE_SCREEN|CHANGE_SUPPORTED_BOUNDS
+12-12 14:44:53.250  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:44:53.254  1093  1105 W m.android.phone: Reducing the number of considered missed Gc histogram windows from 125 to 100
+12-12 14:44:53.292   526   542 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-12 14:44:53.292   526   542 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:44:53.293   526   542 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-12 14:44:53.293   526   542 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:44:53.293   526   542 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-12 14:44:53.293   526   542 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:44:53.299  6463  6463 D TorrKinoFocus: tab Настройки
+12-12 14:44:53.349   526   549 V WindowManager: Sent Transition #36 createdAt=12-12 14:44:53.181 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = Rect(0, 0 - 2340, 1080), endAbsBounds = Rect(0, 0 - 2340, 1080), startRotation = -1, endRotation = -1, physicalDisplayChanged = false } }
+12-12 14:44:53.349   863   909 V WindowManagerShell: onTransitionReady android.os.BinderProxy@79c95bb: {id=36 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@669e6c2} leash=Surface(name=WindowToken{9f30ee1 type=2000 android.os.BinderProxy@5ce2aeb})/@0xe4059f8 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b728cd3} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@4e07010} leash=Surface(name=Task=14)/@0xaa00ed1 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@214c709} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@173ad0e} leash=Surface(name=DefaultTaskDisplayArea)/@0x1502d36 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3cf232f} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xaade437 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0 snapshot=Surface(name=transition snapshot: Display{#0 state=ON size=2340x1080 ROTATION_0})/@0x11d1da4}]}
+12-12 14:44:53.349   863   909 V WindowManagerShell: Playing animation for (#36)android.os.BinderProxy@79c95bb@0
+12-12 14:44:53.349   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@881ddc3
+12-12 14:44:53.349   863   909 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8af0640
+12-12 14:44:53.349   863   909 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@bed5979
+12-12 14:44:53.349   863   909 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@1e826be
+12-12 14:44:53.349   863   909 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-12 14:44:53.349   863   909 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a931f
+12-12 14:44:53.349   863   909 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@39e466c
+12-12 14:44:53.349   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@7611435
+12-12 14:44:53.349   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:44:53.349   863   909 V WindowManagerShell: start default transition animation, info = {id=36 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{android.window.IWindowContainerToken$Stub$Proxy@669e6c2} leash=Surface(name=WindowToken{9f30ee1 type=2000 android.os.BinderProxy@5ce2aeb})/@0xe4059f8 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b728cd3} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@4e07010} leash=Surface(name=Task=14)/@0xaa00ed1 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@214c709} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@173ad0e} leash=Surface(name=DefaultTaskDisplayArea)/@0x1502d36 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3cf232f} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xaade437 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0 snapshot=Surface(name=transition snapshot: Display{#0 state=ON size=2340x1080 ROTATION_0})/@0x11d1da4}]}
+12-12 14:44:53.349   863   909 V WindowManagerShell: Display is changing, resolve the animation hint.
+12-12 14:44:53.349   526   549 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-12 14:44:53.349   526   549 V WindowManager:     info={id=36 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{f7c79da Display{#0 state=ON size=2340x1080 ROTATION_0}}} leash=Surface(name=WindowToken{9f30ee1 type=2000 android.os.BinderProxy@5ce2aeb})/@0x120a715 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{RemoteToken{7c14736 Task{3ad58e0 #14 type=standard A=10141:com.torrkino.tv}}} m=CHANGE f=NONE p=WCT{RemoteToken{40d401b DefaultTaskDisplayArea@123620858}} leash=Surface(name=Task=14)/@0x4163f8 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{RemoteToken{40d401b DefaultTaskDisplayArea@123620858}} m=CHANGE f=NONE p=WCT{RemoteToken{f7c79da Display{#0 state=ON size=2340x1080 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xe171c44 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0},{WCT{RemoteToken{f7c79da Display{#0 state=ON size=2340x1080 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x8db38e sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 2340, 1080) d=0}]}
+12-12 14:44:53.356   863   909 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:44:53.370   863   909 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#36)android.os.BinderProxy@79c95bb@0
+12-12 14:44:53.374   863   909 V WindowManagerShell: Track 0 became idle
+12-12 14:44:53.374   863   909 V WindowManagerShell: All active transition animations finished
+12-12 14:44:53.375   526   549 V WindowManager: Finish Transition #36: created at 12-12 14:44:53.181 collect-started=0.031ms request-sent=0.084ms started=30.922ms ready=31.327ms sent=167.261ms finished=190.144ms
+12-12 14:44:53.464   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:44:57.278  6741  6741 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:44:57.278  6741  6741 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:44:57.293   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:44:57.293  6741  6742 I Gralloc4: mapper 4.x is not supported
+12-12 14:44:57.471     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:44:57.456   526  1856 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10141; state: DISABLED
+12-12 14:44:57.457   526  1856 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10141; state: DISABLED
+12-12 14:44:57.458   526  1856 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10141; state: DISABLED
+12-12 14:44:57.458   526  1856 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10141; state: DISABLED
+12-12 14:44:57.458   526  1856 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10141; state: DISABLED
+12-12 14:44:57.458   526  1856 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10141; state: DISABLED
+12-12 14:44:57.459   526  1856 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10141; state: ENABLED
+12-12 14:44:57.462   526  1856 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=2340x1080 ROTATION_0}
+12-12 14:44:57.462   526  1856 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.torrkino.tv/.player.PlayerActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-12 14:44:57.462   863   909 V WindowManagerShell: Transition requested: android.os.BinderProxy@3c38d7d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.torrkino.tv/.ui.MainActivity } baseActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} topActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.player.PlayerActivity} origActivity=null realActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} numActivities=2 lastActiveTime=1285217 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b0d8472} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{54850c3 com.torrkino.tv.player.PlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:44:57.469   526   552 I ActivityManager: Killing 1906:com.android.externalstorage/u0a73 (adj 985): empty #17
+12-12 14:44:57.475   526   562 I libprocessgroup: Successfully killed process cgroup uid 10073 pid 1906 in 5ms
+12-12 14:44:57.483   408   408 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:44:57.485   345   345 I Zygote  : Process 1906 exited due to signal 9 (Killed)
+12-12 14:44:57.483   526   550 D DisplayManagerService: Drop pending events for gone uid 10073
+12-12 14:44:57.508  6463  6463 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10141; state: ENABLED
+12-12 14:44:57.558  6463  6463 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 14:44:57.558  6463  6463 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 14:44:57.561   526  1527 W WindowManager: Failed looking up window session=Session{bec354b 6463:u0a10141} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.updateRequestedVisibleTypes:690 android.view.IWindowSession$Stub.onTransact:1034 
+12-12 14:44:57.561   526   780 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10141; state: DISABLED
+12-12 14:44:57.561   526   780 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10141; state: DISABLED
+12-12 14:44:57.577   526   780 D CoreBackPreview: Window{f5d6f57 u0 com.torrkino.tv/com.torrkino.tv.player.PlayerActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@937172d, mPriority=0, mIsAnimationCallback=false}
+12-12 14:44:57.683   526   549 I ActivityTaskManager: Displayed com.torrkino.tv/.player.PlayerActivity for user 0: +222ms
+12-12 14:44:57.683   526   549 V WindowManager: Sent Transition #37 createdAt=12-12 14:44:57.460 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.torrkino.tv/.ui.MainActivity } baseActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} topActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.player.PlayerActivity} origActivity=null realActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} numActivities=2 lastActiveTime=1285217 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7c14736 Task{3ad58e0 #14 type=standard A=10141:com.torrkino.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{340f24f com.torrkino.tv.player.PlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:44:57.683   526   549 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-12 14:44:57.684   526   549 V WindowManager:     info={id=37 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{ab0e67b u0 com.torrkino.tv/.player.PlayerActivity)/@0x89af929 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 2340, 1080) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{a5156e3 u0 com.torrkino.tv/.ui.MainActivity)/@0xf596b0 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 2340, 1080) d=0}]}
+12-12 14:44:57.685   344  6752 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.686   344  6751 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.686   344  6755 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.686   344  6756 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.686   344  6755 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0c210
+12-12 14:44:57.686   344  6755 I resolv  : doQuery: rcode=0, ancount=1, return value=58
+12-12 14:44:57.689   344  6757 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.689   344  6758 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.690   863   909 V WindowManagerShell: onTransitionReady android.os.BinderProxy@3c38d7d: {id=37 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{ab0e67b u0 com.torrkino.tv/.player.PlayerActivity)/@0x237fd40 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 2340, 1080) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{a5156e3 u0 com.torrkino.tv/.ui.MainActivity)/@0x808479 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 2340, 1080) d=0}]}
+12-12 14:44:57.691   863   909 V WindowManagerShell: Playing animation for (#37)android.os.BinderProxy@3c38d7d@0
+12-12 14:44:57.691   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@881ddc3
+12-12 14:44:57.691   863   909 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8af0640
+12-12 14:44:57.691   863   909 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@bed5979
+12-12 14:44:57.691   863   909 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@1e826be
+12-12 14:44:57.691   863   909 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-12 14:44:57.691   863   909 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a931f
+12-12 14:44:57.691   863   909 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@39e466c
+12-12 14:44:57.691   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@7611435
+12-12 14:44:57.691   863   909 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=37 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{ab0e67b u0 com.torrkino.tv/.player.PlayerActivity)/@0x237fd40 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 2340, 1080) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{a5156e3 u0 com.torrkino.tv/.ui.MainActivity)/@0x808479 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 2340, 1080) d=0}]}
+12-12 14:44:57.691   863   909 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@4ccaaad, appThread = android.app.IApplicationThread$Stub$Proxy@5f391e2, debugName = QuickstepLaunchHome }}
+12-12 14:44:57.691   863   909 V WindowManagerShell:  Delegate animation for #37 to null
+12-12 14:44:57.691   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:44:57.691   863   909 V WindowManagerShell: start default transition animation, info = {id=37 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{ab0e67b u0 com.torrkino.tv/.player.PlayerActivity)/@0x237fd40 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 2340, 1080) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{a5156e3 u0 com.torrkino.tv/.ui.MainActivity)/@0x808479 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 2340, 1080) d=0}]}
+12-12 14:44:57.691   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@4a52fca animAttr=0x5 type=OPEN isEntrance=false
+12-12 14:44:57.692   344  6753 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.692   344  6756 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d4eec15f50
+12-12 14:44:57.692   344  6756 I resolv  : doQuery: rcode=0, ancount=1, return value=46
+12-12 14:44:57.693   344  6761 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.694   344  6754 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.694   344  6759 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.694   344  6762 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.694   344  6768 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.694   344  6772 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.695   344  6774 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.697   344  6773 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.697   344  6769 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.697   344  6778 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.697   344  6781 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.707   344  6779 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.708   344  6779 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec14ab0
+12-12 14:44:57.708   344  6766 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.708   344  6779 I resolv  : doQuery: rcode=0, ancount=1, return value=60
+12-12 14:44:57.717   344  6784 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.717   344  6785 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.717   344  6776 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.717   344  6787 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.718   344  6760 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.718   344  6790 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.718   344  6789 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.719   344  6791 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.720   344  6793 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.720   344  6792 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.724   344  6765 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.729   344  6770 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.730   344  6786 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.730   344  6775 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.730   344  6780 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.731   344  6788 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.731   344  6788 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0d350
+12-12 14:44:57.731   344  6788 I resolv  : doQuery: rcode=0, ancount=1, return value=56
+12-12 14:44:57.738   344  6797 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.738   344  6758 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-12 14:44:57.738   344  6758 I resolv  : doQuery: rcode=0, ancount=0, return value=100
+12-12 14:44:57.738   344  6799 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.738   344  6800 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.743   344  6798 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.746   344  6803 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.746   344  6802 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.752   863   950 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 14:44:57.764   344  6774 I resolv  : res_nsend: used send_dg 93 terrno: 0
+12-12 14:44:57.765   344  6774 I resolv  : doQuery: rcode=0, ancount=0, return value=93
+12-12 14:44:57.765   344  6759 I resolv  : res_nsend: used send_dg 54 terrno: 0
+12-12 14:44:57.765   344  6759 I resolv  : doQuery: rcode=0, ancount=1, return value=54
+12-12 14:44:57.769  6463  6463 I ExoPlayerImpl: Init a0586cf [AndroidXMedia3/1.8.0] [emu64x, Android SDK built for x86_64, unknown, 34]
+12-12 14:44:57.772   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@2ce7e96 animAttr=0x4 type=OPEN isEntrance=true
+12-12 14:44:57.775   344  6803 I resolv  : res_nsend: used send_dg 106 terrno: 0
+12-12 14:44:57.775   344  6789 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-12 14:44:57.775   344  6789 I resolv  : doQuery: rcode=0, ancount=2, return value=100
+12-12 14:44:57.775   344  6803 I resolv  : doQuery: rcode=3, ancount=0, return value=106
+12-12 14:44:57.776   344  6754 I resolv  : res_nsend: used send_dg 88 terrno: 0
+12-12 14:44:57.776   344  6754 I resolv  : doQuery: rcode=0, ancount=2, return value=88
+12-12 14:44:57.782  6463  6463 I DefaultRenderersFactory: Loaded FfmpegVideoRenderer.
+12-12 14:44:57.789   344  6802 I resolv  : res_nsend: used send_dg 106 terrno: 0
+12-12 14:44:57.789   344  6802 I resolv  : doQuery: rcode=3, ancount=0, return value=106
+12-12 14:44:57.793  6463  6463 W com.torrkino.tv: Accessing hidden method Landroid/media/AudioTrack;->getLatency()I (unsupported, reflection, allowed)
+12-12 14:44:57.794   344  6790 I resolv  : res_nsend: used send_dg 76 terrno: 0
+12-12 14:44:57.796   344  6790 I resolv  : doQuery: rcode=0, ancount=2, return value=76
+12-12 14:44:57.800  6463  6463 I DefaultRenderersFactory: Loaded FfmpegAudioRenderer.
+12-12 14:44:57.801   863   950 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 14:44:57.805   344  6778 I resolv  : res_nsend: used send_dg 44 terrno: 0
+12-12 14:44:57.805   344  6778 I resolv  : doQuery: rcode=0, ancount=0, return value=44
+12-12 14:44:57.811   344  6799 I resolv  : res_nsend: used send_dg 104 terrno: 0
+12-12 14:44:57.812   344  6799 I resolv  : doQuery: rcode=0, ancount=0, return value=104
+12-12 14:44:57.821   344  6800 I resolv  : res_nsend: used send_dg 52 terrno: 0
+12-12 14:44:57.821   344  6800 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-12 14:44:57.823   526  1527 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10141; state: ENABLED
+12-12 14:44:57.826   863   909 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:44:57.826   863   909 W Looper  : Slow dispatch took 136ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@737cfed m=0
+12-12 14:44:57.830   344  6775 I resolv  : res_nsend: used send_dg 45 terrno: 0
+12-12 14:44:57.830   344  6775 I resolv  : doQuery: rcode=0, ancount=1, return value=45
+12-12 14:44:57.834   863   909 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#37)android.os.BinderProxy@3c38d7d@0
+12-12 14:44:57.843   863   909 V WindowManagerShell: Track 0 became idle
+12-12 14:44:57.843   863   909 V WindowManagerShell: All active transition animations finished
+12-12 14:44:57.844   526   549 V WindowManager: Finish Transition #37: created at 12-12 14:44:57.460 collect-started=0.034ms request-sent=2.576ms started=3.118ms ready=5.516ms sent=222.961ms finished=382.53ms
+12-12 14:44:57.855   344  6781 I resolv  : res_nsend: used send_dg 62 terrno: 0
+12-12 14:44:57.856   344  6781 I resolv  : doQuery: rcode=0, ancount=2, return value=62
+12-12 14:44:57.861   344  6787 I resolv  : res_nsend: used send_dg 112 terrno: 0
+12-12 14:44:57.861   344  6787 I resolv  : doQuery: rcode=0, ancount=0, return value=112
+12-12 14:44:57.882   344  6780 I resolv  : res_nsend: used send_dg 94 terrno: 0
+12-12 14:44:57.883   344  6780 I resolv  : doQuery: rcode=0, ancount=0, return value=94
+12-12 14:44:57.884   344  6811 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:44:57.885   344  6812 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:44:57.885   344  6812 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec15d10
+12-12 14:44:57.885   344  6812 I resolv  : doQuery: rcode=0, ancount=0, return value=94
+12-12 14:44:57.885   344  6813 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:44:57.885   344  6813 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0b310
+12-12 14:44:57.885   344  6813 I resolv  : doQuery: rcode=0, ancount=2, return value=62
+12-12 14:44:57.898   344  6785 I resolv  : res_nsend: used send_dg 93 terrno: 0
+12-12 14:44:57.898   344  6785 I resolv  : doQuery: rcode=3, ancount=0, return value=93
+12-12 14:44:57.900   344  6766 I resolv  : res_nsend: used send_dg 52 terrno: 0
+12-12 14:44:57.900   344  6766 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-12 14:44:57.900  6463  6814 D TrafficStats: tagSocket(188) with statsTag=0xffffffff, statsUid=-1
+12-12 14:44:57.901   526  1527 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+12-12 14:44:57.901   526  1527 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+12-12 14:44:57.901   344  6786 I resolv  : res_nsend: used send_dg 93 terrno: 0
+12-12 14:44:57.902   344  6786 I resolv  : doQuery: rcode=3, ancount=0, return value=93
+12-12 14:44:57.902   526   780 I MediaFocusControl: requestAudioFocus() from uid/pid 10141/6463 AA=USAGE_MEDIA/CONTENT_TYPE_MOVIE clientId=android.media.AudioManager@f6c6bdeandroidx.media3.exoplayer.AudioFocusManager$$ExternalSyntheticLambda0@5bbc1bf callingPack=com.torrkino.tv req=1 flags=0x0 sdk=34
+12-12 14:44:57.902   526   780 I AudioService.FadeOutManager: unfadeOutUid() uid:10141
+12-12 14:44:57.903   526   780 I WifiService: acquireWifiLock uid=10141 lockMode=3
+12-12 14:44:57.954   344  6765 I resolv  : res_nsend: used send_dg 102 terrno: 0
+12-12 14:44:57.954   344  6765 I resolv  : doQuery: rcode=0, ancount=0, return value=102
+12-12 14:44:57.986   344  6753 I resolv  : res_nsend: used send_dg 142 terrno: 0
+12-12 14:44:57.986   344  6753 I resolv  : doQuery: rcode=0, ancount=1, return value=142
+12-12 14:44:58.017   526  1527 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+12-12 14:44:58.017   526  1527 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+12-12 14:44:58.028   526  1527 I ImeTracker: com.torrkino.tv:e5e59063: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 14:44:58.028   526  1527 I ImeTracker: com.torrkino.tv:e5e59063: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:44:58.039   344  6793 I resolv  : res_nsend: used send_dg 81 terrno: 0
+12-12 14:44:58.039   344  6793 I resolv  : doQuery: rcode=3, ancount=0, return value=81
+12-12 14:44:58.070   344  6792 I resolv  : res_nsend: used send_dg 81 terrno: 0
+12-12 14:44:58.070   344  6792 I resolv  : doQuery: rcode=3, ancount=0, return value=81
+12-12 14:44:59.059  6463  6484 D EGL_emulation: app_time_stats: avg=273.68ms min=50.68ms max=875.32ms count=5
+12-12 14:44:59.699   344  6768 E resolv  : send_mdns: timeout
+12-12 14:44:59.700   344  6768 I resolv  : res_nsend: used send_dg 0 terrno: 62
+12-12 14:44:59.701   344  6768 I resolv  : res_nsend: used send_dg 0 terrno: 62
+12-12 14:44:59.701   344  6768 I resolv  : doQuery: rcode=5, ancount=0, return value=-110
+12-12 14:44:59.734   344  6770 E resolv  : send_mdns: timeout
+12-12 14:44:59.738   344  6770 I resolv  : res_nsend: used send_dg 0 terrno: 62
+12-12 14:44:59.739   344  6770 I resolv  : res_nsend: used send_dg 0 terrno: 62
+12-12 14:44:59.739   344  6770 I resolv  : doQuery: rcode=5, ancount=0, return value=-110
+12-12 14:45:00.020   863   950 D EGL_emulation: app_time_stats: avg=3381.16ms min=3.90ms max=6758.42ms count=2
+12-12 14:45:00.060  6463  6484 D EGL_emulation: app_time_stats: avg=333.52ms min=23.90ms max=923.52ms count=3
+12-12 14:45:00.463   526  1994 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-12 14:45:00.513   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:45:01.060  6463  6484 D EGL_emulation: app_time_stats: avg=500.00ms min=67.18ms max=932.81ms count=2
+12-12 14:45:02.116  6463  6814 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
+12-12 14:45:02.122  6463  6808 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type video
+12-12 14:45:02.124  6463  6819 D CCodec  : allocate(c2.goldfish.h264.decoder)
+12-12 14:45:02.125  6463  6819 I Codec2Client: Available Codec2 services: "default" "software"
+12-12 14:45:02.125  6463  6819 I CCodec  : setting up 'default' as default (vendor) store
+12-12 14:45:02.127   360  5008 I GoldfishComponentStore: in init
+12-12 14:45:02.127   360  5008 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_avcdec.so
+12-12 14:45:02.127   360  5008 I GoldfishComponentStore: Create()
+12-12 14:45:02.127   360  5008 I GoldfishComponentStore: created interface
+12-12 14:45:02.128   360  5008 I GoldfishComponentStore: created component
+12-12 14:45:02.128  6463  6819 I CCodec  : Created component [c2.goldfish.h264.decoder]
+12-12 14:45:02.128  6463  6819 D CCodecConfig: read media type: video/avc
+12-12 14:45:02.129  6463  6819 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-12 14:45:02.129  6463  6819 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-12 14:45:02.129  6463  6819 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-12 14:45:02.129  6463  6819 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-12 14:45:02.129  6463  6819 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-12 14:45:02.129  6463  6819 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-12 14:45:02.129  6463  6819 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-12 14:45:02.129  6463  6819 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+12-12 14:45:02.130  6463  6819 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+12-12 14:45:02.130  6463  6819 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+12-12 14:45:02.130  6463  6819 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+12-12 14:45:02.130  6463  6819 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-12 14:45:02.130  6463  6819 D CCodecConfig: c2 config diff is Dict {
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 coded.pl.level = 20496
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 default.color.matrix = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 default.color.primaries = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 default.color.range = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 default.color.transfer = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 6291456
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   string input.media-type.value = "video/avc"
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 output.delay.value = 8
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   string output.media-type.value = "video/raw"
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.color.range = 2
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.sar.height = 1
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.sar.width = 1
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.size.height = 240
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2::u32 raw.size.width = 320
+12-12 14:45:02.130  6463  6819 D CCodecConfig:   c2:
+12-12 14:45:02.130  6463  6819 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-12 14:45:02.134  6463  6818 I MediaCodec: MediaCodec will operate in async mode
+12-12 14:45:02.134  6463  6818 D MediaCodec: flushMediametrics
+12-12 14:45:02.134  6463  6818 D SurfaceUtils: connecting to surface 0x75de2c4fe4b0, reason connectToSurface
+12-12 14:45:02.134  6463  6818 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 6618113
+12-12 14:45:02.134  6463  6818 D SurfaceUtils: disconnecting from surface 0x75de2c4fe4b0, reason connectToSurface(reconnect)
+12-12 14:45:02.134  6463  6818 D SurfaceUtils: connecting to surface 0x75de2c4fe4b0, reason connectToSurface(reconnect)
+12-12 14:45:02.135  6463  6819 I CCodecBufferChannel: Using latch times for frame rendered signals - present fences not supported
+12-12 14:45:02.135  6463  6819 D CCodec  : [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-12 14:45:02.135  6463  6819 D CCodecConfig: no c2 equivalents for csd-1
+12-12 14:45:02.135  6463  6819 D CCodecConfig: no c2 equivalents for log-session-id
+12-12 14:45:02.135  6463  6819 D CCodecConfig: no c2 equivalents for native-window
+12-12 14:45:02.135  6463  6819 D CCodecConfig: no c2 equivalents for flags
+12-12 14:45:02.136  6463  6819 D CCodecConfig: config failed => CORRUPTED
+12-12 14:45:02.136   526   592 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+12-12 14:45:02.136   526   592 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+12-12 14:45:02.136  6463  6819 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 1080
+12-12 14:45:02.136  6463  6819 D CCodecConfig:   c2::u32 raw.max-size.width = 1920
+12-12 14:45:02.136  6463  6819 D CCodecConfig:   c2::u32 raw.size.height = 1080
+12-12 14:45:02.136  6463  6819 D CCodecConfig:   c2::u32 raw.size.width = 1920
+12-12 14:45:02.137  6463  6819 W Codec2Client: query -- param skipped: index = 1107298332.
+12-12 14:45:02.137  6463  6819 D CCodec  : client requested max input size 1315023, which is smaller than what component recommended (6291456); overriding with component recommendation.
+12-12 14:45:02.137  6463  6819 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-12 14:45:02.137  6463  6819 D CCodec  : encoding statistics level = 0
+12-12 14:45:02.137  6463  6819 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t height = 1080
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t level = 65536
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t max-input-size = 6291456
+12-12 14:45:02.137  6463  6819 D CCodec  :   string mime = "video/avc"
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t profile = 65536
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t width = 1920
+12-12 14:45:02.137  6463  6819 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-12 14:45:02.137  6463  6819 D CCodec  : }
+12-12 14:45:02.137  6463  6819 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t android._color-format = 2135033992
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t android._video-scaling = 1
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t rotation-degrees = 0
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t color-standard = 1
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t color-range = 2
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t color-transfer = 3
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t sar-height = 1
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t sar-width = 1
+12-12 14:45:02.137  6463  6819 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t width = 1920
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t height = 1080
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t max-height = 1080
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t max-width = 1920
+12-12 14:45:02.137  6463  6819 D CCodec  :   string mime = "video/raw"
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t android._dataspace = 260
+12-12 14:45:02.137  6463  6819 D CCodec  :   int32_t color-format = 2130708361
+12-12 14:45:02.137  6463  6819 D CCodec  : }
+12-12 14:45:02.137  6463  6819 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-12 14:45:02.138  6463  6808 D MediaCodec: keep callback message for reclaim
+12-12 14:45:02.138   360  6824 D C2GoldfishAvcDec: calling onInit
+12-12 14:45:02.142  6463  6819 W Codec2Client: query -- param skipped: index = 1342179345.
+12-12 14:45:02.142  6463  6819 W Codec2Client: query -- param skipped: index = 2415921170.
+12-12 14:45:02.142  6463  6819 W Codec2Client: query -- param skipped: index = 1610614798.
+12-12 14:45:02.142  6463  6819 W Codec2Client: query -- param skipped: index = 2684356609.
+12-12 14:45:02.142  6463  6819 D C2Store : Using DMABUF Heaps
+12-12 14:45:02.142  6463  6819 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-12 14:45:02.143  6463  6819 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-12 14:45:02.143  6463  6819 I CCodecBufferChannel: [c2.goldfish.h264.decoder#507] Created output block pool with allocatorID 18 => poolID 23 - OK
+12-12 14:45:02.143  6463  6819 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] Configured output block pool ids 23 => OK
+12-12 14:45:02.143  6463  6819 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+12-12 14:45:02.143  6463  6819 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-12 14:45:02.143  6463  6819 D Codec2Client: setOutputSurface -- generation=6618113 consumer usage=0x900
+12-12 14:45:02.146  6463  6484 D EGL_emulation: app_time_stats: avg=178.21ms min=6.51ms max=807.24ms count=6
+12-12 14:45:02.161   360   409 D C2BqBuffer: local generation change 6618113 , bqId: 27758373634050 migrated buffers # 0
+12-12 14:45:02.161  6463  6819 D Codec2Client: Surface configure completed
+12-12 14:45:02.161  6463  6819 I DMABUFHEAPS: Using DMA-BUF heap named: system
+12-12 14:45:02.165   460   496 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-12 14:45:02.168   526   592 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+12-12 14:45:02.168   526   592 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+12-12 14:45:02.177   360  6824 D SimpleC2Component: Using output block pool with poolID 23 => got 23 - 0
+12-12 14:45:02.204  6463  6823 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+12-12 14:45:02.677   344   383 I netd    : tetherGetStats() -> {[]} <1.34ms>
+12-12 14:45:02.683   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.17ms>
+12-12 14:45:03.149  6463  6484 D EGL_emulation: app_time_stats: avg=250.53ms min=28.72ms max=734.91ms count=4
+12-12 14:45:03.408   399  2258 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-12 14:45:03.408   399  2258 D AudioFlinger: Client defaulted notificationFrames to 8720 for frameCount 17440
+12-12 14:45:03.409   399  2258 D AF::TrackHandle: OpPlayAudio: track:63 usage:1 not muted
+12-12 14:45:03.505  6463  6819 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 1080
+12-12 14:45:03.505  6463  6819 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-12 14:45:03.505  6463  6819 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-12 14:45:03.505  6463  6819 D CCodecConfig:   c2::u32 raw.crop.width = 1920
+12-12 14:45:03.696   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:45:03.699   399  2258 D audioserver: FGS Logger Transaction failed
+12-12 14:45:03.699   399  2258 D audioserver: -129
+12-12 14:45:03.704   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.audio.effect@7.1::IEffectsFactory/default in either framework or device VINTF manifest.
+12-12 14:45:03.772   350   397 I EffectsFactory: EffectCreate() create_effect
+12-12 14:45:03.784  6463  6808 D AudioTrack: getTimestamp_l(23): device stall time corrected using current time 1291539756723
+12-12 14:45:03.799   526   780 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+12-12 14:45:03.800   526   780 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+12-12 14:45:03.875   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(26)
+12-12 14:45:04.020   526   552 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1920 x 1080, modeId 1, renderFrameRate 30.000002, defaultModeId 1, supportedModes [{id=1, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride {uid=10141 frameRateHz=30.000002} , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-12 14:45:04.021   526   552 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1920 x 1080, modeId 1, renderFrameRate 30.000002, defaultModeId 1, supportedModes [{id=1, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride {uid=10141 frameRateHz=30.000002} , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-12 14:45:04.137   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(76)
+12-12 14:45:04.418   344   383 I netd    : tetherGetStats() -> {[]} <0.50ms>
+12-12 14:45:04.423   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(6)
+12-12 14:45:04.476   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-12 14:45:04.502   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:04.607   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:04.649  6463  6484 D EGL_emulation: app_time_stats: avg=347.76ms min=14.63ms max=648.71ms count=4
+12-12 14:45:04.753   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(1)
+12-12 14:45:04.897   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(28)
+12-12 14:45:05.017   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:05.232   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(24)
+12-12 14:45:05.316   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(10)
+12-12 14:45:05.378   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(6)
+12-12 14:45:05.475   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:05.534   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:05.751  6463  6484 D EGL_emulation: app_time_stats: avg=367.30ms min=143.01ms max=799.40ms count=3
+12-12 14:45:05.808   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(15)
+12-12 14:45:05.935   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:06.016   344   383 I netd    : tetherGetStats() -> {[]} <1.25ms>
+12-12 14:45:06.028   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <1.49ms>
+12-12 14:45:06.036   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:06.075   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:06.119   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(9)
+12-12 14:45:06.232   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(13)
+12-12 14:45:06.411   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(30)
+12-12 14:45:06.466   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:06.744   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(10)
+12-12 14:45:06.804   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:06.956  6463  6484 D EGL_emulation: app_time_stats: avg=401.73ms min=208.56ms max=740.26ms count=3
+12-12 14:45:06.977   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:07.045   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(21)
+12-12 14:45:07.110   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:07.359   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(34)
+12-12 14:45:07.476  6463  6823 D BufferPoolAccessor2.0: bufferpool2 0x75dd7c50cf48 : 5(31457280 size) total buffers - 5(31457280 size) used buffers - 128/133 (recycle/alloc) - 5/132 (fetch/transfer)
+12-12 14:45:07.516   526   616 D ActivityManager: freezing 1529 android.process.acore
+12-12 14:45:07.539   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(4)
+12-12 14:45:07.764   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:07.959   344   383 I netd    : tetherGetStats() -> {[]} <1.67ms>
+12-12 14:45:07.977   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(22)
+12-12 14:45:08.030   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-12 14:45:08.106   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(41)
+12-12 14:45:08.289   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(6)
+12-12 14:45:08.608  6463  6484 D EGL_emulation: app_time_stats: avg=550.47ms min=142.43ms max=787.89ms count=3
+12-12 14:45:08.668   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:08.749   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(10)
+12-12 14:45:08.797   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(4)
+12-12 14:45:09.021   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(26)
+12-12 14:45:09.315   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:09.330   344   383 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-12 14:45:09.348   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:09.360   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-12 14:45:09.380   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:09.557   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:09.621   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(9)
+12-12 14:45:09.782   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:09.826  6463  6484 D EGL_emulation: app_time_stats: avg=304.33ms min=172.12ms max=425.50ms count=4
+12-12 14:45:09.904   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:10.065   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:10.144   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:10.303   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:10.634   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:45:10.804   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(57)
+12-12 14:45:10.828  6463  6484 D EGL_emulation: app_time_stats: avg=501.35ms min=189.00ms max=813.70ms count=2
+12-12 14:45:10.835   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:10.850   344   383 I netd    : tetherGetStats() -> {[]} <6.20ms>
+12-12 14:45:10.882   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.13ms>
+12-12 14:45:10.996   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(15)
+12-12 14:45:11.108   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:11.225   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:11.303   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:11.336   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:11.419  6463  6473 I com.torrkino.tv: Background concurrent copying GC freed 280(175KB) AllocSpace objects, 0(0B) LOS objects, 43% free, 31MB/55MB, paused 20us,25us total 217.601ms
+12-12 14:45:11.593   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:11.618   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(1)
+12-12 14:45:11.824   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(25)
+12-12 14:45:12.066   344   383 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-12 14:45:12.133   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-12 14:45:12.535   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(21)
+12-12 14:45:12.557  6463  6463 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-12 14:45:12.567   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(1)
+12-12 14:45:12.596   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:12.626   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:12.662  6463  6818 D BufferPoolAccessor2.0: bufferpool2 0x75dd7c50cf48 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 287/292 (recycle/alloc) - 5/292 (fetch/transfer)
+12-12 14:45:12.788   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(28)
+12-12 14:45:12.822   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(6)
+12-12 14:45:12.884   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:13.040  6463  6484 D EGL_emulation: app_time_stats: avg=728.20ms min=63.08ms max=2017.05ms count=3
+12-12 14:45:13.174   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(4)
+12-12 14:45:13.175   526   592 D WifiNl80211Manager: Scan result ready event
+12-12 14:45:13.175   526   592 D WifiNative: Scan result ready event
+12-12 14:45:13.195   526   790 D WificondScannerImpl: Filtering out 1 scan results.
+12-12 14:45:13.404   344   383 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-12 14:45:13.415   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.13ms>
+12-12 14:45:13.423   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(70)
+12-12 14:45:13.639   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(8)
+12-12 14:45:13.697   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:13.760   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(8)
+12-12 14:45:13.832   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:13.862   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(6)
+12-12 14:45:13.948   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:14.044  6463  6484 D EGL_emulation: app_time_stats: avg=247.97ms min=85.08ms max=671.70ms count=4
+12-12 14:45:14.054   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(36)
+12-12 14:45:14.299   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(39)
+12-12 14:45:14.319  6839  6839 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:45:14.325  6839  6839 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:45:14.416   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:14.439   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:14.488   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:45:14.489  6839  6840 I Gralloc4: mapper 4.x is not supported
+12-12 14:45:14.601     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:45:14.708   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(10)
+12-12 14:45:14.736   344   383 I netd    : tetherGetStats() -> {[]} <18.81ms>
+12-12 14:45:14.773   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <3.59ms>
+12-12 14:45:14.850   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(16)
+12-12 14:45:14.980   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(18)
+12-12 14:45:15.042   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:15.071   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:15.139   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:15.155  6463  6484 D EGL_emulation: app_time_stats: avg=370.22ms min=203.64ms max=675.67ms count=3
+12-12 14:45:15.288   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(6)
+12-12 14:45:15.324   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(6)
+12-12 14:45:15.447   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(26)
+12-12 14:45:15.635   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:16.187   344   383 I netd    : tetherGetStats() -> {[]} <0.41ms>
+12-12 14:45:16.226   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:16.234   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-12 14:45:16.364   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:16.405   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:16.433   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:16.646   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:16.793  6463  6484 D EGL_emulation: app_time_stats: avg=545.90ms min=167.29ms max=750.95ms count=3
+12-12 14:45:16.858   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(21)
+12-12 14:45:16.899   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(4)
+12-12 14:45:16.984   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(9)
+12-12 14:45:17.149   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:17.305   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:17.414   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(12)
+12-12 14:45:17.609   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(10)
+12-12 14:45:17.741   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(21)
+12-12 14:45:17.749   344   383 I netd    : tetherGetStats() -> {[]} <0.35ms>
+12-12 14:45:17.779   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(1)
+12-12 14:45:17.784   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-12 14:45:17.827  6463  6819 D BufferPoolAccessor2.0: bufferpool2 0x75dd7c50cf48 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 434/439 (recycle/alloc) - 5/438 (fetch/transfer)
+12-12 14:45:17.911   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(12)
+12-12 14:45:17.955  6463  6484 D EGL_emulation: app_time_stats: avg=290.55ms min=169.25ms max=526.48ms count=4
+12-12 14:45:18.005   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(23)
+12-12 14:45:18.459   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:18.635   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:18.823   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(10)
+12-12 14:45:18.856   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(8)
+12-12 14:45:18.938   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(15)
+12-12 14:45:18.976   863   909 V WindowManagerShell: Transition requested: android.os.BinderProxy@4d945e8 TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = null, endAbsBounds = null, startRotation = 0, endRotation = 3, physicalDisplayChanged = false } }
+12-12 14:45:18.986   526  1527 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h867dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_270 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_270} as.2 s.342 fontWeightAdjustment=0}
+12-12 14:45:18.987   399  2258 D audioserver: FGS Logger Transaction failed
+12-12 14:45:18.987   399  2258 D audioserver: -129
+12-12 14:45:19.010  6463  6484 D EGL_emulation: app_time_stats: avg=527.09ms min=396.92ms max=657.26ms count=2
+12-12 14:45:19.013   526  1527 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w891dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2340, 1080) mAppBounds=Rect(0, 0 - 2340, 1080) mMaxBounds=Rect(0, 0 - 2340, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.342 fontWeightAdjustment=0} unchanged for IME proc com.android.inputmethod.latin
+12-12 14:45:19.014   526  1527 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h867dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_270 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_270} as.2 s.342 fontWeightAdjustment=0} for displayId=0
+12-12 14:45:19.025   863   863 I NoBackGesture: NavbarController: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h867dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_270 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_270} as.2 s.367 fontWeightAdjustment=0} mTaskbarDelegate initialized=false willApplyConfigToNavbars=false navBarCount=0
+12-12 14:45:19.026   863   863 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+12-12 14:45:19.075   526  1527 D CompatibilityChangeReporter: Compat change id reported: 236825255; UID 1000; state: ENABLED
+12-12 14:45:19.075   526  1527 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-12 14:45:19.154   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(8)
+12-12 14:45:19.162   526  1527 V ActivityTaskManager: Sending to IME proc com.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h867dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_270 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_270} as.2 s.369 fontWeightAdjustment=0}
+12-12 14:45:19.169  1139  1139 D b/254119092: TaskbarManager#mComponentCallbacks.onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h867dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_270 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_270} as.2 s.342 fontWeightAdjustment=0}
+12-12 14:45:19.169  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:45:19.169  1139  1139 D b/254119092: ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+12-12 14:45:19.169  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:45:19.169  1139  1139 D b/254119092: destroyExistingTaskbar: null
+12-12 14:45:19.169  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:45:19.169  1139  1139 D b/254119092: recreateTaskbar: isTaskbarEnabled=false [dp != null (i.e. mUserUnlocked)]=true FLAG_HIDE_NAVBAR_WINDOW=false dp.isTaskbarPresent=false
+12-12 14:45:19.169  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:45:19.173  1139  1139 I TouchInteractionService: preloadOverview: forSUWAllSet=false, isHomeAndOverviewSame=true
+12-12 14:45:19.174  6463  6463 I TorrKinoPlayer: orientation portrait
+12-12 14:45:19.189   526  5788 W system_server: Long monitor contention with owner binder:526_B (1527) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in android.os.IBinder com.android.server.wm.WindowOrganizerController.startTransition(int, android.os.IBinder, android.window.WindowContainerTransaction) for 209ms
+12-12 14:45:19.196   526   552 W system_server: Long monitor contention with owner binder:526_B (1527) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=1 in void com.android.server.wm.WindowManagerService$LocalService.requestTraversalFromDisplayManager() for 208ms
+12-12 14:45:19.196   526   552 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-12 14:45:19.196   863   909 W Looper  : Slow dispatch took 221ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@a4da5de m=0
+12-12 14:45:19.197   526   630 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-12 14:45:19.197   526   630 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.197   863   909 W Looper  : Slow delivery took 171ms wmshell.main h=android.os.Handler c=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate$$ExternalSyntheticLambda0@34d73bf m=0
+12-12 14:45:19.197   526   630 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.198   526   630 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.198   526   630 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.198   526   630 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.198   526   630 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.198   526   630 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.198   526   630 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.198   526   630 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.198   526   630 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-12 14:45:19.199   863   909 V WindowManagerShell: Display changed: 0
+12-12 14:45:19.201   863   909 W Looper  : Drained
+12-12 14:45:19.202  1139  1139 D b/254119092: DisplayController#onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h867dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_270 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_270} as.2 s.342 fontWeightAdjustment=0}
+12-12 14:45:19.205   344   383 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-12 14:45:19.206   526   550 W Looper  : Slow dispatch took 201ms android.ui h=android.os.Handler c=android.hardware.display.DisplayManagerGlobal$DisplayListenerDelegate$$ExternalSyntheticLambda0@bee4f6 m=0
+12-12 14:45:19.229  1139  1139 D b/254119092: DisplayInfoChangeListener#CHANGE_ROTATION
+12-12 14:45:19.229  1139  1139 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: No service published for: ethernet
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:294)
+12-12 14:45:19.233  1041  1111 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-12 14:45:19.253   408   408 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:45:19.265   863   909 W Looper  : Slow dispatch took 30ms wmshell.main h=android.os.Handler c=com.android.wm.shell.sysui.ShellController$ShellInterfaceImpl$$ExternalSyntheticLambda0@2034cfa m=0
+12-12 14:45:19.274   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-12 14:45:19.280   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:19.328   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:19.356   399   502 D audioserver: FGS Logger Transaction failed
+12-12 14:45:19.356   399   502 D audioserver: -129
+12-12 14:45:19.392   526   780 I WindowManager: finishDrawing of orientation change: Window{f5d6f57 u0 com.torrkino.tv/com.torrkino.tv.player.PlayerActivity} 217ms
+12-12 14:45:19.396   863   909 V WindowManagerShell: onTransitionReady android.os.BinderProxy@4d945e8: {id=38 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@874f1dd} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@96a8152} leash=Surface(name=Task=14)/@0xdb90d08 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@d2c3c23} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@c3a7520} leash=Surface(name=DefaultTaskDisplayArea)/@0x5f32ca1 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b53ced9} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x5a93ec6 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:-1 snapshot=Surface(name=RotationLayer)/@0xd543e87}]}
+12-12 14:45:19.396   863   909 V WindowManagerShell: Playing animation for (#38)android.os.BinderProxy@4d945e8@0
+12-12 14:45:19.396   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@881ddc3
+12-12 14:45:19.396   863   909 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8af0640
+12-12 14:45:19.396   863   909 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@bed5979
+12-12 14:45:19.396   863   909 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@1e826be
+12-12 14:45:19.396   863   909 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-12 14:45:19.397   863   909 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a931f
+12-12 14:45:19.397   863   909 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@39e466c
+12-12 14:45:19.397   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@7611435
+12-12 14:45:19.397   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:45:19.397   863   909 V WindowManagerShell: start default transition animation, info = {id=38 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@874f1dd} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@96a8152} leash=Surface(name=Task=14)/@0xdb90d08 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@d2c3c23} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@c3a7520} leash=Surface(name=DefaultTaskDisplayArea)/@0x5f32ca1 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b53ced9} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x5a93ec6 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:-1 snapshot=Surface(name=RotationLayer)/@0xd543e87}]}
+12-12 14:45:19.397   863   909 V WindowManagerShell: Display is changing, resolve the animation hint.
+12-12 14:45:19.397   863   909 V WindowManagerShell:   task 14 isn't requesting seamless, so not seamless.
+12-12 14:45:19.404   526   549 V WindowManager: Sent Transition #38 createdAt=12-12 14:45:18.973 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = null, endAbsBounds = null, startRotation = 0, endRotation = 3, physicalDisplayChanged = false } }
+12-12 14:45:19.404   526   549 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-12 14:45:19.404   526   549 V WindowManager:     info={id=38 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7c14736 Task{3ad58e0 #14 type=standard A=10141:com.torrkino.tv}}} m=CHANGE f=NONE p=WCT{RemoteToken{40d401b DefaultTaskDisplayArea@123620858}} leash=Surface(name=Task=14)/@0x4163f8 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:0},{WCT{RemoteToken{40d401b DefaultTaskDisplayArea@123620858}} m=CHANGE f=NONE p=WCT{RemoteToken{f7c79da Display{#0 state=ON size=1080x2340 ROTATION_270}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xe171c44 sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:-1},{WCT{RemoteToken{f7c79da Display{#0 state=ON size=1080x2340 ROTATION_270}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x8db38e sb=Rect(0, 0 - 2340, 1080) eb=Rect(0, 0 - 1080, 2340) d=0 r=0->3:-1}]}
+12-12 14:45:19.426   863   909 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:45:19.427   863   909 W Looper  : Slow dispatch took 30ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@2a4e576 m=0
+12-12 14:45:19.498   863   909 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#38)android.os.BinderProxy@4d945e8@0
+12-12 14:45:19.513   863   883 I ndroid.systemui: Background young concurrent copying GC freed 278256(14MB) AllocSpace objects, 13(932KB) LOS objects, 46% free, 18MB/34MB, paused 29us,60us total 115.532ms
+12-12 14:45:19.572   526   549 V WindowManager: Finish Transition #38: created at 12-12 14:45:18.973 collect-started=0.027ms request-sent=0.063ms started=216.076ms ready=216.695ms sent=422.077ms finished=597.662ms
+12-12 14:45:19.573   863   909 V WindowManagerShell: Track 0 became idle
+12-12 14:45:19.573   863   909 V WindowManagerShell: All active transition animations finished
+12-12 14:45:19.573   863   909 W Looper  : Slow dispatch took 77ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda7@daad012 m=0
+12-12 14:45:19.574   526   552 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1920 x 1080, modeId 1, renderFrameRate 60.000004, defaultModeId 1, supportedModes [{id=1, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-12 14:45:19.610   526   552 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1920 x 1080, modeId 1, renderFrameRate 60.000004, defaultModeId 1, supportedModes [{id=1, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-12 14:45:19.711   526   552 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1920 x 1080, modeId 1, renderFrameRate 30.000002, defaultModeId 1, supportedModes [{id=1, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride {uid=10141 frameRateHz=30.000002} , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-12 14:45:19.713   526   552 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1920 x 1080, modeId 1, renderFrameRate 30.000002, defaultModeId 1, supportedModes [{id=1, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride {uid=10141 frameRateHz=30.000002} , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-12 14:45:19.720   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(9)
+12-12 14:45:19.791   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:19.859   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(19)
+12-12 14:45:20.418   344   383 I netd    : tetherGetStats() -> {[]} <0.37ms>
+12-12 14:45:20.454   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-12 14:45:20.540   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:45:20.545   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:20.577   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(10)
+12-12 14:45:20.609   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(4)
+12-12 14:45:20.643  6463  6484 D EGL_emulation: app_time_stats: avg=409.14ms min=128.36ms max=923.74ms count=3
+12-12 14:45:20.730   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(1)
+12-12 14:45:20.837   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:20.925   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(18)
+12-12 14:45:20.969   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(13)
+12-12 14:45:21.151   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(16)
+12-12 14:45:21.180   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:21.511   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:21.652  6463  6484 D EGL_emulation: app_time_stats: avg=504.20ms min=207.39ms max=801.01ms count=2
+12-12 14:45:21.801   344   383 I netd    : tetherGetStats() -> {[]} <4.98ms>
+12-12 14:45:21.820   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-12 14:45:21.966   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(22)
+12-12 14:45:22.037   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(8)
+12-12 14:45:22.360   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:22.554   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(18)
+12-12 14:45:22.661  6463  6484 D EGL_emulation: app_time_stats: avg=503.77ms min=182.70ms max=824.84ms count=2
+12-12 14:45:22.744   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:22.912   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:22.972   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(15)
+12-12 14:45:23.023  6463  6818 D BufferPoolAccessor2.0: bufferpool2 0x75dd7c50cf48 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 575/580 (recycle/alloc) - 5/580 (fetch/transfer)
+12-12 14:45:23.276   344   383 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-12 14:45:23.283  6850  6850 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:45:23.284  6850  6850 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:45:23.329   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.41ms>
+12-12 14:45:23.366   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:45:23.366  6850  6851 I Gralloc4: mapper 4.x is not supported
+12-12 14:45:23.544     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:45:23.384   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(4)
+12-12 14:45:23.432   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(4)
+12-12 14:45:23.703  6463  6484 D EGL_emulation: app_time_stats: avg=520.66ms min=219.30ms max=822.02ms count=2
+12-12 14:45:23.744   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:23.908   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(35)
+12-12 14:45:23.971   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(13)
+12-12 14:45:24.115   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(12)
+12-12 14:45:24.176   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(26)
+12-12 14:45:24.302   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:24.395   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(22)
+12-12 14:45:24.737     0     0 I logd    : logdr: UID=0 GID=0 PID=6852 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-12 14:45:24.709   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(15)
+12-12 14:45:24.796  6463  6484 D EGL_emulation: app_time_stats: avg=364.31ms min=246.87ms max=549.31ms count=3
+12-12 14:45:24.870   344   383 I netd    : tetherGetStats() -> {[]} <0.42ms>
+12-12 14:45:24.911   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:24.998   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(21)
+12-12 14:45:25.001   526   784 W system_server: Long monitor contention with owner NetworkStats (782) at void android.net.connectivity.com.android.server.net.NetworkStatsService.performPoll(int)(NetworkStatsService.java:2333) waiters=0 in android.net.NetworkStatsHistory android.net.connectivity.com.android.server.net.NetworkStatsService.internalGetHistoryForNetwork(android.net.NetworkTemplate, int, int, int, int, long, long) for 124ms
+12-12 14:45:25.056   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.14ms>
+12-12 14:45:25.093   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:25.260   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:25.308   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:25.349   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(8)
+12-12 14:45:25.499   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:25.536   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(3)
+12-12 14:45:25.949   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(1)
+12-12 14:45:25.991  6463  6484 D EGL_emulation: app_time_stats: avg=285.83ms min=31.55ms max=840.17ms count=4
+12-12 14:45:26.090   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(13)
+12-12 14:45:26.375  6861  6861 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:45:26.375  6861  6861 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:45:26.406   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(20)
+12-12 14:45:26.579     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:45:26.427   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:45:26.427  6861  6863 I Gralloc4: mapper 4.x is not supported
+12-12 14:45:26.544   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(41)
+12-12 14:45:26.723   344   383 I netd    : tetherGetStats() -> {[]} <1.03ms>
+12-12 14:45:26.748   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(12)
+12-12 14:45:26.754   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <1.74ms>
+12-12 14:45:26.930   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(17)
+12-12 14:45:26.991  6463  6484 D EGL_emulation: app_time_stats: avg=499.99ms min=164.42ms max=835.57ms count=2
+12-12 14:45:26.995   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(8)
+12-12 14:45:27.204   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(9)
+12-12 14:45:27.282   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(9)
+12-12 14:45:27.569   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(16)
+12-12 14:45:27.660   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(13)
+12-12 14:45:27.733   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:27.777   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(5)
+12-12 14:45:27.851   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(19)
+12-12 14:45:28.088   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(11)
+12-12 14:45:28.113  6463  6484 D EGL_emulation: app_time_stats: avg=560.72ms min=286.13ms max=835.30ms count=2
+12-12 14:45:28.168  6463  6823 D BufferPoolAccessor2.0: bufferpool2 0x75dd7c50cf48 : 5(31457280 size) total buffers - 5(31457280 size) used buffers - 716/721 (recycle/alloc) - 5/720 (fetch/transfer)
+12-12 14:45:28.240   526   550 D AutofillManagerService: onBackKeyPressed()
+12-12 14:45:28.272   344   383 I netd    : tetherGetStats() -> {[]} <2.06ms>
+12-12 14:45:28.275   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(18)
+12-12 14:45:28.281   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-12 14:45:28.307   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:28.552   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(1)
+12-12 14:45:28.728   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:28.778   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(7)
+12-12 14:45:29.035   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(2)
+12-12 14:45:29.331   526   550 D AutofillManagerService: onBackKeyPressed()
+12-12 14:45:29.334   863   909 V WindowManagerShell: Transition requested: android.os.BinderProxy@78260be TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-12 14:45:29.355   408   408 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:45:29.371  6463  6463 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 14:45:29.371  6463  6463 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 14:45:29.514   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(9)
+12-12 14:45:29.545   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(6)
+12-12 14:45:29.892   526  1527 I WindowManager: finishDrawing of orientation change: Window{1c7e9e6 u0 com.torrkino.tv/com.torrkino.tv.ui.MainActivity} 453ms
+12-12 14:45:29.935   526   549 V WindowManager: Sent Transition #39 createdAt=12-12 14:45:29.332 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-12 14:45:29.935   526   549 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-12 14:45:29.935   526   549 V WindowManager:     info={id=39 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{ab0e67b u0 com.torrkino.tv/.player.PlayerActivity)/@0x89af929 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{a5156e3 u0 com.torrkino.tv/.ui.MainActivity)/@0xf596b0 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-12 14:45:29.937   863   909 V WindowManagerShell: onTransitionReady android.os.BinderProxy@78260be: {id=39 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{ab0e67b u0 com.torrkino.tv/.player.PlayerActivity)/@0xcf1451f sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{a5156e3 u0 com.torrkino.tv/.ui.MainActivity)/@0xac4106c sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-12 14:45:29.939   863   909 V WindowManagerShell: Playing animation for (#39)android.os.BinderProxy@78260be@0
+12-12 14:45:29.940   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@881ddc3
+12-12 14:45:29.940   863   909 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8af0640
+12-12 14:45:29.940   863   909 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@bed5979
+12-12 14:45:29.940   863   909 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@1e826be
+12-12 14:45:29.944   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(1)
+12-12 14:45:29.950  6463  6484 D EGL_emulation: app_time_stats: avg=918.40ms min=172.35ms max=1664.46ms count=2
+12-12 14:45:29.958   863   909 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-12 14:45:29.959   863   909 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a931f
+12-12 14:45:29.959   863   909 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@39e466c
+12-12 14:45:29.959   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@7611435
+12-12 14:45:29.959   863   909 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=39 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{ab0e67b u0 com.torrkino.tv/.player.PlayerActivity)/@0xcf1451f sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{a5156e3 u0 com.torrkino.tv/.ui.MainActivity)/@0xac4106c sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-12 14:45:29.959   863   909 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@4ccaaad, appThread = android.app.IApplicationThread$Stub$Proxy@5f391e2, debugName = QuickstepLaunchHome }}
+12-12 14:45:29.959   863   909 V WindowManagerShell:  Delegate animation for #39 to null
+12-12 14:45:29.959   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:45:29.959   863   909 V WindowManagerShell: start default transition animation, info = {id=39 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{ab0e67b u0 com.torrkino.tv/.player.PlayerActivity)/@0xcf1451f sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{a5156e3 u0 com.torrkino.tv/.ui.MainActivity)/@0xac4106c sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-12 14:45:29.959   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@aece0b1 animAttr=0x6 type=CLOSE isEntrance=true
+12-12 14:45:29.960   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@30b917 animAttr=0x7 type=CLOSE isEntrance=false
+12-12 14:45:30.001   344   383 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-12 14:45:30.027  6463  6463 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-12 14:45:30.089   863   950 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 14:45:30.150   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(47)
+12-12 14:45:30.150   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-12 14:45:30.284  6463  6830 I OpenGLRenderer: Davey! duration=784ms; Flags=0, FrameTimelineVsyncId=57393, IntendedVsync=1317205371516, Vsync=1317772038126, InputEventId=0, HandleInputStart=1317783030345, AnimationStart=1317783033750, PerformTraversalsStart=1317784469993, DrawStart=1317785551636, FrameDeadline=1317688699284, FrameInterval=1317782625591, FrameStartTime=16666665, SyncQueued=1317786724226, SyncStart=1317799998861, IssueDrawCommandsStart=1317800293330, SwapBuffers=1317875590027, FrameCompleted=1318002653335, DequeueBufferDuration=2454, QueueBufferDuration=185867, GpuCompleted=1318002653335, SwapBuffersCompleted=1317993704855, DisplayPresentTime=0, CommandSubmissionCompleted=1317875590027, 
+12-12 14:45:30.336   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(22)
+12-12 14:45:30.406   863   950 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 14:45:30.414  6463  6830 I OpenGLRenderer: Davey! duration=878ms; Flags=0, FrameTimelineVsyncId=57393, IntendedVsync=1317205371516, Vsync=1317772038126, InputEventId=0, HandleInputStart=1317783030345, AnimationStart=1317783033750, PerformTraversalsStart=1317784469993, DrawStart=1317999096529, FrameDeadline=1317788699280, FrameInterval=1317782625591, FrameStartTime=16666665, SyncQueued=1317999463847, SyncStart=1318000836355, IssueDrawCommandsStart=1318000866059, SwapBuffers=1318001444632, FrameCompleted=1318085590471, DequeueBufferDuration=2013, QueueBufferDuration=127550, GpuCompleted=1318085590471, SwapBuffersCompleted=1318067651057, DisplayPresentTime=0, CommandSubmissionCompleted=1318001444632, 
+12-12 14:45:30.428   526  1860 I ImeTracker: com.torrkino.tv:a1b3b2c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 14:45:30.428   526  1860 I ImeTracker: com.torrkino.tv:a1b3b2c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:45:30.432   526   552 I ActivityManager: PendingStartActivityUids startActivity to updateOomAdj delay:1090ms, uid:10141
+12-12 14:45:30.474   863   909 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:45:30.474   863   909 W Looper  : Slow dispatch took 538ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@dfdcfb3 m=0
+12-12 14:45:30.505   526   552 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1920 x 1080, modeId 1, renderFrameRate 60.000004, defaultModeId 1, supportedModes [{id=1, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-12 14:45:30.506   526   552 I DisplayDeviceRepository: Display device changed: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:4619827259835644672", 1920 x 1080, modeId 1, renderFrameRate 60.000004, defaultModeId 1, supportedModes [{id=1, width=1920, height=1080, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 320, 320.0 x 320.0 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-12 14:45:30.509   863   909 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#39)android.os.BinderProxy@78260be@0
+12-12 14:45:30.514   526   549 V WindowManager: Finish Transition #39: created at 12-12 14:45:29.332 collect-started=0.027ms request-sent=0.062ms started=6.622ms ready=13.933ms sent=602.699ms finished=1181.509ms
+12-12 14:45:30.519   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:45:30.526   399   502 D AudioFlinger: mixer(0x73440676f930) throttle end: throttle time(47)
+12-12 14:45:30.539   863   909 V WindowManagerShell: Track 0 became idle
+12-12 14:45:30.544   863   909 V WindowManagerShell: All active transition animations finished
+12-12 14:45:30.545   863   909 W Looper  : Slow dispatch took 36ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda7@a66756e m=0
+12-12 14:45:30.634  6463  6875 E EGL_emulation: eglQueryContext 32c0  EGL_BAD_ATTRIBUTE
+12-12 14:45:30.634  6463  6875 E EGL_emulation: tid 6875: eglQueryContext(2146): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-12 14:45:30.634  6463  6818 D SurfaceUtils: connecting to surface 0x75de2c4f1850, reason connectToSurface
+12-12 14:45:30.634  6463  6818 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 6618114
+12-12 14:45:30.634  6463  6818 D SurfaceUtils: disconnecting from surface 0x75de2c4f1850, reason connectToSurface(reconnect)
+12-12 14:45:30.634  6463  6818 D SurfaceUtils: connecting to surface 0x75de2c4f1850, reason connectToSurface(reconnect)
+12-12 14:45:30.649  6463  6818 D Codec2-OutputBufferQueue: remote graphic buffer migration 11/11
+12-12 14:45:30.652  6463  6823 W Codec2-OutputBufferQueue: receiving stale buffer: generation 6618114 , diff 1 : slot 15
+12-12 14:45:30.652  6463  6818 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-12 14:45:30.652  6463  6818 D Codec2Client: setOutputSurface -- generation=6618114 consumer usage=0x900
+12-12 14:45:30.672   360   409 D C2BqBuffer: local generation change 6618114 , bqId: 27758373634052 migrated buffers # 0
+12-12 14:45:30.674  6463  6818 D Codec2Client: Surface configure completed
+12-12 14:45:30.674  6463  6818 D SurfaceUtils: disconnecting from surface 0x75de2c4fe4b0, reason disconnectFromSurface
+12-12 14:45:30.690  6463  6463 I ExoPlayerImpl: Release a0586cf [AndroidXMedia3/1.8.0] [emu64x, Android SDK built for x86_64, unknown, 34] [media3.common, media3.ui, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.decoder.ffmpeg]
+12-12 14:45:30.700   526  1860 I WifiService: releaseWifiLock uid=10141
+12-12 14:45:30.707  6463  6818 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] MediaCodec discarded an unknown buffer
+12-12 14:45:30.710  6463  6818 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] MediaCodec discarded an unknown buffer
+12-12 14:45:30.710  6463  6818 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] MediaCodec discarded an unknown buffer
+12-12 14:45:30.710  6463  6808 D MediaCodec: keep callback message for reclaim
+12-12 14:45:30.711  6463  6818 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-12 14:45:30.712  6463  6818 W Codec2Client: query -- param skipped: index = 1342179345.
+12-12 14:45:30.713  6463  6818 W Codec2Client: query -- param skipped: index = 2415921170.
+12-12 14:45:30.713  6463  6818 W Codec2Client: query -- param skipped: index = 1610614798.
+12-12 14:45:30.720  6463  6818 D SurfaceUtils: connecting to surface 0x75de2c4ef640, reason connectToSurface
+12-12 14:45:30.720  6463  6818 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 6618115
+12-12 14:45:30.720  6463  6818 D SurfaceUtils: disconnecting from surface 0x75de2c4ef640, reason connectToSurface(reconnect)
+12-12 14:45:30.720  6463  6818 D SurfaceUtils: connecting to surface 0x75de2c4ef640, reason connectToSurface(reconnect)
+12-12 14:45:30.720  6463  6818 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+12-12 14:45:30.720  6463  6818 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-12 14:45:30.720  6463  6818 D Codec2Client: setOutputSurface -- generation=6618115 consumer usage=0x900
+12-12 14:45:30.728   360   409 D C2BqBuffer: local generation change 6618115 , bqId: 27758373634053 migrated buffers # 0
+12-12 14:45:30.728  6463  6818 D Codec2Client: Surface configure completed
+12-12 14:45:30.729  6463  6818 D SurfaceUtils: disconnecting from surface 0x75de2c4f1850, reason disconnectFromSurface
+12-12 14:45:30.730  6463  6818 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] MediaCodec discarded an unknown buffer
+12-12 14:45:30.730  6463  6818 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] MediaCodec discarded an unknown buffer
+12-12 14:45:30.730  6463  6818 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] MediaCodec discarded an unknown buffer
+12-12 14:45:30.730  6463  6818 D CCodecBufferChannel: [c2.goldfish.h264.decoder#507] MediaCodec discarded an unknown buffer
+12-12 14:45:30.740   526   780 I MediaFocusControl: abandonAudioFocus() from uid/pid 10141/6463 clientId=android.media.AudioManager@f6c6bdeandroidx.media3.exoplayer.AudioFocusManager$$ExternalSyntheticLambda0@5bbc1bf
+12-12 14:45:30.742   360   409 D C2BqBuffer: configuring null producer: igbp_information(0)
+12-12 14:45:30.746  6463  6818 D SurfaceUtils: disconnecting from surface 0x75de2c4ef640, reason disconnectFromSurface
+12-12 14:45:30.747   360   409 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 14:45:30.748  6463  6877 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 14:45:30.750  6463  6463 W ExoPlayerImplInternal: Ignoring messages sent after release.
+12-12 14:45:30.753   360   409 I GoldfishComponentStore: in ~ComponentModule
+12-12 14:45:30.753   360   409 I GoldfishComponentStore: unloading dll
+12-12 14:45:30.755  6463  6818 D MediaCodec: flushMediametrics
+12-12 14:45:30.758  6463  6818 D MediaCodec: flushMediametrics
+12-12 14:45:30.758  6463  6818 W MediaCodec: no metrics handle found
+12-12 14:45:30.772  6463  6463 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6a04e94
+12-12 14:45:30.772   526   592 D CoreBackPreview: Window{f5d6f57 u0 com.torrkino.tv/com.torrkino.tv.player.PlayerActivity}: Setting back callback null
+12-12 14:45:30.779   526   592 W InputManager-JNI: Input channel object 'f5d6f57 com.torrkino.tv/com.torrkino.tv.player.PlayerActivity (client)' was disposed without first being removed with the input manager!
+12-12 14:45:30.783   526  5788 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+12-12 14:45:30.783   526  5788 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+12-12 14:45:30.793   526  1860 D MediaMetricsManagerService: failed to get player_metrics_app_blocklist from DeviceConfig
+12-12 14:45:30.793   526  1860 V MediaMetricsManagerService: Logging level blocked: Failed to get PLAYER_METRICS_APP_BLOCKLIST.
+12-12 14:45:30.842   399   502 D audioserver: FGS Logger Transaction failed
+12-12 14:45:30.842   399   502 D audioserver: -129
+12-12 14:45:30.858   399   502 D audioserver: FGS Logger Transaction failed
+12-12 14:45:30.858   399   502 D audioserver: -129
+12-12 14:45:31.558     0     0 I logd    : logdr: UID=0 GID=0 PID=6879 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

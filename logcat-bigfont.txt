@@ -1,0 +1,273 @@
+--------- beginning of system
+12-12 14:42:39.586   526  1856 V SplashScreenExceptionList: SplashScreen checking exception for package com.torrkino.tv (target sdk:34) -> false
+12-12 14:42:39.587   526  1856 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.torrkino.tv/.ui.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-12 14:42:39.588   863   909 V WindowManagerShell: Transition requested: android.os.BinderProxy@807c816 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.torrkino.tv/.ui.MainActivity } baseActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} topActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} numActivities=1 lastActiveTime=1147343 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@14b1597} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7566384 com.torrkino.tv.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:42:39.589   526   552 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10141; state: DISABLED
+12-12 14:42:39.590   526   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+--------- beginning of main
+12-12 14:42:39.593   863   933 D SplashScreenView: Build android.window.SplashScreenView{b416d69 V.E...... ......ID 0,0-0,0}
+12-12 14:42:39.593   863   933 D SplashScreenView: Icon: view: android.widget.ImageView{267c3ee V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@bf5208f size: 360
+12-12 14:42:39.593   863   933 D SplashScreenView: Branding: view: android.view.View{4e49f1c G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 14:42:39.595   345   345 D Zygote  : Forked child process 6164
+12-12 14:42:39.596   526   561 I ActivityManager: Start proc 6164:com.torrkino.tv/u0a141 for next-top-activity {com.torrkino.tv/com.torrkino.tv.ui.MainActivity}
+12-12 14:42:39.600   408   408 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:42:39.606   526  6140 D CoreBackPreview: Window{986087a u0 Splash Screen com.torrkino.tv}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@493be21, mPriority=0, mIsAnimationCallback=false}
+12-12 14:42:39.656  1139  1727 D EGL_emulation: app_time_stats: avg=322.52ms min=16.89ms max=2616.23ms count=10
+12-12 14:42:39.668  6164  6164 I com.torrkino.tv: Late-enabling -Xcheck:jni
+12-12 14:42:39.671   526   549 V WindowManager: Sent Transition #32 createdAt=12-12 14:42:39.584 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.torrkino.tv/.ui.MainActivity } baseActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} topActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} origActivity=null realActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.ui.MainActivity} numActivities=1 lastActiveTime=1147343 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{936d134 Task{787236e #13 type=standard A=10141:com.torrkino.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{24d1b5d com.torrkino.tv.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:42:39.671   526   549 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-12 14:42:39.671   526   549 V WindowManager:     info={id=32 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{936d134 Task{787236e #13 type=standard A=10141:com.torrkino.tv}}} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x55c3246 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{3b211ac Task{98ef6dd #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xb0bf12d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:42:39.677   863   909 V WindowManagerShell: onTransitionReady android.os.BinderProxy@807c816: {id=32 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@4d382d9} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x45bb5b4 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@cc3049e} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe2fd023 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:42:39.678   863   909 V WindowManagerShell: Playing animation for (#32)android.os.BinderProxy@807c816@0
+12-12 14:42:39.678   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@881ddc3
+12-12 14:42:39.678   863   909 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8af0640
+12-12 14:42:39.678   863   909 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@bed5979
+12-12 14:42:39.678   863   909 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@1e826be
+12-12 14:42:39.678   863   909 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-12 14:42:39.678   863   909 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a931f
+12-12 14:42:39.678   863   909 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@39e466c
+12-12 14:42:39.678   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@7611435
+12-12 14:42:39.678   863   909 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=32 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@4d382d9} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x45bb5b4 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@cc3049e} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe2fd023 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:42:39.678   863   909 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9833073, appThread = android.app.IApplicationThread$Stub$Proxy@190db30, debugName = QuickstepLaunchHome }}
+12-12 14:42:39.678   863   909 V WindowManagerShell:  Delegate animation for #32 to null
+12-12 14:42:39.678   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:42:39.678   863   909 V WindowManagerShell: start default transition animation, info = {id=32 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@4d382d9} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x45bb5b4 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@cc3049e} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe2fd023 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:42:39.678   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@89c074c animAttr=0x13 type=OPEN isEntrance=false
+12-12 14:42:39.679   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@4284c38 animAttr=0x12 type=OPEN isEntrance=true
+12-12 14:42:39.682   863   909 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:42:39.706  6164  6164 I com.torrkino.tv: Using CollectorTypeCC GC.
+12-12 14:42:39.706   863   909 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#32)android.os.BinderProxy@807c816@0
+12-12 14:42:39.706  6164  6164 W com.torrkino.tv: Unexpected CPU variant for x86: x86_64.
+12-12 14:42:39.706  6164  6164 W com.torrkino.tv: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 14:42:39.711   526   549 V WindowManager: Finish Transition #32: created at 12-12 14:42:39.584 collect-started=0.015ms request-sent=3.521ms started=3.965ms ready=81.201ms sent=86.628ms finished=126.211ms
+12-12 14:42:39.712   863   909 V WindowManagerShell: Track 0 became idle
+12-12 14:42:39.712   863   909 V WindowManagerShell: All active transition animations finished
+12-12 14:42:39.743  2240  2247 I adbd    : jdwp connection from 6164
+12-12 14:42:39.778  6164  6164 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10141; state: ENABLED
+12-12 14:42:39.778  6164  6164 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10141; state: ENABLED
+12-12 14:42:39.791  6164  6164 W ziparchive: Unable to open '/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.dm': No such file or directory
+12-12 14:42:39.791  6164  6164 W ziparchive: Unable to open '/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.dm': No such file or directory
+12-12 14:42:40.004  6164  6164 D nativeloader: Configuring clns-6 for other apk /data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/lib/x86_64:/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.torrkino.tv
+12-12 14:42:40.009  6164  6164 V GraphicsEnvironment: Currently set values for:
+12-12 14:42:40.009  6164  6164 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 14:42:40.009  6164  6164 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 14:42:40.009  6164  6164 V GraphicsEnvironment: ANGLE GameManagerService for com.torrkino.tv: false
+12-12 14:42:40.009  6164  6164 V GraphicsEnvironment: com.torrkino.tv is not listed in per-application setting
+12-12 14:42:40.010  6164  6164 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 14:42:40.289   526  1860 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 6164
+12-12 14:42:40.294  6164  6187 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-12 14:42:40.295  6164  6187 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-12 14:42:40.296  6164  6187 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-12 14:42:40.303   526  1757 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10141; state: ENABLED
+12-12 14:42:40.323  6164  6189 D TrafficStats: tagSocket(76) with statsTag=0xffffffff, statsUid=-1
+12-12 14:42:40.325  6164  6164 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10141; state: DISABLED
+12-12 14:42:40.326  6164  6164 W OpenGLRenderer: Unknown dataspace 0
+12-12 14:42:40.323  6192  6192 W libtorrserver.s: type=1400 audit(0.0:32): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.torrkino.tv
+12-12 14:42:40.333   526  1860 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10141; state: DISABLED
+12-12 14:42:40.333   526  1860 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10141; state: DISABLED
+12-12 14:42:40.323  6192  6192 W libtorrserver.s: type=1400 audit(0.0:33): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.torrkino.tv
+12-12 14:42:40.323  6192  6192 W libtorrserver.s: type=1400 audit(0.0:34): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.torrkino.tv
+12-12 14:42:40.323  6192  6192 W libtorrserver.s: type=1400 audit(0.0:35): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.torrkino.tv
+12-12 14:42:40.335  6192  6192 W libtorrserver.s: type=1400 audit(0.0:36): avc:  denied  { read } for  name="pipe-max-size" dev="proc" ino=33555 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:proc_pipe_conf:s0 tclass=file permissive=0 app=com.torrkino.tv
+12-12 14:42:40.354   344  6204 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.354   344  6206 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.354   344  6206 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec13690
+12-12 14:42:40.354   344  6206 I resolv  : doQuery: rcode=0, ancount=4, return value=96
+12-12 14:42:40.355   344  6205 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.356   344  6205 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d57ec16410
+12-12 14:42:40.359   344  6205 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-12 14:42:40.366  6164  6194 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+--------- beginning of kernel
+12-12 14:42:40.547     0     0 W audit   : audit_lost=1 audit_rate_limit=5 audit_backlog_limit=64
+12-12 14:42:40.550     0     0 E audit   : rate limit exceeded
+12-12 14:42:40.379   344  6208 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.379   344  6209 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.379   344  6211 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.379   344  6211 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0b550
+12-12 14:42:40.379   344  6211 I resolv  : doQuery: rcode=0, ancount=2, return value=63
+12-12 14:42:40.379   344  6213 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.379   344  6213 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec10010
+12-12 14:42:40.379   344  6213 I resolv  : doQuery: rcode=0, ancount=4, return value=107
+12-12 14:42:40.380   344  6212 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.380   344  6212 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec11fb0
+12-12 14:42:40.380   344  6212 I resolv  : doQuery: rcode=0, ancount=4, return value=155
+12-12 14:42:40.383   344  6210 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.384   344  6214 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.384   344  6214 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0c390
+12-12 14:42:40.384   344  6214 I resolv  : doQuery: rcode=0, ancount=1, return value=55
+12-12 14:42:40.407   344  6215 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.408   344  6217 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.408   344  6217 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0bcd0
+12-12 14:42:40.408   344  6217 I resolv  : doQuery: rcode=0, ancount=1, return value=53
+12-12 14:42:40.410   344  6216 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.410   344  6216 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec11c30
+12-12 14:42:40.410   344  6216 I resolv  : doQuery: rcode=0, ancount=0, return value=119
+12-12 14:42:40.411   344  6218 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.411   344  6219 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.411   344  6219 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec12d10
+12-12 14:42:40.411   344  6219 I resolv  : doQuery: rcode=0, ancount=0, return value=121
+12-12 14:42:40.413   344  6220 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.413   344  6220 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0b850
+12-12 14:42:40.413   344  6220 I resolv  : doQuery: rcode=0, ancount=1, return value=55
+12-12 14:42:40.414   344  6221 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.414   344  6222 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.414   344  6222 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec13150
+12-12 14:42:40.414   344  6222 I resolv  : doQuery: rcode=0, ancount=1, return value=68
+12-12 14:42:40.415   344  6223 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.415   344  6223 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec11d30
+12-12 14:42:40.415   344  6223 I resolv  : doQuery: rcode=0, ancount=2, return value=72
+12-12 14:42:40.417   344  6225 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.417   344  6226 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.417   344  6226 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d57ec11010
+12-12 14:42:40.417   344  6226 I resolv  : doQuery: rcode=0, ancount=2, return value=227
+12-12 14:42:40.419   344  6227 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.419   344  6227 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec17090
+12-12 14:42:40.419   344  6227 I resolv  : doQuery: rcode=0, ancount=3, return value=159
+12-12 14:42:40.421   344  6228 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.421   344  6229 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.421   344  6229 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec11010
+12-12 14:42:40.421   344  6229 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-12 14:42:40.422   344  6230 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.422   344  6230 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d59ec10d90
+12-12 14:42:40.422   344  6230 I resolv  : doQuery: rcode=0, ancount=0, return value=97
+12-12 14:42:40.422   344  6231 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.422   344  6232 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.422   344  6232 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec111d0
+12-12 14:42:40.422   344  6232 I resolv  : doQuery: rcode=0, ancount=1, return value=64
+12-12 14:42:40.422   344  6233 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.422   344  6233 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0c090
+12-12 14:42:40.423   344  6233 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-12 14:42:40.424   344  6234 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.424   344  6235 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.424   344  6235 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec12ed0
+12-12 14:42:40.424   344  6235 I resolv  : doQuery: rcode=3, ancount=2, return value=205
+12-12 14:42:40.425   344  6236 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.425   344  6236 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec11a30
+12-12 14:42:40.425   344  6236 I resolv  : doQuery: rcode=3, ancount=2, return value=205
+12-12 14:42:40.426   344  6237 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:40.427   344  6238 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:42:40.427   344  6238 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec11610
+12-12 14:42:40.427   344  6238 I resolv  : doQuery: rcode=3, ancount=1, return value=173
+12-12 14:42:40.427   344  6239 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:40.427   344  6239 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d58ec12ab0
+12-12 14:42:40.427   344  6239 I resolv  : doQuery: rcode=3, ancount=1, return value=173
+12-12 14:42:40.479  6164  6191 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10141; state: ENABLED
+12-12 14:42:40.514   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:42:40.518   863   950 D EGL_emulation: app_time_stats: avg=574.43ms min=9.23ms max=3157.04ms count=6
+12-12 14:42:40.530  6164  6164 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-12 14:42:40.530  6164  6164 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 14:42:40.531   526  1860 D CoreBackPreview: Window{6f57bef u0 com.torrkino.tv/com.torrkino.tv.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ec7e80b, mPriority=0, mIsAnimationCallback=false}
+12-12 14:42:40.578  6164  6185 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 14:42:40.586  6164  6164 D TorrKinoFocus: tab Главная
+12-12 14:42:40.601   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:42:40.601  6164  6185 I Gralloc4: mapper 4.x is not supported
+12-12 14:42:40.783     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:42:40.641  6164  6194 D TrafficStats: tagSocket(89) with statsTag=0xffffffff, statsUid=-1
+12-12 14:42:40.955   526   549 W ziparchive: Unable to open '/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.dm': No such file or directory
+12-12 14:42:40.958   526   549 I ActivityTaskManager: Displayed com.torrkino.tv/.ui.MainActivity for user 0: +1s371ms
+12-12 14:42:40.959  6164  6181 I OpenGLRenderer: Davey! duration=916ms; Flags=1, FrameTimelineVsyncId=48517, IntendedVsync=1147788706080, Vsync=1148088706068, InputEventId=0, HandleInputStart=1148091637694, AnimationStart=1148091641039, PerformTraversalsStart=1148091765855, DrawStart=1148388736562, FrameDeadline=1147805372746, FrameInterval=1148091448091, FrameStartTime=16666666, SyncQueued=1148402628237, SyncStart=1148402915481, IssueDrawCommandsStart=1148403305443, SwapBuffers=1148621542921, FrameCompleted=1148705935744, DequeueBufferDuration=3375, QueueBufferDuration=230464, GpuCompleted=1148705935744, SwapBuffersCompleted=1148700068606, DisplayPresentTime=16496969387776, CommandSubmissionCompleted=1148621542921, 
+12-12 14:42:40.970   863   931 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@22d36ab
+12-12 14:42:40.972   526  1860 D CoreBackPreview: Window{986087a u0 Splash Screen com.torrkino.tv EXITING}: Setting back callback null
+12-12 14:42:40.975   526  1860 W InputManager-JNI: Input channel object '986087a Splash Screen com.torrkino.tv (client)' was disposed without first being removed with the input manager!
+12-12 14:42:40.976  6164  6164 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-12 14:42:40.982  1139  1174 I ImeTracker: com.android.launcher3:845d6d27: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 14:42:40.982   526  1757 I ImeTracker: com.android.launcher3:845d6d27: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:42:40.994   526  1757 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10141; state: ENABLED
+12-12 14:42:40.994   526  1757 I ImeTracker: com.torrkino.tv:a16d1abd: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 14:42:40.994   526  1757 I ImeTracker: com.torrkino.tv:a16d1abd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:42:41.098   526  1994 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-12 14:42:41.146  6164  6241 I OpenGLRenderer: Davey! duration=766ms; Flags=0, FrameTimelineVsyncId=48540, IntendedVsync=1148122039400, Vsync=1148722039376, InputEventId=0, HandleInputStart=1148732360322, AnimationStart=1148732363147, PerformTraversalsStart=1148737900738, DrawStart=1148738142309, FrameDeadline=1148738706042, FrameInterval=1148732085002, FrameStartTime=16666666, SyncQueued=1148739679562, SyncStart=1148739710438, IssueDrawCommandsStart=1148739760883, SwapBuffers=1148755501647, FrameCompleted=1148888900644, DequeueBufferDuration=4066, QueueBufferDuration=213479, GpuCompleted=1148888900644, SwapBuffersCompleted=1148858125815, DisplayPresentTime=20401094660746, CommandSubmissionCompleted=1148755501647, 
+12-12 14:42:41.407  6164  6173 I com.torrkino.tv: Compiler allocated 4171KB to compile void com.torrkino.tv.ui.components.PosterKt.PosterCard-bnqHvKU(java.lang.String, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, java.lang.Float, java.lang.String, java.lang.Double, float, float, androidx.compose.runtime.Composer, int, int)
+12-12 14:42:41.576  6164  6261 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 14:42:41.899     0     0 W healthd : battery none chg=a
+12-12 14:42:42.380   344  6263 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:42.380   344  6262 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:42:42.380   344  6265 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:42.380   344  6265 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0b550
+12-12 14:42:42.380   344  6265 I resolv  : doQuery: rcode=0, ancount=2, return value=63
+12-12 14:42:42.380   344  6264 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:42:42.380   344  6264 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0c390
+12-12 14:42:42.380   344  6264 I resolv  : doQuery: rcode=0, ancount=1, return value=55
+12-12 14:42:45.716  6164  6267 D ProfileInstaller: Installing profile for com.torrkino.tv
+12-12 14:42:50.278   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:42:50.513   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:42:53.282   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:42:55.991  6164  6164 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:42:56.013  6164  6173 I com.torrkino.tv: Compiler allocated 4152KB to compile void com.torrkino.tv.ui.components.PosterKt.PosterCard-bnqHvKU(java.lang.String, java.lang.String, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, java.lang.Float, java.lang.String, java.lang.Double, float, float, androidx.compose.runtime.Composer, int, int)
+12-12 14:42:56.020  6164  6164 D TorrKinoFocus: card Как ограбить банк
+12-12 14:42:56.038  6164  6185 D EGL_emulation: app_time_stats: avg=1507.15ms min=21.01ms max=14086.07ms count=10
+12-12 14:42:57.228  6164  6164 D TorrKinoFocus: tab Главная
+12-12 14:42:57.229  6164  6164 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-12 14:42:57.260  6164  6185 D EGL_emulation: app_time_stats: avg=402.08ms min=14.31ms max=1057.18ms count=3
+12-12 14:42:58.454  6164  6164 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:42:59.675  6164  6164 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:43:00.039   863   950 D EGL_emulation: app_time_stats: avg=19520.56ms min=19520.56ms max=19520.56ms count=1
+12-12 14:43:00.512   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:43:01.932  6290  6290 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:43:01.932  6290  6290 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:43:01.944   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:43:01.944  6290  6291 I Gralloc4: mapper 4.x is not supported
+12-12 14:43:02.126     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:43:02.297   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:43:02.389  6164  6164 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:43:02.411  6164  6164 D TorrKinoFocus: card Как ограбить банк
+12-12 14:43:02.424  6164  6185 D EGL_emulation: app_time_stats: avg=1719.58ms min=36.34ms max=5086.04ms count=3
+12-12 14:43:03.619  6164  6164 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:43:03.725  6164  6164 D TorrKinoFocus: card День наперекосяк
+12-12 14:43:03.742  6164  6185 D EGL_emulation: app_time_stats: avg=436.35ms min=17.34ms max=1257.17ms count=3
+12-12 14:43:03.870  6164  6303 D TrafficStats: tagSocket(126) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:04.644  6164  6303 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:05.300   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:43:06.979  6309  6309 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:43:06.979  6309  6309 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:43:06.990   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:43:06.990  6309  6310 I Gralloc4: mapper 4.x is not supported
+12-12 14:43:07.172     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:43:07.418  6164  6164 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-12 14:43:07.453  6164  6164 D TorrKinoFocus: card Тело
+12-12 14:43:07.470  6164  6185 D EGL_emulation: app_time_stats: avg=928.35ms min=19.37ms max=3545.54ms count=4
+12-12 14:43:08.305   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:43:10.512   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:43:10.706  6318  6318 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:43:10.707  6318  6318 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:43:10.717   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:43:10.719  6318  6319 I Gralloc4: mapper 4.x is not supported
+12-12 14:43:10.897     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:43:11.108  6164  6164 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-12 14:43:11.200  6164  6164 D TorrKinoFocus: card День наперекосяк
+12-12 14:43:11.209  6164  6185 D EGL_emulation: app_time_stats: avg=740.77ms min=19.09ms max=3598.95ms count=5
+12-12 14:43:11.310   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:43:12.336  6164  6164 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-12 14:43:12.369  6164  6164 D TorrKinoFocus: card Как ограбить банк
+12-12 14:43:12.384  6164  6185 D EGL_emulation: app_time_stats: avg=390.05ms min=18.82ms max=1118.26ms count=3
+12-12 14:43:13.566  6164  6164 D TorrKinoFocus: tab Главная
+12-12 14:43:13.566  6164  6164 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-12 14:43:13.590  6164  6185 D EGL_emulation: app_time_stats: avg=398.68ms min=23.14ms max=1147.56ms count=3
+12-12 14:43:14.797  6164  6164 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:43:16.019  6164  6164 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-12 14:43:17.242  6164  6164 D TorrKinoFocus: tab Категории
+12-12 14:43:17.243  6164  6164 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:43:17.263  6164  6185 D EGL_emulation: app_time_stats: avg=1221.72ms min=19.49ms max=3618.28ms count=3
+12-12 14:43:17.905  6164  6303 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-12 14:43:18.468  6164  6164 D TorrKinoFocus: tab Для вас
+12-12 14:43:18.468  6164  6164 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:43:18.502  6164  6185 D EGL_emulation: app_time_stats: avg=135.52ms min=16.67ms max=366.97ms count=9
+12-12 14:43:19.693  6164  6164 D TorrKinoFocus: tab ТВ
+12-12 14:43:19.693  6164  6164 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:43:19.710  6164  6185 D EGL_emulation: app_time_stats: avg=238.79ms min=11.79ms max=658.04ms count=5
+12-12 14:43:20.512   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:43:20.918  6164  6164 D TorrKinoFocus: tab Поиск
+12-12 14:43:20.918  6164  6164 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:43:20.945  6164  6185 D EGL_emulation: app_time_stats: avg=203.23ms min=11.65ms max=656.23ms count=6
+12-12 14:43:21.321  6164  6164 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10141; state: ENABLED
+12-12 14:43:22.144  6164  6164 D TorrKinoFocus: tab Настройки
+12-12 14:43:22.144  6164  6164 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-12 14:43:22.160  6164  6185 D EGL_emulation: app_time_stats: avg=240.00ms min=8.95ms max=732.30ms count=5
+12-12 14:43:26.334   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:43:26.402  6372  6372 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:43:26.403  6372  6372 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:43:26.593     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:43:26.414   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:43:26.414  6372  6373 I Gralloc4: mapper 4.x is not supported
+12-12 14:43:26.724     0     0 I logd    : logdr: UID=0 GID=0 PID=6374 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-12 14:43:26.742     0     0 I logd    : logdr: UID=0 GID=0 PID=6377 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

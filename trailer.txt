@@ -1,0 +1,9 @@
+--------- beginning of main
+12-12 14:26:03.118  2504  2504 I TorrKinoTrailer: found 5 for Человек с мешком (2026): SKVqF-FuvN4 Человек с мешком🎅🎁Официальный трейлер (Дубляж, 4K, 2026) Боевик, комедия, RVelJtjq1j0 ЧЕЛОВЕК С МЕШКОМ Русский трейлер (2026) Арнольд Шварценеггер, Алан Ричсон [4K] The Man With The Bag, wN1Lu9YWaEk Человек с мешком — Русский трейлер (Субтитры, 4К, 2026), _DeG8EhUkjk ЧЕЛОВЕК С МЕШКОМ Русский трейлер (4K Субтитры, 2026) Арнольд Шварценеггер, ouHaWCC1QrM Человек с мешком — Русский трейлер (2026)
+12-12 14:26:03.118  2504  2504 I TorrKinoTrailer: play SKVqF-FuvN4 1/5
+12-12 14:26:03.976  2504  2504 I TorrKinoTrailer: ready
+12-12 14:26:04.401  2504  2504 W TorrKinoTrailer: youtube error 150 SKVqF-FuvN4
+12-12 14:26:04.403  2504  2504 I TorrKinoTrailer: play RVelJtjq1j0 2/5
+12-12 14:26:05.108  2504  2504 I TorrKinoTrailer: ready
+12-12 14:26:05.203  2504  2504 W TorrKinoTrailer: youtube error 150 RVelJtjq1j0
+12-12 14:26:05.217  2504  2504 I TorrKinoTrailer: error shown: YouTube не разрешил показ этого трейлера во встроенном плеере

@@ -1,0 +1,413 @@
+--------- beginning of system
+12-12 14:40:34.435   526  4027 V SplashScreenExceptionList: SplashScreen checking exception for package com.torrkino.tv (target sdk:34) -> false
+12-12 14:40:34.435   526  4027 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10141; state: ENABLED
+12-12 14:40:34.436   863   909 V WindowManagerShell: Transition requested: android.os.BinderProxy@97122a7 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.torrkino.tv/.web.BrowserActivity } baseActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.web.BrowserActivity} topActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.web.BrowserActivity} origActivity=null realActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.web.BrowserActivity} numActivities=1 lastActiveTime=1022191 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1e4d354} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4ff4bf2 com.torrkino.tv.web.BrowserActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:40:34.439   526  4027 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.torrkino.tv/.web.BrowserActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+--------- beginning of main
+12-12 14:40:34.440   863   933 D SplashScreenView: Build android.window.SplashScreenView{7491f9 V.E...... ......ID 0,0-0,0}
+12-12 14:40:34.440   863   933 D SplashScreenView: Icon: view: android.widget.ImageView{5b2353e V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@50dbf9f size: 320
+12-12 14:40:34.440   863   933 D SplashScreenView: Branding: view: android.view.View{b3738ec G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-12 14:40:34.450   408   408 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-12 14:40:34.451   526  2107 D CoreBackPreview: Window{8f8ef7f u0 Splash Screen com.torrkino.tv}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cb7049b, mPriority=0, mIsAnimationCallback=false}
+12-12 14:40:34.465   526  2107 D ConnectivityService: requestNetwork for uid/pid:10141/4258 activeRequest: null callbackRequest: 65 [NetworkRequest [ REQUEST id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: com.torrkino.tv UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-12 14:40:34.466   526   793 D ConnectivityService: NetReassign [66 : null → 100] [c 0] [a 0] [i 0]
+12-12 14:40:34.466   526   786 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: com.torrkino.tv UnderlyingNetworks: Null] ]
+12-12 14:40:34.466   526   786 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: com.torrkino.tv UnderlyingNetworks: Null] ]
+12-12 14:40:34.466   526   786 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: com.torrkino.tv UnderlyingNetworks: Null] ]
+12-12 14:40:34.466   526   786 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: com.torrkino.tv UnderlyingNetworks: Null] ]
+12-12 14:40:34.472   526   793 D ConnectivityService: NetReassign [no changes] [c 0] [a 2] [i 0]
+12-12 14:40:34.488  4258  4258 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-12 14:40:34.506  1139  1727 D EGL_emulation: app_time_stats: avg=1093.68ms min=18.93ms max=3170.74ms count=3
+12-12 14:40:34.527   526  1527 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99004; state: DISABLED
+12-12 14:40:34.533   863   909 V WindowManagerShell: onTransitionReady android.os.BinderProxy@97122a7: {id=26 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9e94233} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x18db984 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@eee9f0} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7f6656d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:40:34.534   526   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+12-12 14:40:34.544  1024  1024 D Zygote  : Forked child process 5666
+12-12 14:40:34.548   526   561 I ActivityManager: Start proc 5666:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0i4 for  {com.torrkino.tv/org.chromium.content.app.SandboxedProcessService0:2}
+12-12 14:40:34.549   863   909 V WindowManagerShell: Playing animation for (#26)android.os.BinderProxy@97122a7@0
+12-12 14:40:34.549   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@881ddc3
+12-12 14:40:34.549   863   909 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8af0640
+12-12 14:40:34.549   863   909 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@bed5979
+12-12 14:40:34.549   863   909 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@1e826be
+12-12 14:40:34.549   863   909 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-12 14:40:34.549   863   909 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@9a931f
+12-12 14:40:34.549   863   909 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@39e466c
+12-12 14:40:34.549   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@7611435
+12-12 14:40:34.549   863   909 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=26 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9e94233} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x18db984 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@eee9f0} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7f6656d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:40:34.549   863   909 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9833073, appThread = android.app.IApplicationThread$Stub$Proxy@190db30, debugName = QuickstepLaunchHome }}
+12-12 14:40:34.549   863   909 V WindowManagerShell:  Delegate animation for #26 to null
+12-12 14:40:34.549   863   909 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:40:34.549   863   909 V WindowManagerShell: start default transition animation, info = {id=26 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9e94233} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x18db984 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@eee9f0} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7f6656d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:40:34.550   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@87469ee animAttr=0x13 type=OPEN isEntrance=false
+12-12 14:40:34.550   863   909 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@64136fa animAttr=0x12 type=OPEN isEntrance=true
+12-12 14:40:34.550   863   909 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7bf0ca
+12-12 14:40:34.551   526   549 V WindowManager: Sent Transition #26 createdAt=12-12 14:40:34.433 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.torrkino.tv/.web.BrowserActivity } baseActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.web.BrowserActivity} topActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.web.BrowserActivity} origActivity=null realActivity=ComponentInfo{com.torrkino.tv/com.torrkino.tv.web.BrowserActivity} numActivities=1 lastActiveTime=1022191 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{947af7c Task{2080d20 #10 type=standard A=10141:com.torrkino.tv}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e5b005 com.torrkino.tv.web.BrowserActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:40:34.551   526   549 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-12 14:40:34.551   526   549 V WindowManager:     info={id=26 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{947af7c Task{2080d20 #10 type=standard A=10141:com.torrkino.tv}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0xb68854e sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{3b211ac Task{98ef6dd #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xb0bf12d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:40:34.557  5666  5666 I ocessService0:2: Using CollectorTypeCC GC.
+12-12 14:40:34.558  5666  5666 W ocessService0:2: Unexpected CPU variant for x86: x86_64.
+12-12 14:40:34.558  5666  5666 W ocessService0:2: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-12 14:40:34.561  5666  5666 E ocessService0:2: Not starting debugger since process cannot load the jdwp agent.
+12-12 14:40:34.564  4258  5677 D TrafficStats: tagSocket(97) with statsTag=0xffffffff, statsUid=-1
+12-12 14:40:34.567  5666  5666 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99004; state: ENABLED
+12-12 14:40:34.567  5666  5666 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99004; state: ENABLED
+12-12 14:40:34.569   863   909 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#26)android.os.BinderProxy@97122a7@0
+12-12 14:40:34.574  5666  5666 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2
+12-12 14:40:34.574   526   549 V WindowManager: Finish Transition #26: created at 12-12 14:40:34.433 collect-started=0.028ms request-sent=2.764ms started=6.62ms ready=13.182ms sent=99.003ms finished=139.193ms
+12-12 14:40:34.577   863   909 V WindowManagerShell: Track 0 became idle
+12-12 14:40:34.578   863   909 V WindowManagerShell: All active transition animations finished
+12-12 14:40:34.578   344  5681 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:34.579   526  2107 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99004. pid: 5666
+12-12 14:40:34.579   344  5682 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:40:34.579   344  5682 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d6aec142d0
+12-12 14:40:34.579   344  5682 I resolv  : doQuery: rcode=0, ancount=2, return value=87
+12-12 14:40:34.580  5666  5666 W SystemServiceRegistry: No service published for: virtualdevice
+12-12 14:40:34.580  5666  5666 I cr_ChildProcessService: Creating new ChildProcessService pid=5666
+12-12 14:40:34.580   344  5683 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:40:34.580   344  5683 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79d66ec0ca50
+12-12 14:40:34.580   344  5683 I resolv  : doQuery: rcode=0, ancount=2, return value=63
+--------- beginning of kernel
+12-12 14:40:34.765     0     0 E SELinux : avc:  denied  { find } for pid=5666 uid=99004 name=content_capture scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:content_capture_service:s0 tclass=service_manager permissive=0
+12-12 14:40:34.596   526  2107 D CoreBackPreview: Window{3447214 u0 com.torrkino.tv/com.torrkino.tv.web.BrowserActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7009b80, mPriority=0, mIsAnimationCallback=false}
+12-12 14:40:34.616  5666  5684 I cr_LibraryLoader: Successfully loaded native library
+12-12 14:40:34.617  5666  5684 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-12 14:40:34.626  5666  5684 W SystemServiceRegistry: No service published for: uimode
+12-12 14:40:34.630  4258  4279 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 14:40:34.714  4258  4765 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-12 14:40:34.939   526   549 W ziparchive: Unable to open '/data/app/~~P3qQBjDQLIpLvs1wZbmoaQ==/com.torrkino.tv-Bg42e7LVQGMrx3plJXMjrw==/base.dm': No such file or directory
+12-12 14:40:34.940   526   549 I ActivityTaskManager: Displayed com.torrkino.tv/.web.BrowserActivity for user 0: +502ms
+12-12 14:40:34.966   863   931 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e18b6bb
+12-12 14:40:34.967   526   592 W InputManager-JNI: Input channel object '8f8ef7f Splash Screen com.torrkino.tv (client)' was disposed without first being removed with the input manager!
+12-12 14:40:34.968  1139  1174 I ImeTracker: com.android.launcher3:17f92c61: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-12 14:40:34.968   526  1527 I ImeTracker: com.android.launcher3:17f92c61: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:40:34.970   526  4027 D CoreBackPreview: Window{8f8ef7f u0 Splash Screen com.torrkino.tv EXITING}: Setting back callback null
+12-12 14:40:34.973   526  2107 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10141; state: ENABLED
+12-12 14:40:34.975   526  2107 I ImeTracker: com.torrkino.tv:b7952ca7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 14:40:34.975   526  2107 I ImeTracker: com.torrkino.tv:b7952ca7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:40:35.013  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'hid'.", source:  (0)
+12-12 14:40:35.013  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'payment'.", source:  (0)
+12-12 14:40:35.013  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'serial'.", source:  (0)
+12-12 14:40:35.013  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'usb'.", source:  (0)
+12-12 14:40:35.013  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'xr-spatial-tracking'.", source:  (0)
+12-12 14:40:35.101   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:40:35.171   344  5696 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:35.171   344  5697 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:40:35.172   344  5698 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:40:35.180   344  5698 I resolv  : res_nsend: used send_dg 75 terrno: 0
+12-12 14:40:35.180   344  5698 I resolv  : doQuery: rcode=0, ancount=2, return value=75
+12-12 14:40:35.191   344  5697 I resolv  : res_nsend: used send_dg 99 terrno: 0
+12-12 14:40:35.192   344  5697 I resolv  : doQuery: rcode=0, ancount=2, return value=99
+12-12 14:40:35.195  4258  4258 I chromium: [INFO:CONSOLE(3)] "Failed to create WebGPU Context Provider", source: https://rutracker.org/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1?ray=a68d7c2bfec5a21f (3)
+12-12 14:40:35.201  5666  5699 I chromium: [INFO:peer_connection_dependency_factory.cc(640)] Running WebRTC with a combined Network and Worker thread.
+12-12 14:40:35.212  5666  5699 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:40:35.219  5666  5699 W chromium: [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-12 14:40:35.250  5666  5700 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:40:35.253  5666  5700 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:40:35.471   526  1994 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-12 14:40:35.812  4258  4258 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-12 14:40:35.830  5666  5700 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-12 14:40:35.830  5666  5700 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-12 14:40:35.834   344  5705 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:35.835   344  5710 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:35.836   344  5712 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:40:35.836   344  5708 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:35.841   344  5713 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:40:35.842   344  5707 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:35.842   344  5704 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:35.842   344  5711 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:40:35.843   344  5714 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:40:35.847   344  5709 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:35.850   344  5712 I resolv  : res_nsend: used send_dg 64 terrno: 0
+12-12 14:40:35.850   344  5712 I resolv  : doQuery: rcode=0, ancount=1, return value=64
+12-12 14:40:35.850   344  5713 I resolv  : res_nsend: used send_dg 65 terrno: 0
+12-12 14:40:35.850   344  5713 I resolv  : doQuery: rcode=0, ancount=1, return value=65
+12-12 14:40:35.850   344  5715 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:40:35.850   344  5717 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:40:35.851   344  5711 I resolv  : res_nsend: used send_dg 51 terrno: 0
+12-12 14:40:35.851   344  5711 I resolv  : doQuery: rcode=0, ancount=1, return value=51
+12-12 14:40:35.875   344  5715 I resolv  : res_nsend: used send_dg 53 terrno: 0
+12-12 14:40:35.876   344  5715 I resolv  : doQuery: rcode=0, ancount=1, return value=53
+12-12 14:40:35.887   344  5717 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-12 14:40:35.887   344  5717 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-12 14:40:35.888   344  5714 I resolv  : res_nsend: used send_dg 52 terrno: 0
+12-12 14:40:35.890   344  5714 I resolv  : doQuery: rcode=0, ancount=1, return value=52
+12-12 14:40:36.017  4258  4279 D EGL_emulation: app_time_stats: avg=179.93ms min=20.44ms max=811.60ms count=6
+12-12 14:40:36.349  4258  4258 I chromium: [INFO:CONSOLE(2)] "Unrecognized feature: 'xr-spatial-tracking'.", source: https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js?onload=_2584f4099abe83ecc2ad52da&render=explicit (2)
+12-12 14:40:36.508  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'hid'.", source:  (0)
+12-12 14:40:36.508  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'payment'.", source:  (0)
+12-12 14:40:36.508  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'serial'.", source:  (0)
+12-12 14:40:36.508  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'usb'.", source:  (0)
+12-12 14:40:36.508  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'xr-spatial-tracking'.", source:  (0)
+12-12 14:40:36.731  4258  4258 I chromium: [INFO:CONSOLE(1)] "Failed to create WebGPU Context Provider", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:36.746  5666  5699 I chromium: [INFO:peer_connection_dependency_factory.cc(640)] Running WebRTC with a combined Network and Worker thread.
+12-12 14:40:36.747  5666  5699 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:40:36.762  5666  5699 W chromium: [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-12 14:40:36.804  5666  5700 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:40:36.805  5666  5700 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:40:36.870  5666  5700 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-12 14:40:36.870  5666  5700 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-12 14:40:37.188  4258  4279 D EGL_emulation: app_time_stats: avg=54.91ms min=14.76ms max=476.01ms count=20
+12-12 14:40:37.937   344  5720 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-12 14:40:37.938   344  5722 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-12 14:40:37.938   344  5721 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-12 14:40:37.959   344  5722 I resolv  : res_nsend: used send_dg 100 terrno: 0
+12-12 14:40:37.959   344  5722 I resolv  : doQuery: rcode=0, ancount=0, return value=100
+12-12 14:40:37.972   344  5721 I resolv  : res_nsend: used send_dg 108 terrno: 0
+12-12 14:40:37.972   344  5721 I resolv  : doQuery: rcode=0, ancount=2, return value=108
+12-12 14:40:38.524   344   383 I netd    : tetherGetStats() -> {[]} <0.54ms>
+12-12 14:40:38.528   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.14ms>
+12-12 14:40:38.696  4258  4258 I chromium: [INFO:CONSOLE(1)] "OTS parsing error: Size of decompressed WOFF 2.0 is less than compressed size", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:38.734  4258  4279 D EGL_emulation: app_time_stats: avg=100.98ms min=21.50ms max=795.54ms count=15
+12-12 14:40:39.091  4258  4258 I chromium: [INFO:CONSOLE(1)] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:39.242  5666  5699 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:40:39.748  4258  4279 D EGL_emulation: app_time_stats: avg=83.67ms min=27.51ms max=579.51ms count=12
+12-12 14:40:40.200  4258  4258 I chromium: [INFO:CONSOLE(1)] "Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.208  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.209  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.210  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.211  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.212  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.212  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.213  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.214  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.214  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.215  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.218  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.218  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.219  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.219  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.219  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object NodeList]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.220  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object NodeList]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.220  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object DOMTokenList]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.220  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object DOMTokenList]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.220  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object HTMLCollection]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.220  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object HTMLCollection]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.221  4258  4258 I chromium: [INFO:CONSOLE(1)] "_cf8c85ca3524df86bd942058", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.222  4258  4258 I chromium: [INFO:CONSOLE(1)] "_cf8c85ca3524df86bd942058", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.222  4258  4258 I chromium: [INFO:CONSOLE(1)] "_77ffe6e993779db847beafa7", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.222  4258  4258 I chromium: [INFO:CONSOLE(1)] "_77ffe6e993779db847beafa7", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.222  4258  4258 I chromium: [INFO:CONSOLE(1)] "[object HTMLAnchorElement]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.222  4258  4258 I chromium: [INFO:CONSOLE(1)] "[object HTMLAnchorElement]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.224  4258  4258 I chromium: [INFO:CONSOLE(1)] "
+12-12 14:40:40.225  4258  4258 I chromium: [INFO:CONSOLE(1)] "
+12-12 14:40:40.225  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o: 1", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.225  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o: 1", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.225  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.225  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.225  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.225  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.226  4258  4258 I chromium: [INFO:CONSOLE(1)] " _9417df3ee82697ed3015877f: _d7858c66928a19aac4d40a63", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.226  4258  4258 I chromium: [INFO:CONSOLE(1)] " _9417df3ee82697ed3015877f: _d7858c66928a19aac4d40a63", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.226  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.226  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.226  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent _9417df3ee82697ed3015877f: _d7858c66928a19aac4d40a63", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.227  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent _9417df3ee82697ed3015877f: _d7858c66928a19aac4d40a63", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.227  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.227  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.227  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.228  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.228  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.228  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.229  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.229  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.229  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.229  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.230  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.230  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.230  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.230  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.230  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent _9417df3ee82697ed3015877f: _d7858c66928a19aac4d40a63", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.231  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent _9417df3ee82697ed3015877f: _d7858c66928a19aac4d40a63", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.231  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.231  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.231  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.231  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.231  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.231  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.232  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.232  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.232  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.232  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.234  4258  4258 I chromium: [INFO:CONSOLE(1)] "console.groupEnd", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/0ea0p/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:40:40.330   344   383 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.06ms>
+12-12 14:40:40.330   344   383 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.03ms>
+12-12 14:40:40.330   344   383 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+12-12 14:40:40.330   344   383 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-12 14:40:40.517   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:40:40.751  4258  4279 D EGL_emulation: app_time_stats: avg=44.92ms min=11.11ms max=160.26ms count=21
+12-12 14:40:41.899     0     0 W healthd : battery none chg=a
+12-12 14:40:42.570  4258  4279 D EGL_emulation: app_time_stats: avg=75.63ms min=10.83ms max=1095.63ms count=23
+12-12 14:40:44.070  4258  4279 D EGL_emulation: app_time_stats: avg=1500.46ms min=1500.46ms max=1500.46ms count=1
+12-12 14:40:45.570  4258  4279 D EGL_emulation: app_time_stats: avg=1500.03ms min=1500.03ms max=1500.03ms count=1
+12-12 14:40:47.087  4258  4279 D EGL_emulation: app_time_stats: avg=1516.19ms min=1516.19ms max=1516.19ms count=1
+12-12 14:40:47.121   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:40:48.587  4258  4279 D EGL_emulation: app_time_stats: avg=1500.32ms min=1500.32ms max=1500.32ms count=1
+12-12 14:40:50.086  4258  4279 D EGL_emulation: app_time_stats: avg=1499.13ms min=1499.13ms max=1499.13ms count=1
+12-12 14:40:50.512   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:40:51.589  4258  4279 D EGL_emulation: app_time_stats: avg=1502.44ms min=1502.44ms max=1502.44ms count=1
+12-12 14:40:53.087  4258  4279 D EGL_emulation: app_time_stats: avg=1498.33ms min=1498.33ms max=1498.33ms count=1
+12-12 14:40:54.587  4258  4279 D EGL_emulation: app_time_stats: avg=1499.34ms min=1499.34ms max=1499.34ms count=1
+12-12 14:40:54.997  5734  5734 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:40:54.997  5734  5734 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:40:55.008   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:40:55.008  5734  5735 I Gralloc4: mapper 4.x is not supported
+12-12 14:40:55.189     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:40:56.087  4258  4279 D EGL_emulation: app_time_stats: avg=749.86ms min=572.82ms max=926.89ms count=2
+12-12 14:40:57.592  4258  4279 D EGL_emulation: app_time_stats: avg=752.56ms min=289.07ms max=1216.04ms count=2
+12-12 14:40:58.827  4258  4279 D EGL_emulation: app_time_stats: avg=617.46ms min=28.56ms max=1206.36ms count=2
+12-12 14:41:00.038   863   950 D EGL_emulation: app_time_stats: avg=29519.82ms min=29519.82ms max=29519.82ms count=1
+12-12 14:41:00.070  4258  4279 D EGL_emulation: app_time_stats: avg=621.31ms min=259.64ms max=982.98ms count=2
+12-12 14:41:00.512   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:41:02.088  4258  4279 D EGL_emulation: app_time_stats: avg=1008.97ms min=523.05ms max=1494.90ms count=2
+12-12 14:41:03.608  4258  4279 D EGL_emulation: app_time_stats: avg=1520.06ms min=1520.06ms max=1520.06ms count=1
+12-12 14:41:05.103  4258  4279 D EGL_emulation: app_time_stats: avg=1495.44ms min=1495.44ms max=1495.44ms count=1
+12-12 14:41:05.141   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:41:06.603  4258  4279 D EGL_emulation: app_time_stats: avg=1499.77ms min=1499.77ms max=1499.77ms count=1
+12-12 14:41:08.103  4258  4279 D EGL_emulation: app_time_stats: avg=1499.81ms min=1499.81ms max=1499.81ms count=1
+12-12 14:41:09.604  4258  4279 D EGL_emulation: app_time_stats: avg=1500.37ms min=1500.37ms max=1500.37ms count=1
+12-12 14:41:10.511   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:41:11.103  4258  4279 D EGL_emulation: app_time_stats: avg=1499.53ms min=1499.53ms max=1499.53ms count=1
+12-12 14:41:12.603  4258  4279 D EGL_emulation: app_time_stats: avg=1499.53ms min=1499.53ms max=1499.53ms count=1
+12-12 14:41:14.103  4258  4279 D EGL_emulation: app_time_stats: avg=1499.98ms min=1499.98ms max=1499.98ms count=1
+12-12 14:41:15.604  4258  4279 D EGL_emulation: app_time_stats: avg=1501.15ms min=1501.15ms max=1501.15ms count=1
+12-12 14:41:16.291  5763  5763 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:41:16.291  5763  5763 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:41:16.298   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:41:16.299  5763  5764 I Gralloc4: mapper 4.x is not supported
+12-12 14:41:16.481     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:41:17.095  4258  4258 I TorrKinoWeb: challenge stalled, restart #1; failed={}
+12-12 14:41:17.106  4258  4279 D EGL_emulation: app_time_stats: avg=1501.31ms min=1501.31ms max=1501.31ms count=1
+12-12 14:41:17.138  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'hid'.", source:  (0)
+12-12 14:41:17.139  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'payment'.", source:  (0)
+12-12 14:41:17.139  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'serial'.", source:  (0)
+12-12 14:41:17.139  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'usb'.", source:  (0)
+12-12 14:41:17.139  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'xr-spatial-tracking'.", source:  (0)
+12-12 14:41:17.258  4258  4258 I chromium: [INFO:CONSOLE(3)] "Failed to create WebGPU Context Provider", source: https://rutracker.org/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1?ray=a68d7d334f97a21f (3)
+12-12 14:41:17.263  5666  5699 I chromium: [INFO:peer_connection_dependency_factory.cc(640)] Running WebRTC with a combined Network and Worker thread.
+12-12 14:41:17.264  5666  5699 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:41:17.276  5666  5699 W chromium: [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-12 14:41:17.307  5666  5700 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:41:17.308  5666  5700 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:41:17.340  5666  5700 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-12 14:41:17.341  5666  5700 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-12 14:41:17.780  4258  4258 I chromium: [INFO:CONSOLE(2)] "Unrecognized feature: 'xr-spatial-tracking'.", source: https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js?onload=_720d91994a5a47f3b04252f5&render=explicit (2)
+12-12 14:41:17.887  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'hid'.", source:  (0)
+12-12 14:41:17.887  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'payment'.", source:  (0)
+12-12 14:41:17.887  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'serial'.", source:  (0)
+12-12 14:41:17.887  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'usb'.", source:  (0)
+12-12 14:41:17.888  4258  4258 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'xr-spatial-tracking'.", source:  (0)
+12-12 14:41:18.094  4258  4258 I chromium: [INFO:CONSOLE(1)] "Failed to create WebGPU Context Provider", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:18.098  5666  5699 I chromium: [INFO:peer_connection_dependency_factory.cc(640)] Running WebRTC with a combined Network and Worker thread.
+12-12 14:41:18.099  5666  5699 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:41:18.112  5666  5699 W chromium: [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+12-12 14:41:18.150  5666  5700 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:41:18.152  5666  5700 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:41:18.174  4258  4279 D EGL_emulation: app_time_stats: avg=52.05ms min=15.39ms max=230.93ms count=19
+12-12 14:41:18.236  5666  5700 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-12 14:41:18.236  5666  5700 I chromium: [INFO:ipc_socket_factory.cc(503)] Setting new p2p socket buffer limit to 65536
+12-12 14:41:19.177  4258  4279 D EGL_emulation: app_time_stats: avg=64.85ms min=15.72ms max=281.37ms count=15
+12-12 14:41:19.434   344   383 I netd    : tetherGetStats() -> {[]} <1.97ms>
+12-12 14:41:19.458   344   383 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-12 14:41:19.493  4258  4258 I chromium: [INFO:CONSOLE(1)] "Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.498  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.499  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.499  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.500  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.500  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.501  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.501  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.502  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.502  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.503  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.503  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.503  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.504  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.504  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent Error", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.505  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object NodeList]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.505  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object NodeList]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.506  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object DOMTokenList]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.506  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object DOMTokenList]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.506  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object HTMLCollection]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.507  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object HTMLCollection]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.508  4258  4258 I chromium: [INFO:CONSOLE(1)] "_7af49ca154fb5be13c05d572", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.508  4258  4258 I chromium: [INFO:CONSOLE(1)] "_7af49ca154fb5be13c05d572", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.508  4258  4258 I chromium: [INFO:CONSOLE(1)] "_934e0e3fa8c516c40c5a161a", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.509  4258  4258 I chromium: [INFO:CONSOLE(1)] "_934e0e3fa8c516c40c5a161a", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.509  4258  4258 I chromium: [INFO:CONSOLE(1)] "[object HTMLAnchorElement]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.509  4258  4258 I chromium: [INFO:CONSOLE(1)] "[object HTMLAnchorElement]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.512  4258  4258 I chromium: [INFO:CONSOLE(1)] "
+12-12 14:41:19.512  4258  4258 I chromium: [INFO:CONSOLE(1)] "
+12-12 14:41:19.512  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o: 1", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.512  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o: 1", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.512  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.513  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.513  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.513  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.513  4258  4258 I chromium: [INFO:CONSOLE(1)] " _7db9d002ebf86e82c1e812f7: _3ad67ee84e646cfc77ff43f5", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.514  4258  4258 I chromium: [INFO:CONSOLE(1)] " _7db9d002ebf86e82c1e812f7: _3ad67ee84e646cfc77ff43f5", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.514  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.514  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.514  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent _7db9d002ebf86e82c1e812f7: _3ad67ee84e646cfc77ff43f5", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.514  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent _7db9d002ebf86e82c1e812f7: _3ad67ee84e646cfc77ff43f5", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.515  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.515  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.515  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.516  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.516  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.516  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.516  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.517  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.517  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.517  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.517  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.518  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.518  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.518  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.518  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent _7db9d002ebf86e82c1e812f7: _3ad67ee84e646cfc77ff43f5", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.519  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent _7db9d002ebf86e82c1e812f7: _3ad67ee84e646cfc77ff43f5", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.519  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.519  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.520  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.522  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.522  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.522  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.522  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.522  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%d font-size:0;color:transparent NaN", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.522  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.523  4258  4258 I chromium: [INFO:CONSOLE(1)] "%c%o font-size:0;color:transparent [object Object]", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:19.525  4258  4258 I chromium: [INFO:CONSOLE(1)] "console.groupEnd", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:20.298  4258  4258 I chromium: [INFO:CONSOLE(1)] "OTS parsing error: Size of decompressed WOFF 2.0 is less than compressed size", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:20.359  4258  4279 D EGL_emulation: app_time_stats: avg=129.27ms min=19.31ms max=721.38ms count=9
+12-12 14:41:20.525   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:41:20.937  4258  4258 I chromium: [INFO:CONSOLE(1)] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source: https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/f/av0/rch/3u2mt/0x4AAAAAAADnPIDROrmt1Wwj/dark/fbE/new/normal?lang=auto (1)
+12-12 14:41:21.462  4258  4279 D EGL_emulation: app_time_stats: avg=220.68ms min=32.55ms max=917.37ms count=5
+12-12 14:41:21.549  5666  5699 W chromium: [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+12-12 14:41:22.484  4258  4279 D EGL_emulation: app_time_stats: avg=34.42ms min=17.51ms max=140.33ms count=28
+12-12 14:41:24.620  4258  4279 D EGL_emulation: app_time_stats: avg=264.62ms min=17.58ms max=1496.92ms count=8
+12-12 14:41:26.120  4258  4279 D EGL_emulation: app_time_stats: avg=1500.01ms min=1500.01ms max=1500.01ms count=1
+12-12 14:41:26.755  5666  5700 W chromium: [WARNING:webrtc_voice_engine.cc(625)] Attempting to stop aecdump when no audio processing module is present
+12-12 14:41:26.756  5666  5700 W chromium: [WARNING:webrtc_voice_engine.cc(625)] Attempting to stop aecdump when no audio processing module is present
+12-12 14:41:27.620  4258  4279 D EGL_emulation: app_time_stats: avg=1499.89ms min=1499.89ms max=1499.89ms count=1
+12-12 14:41:29.124  4258  4279 D EGL_emulation: app_time_stats: avg=1503.94ms min=1503.94ms max=1503.94ms count=1
+12-12 14:41:30.514   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:41:30.620  4258  4279 D EGL_emulation: app_time_stats: avg=1495.96ms min=1495.96ms max=1495.96ms count=1
+12-12 14:41:32.120  4258  4279 D EGL_emulation: app_time_stats: avg=1500.25ms min=1500.25ms max=1500.25ms count=1
+12-12 14:41:32.176   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:41:33.620  4258  4279 D EGL_emulation: app_time_stats: avg=1499.57ms min=1499.57ms max=1499.57ms count=1
+12-12 14:41:35.120  4258  4279 D EGL_emulation: app_time_stats: avg=1499.95ms min=1499.95ms max=1499.95ms count=1
+12-12 14:41:35.180   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:41:36.620  4258  4279 D EGL_emulation: app_time_stats: avg=1499.71ms min=1499.71ms max=1499.71ms count=1
+12-12 14:41:38.120  4258  4279 D EGL_emulation: app_time_stats: avg=1500.36ms min=1500.36ms max=1500.36ms count=1
+12-12 14:41:38.183   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:41:39.620  4258  4279 D EGL_emulation: app_time_stats: avg=1499.37ms min=1499.37ms max=1499.37ms count=1
+12-12 14:41:40.513   863   863 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-12 14:41:41.137  4258  4279 D EGL_emulation: app_time_stats: avg=1516.94ms min=1516.94ms max=1516.94ms count=1
+12-12 14:41:41.187   863   863 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-12 14:41:41.899     0     0 W healthd : battery none chg=a
+12-12 14:41:42.636  4258  4279 D EGL_emulation: app_time_stats: avg=1499.67ms min=1499.67ms max=1499.67ms count=1
+12-12 14:41:44.136  4258  4279 D EGL_emulation: app_time_stats: avg=1500.01ms min=1500.01ms max=1500.01ms count=1
+12-12 14:41:45.637  4258  4279 D EGL_emulation: app_time_stats: avg=1500.78ms min=1500.78ms max=1500.78ms count=1
+12-12 14:41:46.464  5776  5776 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-12 14:41:46.464  5776  5776 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-12 14:41:46.475   157   157 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 14:41:46.654     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-12 14:41:46.476  5776  5777 I Gralloc4: mapper 4.x is not supported
