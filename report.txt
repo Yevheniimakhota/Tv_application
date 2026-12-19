@@ -1,0 +1,36 @@
+Телепрограмма собрана 2026-12-19 09:25 UTC
+
+ok    https://epgshare01.online/epgshare01/epg_ripper_PL1.xml.gz
+ok    https://epgshare01.online/epgshare01/epg_ripper_UA1.xml.gz
+
+Канал                 передач  источники (код ответа; из США)
+ictv_fakty                 44  youtube, youtube
+tsn                         0  youtube, youtube
+inter_podrobytsi            0  youtube
+kanal24                    59  hls:200, youtube
+rada                       52  youtube
+suspilne                    0  youtube
+kanal5                     61  youtube
+priamyi                    16  youtube
+espreso                    50  youtube
+my_ukraina                 44  youtube
+freedom                    72  youtube, youtube
+kyiv24                     16  youtube
+novyny_live                 0  youtube
+apostrof                   31  youtube
+dim                        50  youtube
+tvp1                       59  tvp
+tvp2                       40  tvp
+republika                  64  youtube
+tvp_info                  136  tvp, youtube
+tv_puls                    37  hls:200
+tvp3                      114  tvp
+puls2                      34  hls:200, hls:200
+wpolsce24                  48  hls:200, youtube
+tvp_seriale                47  tvp
+tvp_abc                   127  tvp
+tvp_sport                  26  tvp
+tvp_historia               48  tvp
+tv_trwam                  108  dash:200
+tvp_kultura                47  tvp
+tvp_rozrywka               58  tvp
