@@ -1,0 +1,42 @@
+--------- beginning of main
+12-22 08:39:23.592  4373  4373 I TorrKinoNet: doh Cloudflare: ok 574 ms
+12-22 08:39:23.592  4373  4373 I TorrKinoNet: doh Google: ok 439 ms
+12-22 08:39:23.592  4373  4373 I TorrKinoNet: Интернет: OK connectivitycheck.gstatic.com system=ok secure=ok
+12-22 08:39:23.593  4373  4373 I TorrKinoNet: GitHub: OK raw.githubusercontent.com system=ok secure=ok
+12-22 08:39:23.593  4373  4373 I TorrKinoNet: Rutor: OK rutor.info system=ok secure=ok, rutor.is system=ok secure=ok, rutor.info system=ok secure=ok
+12-22 08:39:23.594  4373  4373 I TorrKinoNet: Jacred: OK jacred.su system=ok secure=ok, jr.maxvol.pro system=ok secure=ok, jac-red.ru system=ok secure=ok, jac.red system=ok secure=ok
+12-22 08:39:23.594  4373  4373 I TorrKinoNet: Rutracker: OK rutracker.org system=ok secure=ok, rutracker.net system=ok secure=ok
+12-22 08:39:23.595  4373  4373 I TorrKinoNet: Kinozal: OK kinozal.tv system=REFUSED secure=REFUSED, kinozal.me system=ok secure=ok, kinozal.guru system=ok secure=ok
+12-22 08:39:23.595  4373  4373 I TorrKinoNet: NNM-Club: OK nnmclub.to system=ok secure=ok, nnm-club.me system=REFUSED secure=REFUSED
+12-22 08:39:23.595  4373  4373 I TorrKinoNet: Toloka: OK toloka.to system=ok secure=ok
+12-22 08:39:23.596  4373  4373 I TorrKinoNet: MegaPeer: OK megapeer.vip system=ok secure=ok
+12-22 08:39:23.596  4373  4373 I TorrKinoNet: The Pirate Bay: OK apibay.org system=ok secure=ok
+12-22 08:39:23.596  4373  4373 I TorrKinoNet: Knaben: OK api.knaben.org system=ok secure=ok
+12-22 08:39:23.596  4373  4373 I TorrKinoNet: Torrents-CSV: OK torrents-csv.com system=ok secure=ok
+12-22 08:39:23.597  4373  4373 I TorrKinoNet: fastpic.org: OK i120.fastpic.org system=ok secure=ok
+12-22 08:39:23.597  4373  4373 I TorrKinoNet: imageban.ru: OK i3.imageban.ru system=ok secure=ok
+12-22 08:39:23.598  4373  4373 I TorrKinoNet: lostpix.com: OK lostpix.com system=ok secure=ok
+12-22 08:39:23.598  4373  4373 I TorrKinoNet: postimg.cc: OK i.postimg.cc system=ok secure=ok
+12-22 08:39:23.598  4373  4373 I TorrKinoNet: fastpic.ru: OK i114.fastpic.ru system=ok secure=ok
+12-22 08:39:23.599  4373  4373 I TorrKinoNet: Wikidata: OK query.wikidata.org system=ok secure=ok, www.wikidata.org system=ok secure=ok
+12-22 08:40:00.305  4373  4373 I TorrKinoNet: secure dns = true
+12-22 08:40:03.987  4373  4373 I TorrKinoNet: doh Cloudflare: ok 38 ms
+12-22 08:40:03.987  4373  4373 I TorrKinoNet: doh Google: ok 28 ms
+12-22 08:40:03.987  4373  4373 I TorrKinoNet: Интернет: OK connectivitycheck.gstatic.com system=ok secure=ok
+12-22 08:40:03.988  4373  4373 I TorrKinoNet: GitHub: OK raw.githubusercontent.com system=ok secure=ok
+12-22 08:40:03.989  4373  4373 I TorrKinoNet: Rutor: OK rutor.info system=ok secure=ok, rutor.is system=ok secure=ok, rutor.info system=ok secure=ok
+12-22 08:40:03.990  4373  4373 I TorrKinoNet: Jacred: OK jacred.su system=ok secure=ok, jr.maxvol.pro system=ok secure=ok, jac-red.ru system=ok secure=ok, jac.red system=ok secure=ok
+12-22 08:40:03.991  4373  4373 I TorrKinoNet: Rutracker: OK rutracker.org system=ok secure=ok, rutracker.net system=ok secure=ok
+12-22 08:40:03.992  4373  4373 I TorrKinoNet: Kinozal: OK kinozal.tv system=REFUSED secure=REFUSED, kinozal.me system=ok secure=ok, kinozal.guru system=ok secure=ok
+12-22 08:40:03.992  4373  4373 I TorrKinoNet: NNM-Club: OK nnmclub.to system=ok secure=ok, nnm-club.me system=REFUSED secure=REFUSED
+12-22 08:40:03.993  4373  4373 I TorrKinoNet: Toloka: OK toloka.to system=ok secure=ok
+12-22 08:40:03.993  4373  4373 I TorrKinoNet: MegaPeer: OK megapeer.vip system=ok secure=ok
+12-22 08:40:03.994  4373  4373 I TorrKinoNet: The Pirate Bay: OK apibay.org system=ok secure=ok
+12-22 08:40:03.994  4373  4373 I TorrKinoNet: Knaben: OK api.knaben.org system=ok secure=ok
+12-22 08:40:03.995  4373  4373 I TorrKinoNet: Torrents-CSV: OK torrents-csv.com system=ok secure=ok
+12-22 08:40:03.995  4373  4373 I TorrKinoNet: fastpic.org: OK i120.fastpic.org system=ok secure=ok
+12-22 08:40:03.996  4373  4373 I TorrKinoNet: imageban.ru: OK i3.imageban.ru system=ok secure=ok
+12-22 08:40:03.996  4373  4373 I TorrKinoNet: lostpix.com: OK lostpix.com system=ok secure=ok
+12-22 08:40:03.997  4373  4373 I TorrKinoNet: postimg.cc: OK i.postimg.cc system=ok secure=ok
+12-22 08:40:03.998  4373  4373 I TorrKinoNet: fastpic.ru: OK i114.fastpic.ru system=ok secure=ok
+12-22 08:40:03.998  4373  4373 I TorrKinoNet: Wikidata: OK query.wikidata.org system=ok secure=ok, www.wikidata.org system=ok secure=ok

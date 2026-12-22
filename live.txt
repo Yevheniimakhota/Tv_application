@@ -1,0 +1,18 @@
+--------- beginning of main
+12-22 08:37:18.898  4373  4373 I TorrKinoLive: source 1/2 youtube ictv_fakty
+12-22 08:37:20.779  4373  4373 I TorrKinoLive: youtube live video UCG26bSkEjJc7SqGsxoHNnbA: null
+12-22 08:37:22.117  4373  4373 I TorrKinoLive: youtube ready ictv_fakty
+12-22 08:37:22.118  4373  4373 W TorrKinoLive: youtube error 150 ictv_fakty
+12-22 08:37:22.119  4373  4373 I TorrKinoLive: source failed: YouTube не разрешил показ этого эфира во встроенном плеере
+12-22 08:37:22.124  4373  4373 I TorrKinoLive: source 2/2 youtube ictv_fakty
+12-22 08:37:22.797  4373  4373 I TorrKinoLive: youtube live video UCa85JIfBxZgcrsd8Ar7Z9nw: null
+12-22 08:37:23.326  4373  4373 I TorrKinoLive: youtube ready ictv_fakty
+12-22 08:37:23.326  4373  4373 W TorrKinoLive: youtube error 150 ictv_fakty
+12-22 08:37:23.330  4373  4373 I TorrKinoLive: error shown: YouTube не разрешил показ этого эфира во встроенном плеере
+12-22 08:37:57.305  4373  4373 I TorrKinoLive: source 1/1 hls tv_puls
+12-22 08:38:01.568  4373  4373 I TorrKinoLive: playing tv_puls
+12-22 08:38:21.244  4373  4373 I TorrKinoLive: source 1/2 tvp tvp_info
+12-22 08:38:28.873  4373  4373 I TorrKinoLive: playing tvp_info
+12-22 08:38:47.467  4373  4373 I TorrKinoLive: source 1/1 tvp tvp1
+12-22 08:38:47.672  4373  4373 I TorrKinoLive: source failed: TVP показывает этот канал только в Польше
+12-22 08:38:47.672  4373  4373 I TorrKinoLive: error shown: TVP показывает этот канал только в Польше

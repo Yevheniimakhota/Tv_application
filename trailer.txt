@@ -1,0 +1,9 @@
+--------- beginning of main
+12-22 08:26:02.617  2511  2511 I TorrKinoTrailer: found 5 for Скрудж (2026): kPWhNY03las Скрудж🔥⚡Официальный трейлер #2 (Дубляж, 2026) Фэнтези, ужасы, EvTyVRPzfWU Скрудж — Русский трейлер (Дубляж, 2026), m_ts9Lh_5Ts Скрудж — Русский трейлер (Субтитры, 4К, 2026) Джонни Депп, ZYLcrJvvnPM Скрудж — Русский трейлер #2 (Дубляж, 2026) Джонни Депп, ZfNopKfJD1A Скрудж — Русский трейлер (2026)
+12-22 08:26:02.617  2511  2511 I TorrKinoTrailer: play kPWhNY03las 1/5
+12-22 08:26:03.557  2511  2511 I TorrKinoTrailer: ready
+12-22 08:26:04.094  2511  2511 W TorrKinoTrailer: youtube error 150 kPWhNY03las
+12-22 08:26:04.097  2511  2511 I TorrKinoTrailer: play EvTyVRPzfWU 2/5
+12-22 08:26:04.746  2511  2511 I TorrKinoTrailer: ready
+12-22 08:26:05.027  2511  2511 W TorrKinoTrailer: youtube error 150 EvTyVRPzfWU
+12-22 08:26:05.038  2511  2511 I TorrKinoTrailer: error shown: YouTube не разрешил показ этого трейлера во встроенном плеере

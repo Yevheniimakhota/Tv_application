@@ -1,0 +1,246 @@
+12-22 08:25:26.735  2511  2511 D TorrKinoFocus: tab Главная
+12-22 08:25:27.978  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:25:29.203  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:25:30.427  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:25:33.299  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:25:33.318  2511  2511 D TorrKinoFocus: card Рамаяна. Возрождение легенды
+12-22 08:25:36.190  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:25:36.214  2511  2511 D TorrKinoFocus: card Не жалей сахара
+12-22 08:25:40.069  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:25:40.099  2511  2511 D TorrKinoFocus: card Скрудж
+12-22 08:25:43.951  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:25:44.092  2511  2511 D TorrKinoFocus: card Скрудж
+12-22 08:25:47.951  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:25:47.995  2511  2511 D TorrKinoFocus: card Скрудж
+12-22 08:25:49.230  2511  2511 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:25:58.824  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:26:01.388  2511  2511 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:26:32.109  2511  2511 D TorrKinoKey: KEYCODE_DPAD_LEFT handled=true
+12-22 08:26:34.661  2511  2511 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:26:34.950  2511  2511 D TorrKinoFocus: tab Поиск
+12-22 08:27:11.144  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:27:12.376  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:27:14.852  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:27:17.331  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:27:18.571  2511  2511 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:27:22.051  2511  2511 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:27:25.540  2511  2511 D TorrKinoKey: KEYCODE_BACK handled=true
+12-22 08:27:30.096  2511  2511 D TorrKinoKey: KEYCODE_BACK handled=true
+12-22 08:27:30.409  2511  2511 D TorrKinoFocus: card Рамаяна. Возрождение легенды
+12-22 08:27:34.992  2511  2511 D TorrKinoFocus: tab Главная
+12-22 08:27:34.992  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:27:36.218  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:27:37.442  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:27:38.666  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:27:39.895  2511  2511 D TorrKinoFocus: tab Категории
+12-22 08:27:39.895  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:28:06.649  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:28:09.430  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:28:10.676  2511  2511 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:28:37.450  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:28:37.463  2511  2511 D TorrKinoFocus: card Гладиатор
+12-22 08:28:40.276  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:28:40.295  2511  2511 D TorrKinoFocus: card Обитель зла
+12-22 08:28:43.958  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:28:43.982  2511  2511 D TorrKinoFocus: card Гладиатор
+12-22 08:28:45.187  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:28:46.419  2511  2511 D TorrKinoFocus: tab Категории
+12-22 08:28:46.419  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:28:47.652  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:28:48.902  2511  2511 D TorrKinoFocus: tab Для вас
+12-22 08:28:48.903  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:28:52.353  2511  2511 D TorrKinoFocus: tab ТВ
+12-22 08:28:52.353  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:28:53.589  2511  2511 D TorrKinoFocus: tab Поиск
+12-22 08:28:53.590  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:28:56.829  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:28:59.098  2511  2511 D TorrKinoKey: KEYCODE_MOVE_END handled=true
+12-22 08:28:59.129  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.132  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.161  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.248  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.313  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.395  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.479  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.528  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.574  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.580  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.616  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.666  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.768  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.779  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.821  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.871  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.873  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:28:59.922  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.000  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.004  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.060  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.112  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.159  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.207  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.304  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.351  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.364  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.383  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.443  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.450  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.454  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.525  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.586  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.588  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.596  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.598  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.603  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.614  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.615  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:00.634  2511  2511 D TorrKinoKey: KEYCODE_DEL handled=true
+12-22 08:29:02.731  2511  2511 D TorrKinoKey: KEYCODE_SHIFT_LEFT handled=false
+12-22 08:29:02.732  2511  2511 D TorrKinoKey: KEYCODE_B handled=true
+12-22 08:29:02.786  2511  2511 D TorrKinoKey: KEYCODE_R handled=true
+12-22 08:29:02.850  2511  2511 D TorrKinoKey: KEYCODE_E handled=true
+12-22 08:29:02.956  2511  2511 D TorrKinoKey: KEYCODE_A handled=true
+12-22 08:29:02.963  2511  2511 D TorrKinoKey: KEYCODE_K handled=true
+12-22 08:29:03.023  2511  2511 D TorrKinoKey: KEYCODE_I handled=true
+12-22 08:29:03.103  2511  2511 D TorrKinoKey: KEYCODE_N handled=true
+12-22 08:29:03.110  2511  2511 D TorrKinoKey: KEYCODE_G handled=true
+12-22 08:29:03.118  2511  2511 D TorrKinoKey: KEYCODE_SPACE handled=true
+12-22 08:29:03.195  2511  2511 D TorrKinoKey: KEYCODE_SHIFT_LEFT handled=false
+12-22 08:29:03.210  2511  2511 D TorrKinoKey: KEYCODE_B handled=true
+12-22 08:29:03.287  2511  2511 D TorrKinoKey: KEYCODE_A handled=true
+12-22 08:29:11.588  2511  2511 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:29:14.056  2511  2511 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:29:15.286  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:29:16.514  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:29:17.740  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=false
+12-22 08:29:18.964  2511  2511 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=false
+12-22 08:29:21.424  2511  2511 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:29:21.447  2511  2511 D TorrKinoFocus: tab Поиск
+12-22 08:29:24.881  2511  2511 D TorrKinoKey: KEYCODE_SHIFT_LEFT handled=false
+12-22 08:29:24.883  2511  2511 D TorrKinoKey: KEYCODE_B handled=true
+12-22 08:29:24.906  2511  2511 D TorrKinoKey: KEYCODE_I handled=true
+12-22 08:29:24.915  2511  2511 D TorrKinoKey: KEYCODE_G handled=true
+12-22 08:29:24.958  2511  2511 D TorrKinoKey: KEYCODE_SPACE handled=true
+12-22 08:29:25.013  2511  2511 D TorrKinoKey: KEYCODE_SHIFT_LEFT handled=false
+12-22 08:29:25.026  2511  2511 D TorrKinoKey: KEYCODE_B handled=true
+12-22 08:29:25.072  2511  2511 D TorrKinoKey: KEYCODE_U handled=true
+12-22 08:29:25.124  2511  2511 D TorrKinoKey: KEYCODE_C handled=true
+12-22 08:29:25.131  2511  2511 D TorrKinoKey: KEYCODE_K handled=true
+12-22 08:29:25.209  2511  2511 D TorrKinoKey: KEYCODE_SPACE handled=true
+12-22 08:29:25.307  2511  2511 D TorrKinoKey: KEYCODE_SHIFT_LEFT handled=false
+12-22 08:29:25.329  2511  2511 D TorrKinoKey: KEYCODE_B handled=true
+12-22 08:29:25.341  2511  2511 D TorrKinoKey: KEYCODE_U handled=true
+12-22 08:29:25.347  2511  2511 D TorrKinoKey: KEYCODE_N handled=true
+12-22 08:29:25.375  2511  2511 D TorrKinoKey: KEYCODE_N handled=true
+12-22 08:29:25.418  2511  2511 D TorrKinoKey: KEYCODE_Y handled=true
+12-22 08:29:25.527  2511  2511 D TorrKinoKey: KEYCODE_ENTER handled=true
+12-22 08:29:57.044  2511  2511 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:32:07.416  2511  2511 D TorrKinoKey: KEYCODE_BACK handled=true
+12-22 08:35:29.722  4373  4373 D TorrKinoFocus: tab Главная
+12-22 08:35:42.147  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:35:42.173  4373  4373 D TorrKinoFocus: card Рамаяна. Возрождение легенды
+12-22 08:35:43.407  4373  4373 D TorrKinoFocus: tab Главная
+12-22 08:35:43.407  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:35:44.635  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:35:45.859  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:35:48.723  4373  4373 D TorrKinoFocus: tab Категории
+12-22 08:35:48.723  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:35:49.952  4373  4373 D TorrKinoFocus: tab Для вас
+12-22 08:35:49.952  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:35:57.601  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:35:57.628  4373  4373 D TorrKinoFocus: card Большой кролик Бак
+12-22 08:36:00.234  4373  4373 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:36:02.287  4373  4373 D TorrKinoFocus: card Большой кролик Бак
+12-22 08:36:30.610  4373  4373 D TorrKinoKey: KEYCODE_BACK handled=true
+12-22 08:36:30.612  4373  4373 D TorrKinoFocus: tab Главная
+12-22 08:36:35.479  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:36:36.702  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:36:37.927  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:36:39.151  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:36:40.375  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:36:41.623  4373  4373 D TorrKinoFocus: tab Категории
+12-22 08:36:41.623  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:36:42.850  4373  4373 D TorrKinoFocus: tab Для вас
+12-22 08:36:42.851  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:36:52.483  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:36:52.498  4373  4373 D TorrKinoFocus: card Большой кролик Бак
+12-22 08:36:53.725  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:36:53.836  4373  4373 D TorrKinoFocus: card Барашек Шон и Чудище Лохматое
+12-22 08:36:54.957  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:36:54.995  4373  4373 D TorrKinoFocus: card Рэй Ганн
+12-22 08:36:57.816  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:36:57.862  4373  4373 D TorrKinoFocus: card Барашек Шон и Чудище Лохматое
+12-22 08:37:00.744  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:37:00.778  4373  4373 D TorrKinoFocus: card Большой кролик Бак
+12-22 08:37:01.979  4373  4373 D TorrKinoFocus: tab Для вас
+12-22 08:37:01.979  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:37:03.210  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:37:04.434  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:37:05.657  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:37:06.908  4373  4373 D TorrKinoFocus: tab ТВ
+12-22 08:37:06.909  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:37:16.377  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:37:16.394  4373  4373 D TorrKinoFocus: card ICTV · Факти
+12-22 08:37:18.836  4373  4373 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:37:49.804  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:37:49.827  4373  4373 D TorrKinoFocus: card TVP1
+12-22 08:37:51.032  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:37:51.046  4373  4373 D TorrKinoFocus: card TVP2
+12-22 08:37:52.273  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:37:52.293  4373  4373 D TorrKinoFocus: card Republika
+12-22 08:37:53.500  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:37:53.526  4373  4373 D TorrKinoFocus: card TVP Info
+12-22 08:37:54.748  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:37:54.768  4373  4373 D TorrKinoFocus: card TV Puls
+12-22 08:37:57.238  4373  4373 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:38:18.950  4373  4373 D TorrKinoKey: KEYCODE_DPAD_LEFT handled=true
+12-22 08:38:18.979  4373  4373 D TorrKinoFocus: card TVP Info
+12-22 08:38:21.179  4373  4373 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:38:42.675  4373  4373 D TorrKinoKey: KEYCODE_DPAD_LEFT handled=true
+12-22 08:38:42.693  4373  4373 D TorrKinoFocus: card Republika
+12-22 08:38:43.903  4373  4373 D TorrKinoKey: KEYCODE_DPAD_LEFT handled=true
+12-22 08:38:43.925  4373  4373 D TorrKinoFocus: card TVP2
+12-22 08:38:45.131  4373  4373 D TorrKinoKey: KEYCODE_DPAD_LEFT handled=true
+12-22 08:38:45.146  4373  4373 D TorrKinoFocus: card TVP1
+12-22 08:38:47.399  4373  4373 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:39:05.102  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:39:05.126  4373  4373 D TorrKinoFocus: card ICTV · Факти
+12-22 08:39:06.334  4373  4373 D TorrKinoFocus: tab ТВ
+12-22 08:39:06.334  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=true
+12-22 08:39:07.572  4373  4373 D TorrKinoKey: KEYCODE_DPAD_UP handled=false
+12-22 08:39:08.842  4373  4373 D TorrKinoFocus: tab Поиск
+12-22 08:39:08.842  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:39:10.069  4373  4373 D TorrKinoFocus: tab Настройки
+12-22 08:39:10.069  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:39:13.529  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:39:14.771  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:39:17.250  4373  4373 D TorrKinoKey: KEYCODE_DPAD_RIGHT handled=true
+12-22 08:39:18.476  4373  4373 D TorrKinoKey: KEYCODE_DPAD_CENTER handled=true
+12-22 08:40:35.274  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:35.703  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:36.130  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:36.573  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:37.000  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:37.429  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:37.871  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:38.298  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:39.983  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:40.423  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:40.851  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:41.279  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:41.706  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:42.133  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:42.560  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:42.989  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:43.416  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:43.843  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=false
+12-22 08:40:44.269  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=false
+12-22 08:40:44.694  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=false
+12-22 08:40:46.343  4373  4373 D TorrKinoKey: KEYCODE_BACK handled=true
+12-22 08:40:46.346  4373  4373 D TorrKinoFocus: tab Главная
+12-22 08:40:50.222  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:50.241  4373  4373 D TorrKinoFocus: card Рамаяна. Возрождение легенды
+12-22 08:40:51.452  4373  4373 D TorrKinoKey: KEYCODE_DPAD_DOWN handled=true
+12-22 08:40:51.552  4373  4373 D TorrKinoFocus: card Рокки — это я
+12-22 08:40:54.306  4373  4373 D TorrKinoKey: KEYCODE_BACK handled=true
+12-22 08:40:54.308  4373  4373 D TorrKinoFocus: tab Главная
