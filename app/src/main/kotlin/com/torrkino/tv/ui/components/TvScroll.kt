@@ -108,7 +108,30 @@ val TvPivotSpec: BringIntoViewSpec = object : BringIntoViewSpec {
     }
 }
 
-/** Горизонтальный ряд внутри [RowsScroll]: прокручивается, как обычно. */
+/** true — ряд на телевизоре (внутри [RowsScroll] или [PageScroll]): он прокручивается сам и плавно. */
+@Composable
+fun isTvRow(): Boolean = LocalRowScrollSpec.current != null
+
+/** Где в ряду стоит карточка в фокусе (доля ширины от начала) — как на Android TV. */
+const val ROW_PIVOT = 0.3f
+
+/** Сколько длится сдвиг ряда на одно нажатие, мс. Больше — плавнее, меньше — отзывчивее. */
+const val ROW_SCROLL_MS = 350
+
+/** Отключает системную прокрутку ряда: вместо неё работает своя анимация в PosterRow. */
+@OptIn(ExperimentalFoundationApi::class)
+private val NoScrollSpec: BringIntoViewSpec = object : BringIntoViewSpec {
+    override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = 0f
+}
+
+/** Ряд карточек PosterRow: на телефоне — обычная прокрутка, на ТВ — см. [NoScrollSpec]. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun CardRowScroll(content: @Composable () -> Unit) {
+    if (!isTvRow()) content() else CompositionLocalProvider(LocalBringIntoViewSpec provides NoScrollSpec, content = content)
+}
+
+/** Прочий горизонтальный ряд внутри [RowsScroll] (кнопки, фильтры): прокручивается, как обычно. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PlatformScroll(content: @Composable () -> Unit) {
