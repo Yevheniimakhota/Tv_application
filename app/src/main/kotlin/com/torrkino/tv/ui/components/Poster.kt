@@ -1,10 +1,13 @@
 package com.torrkino.tv.ui.components
 
 import android.util.Log
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -24,15 +27,22 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -41,6 +51,8 @@ import coil3.compose.AsyncImage
 import com.torrkino.core.catalog.ratingLabel
 import com.torrkino.tv.BuildConfig
 import com.torrkino.tv.ui.theme.Palette
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 val PosterWidth = 124.dp
 val PosterHeight = 186.dp
@@ -73,14 +85,22 @@ fun PosterCard(
     val focused by interaction.collectFocusVisibleAsState()
     val pressed by interaction.collectIsPressedAsState()
     // Пульт: в фокусе карточка крупнее; палец: при нажатии чуть «проседает»
-    val scale by animateFloatAsState(if (focused) 1.08f else if (pressed) 0.96f else 1f, label = "posterScale")
+    // Значение читается только при отрисовке (graphicsLayer): карточка не пересобирается на каждом кадре
+    val scale = animateFloatAsState(if (focused) 1.08f else if (pressed) 0.96f else 1f, label = "posterScale")
     // Отладочная сборка: куда перешёл фокус (для проверки на эмуляторе)
     if (BuildConfig.DEBUG) LaunchedEffect(focused) { if (focused) Log.d("TorrKinoFocus", "card $title") }
     val shape = RoundedCornerShape(10.dp)
+    val row = LocalRow.current
+    val place = remember { Place() }
     Column(
         modifier = modifier
             .width(width)
-            .scale(scale)
+            .onPlaced { place.coordinates = it }
+            .onFocusChanged { if (it.isFocused) row?.scrollTo(place.coordinates) }
+            .graphicsLayer {
+                scaleX = scale.value
+                scaleY = scale.value
+            }
             .clickable(interactionSource = interaction, indication = null, onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -166,6 +186,26 @@ fun PosterCard(
     }
 }
 
+/** Положение карточки; обычное поле, чтобы его запись не вызывала перерисовку. */
+private class Place {
+    var coordinates: LayoutCoordinates? = null
+}
+
+/** Плавный сдвиг ряда на ТВ: карточка в фокусе встаёт на [ROW_PIVOT] ширины ряда. */
+private class RowScroller(private val state: LazyListState, private val scope: CoroutineScope) {
+    var coordinates: LayoutCoordinates? = null
+
+    fun scrollTo(card: LayoutCoordinates?) {
+        val row = coordinates?.takeIf { it.isAttached } ?: return
+        val target = card?.takeIf { it.isAttached } ?: return
+        val distance = row.localPositionOf(target, Offset.Zero).x - row.size.width * ROW_PIVOT
+        // Новое нажатие отменяет прежнюю анимацию и продолжает с того места, где ряд сейчас
+        scope.launch { state.animateScrollBy(distance, tween(ROW_SCROLL_MS, easing = LinearOutSlowInEasing)) }
+    }
+}
+
+private val LocalRow = staticCompositionLocalOf<RowScroller?> { null }
+
 /** Ряд карточек с заголовком. */
 @Composable
 fun PosterRow(
@@ -181,14 +221,20 @@ fun PosterRow(
             color = Palette.Text,
             modifier = Modifier.padding(start = 8.dp, top = 10.dp, bottom = 4.dp),
         )
-        PlatformScroll {
-            LazyRow(
-                state = state,
-                horizontalArrangement = Arrangement.spacedBy(18.dp),
-                // Запас по краям, чтобы увеличенная карточка в фокусе не обрезалась
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-                content = content,
-            )
+        val scope = rememberCoroutineScope()
+        val tv = isTvRow()
+        val scroller = remember(state, scope, tv) { if (tv) RowScroller(state, scope) else null }
+        CompositionLocalProvider(LocalRow provides scroller) {
+            CardRowScroll {
+                LazyRow(
+                    state = state,
+                    modifier = Modifier.onPlaced { scroller?.coordinates = it },
+                    horizontalArrangement = Arrangement.spacedBy(18.dp),
+                    // Запас по краям, чтобы увеличенная карточка в фокусе не обрезалась
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                    content = content,
+                )
+            }
         }
     }
 }
